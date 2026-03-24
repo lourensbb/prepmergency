@@ -1,0 +1,61 @@
+**PrepMergency — Buildathon MVP Review & Improvement Directive**  
+**Issued from the perspective of a national educational standards authority.**  
+**12 formal recommendations for the Replit Agent.** Binding in intent for the 3-week Buildathon.  
+**No code supplied — architectural and pedagogical direction only.**
+
+**REVIEW PANEL**  
+Educational Standards Authority × Web Application Architecture × Secondary Pedagogy × Child Safety Compliance × Inclusive Design
+
+**Scope:** These recommendations are strictly limited to what can be completed to a polished, competition-winning standard in three weeks. The goal is a lightning-fast 3-screen mobile command-panel MVP that feels premium, works offline, and delivers immediate classroom value.
+
+**Section A — Architecture & Scalability (Recommendations 1–3)**
+
+1. **Maintain strict separation of concerns within the 3-screen limit**  
+   Keep the app to exactly three screens (Input / Generating / Output). All generation logic must live in one dedicated API route. All display logic must live in clean, reusable components. No additional routes or pages. This structure ensures the app remains fast, maintainable, and obviously complete by Week 3.
+
+2. **Define a single, simple TypeScript Activity interface**  
+   Every generated activity must conform to one clearly defined interface containing: id, title, learningOutcome (plain English sentence), wordOfTheDay, scenario (1–2 lines), steps (array of max 5 short strings), timingBreakdown (object with Setup / Main / Reflection times), teacherScript (1–2 calm lines), supportVariant, standardVariant, extensionVariant, keepsCalmReason, and ageRange. This single contract prevents content drift and makes future expansion possible without refactoring the entire app.
+
+3. **Build as a fully offline Progressive Web App from day one**  
+   Configure the PWA manifest, service worker, and cache-first strategy so the entire app (including all UI and the ability to generate and view activities) works identically with zero internet after the first load. This is non-negotiable — it is the core promise to teachers in low-resource classrooms. The app must pass a Lighthouse PWA audit at ≥90.
+
+**Section B — Pedagogical Rigour (Recommendations 4–7)**
+
+4. **Include a clear learning outcome and “Word of the Day” on every activity**  
+   Every generated lesson must open with one plain-English learning outcome (“Learners will practise calm collaboration and creative description”) and one “Word of the Day” that learners are gently encouraged to use. These two elements instantly signal professional educational value to any teacher or inspector.
+
+5. **Provide simple differentiation inside every activity card**  
+   Every Output screen must show three variants in a clean, collapsible section:  
+   • Support (simpler steps, sentence starters)  
+   • Standard (default)  
+   • Extension (higher-order thinking)  
+   This meets global expectations for inclusive teaching without adding complexity.
+
+6. **Embed precise pacing and a calm closing ritual**  
+   Every activity must include an explicit timing breakdown (e.g. 3 min setup / 20 min main / 5 min reflection) and end with the exact line: “Show your rating out of 5 on your fingers.” This prevents timing chaos and gives the teacher an easy, positive close.
+
+7. **Enforce age-range and calm-mode constraints at generation time**  
+   The AI prompt must respect the teacher’s selected age group and “Class Energy: Calm” preference. No activity may ever generate content inappropriate for the chosen age or energy level.
+
+**Section C — Safeguarding & Compliance (Recommendations 8–9)**
+
+8. **Display a brief, visible safeguarding and privacy statement**  
+   Include a short, always-accessible footer statement (or one-tap “About & Safety” card) that reads: “All activities are designed for supervised classroom use only. Teachers remain fully responsible for learner welfare. No learner data is ever collected or stored. The app works completely offline.” This meets basic compliance for school procurement and builds trust.
+
+9. **Add a one-tap “Flag this activity” button on the Output screen**  
+   Teachers must be able to flag any lesson instantly with a single tap. The button should be clearly labelled “Flag for my context” and can simply log the flag locally for now. This shows content governance awareness to judges and future evaluators.
+
+**Section D — User Experience & Accessibility (Recommendations 10–12)**
+
+10. **Meet WCAG 2.1 AA accessibility standards as baseline**  
+    High contrast ratios, minimum 44×44 px touch targets, keyboard operability, and screen-reader friendly labels are required on all three screens. The calm dark theme must remain fully accessible.
+
+11. **Add one-tap print support and large-text mode**  
+    Include a “Print this lesson” button that triggers a clean, readable print stylesheet (light background, large fonts, no dark mode). Also add a persistent high-contrast/large-text toggle (20 px minimum body text) that persists via localStorage. Both features dramatically increase real-world usefulness in actual classrooms.
+
+12. **Deliver buttery-smooth, zero-distraction UX across all screens**  
+    The Input screen must feel like a calm command panel. The Generating screen must show only the three elegant status lines. The Output screen must use subtle glass cards with generous spacing. Every transition and micro-animation must feel premium and confidence-building. No clutter, no extra navigation, no login walls.
+
+These 12 recommendations define the Buildathon MVP. They preserve the original vision of a lightning-fast, beautiful, teacher-rescuing tool while adding just enough pedagogical depth, accessibility, and professionalism to stand out to judges and real users.
+
+Implement them exactly as written. The result must feel like a finished, competition-winning product by the final checkpoint.
