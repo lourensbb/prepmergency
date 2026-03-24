@@ -89,14 +89,32 @@ function FilterChip({
 }
 
 function GeneratingScreen() {
-  const [visibleSteps, setVisibleSteps] = useState(0);
+  const [activeStep, setActiveStep] = useState(0);
+  const [stepVisible, setStepVisible] = useState(true);
+  const STEP_DURATION = 2200;
+  const FADE_DURATION = 400;
 
   useEffect(() => {
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    GENERATING_STEPS.forEach((_, idx) => {
-      timers.push(setTimeout(() => setVisibleSteps(idx + 1), idx * 1800));
-    });
-    return () => timers.forEach(clearTimeout);
+    let step = 0;
+    let mounted = true;
+
+    const advance = () => {
+      if (!mounted) return;
+      setStepVisible(false);
+      setTimeout(() => {
+        if (!mounted) return;
+        step = (step + 1) % GENERATING_STEPS.length;
+        setActiveStep(step);
+        setStepVisible(true);
+        setTimeout(advance, STEP_DURATION);
+      }, FADE_DURATION);
+    };
+
+    const initial = setTimeout(advance, STEP_DURATION);
+    return () => {
+      mounted = false;
+      clearTimeout(initial);
+    };
   }, []);
 
   return (
@@ -123,7 +141,7 @@ function GeneratingScreen() {
         alignItems: "center",
         justifyContent: "center",
         marginBottom: "32px",
-        animation: "pulse 2s ease-in-out infinite",
+        animation: "gen-pulse 2s ease-in-out infinite",
       }}>
         <span style={{ fontSize: "32px" }}>⚡</span>
       </div>
@@ -152,51 +170,57 @@ function GeneratingScreen() {
         width: "100%",
         maxWidth: "300px",
       }}>
-        {GENERATING_STEPS.map((step, idx) => (
-          <div
-            key={step}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
-              opacity: idx < visibleSteps ? 1 : 0,
-              transform: idx < visibleSteps ? "translateY(0)" : "translateY(8px)",
-              transition: "opacity 0.5s ease, transform 0.5s ease",
-            }}
-          >
-            <span style={{
-              width: "24px",
-              height: "24px",
-              borderRadius: "50%",
-              backgroundColor: "hsl(var(--primary) / 0.15)",
-              border: "2px solid hsl(var(--primary))",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexShrink: 0,
-              fontSize: "11px",
-              color: "hsl(var(--primary))",
-              fontWeight: 800,
-            }}>
-              {idx < visibleSteps ? "✓" : idx + 1}
-            </span>
-            <span style={{
-              fontSize: "15px",
-              fontWeight: 500,
-              color: idx < visibleSteps ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground))",
-              transition: "color 0.3s ease",
-              textAlign: "left",
-            }}>
-              {step}
-            </span>
-          </div>
-        ))}
+        {GENERATING_STEPS.map((step, idx) => {
+          const isActive = idx === activeStep;
+          const isPast = idx < activeStep;
+          const isVisible = isActive ? stepVisible : isPast;
+          return (
+            <div
+              key={step}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+                opacity: isVisible ? 1 : 0.25,
+                transform: isActive && stepVisible ? "translateY(0)" : isActive ? "translateY(6px)" : "translateY(0)",
+                transition: `opacity ${FADE_DURATION}ms ease, transform ${FADE_DURATION}ms ease`,
+              }}
+            >
+              <span style={{
+                width: "24px",
+                height: "24px",
+                borderRadius: "50%",
+                backgroundColor: isPast ? "hsl(var(--primary) / 0.2)" : isActive ? "hsl(var(--primary) / 0.15)" : "transparent",
+                border: `2px solid ${isPast || isActive ? "hsl(var(--primary))" : "hsl(var(--border))"}`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+                fontSize: "11px",
+                color: "hsl(var(--primary))",
+                fontWeight: 800,
+                transition: "all 0.3s ease",
+              }}>
+                {isPast ? "✓" : idx + 1}
+              </span>
+              <span style={{
+                fontSize: "15px",
+                fontWeight: isActive ? 600 : 500,
+                color: isActive ? "hsl(var(--foreground))" : isPast ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
+                transition: "color 0.3s ease",
+                textAlign: "left",
+              }}>
+                {step}
+              </span>
+            </div>
+          );
+        })}
       </div>
 
       <style>{`
-        @keyframes pulse {
+        @keyframes gen-pulse {
           0%, 100% { transform: scale(1); opacity: 1; }
-          50% { transform: scale(1.05); opacity: 0.85; }
+          50% { transform: scale(1.06); opacity: 0.85; }
         }
       `}</style>
     </div>
