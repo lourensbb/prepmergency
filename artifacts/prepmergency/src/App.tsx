@@ -167,7 +167,13 @@ function AppInner() {
     if (activeLesson.source === "chaos") {
       setActiveLesson({ lesson: getRandomOfflineLesson(), source: "chaos" });
     } else if (activeLesson.source === "browse" && activeLesson.filters) {
-      nextMutation.mutate({ data: activeLesson.filters! });
+      const result = checkAndConsumeQuota();
+      if (result === "gate") {
+        setPendingFilters(activeLesson.filters);
+        setShowAuthGate(true);
+      } else {
+        nextMutation.mutate({ data: activeLesson.filters });
+      }
     }
   };
 

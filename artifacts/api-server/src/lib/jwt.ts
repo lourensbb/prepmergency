@@ -1,8 +1,16 @@
 import { SignJWT, jwtVerify } from "jose";
 
-const secret = new TextEncoder().encode(
-  process.env.SESSION_SECRET ?? "prepmergency-dev-secret-change-in-prod"
-);
+const rawSecret = process.env.SESSION_SECRET;
+
+if (!rawSecret) {
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("SESSION_SECRET environment variable is required in production");
+  } else {
+    console.warn("[jwt] SESSION_SECRET not set — using insecure dev fallback. Set this before deploying.");
+  }
+}
+
+const secret = new TextEncoder().encode(rawSecret ?? "prepmergency-dev-secret-change-in-prod");
 
 export interface JWTPayload {
   sub: string;
