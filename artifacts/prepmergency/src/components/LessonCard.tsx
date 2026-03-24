@@ -73,10 +73,12 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
   const [diffTab, setDiffTab] = useState<DiffTab>("standard");
   const [largeText, setLargeText] = useLargeText();
   const [flagState, setFlagState] = useState<"idle" | "flagged">("idle");
+  const [diffOpen, setDiffOpen] = useState(false);
 
   useEffect(() => {
     setSaved(isSavedLesson(lesson));
     setFlagState("idle");
+    setDiffOpen(false);
   }, [lesson]);
 
   const handleFlag = () => {
@@ -362,8 +364,11 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
                 <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#FCD34D", margin: "0 0 4px", whiteSpace: "nowrap" }}>
                   Word of the day
                 </p>
-                <p style={{ fontSize: "16px", fontWeight: 800, color: "hsl(var(--foreground))", margin: 0, textAlign: "center" }}>
+                <p style={{ fontSize: "16px", fontWeight: 800, color: "hsl(var(--foreground))", margin: "0 0 4px", textAlign: "center" }}>
                   {lesson.wordOfTheDay}
+                </p>
+                <p style={{ fontSize: "10px", color: "hsl(var(--muted-foreground))", margin: 0, textAlign: "center", lineHeight: 1.4 }}>
+                  Use it in a sentence today.
                 </p>
               </div>
             )}
@@ -549,59 +554,89 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
             paddingTop: "20px",
             marginBottom: "20px",
           }}>
-            <p style={{
-              fontSize: "12px",
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "hsl(var(--muted-foreground))",
-              margin: "0 0 12px",
-            }}>
-              Differentiation
-            </p>
-            <div style={{ display: "flex", gap: "6px", marginBottom: "12px" }}>
-              {(["support", "standard", "extension"] as DiffTab[]).map((tab) => {
-                const t = diffContent[tab];
-                const isActive = diffTab === tab;
-                return (
-                  <button
-                    key={tab}
-                    onClick={() => setDiffTab(tab)}
-                    style={{
-                      flex: 1,
-                      padding: "8px 4px",
-                      borderRadius: "10px",
-                      border: `1px solid ${isActive ? t.border : "hsl(var(--border))"}`,
-                      backgroundColor: isActive ? t.bg : "transparent",
-                      color: isActive ? t.color : "hsl(var(--muted-foreground))",
-                      fontSize: "12px",
-                      fontWeight: 700,
-                      cursor: "pointer",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "4px",
-                      transition: "all 0.15s",
-                      WebkitTapHighlightColor: "transparent",
-                    }}
-                  >
-                    <span>{t.icon}</span>
-                    <span>{t.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-            <div style={{
-              backgroundColor: active.bg,
-              border: `1px solid ${active.border}`,
-              borderRadius: "12px",
-              padding: "14px 16px",
-              minHeight: "60px",
-            }}>
-              <p style={{ fontSize: "14px", lineHeight: 1.65, color: "hsl(var(--foreground))", margin: 0 }}>
-                {active.content ?? "—"}
+            <button
+              onClick={() => setDiffOpen((o) => !o)}
+              aria-expanded={diffOpen}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                width: "100%",
+                background: "none",
+                border: "none",
+                cursor: "pointer",
+                padding: "0 0 12px",
+                WebkitTapHighlightColor: "transparent",
+              }}
+            >
+              <p style={{
+                fontSize: "12px",
+                fontWeight: 700,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                color: "hsl(var(--muted-foreground))",
+                margin: 0,
+              }}>
+                Differentiation
               </p>
-            </div>
+              <span style={{
+                fontSize: "11px",
+                color: "hsl(var(--muted-foreground))",
+                display: "flex",
+                alignItems: "center",
+                gap: "4px",
+                fontWeight: 600,
+              }}>
+                {diffOpen ? "Hide ▲" : "Show ▼"}
+              </span>
+            </button>
+            {diffOpen && (
+              <>
+                <div style={{ display: "flex", gap: "6px", marginBottom: "12px" }}>
+                  {(["support", "standard", "extension"] as DiffTab[]).map((tab) => {
+                    const t = diffContent[tab];
+                    const isActive = diffTab === tab;
+                    return (
+                      <button
+                        key={tab}
+                        onClick={() => setDiffTab(tab)}
+                        style={{
+                          flex: 1,
+                          padding: "8px 4px",
+                          borderRadius: "10px",
+                          border: `1px solid ${isActive ? t.border : "hsl(var(--border))"}`,
+                          backgroundColor: isActive ? t.bg : "transparent",
+                          color: isActive ? t.color : "hsl(var(--muted-foreground))",
+                          fontSize: "12px",
+                          fontWeight: 700,
+                          cursor: "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: "4px",
+                          transition: "all 0.15s",
+                          WebkitTapHighlightColor: "transparent",
+                        }}
+                      >
+                        <span>{t.icon}</span>
+                        <span>{t.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div style={{
+                  backgroundColor: active.bg,
+                  border: `1px solid ${active.border}`,
+                  borderRadius: "12px",
+                  padding: "14px 16px",
+                  minHeight: "60px",
+                }}>
+                  <p style={{ fontSize: "14px", lineHeight: 1.65, color: "hsl(var(--foreground))", margin: 0 }}>
+                    {active.content ?? "—"}
+                  </p>
+                </div>
+              </>
+            )}
           </div>
         )}
 
