@@ -66,7 +66,7 @@ PrepMergency — a mobile-first React + Vite app that allows teachers to generat
 - **LessonCard**: `src/components/LessonCard.tsx` — full-screen overlay with category badge, time badge, opening script, authority tip, numbered steps, extension, timing, Save button, "Give me another" button
 - **Pages**: `Home.tsx` (landing), `Browse.tsx` (filter + AI generate), `Saved.tsx` (localStorage list)
 - Theme: deep navy dark mode (#0D1B2A background, #162032 cards, #FF6B35 orange CTA) — always dark, activated via `document.documentElement.classList.add("dark")` in `main.tsx`
-- Filters: timeAvailable ("10"|"20"|"30"|"45") + classSize ("small"|"medium"|"large") + classEnergy ("calm"|"wired"|"mixed", optional) — tap buttons, not dropdowns
+- Filters: timeAvailable ("10"|"20"|"30"|"45") + classSize ("small"|"medium"|"large") + classEnergy ("calm"|"normal"|"high", default "normal") — tap buttons, not dropdowns
 - Chaos Mode: one-tap instant lesson pulled from offline library — NO API call, zero loading
 - "Give me another": if from chaos → new random library lesson (instant); if from browse → re-calls API with same filters (falls back to library on error)
 - Activity categories: Debate, Storytelling, Logic, Life Skills, Drawing, Group Game (color-coded badges)
@@ -120,11 +120,37 @@ React-side OpenAI integration hooks (voice chat, etc.).
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`.
 
+## Auth System
+
+- **Strategy**: JWT tokens (30-day expiry), stored in localStorage key `prepmergency_session`
+- **Free quota**: 3 anonymous AI lessons, tracked in `prepmergency_free_usage` localStorage
+- **Registration gate**: after 3 free AI generates, `AuthGate` overlay fires requiring registration
+- **OTP flow**: register → email OTP sent → verify → JWT issued; no passwords
+- **Email provider**: Resend (env secret `RESEND_API_KEY`); falls back to console log in dev
+- **JWT signing key**: `SESSION_SECRET` env var
+
+### Auth API Routes (`/api/auth/*`)
+- `POST /api/auth/register` — create account (name, email, school?, subjectArea?, referredBy?, freeUsageCount?)
+- `POST /api/auth/request-otp` — request OTP for existing email (login)
+- `POST /api/auth/verify-otp` — verify OTP, returns `{ token, user }`
+- `GET /api/auth/me` — get current user (requires Bearer token)
+
+### Auth Middleware
+- `authMiddleware` — validates Bearer JWT, attaches `req.user` or returns 401
+- `optionalAuth` — attempts JWT validation but doesn't block if missing
+
+### Frontend Auth
+- `src/lib/auth.ts` — localStorage helpers, API calls for register/requestOTP/verifyOTP
+- `src/contexts/AuthContext.tsx` — React context: session, user, login(), logout(), checkAndConsumeQuota()
+- `src/components/AuthGate.tsx` — full-screen registration+OTP UI (register or login mode)
+- `checkAndConsumeQuota()` returns "ok" (proceeds to generate) or "gate" (show AuthGate)
+- After auth success, pending lesson generation is auto-triggered with stored filters
+
 ## API Endpoints
 
 - `GET /api/healthz` — health check
 - `POST /api/generate-lesson` — generate an emergency lesson plan with filters
-  - Body: `{ timeAvailable: "10" | "20" | "30" | "45", classSize: "small" | "medium" | "large", classEnergy?: "calm" | "wired" | "mixed" }`
+  - Body: `{ timeAvailable: "10" | "20" | "30" | "45", classSize: "small" | "medium" | "large", classEnergy?: "calm" | "normal" | "high" }`
   - Returns: `LessonPlan` (see fields below)
 - `POST /api/chaos-lesson` — AI-generated lesson with no filters (used as secondary fallback; primary Chaos Mode now serves from offline library)
   - No body required; returns same `LessonPlan` schema

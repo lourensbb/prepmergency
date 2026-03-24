@@ -1,6 +1,5 @@
-import { useState, useEffect, useRef } from "react";
-import { useGenerateLesson, type LessonPlan, type GenerateLessonBody } from "@workspace/api-client-react";
-import { getRandomOfflineLesson } from "@/lib/offline-library";
+import { useState, useEffect } from "react";
+import type { GenerateLessonBody } from "@workspace/api-client-react";
 
 function useOnlineStatus() {
   const [online, setOnline] = useState(navigator.onLine);
@@ -20,7 +19,7 @@ function useOnlineStatus() {
 type FilterState = GenerateLessonBody;
 
 interface BrowseProps {
-  onLessonGenerated: (lesson: LessonPlan, filters: FilterState) => void;
+  onGenerateRequest: (filters: FilterState) => void;
   onChaosMode: () => void;
 }
 
@@ -41,12 +40,6 @@ const ENERGY_OPTIONS: { value: NonNullable<FilterState["classEnergy"]>; label: s
   { value: "calm", label: "😌 Calm", sub: "Focused" },
   { value: "normal", label: "⚖️ Normal", sub: "Typical" },
   { value: "high", label: "⚡ High", sub: "Restless" },
-];
-
-const GENERATING_STEPS = [
-  "Reading your timing…",
-  "Building the lesson structure…",
-  "Adding the finishing touches…",
 ];
 
 function FilterChip({
@@ -88,178 +81,21 @@ function FilterChip({
   );
 }
 
-function GeneratingScreen() {
-  const [activeStep, setActiveStep] = useState(0);
-  const [stepVisible, setStepVisible] = useState(true);
-  const STEP_DURATION = 2200;
-  const FADE_DURATION = 400;
-
-  useEffect(() => {
-    let step = 0;
-    let mounted = true;
-
-    const advance = () => {
-      if (!mounted) return;
-      setStepVisible(false);
-      setTimeout(() => {
-        if (!mounted) return;
-        step = (step + 1) % GENERATING_STEPS.length;
-        setActiveStep(step);
-        setStepVisible(true);
-        setTimeout(advance, STEP_DURATION);
-      }, FADE_DURATION);
-    };
-
-    const initial = setTimeout(advance, STEP_DURATION);
-    return () => {
-      mounted = false;
-      clearTimeout(initial);
-    };
-  }, []);
-
-  return (
-    <div
-      role="status"
-      aria-live="polite"
-      aria-label="Generating your lesson plan"
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        minHeight: "60vh",
-        padding: "40px 32px",
-        textAlign: "center",
-      }}
-    >
-      <div style={{
-        width: "72px",
-        height: "72px",
-        borderRadius: "20px",
-        backgroundColor: "hsl(var(--primary) / 0.15)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        marginBottom: "32px",
-        animation: "gen-pulse 2s ease-in-out infinite",
-      }}>
-        <span style={{ fontSize: "32px" }}>⚡</span>
-      </div>
-
-      <h2 style={{
-        fontFamily: "var(--font-display)",
-        fontSize: "22px",
-        fontWeight: 700,
-        color: "hsl(var(--foreground))",
-        margin: "0 0 8px",
-      }}>
-        Building your lesson…
-      </h2>
-      <p style={{
-        fontSize: "13px",
-        color: "hsl(var(--muted-foreground))",
-        margin: "0 0 36px",
-      }}>
-        Usually takes 10–20 seconds
-      </p>
-
-      <div style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "16px",
-        width: "100%",
-        maxWidth: "300px",
-      }}>
-        {GENERATING_STEPS.map((step, idx) => {
-          const isActive = idx === activeStep;
-          const isPast = idx < activeStep;
-          const isVisible = isActive ? stepVisible : isPast;
-          return (
-            <div
-              key={step}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "12px",
-                opacity: isVisible ? 1 : 0.25,
-                transform: isActive && stepVisible ? "translateY(0)" : isActive ? "translateY(6px)" : "translateY(0)",
-                transition: `opacity ${FADE_DURATION}ms ease, transform ${FADE_DURATION}ms ease`,
-              }}
-            >
-              <span style={{
-                width: "24px",
-                height: "24px",
-                borderRadius: "50%",
-                backgroundColor: isPast ? "hsl(var(--primary) / 0.2)" : isActive ? "hsl(var(--primary) / 0.15)" : "transparent",
-                border: `2px solid ${isPast || isActive ? "hsl(var(--primary))" : "hsl(var(--border))"}`,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-                fontSize: "11px",
-                color: "hsl(var(--primary))",
-                fontWeight: 800,
-                transition: "all 0.3s ease",
-              }}>
-                {isPast ? "✓" : idx + 1}
-              </span>
-              <span style={{
-                fontSize: "15px",
-                fontWeight: isActive ? 600 : 500,
-                color: isActive ? "hsl(var(--foreground))" : isPast ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
-                transition: "color 0.3s ease",
-                textAlign: "left",
-              }}>
-                {step}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-
-      <style>{`
-        @keyframes gen-pulse {
-          0%, 100% { transform: scale(1); opacity: 1; }
-          50% { transform: scale(1.06); opacity: 0.85; }
-        }
-      `}</style>
-    </div>
-  );
-}
-
-export default function Browse({ onLessonGenerated, onChaosMode }: BrowseProps) {
+export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) {
   const [time, setTime] = useState<FilterState["timeAvailable"] | null>(null);
   const [size, setSize] = useState<FilterState["classSize"] | null>(null);
   const [energy, setEnergy] = useState<FilterState["classEnergy"]>("normal");
   const isOnline = useOnlineStatus();
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  const { mutate, isPending } = useGenerateLesson({
-    mutation: {
-      onSuccess: (data) => {
-        onLessonGenerated(data, { timeAvailable: time!, classSize: size!, classEnergy: energy });
-      },
-      onError: () => {
-        const fallback = getRandomOfflineLesson();
-        onLessonGenerated(fallback, { timeAvailable: time!, classSize: size! });
-      },
-    },
-  });
 
   const canGenerate = !!time && !!size;
 
   const handleGenerate = () => {
     if (!canGenerate || !isOnline) return;
-    scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
-    mutate({ data: { timeAvailable: time!, classSize: size!, classEnergy: energy } });
+    onGenerateRequest({ timeAvailable: time!, classSize: size!, classEnergy: energy });
   };
 
-  if (isPending) {
-    return <GeneratingScreen />;
-  }
-
   return (
-    <div ref={scrollRef} style={{ padding: "28px 20px 32px", maxWidth: "480px", margin: "0 auto" }}>
+    <div style={{ padding: "28px 20px 32px", maxWidth: "480px", margin: "0 auto" }}>
       {!isOnline && (
         <div
           role="status"

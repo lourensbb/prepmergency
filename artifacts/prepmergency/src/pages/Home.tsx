@@ -1,9 +1,18 @@
+import { useAuth } from "@/contexts/AuthContext";
+import { getAnonymousUsage, FREE_LESSON_LIMIT } from "@/lib/auth";
+
 interface HomeProps {
   onChaosMode: () => void;
   onBrowse: () => void;
+  onSignIn: () => void;
+  isLoggedIn: boolean;
 }
 
-export default function Home({ onChaosMode, onBrowse }: HomeProps) {
+export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn }: HomeProps) {
+  const { user } = useAuth();
+  const usageCount = getAnonymousUsage();
+  const lessonsLeft = Math.max(0, FREE_LESSON_LIMIT - usageCount);
+
   return (
     <div style={{
       minHeight: "calc(100dvh - 65px)",
@@ -11,7 +20,7 @@ export default function Home({ onChaosMode, onBrowse }: HomeProps) {
       flexDirection: "column",
       alignItems: "center",
       justifyContent: "center",
-      padding: "32px 24px",
+      padding: "48px 24px 32px",
       textAlign: "center",
     }}>
       <div style={{ marginBottom: "48px" }}>
@@ -126,8 +135,49 @@ export default function Home({ onChaosMode, onBrowse }: HomeProps) {
         </button>
       </div>
 
+      {!isLoggedIn && lessonsLeft > 0 && (
+        <p style={{
+          marginTop: "24px",
+          color: "hsl(var(--muted-foreground))",
+          fontSize: "13px",
+          lineHeight: 1.6,
+        }}>
+          {lessonsLeft === FREE_LESSON_LIMIT
+            ? `${FREE_LESSON_LIMIT} free AI lessons to try — no account needed.`
+            : `${lessonsLeft} free AI lesson${lessonsLeft === 1 ? "" : "s"} remaining.`
+          }{" "}
+          <button
+            onClick={onSignIn}
+            style={{
+              background: "none",
+              border: "none",
+              color: "hsl(var(--primary))",
+              fontSize: "13px",
+              fontWeight: 600,
+              cursor: "pointer",
+              padding: 0,
+              textDecoration: "underline",
+              WebkitTapHighlightColor: "transparent",
+            }}
+          >
+            Create free account
+          </button>
+        </p>
+      )}
+
+      {isLoggedIn && user && (
+        <p style={{
+          marginTop: "24px",
+          color: "hsl(var(--muted-foreground))",
+          fontSize: "13px",
+          lineHeight: 1.6,
+        }}>
+          Signed in as <strong style={{ color: "hsl(var(--foreground))" }}>{user.name}</strong>
+        </p>
+      )}
+
       <p style={{
-        marginTop: "48px",
+        marginTop: isLoggedIn || lessonsLeft === 0 ? "24px" : "12px",
         color: "hsl(var(--muted-foreground))",
         fontSize: "13px",
         lineHeight: 1.6,

@@ -3,10 +3,13 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useGenerateLesson } from "@workspace/api-client-react";
 import type { LessonPlan, GenerateLessonBody } from "@workspace/api-client-react";
 import { getRandomOfflineLesson } from "@/lib/offline-library";
+import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import Home from "@/pages/Home";
 import Browse from "@/pages/Browse";
 import Saved from "@/pages/Saved";
 import LessonCard from "@/components/LessonCard";
+import AuthGate from "@/components/AuthGate";
+import GeneratingScreen from "@/components/GeneratingScreen";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -66,10 +69,32 @@ function useFadeKey(value: string) {
 }
 
 function AppInner() {
+  const { checkAndConsumeQuota, user, logout } = useAuth();
   const [tab, setTab] = useState<Tab>("home");
   const [activeLesson, setActiveLesson] = useState<ActiveLesson | null>(null);
   const [lessonVisible, setLessonVisible] = useState(false);
+  const [showAuthGate, setShowAuthGate] = useState(false);
+  const [pendingFilters, setPendingFilters] = useState<GenerateLessonBody | null>(null);
   const fadingIn = useFadeKey(tab);
+
+  const generateMutation = useGenerateLesson({
+    mutation: {
+      onSuccess: (data, variables) => {
+        setActiveLesson({
+          lesson: data,
+          source: "browse",
+          filters: variables.data,
+        });
+      },
+      onError: (_, variables) => {
+        setActiveLesson({
+          lesson: getRandomOfflineLesson(),
+          source: "browse",
+          filters: variables.data,
+        });
+      },
+    },
+  });
 
   const nextMutation = useGenerateLesson({
     mutation: {
@@ -100,12 +125,32 @@ function AppInner() {
     }
   }, [activeLesson]);
 
+  const doGenerate = (filters: GenerateLessonBody) => {
+    setTab("browse");
+    generateMutation.mutate({ data: filters });
+  };
+
   const handleChaosMode = () => {
     setActiveLesson({ lesson: getRandomOfflineLesson(), source: "chaos" });
   };
 
-  const handleLessonGenerated = (lesson: LessonPlan, filters: GenerateLessonBody) => {
-    setActiveLesson({ lesson, source: "browse", filters });
+  const handleGenerateRequest = (filters: GenerateLessonBody) => {
+    const result = checkAndConsumeQuota();
+    if (result === "gate") {
+      setPendingFilters(filters);
+      setShowAuthGate(true);
+    } else {
+      doGenerate(filters);
+    }
+  };
+
+  const handleAuthSuccess = () => {
+    setShowAuthGate(false);
+    if (pendingFilters) {
+      const f = pendingFilters;
+      setPendingFilters(null);
+      doGenerate(f);
+    }
   };
 
   const handleSavedSelect = (lesson: LessonPlan) => {
@@ -132,17 +177,70 @@ function AppInner() {
     { id: "saved", label: "Saved", Icon: SavedIcon },
   ];
 
+  const initials = user
+    ? user.name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2)
+    : null;
+
+  const isGenerating = generateMutation.isPending || nextMutation.isPending;
+
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100dvh", backgroundColor: "var(--color-background)", color: "var(--color-foreground)", position: "relative", overflow: "hidden" }}>
-      <div style={{ flex: 1, overflowY: "auto", position: "relative" }}>
-        <div style={{
-          opacity: fadingIn ? 1 : 0,
-          transition: "opacity 0.18s ease",
-        }}>
-          {tab === "home" && <Home onChaosMode={handleChaosMode} onBrowse={() => setTab("browse")} />}
-          {tab === "browse" && <Browse onLessonGenerated={handleLessonGenerated} onChaosMode={handleChaosMode} />}
-          {tab === "saved" && <Saved onLessonSelect={handleSavedSelect} />}
+      {initials && (
+        <div
+          title={`${user!.name} — tap to sign out`}
+          onClick={logout}
+          style={{
+            position: "absolute",
+            top: "12px",
+            right: "16px",
+            zIndex: 10,
+            width: "36px",
+            height: "36px",
+            borderRadius: "50%",
+            backgroundColor: "hsl(var(--primary))",
+            color: "#fff",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: "13px",
+            fontWeight: 700,
+            cursor: "pointer",
+            letterSpacing: "0.05em",
+            WebkitTapHighlightColor: "transparent",
+            flexShrink: 0,
+          }}
+          role="button"
+          aria-label={`Signed in as ${user!.name}. Tap to sign out.`}
+        >
+          {initials}
         </div>
+      )}
+
+      <div style={{ flex: 1, overflowY: "auto", position: "relative" }}>
+        {isGenerating ? (
+          <GeneratingScreen />
+        ) : (
+          <div style={{
+            opacity: fadingIn ? 1 : 0,
+            transition: "opacity 0.18s ease",
+          }}>
+            {tab === "home" && (
+              <Home
+                onChaosMode={handleChaosMode}
+                onBrowse={() => setTab("browse")}
+                onSignIn={() => setShowAuthGate(true)}
+                isLoggedIn={!!user}
+              />
+            )}
+            {tab === "browse" && (
+              <Browse
+                onGenerateRequest={handleGenerateRequest}
+                onChaosMode={handleChaosMode}
+              />
+            )}
+            {tab === "saved" && <Saved onLessonSelect={handleSavedSelect} />}
+          </div>
+        )}
       </div>
 
       <nav
@@ -229,6 +327,14 @@ function AppInner() {
           />
         </div>
       )}
+
+      {showAuthGate && (
+        <AuthGate
+          onSuccess={handleAuthSuccess}
+          onDismiss={pendingFilters ? undefined : () => setShowAuthGate(false)}
+          trigger={pendingFilters ? "quota" : "voluntary"}
+        />
+      )}
     </div>
   );
 }
@@ -236,7 +342,9 @@ function AppInner() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <AppInner />
+      <AuthProvider>
+        <AppInner />
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
