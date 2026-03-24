@@ -16,36 +16,96 @@ export const HealthCheckResponse = zod.object({
 });
 
 /**
- * Generates a structured 30-minute emergency classroom activity using AI
+ * Generates a structured emergency classroom activity using AI
  * @summary Generate an emergency lesson
  */
 export const GenerateLessonBody = zod.object({
-  ageGroup: zod
-    .enum(["10-12", "13-15", "16-18"])
-    .describe("Age group of students"),
+  timeAvailable: zod
+    .enum(["20", "30", "45"])
+    .describe("Minutes available for the activity"),
   energyLevel: zod
     .enum(["calm", "moderate", "high"])
-    .describe("Energy level of the class"),
+    .describe("Current energy level of the class"),
 });
 
 export const GenerateLessonResponse = zod.object({
-  title: zod.string().describe("Activity title"),
-  openingScenario: zod
+  title: zod.string().describe("Short, memorable activity title"),
+  openingScript: zod
     .string()
-    .describe("A strong opening scenario to hook learners"),
+    .describe(
+      "Word-for-word script the teacher reads aloud in the first 60 seconds to hook the class",
+    ),
+  authorityTip: zod
+    .string()
+    .describe(
+      "One concrete classroom management action to take in the first 2 minutes",
+    ),
   teacherInstructions: zod
     .array(zod.string())
-    .describe("Step-by-step instructions for the teacher"),
+    .describe("Short, numbered steps for the teacher — bold and scannable"),
   timingBreakdown: zod
     .array(
       zod.object({
-        duration: zod
+        duration: zod.string().describe('Duration e.g. \"5 min\"'),
+        phase: zod
           .string()
-          .describe('Duration of this segment (e.g. \"5 minutes\")'),
-        activity: zod.string().describe("What happens in this segment"),
+          .describe(
+            'Phase label e.g. \"Hook\", \"Main Activity\", \"Debrief\"',
+          ),
+        activity: zod.string().describe("What happens in this phase"),
       }),
     )
-    .describe("Timing breakdown totaling 30 minutes"),
-  learnerOutput: zod.string().describe("What learners produce or do"),
-  whyItWorks: zod.string().describe("Why the activity works pedagogically"),
+    .describe("Timed phases totalling the requested duration"),
+  learnerOutput: zod
+    .string()
+    .describe("What learners produce or do by the end"),
+  extension: zod
+    .string()
+    .describe("What to do if learners finish early — keeps the class occupied"),
+  whyItWorks: zod
+    .string()
+    .describe("Brief explanation of why this activity works pedagogically"),
+});
+
+/**
+ * One-tap emergency lesson with no filters — works for any class, any situation
+ * @summary Generate an instant lesson with no setup
+ */
+export const ChaosLessonResponse = zod.object({
+  title: zod.string().describe("Short, memorable activity title"),
+  openingScript: zod
+    .string()
+    .describe(
+      "Word-for-word script the teacher reads aloud in the first 60 seconds to hook the class",
+    ),
+  authorityTip: zod
+    .string()
+    .describe(
+      "One concrete classroom management action to take in the first 2 minutes",
+    ),
+  teacherInstructions: zod
+    .array(zod.string())
+    .describe("Short, numbered steps for the teacher — bold and scannable"),
+  timingBreakdown: zod
+    .array(
+      zod.object({
+        duration: zod.string().describe('Duration e.g. \"5 min\"'),
+        phase: zod
+          .string()
+          .describe(
+            'Phase label e.g. \"Hook\", \"Main Activity\", \"Debrief\"',
+          ),
+        activity: zod.string().describe("What happens in this phase"),
+      }),
+    )
+    .describe("Timed phases totalling the requested duration"),
+  learnerOutput: zod
+    .string()
+    .describe("What learners produce or do by the end"),
+  extension: zod
+    .string()
+    .describe("What to do if learners finish early — keeps the class occupied"),
+  whyItWorks: zod
+    .string()
+    .describe("Brief explanation of why this activity works pedagogically"),
 });

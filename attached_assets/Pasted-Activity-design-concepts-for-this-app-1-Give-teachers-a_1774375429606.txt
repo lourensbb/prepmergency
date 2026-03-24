@@ -1,0 +1,60 @@
+Activity design concepts for this app:
+
+1. Give teachers a word-for-word opening script. The first 60 seconds are when authority is won or lost. Every lesson card must start with exact words to say walking in.
+
+2. Design every activity to work with paper and pens only. Zero dependency on printing, internet, projector, or any other tech. If it needs anything beyond what's already in a learner's bag, make it optional. 
+
+3. Use activities that give learners a role and a voice. Debates, storytelling chains, "would you rather" with justification — teenagers engage when they're participants, not recipients. Active beats passive every time.
+
+4. Build in time buffers and "if they finish early" extensions. Every activity must have a built-in extension so the teacher is never caught with 10 minutes left and nothing to do. Dead time is when classes collapse.
+
+5. Treat teenagers as near-adults in tone and content. Secondary learners detect condescension instantly. Activities must be genuinely interesting to a 14-year-old — not infantilising, not boring, not preachy. 
+
+6. Include a "classroom authority" tip with every lesson card. One concrete behaviour management nudge per card — e.g. "name three students by name in the first 2 minutes." The substitute teacher effect is real and documented.
+
+Product design:
+
+7. Make the core flow achievable in under 60 seconds. Three taps maximum before the teacher has a lesson card in hand. The teacher is stressed and possibly standing outside a classroom door. Every extra step is a failure. 
+
+8. We will pre-seed a rich offline activity library as the backbone. AI generation is enhancement, not foundation. If the connection drops, the teacher still gets a great lesson. Cache the library on first load. 
+
+9. Let teachers save and choose favourite activities as database grows. First-time use is the hook. Repeat use is the product. Favourites drive retention and create a "personal toolkit" feeling that competitors entirely lack. 
+
+10. Filter by real-world constraints, not academic ones. Time available + resources available + class size. Not subject, not grade, not curriculum standard. Those filters serve lesson planners, not emergency users. 
+
+11. Include a "chaos mode" one-tap emergency option. For the teacher who is already standing in front of the class. One button, instant card, no filters. This is also the product's most marketable screen for social media demos. Unique differentiator is very important here.
+
+12. Design the UI to feel calm, not clinical. The teacher is panicking. The app's visual tone must project "you've got this." Clean, warm, confident. Not a dashboard, not a form — a lifeline from a trusted colleague. Must not feel like admin tool. 
+
+Here is what I don't want:  Make notes:
+
+Don't generate subject-specific content. Every competitor does this. It requires subject knowledge the teacher may not have, and it requires knowing what class this is — information not always available in a substitution.
+
+2. Don't include silent reading as an activity. Mentioned repeatedly in the research as a fake lesson that fools no one. With a challenging class it collapses completely. Learners will not self-regulate.
+
+3. Don't use elementary-school classroom management language or tools like train whistles, clapping patterns, "1-2-3 eyes on me" — these are genuinely scorned by secondary learners and destroy teacher credibility on contact. 
+
+4. Don't exclusively include activities that require printing - it must be optional. The teacher may have no access to a printer. Even if they do, leaving 30 teenagers unsupervised to go photocopy something is not a viable option. No worksheets if impossible to print. Make this optional.
+
+5. Don't require any tech in the hands of learners. No "let them search this online," no QR codes, no apps on phones. The learner has paper and a pen. That is the design constraint. Full stop.
+Core user scenario — applies globally across under-resourced schools.
+
+6. Don't design single-phase activities with no structure. A "write a story" instruction with no scaffolding loses the class in under 3 minutes. Every activity needs phases: a hook, a doing stage, and a sharing/debrief moment. No generic "work in your group and discuss the topic" unless very structured. 
+
+7. Don't include politically or religiously sensitive debate topics or other taboo subjects that are not age appropropriate. Research explicitly warns substitutes against sharing political opinions. Topics like abortion, religion, suicide, or local politics create legal and disciplinary risk for the school.
+
+Product design no-no's:
+
+8. Don't build a lesson planner — build an emergency responder. Every competitor drifted into lesson planning for prepared teachers. The moment you add curriculum alignment, standards, unit planning, or multi-week arcs — you've lost the user. 
+
+9. Don't require registration or login to use the core feature. The teacher is in a crisis. A login wall at that moment is product abandonment. Let them use the app first, save an account second. Favourites can prompt registration gently.
+
+10. Don't make the teacher generate detailed classroom info upfront. Seating charts, IEPs, student names, daily schedules — that's a sub binder. PrepMergency is for the teacher who has none of this and no time to enter it. 
+
+11. Don't output walls of text as lesson instructions. Lesson cards must be scannable in under 10 seconds. If the teacher has to read 4 paragraphs to understand what to do, they won't use it. Bold steps, short sentences, numbers. Do not allow this UX mistake. 
+
+12. Don't include activities that pit learners against each other. Competitive games where individuals "lose" in front of peers create exactly the kind of disruptive social dynamics that unprepared teachers cannot manage. 
+
+13. Don't launch without an activity that works for a genuinely hostile class. The nightmare scenario — a difficult school, a difficult class, a teacher with zero authority. The app must have at least one "hold the room" activity designed for this exact situation. Core use case gap — no competitor addresses hostile classroom dynamics - this is why it is very important. 
+
+14. Do not overwhelm teacher with options. Keep app simple. 

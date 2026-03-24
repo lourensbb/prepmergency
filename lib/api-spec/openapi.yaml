@@ -31,7 +31,7 @@ paths:
       operationId: generateLesson
       tags: [lesson]
       summary: Generate an emergency lesson
-      description: Generates a structured 30-minute emergency classroom activity using AI
+      description: Generates a structured emergency classroom activity using AI
       requestBody:
         required: true
         content:
@@ -57,6 +57,25 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /chaos-lesson:
+    post:
+      operationId: chaosLesson
+      tags: [lesson]
+      summary: Generate an instant lesson with no setup
+      description: One-tap emergency lesson with no filters — works for any class, any situation
+      responses:
+        "200":
+          description: Generated lesson plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LessonPlan"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -69,60 +88,72 @@ components:
     GenerateLessonBody:
       type: object
       properties:
-        ageGroup:
+        timeAvailable:
           type: string
-          enum: ["10-12", "13-15", "16-18"]
-          description: Age group of students
+          enum: ["20", "30", "45"]
+          description: Minutes available for the activity
         energyLevel:
           type: string
           enum: ["calm", "moderate", "high"]
-          description: Energy level of the class
+          description: Current energy level of the class
       required:
-        - ageGroup
+        - timeAvailable
         - energyLevel
     LessonPlan:
       type: object
       properties:
         title:
           type: string
-          description: Activity title
-        openingScenario:
+          description: Short, memorable activity title
+        openingScript:
           type: string
-          description: A strong opening scenario to hook learners
+          description: Word-for-word script the teacher reads aloud in the first 60 seconds to hook the class
+        authorityTip:
+          type: string
+          description: One concrete classroom management action to take in the first 2 minutes
         teacherInstructions:
           type: array
           items:
             type: string
-          description: Step-by-step instructions for the teacher
+          description: Short, numbered steps for the teacher — bold and scannable
         timingBreakdown:
           type: array
           items:
             $ref: "#/components/schemas/TimingSegment"
-          description: Timing breakdown totaling 30 minutes
+          description: Timed phases totalling the requested duration
         learnerOutput:
           type: string
-          description: What learners produce or do
+          description: What learners produce or do by the end
+        extension:
+          type: string
+          description: What to do if learners finish early — keeps the class occupied
         whyItWorks:
           type: string
-          description: Why the activity works pedagogically
+          description: Brief explanation of why this activity works pedagogically
       required:
         - title
-        - openingScenario
+        - openingScript
+        - authorityTip
         - teacherInstructions
         - timingBreakdown
         - learnerOutput
+        - extension
         - whyItWorks
     TimingSegment:
       type: object
       properties:
         duration:
           type: string
-          description: Duration of this segment (e.g. "5 minutes")
+          description: Duration e.g. "5 min"
+        phase:
+          type: string
+          description: Phase label e.g. "Hook", "Main Activity", "Debrief"
         activity:
           type: string
-          description: What happens in this segment
+          description: What happens in this phase
       required:
         - duration
+        - phase
         - activity
     ErrorResponse:
       type: object

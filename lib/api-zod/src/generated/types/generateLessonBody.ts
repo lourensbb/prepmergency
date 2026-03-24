@@ -5,12 +5,12 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import type { GenerateLessonBodyAgeGroup } from "./generateLessonBodyAgeGroup";
 import type { GenerateLessonBodyEnergyLevel } from "./generateLessonBodyEnergyLevel";
+import type { GenerateLessonBodyTimeAvailable } from "./generateLessonBodyTimeAvailable";
 
 export interface GenerateLessonBody {
-  /** Age group of students */
-  ageGroup: GenerateLessonBodyAgeGroup;
-  /** Energy level of the class */
+  /** Minutes available for the activity */
+  timeAvailable: GenerateLessonBodyTimeAvailable;
+  /** Current energy level of the class */
   energyLevel: GenerateLessonBodyEnergyLevel;
 }

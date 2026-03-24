@@ -7,7 +7,7 @@
  */
 
 /**
- * Energy level of the class
+ * Current energy level of the class
  */
 export type GenerateLessonBodyEnergyLevel =
   (typeof GenerateLessonBodyEnergyLevel)[keyof typeof GenerateLessonBodyEnergyLevel];

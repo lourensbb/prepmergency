@@ -109,7 +109,7 @@ export function useHealthCheck<
 }
 
 /**
- * Generates a structured 30-minute emergency classroom activity using AI
+ * Generates a structured emergency classroom activity using AI
  * @summary Generate an emergency lesson
  */
 export const getGenerateLessonUrl = () => {
@@ -193,4 +193,86 @@ export const useGenerateLesson = <
   TContext
 > => {
   return useMutation(getGenerateLessonMutationOptions(options));
+};
+
+/**
+ * One-tap emergency lesson with no filters — works for any class, any situation
+ * @summary Generate an instant lesson with no setup
+ */
+export const getChaosLessonUrl = () => {
+  return `/api/chaos-lesson`;
+};
+
+export const chaosLesson = async (
+  options?: RequestInit,
+): Promise<LessonPlan> => {
+  return customFetch<LessonPlan>(getChaosLessonUrl(), {
+    ...options,
+    method: "POST",
+  });
+};
+
+export const getChaosLessonMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof chaosLesson>>,
+    TError,
+    void,
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof chaosLesson>>,
+  TError,
+  void,
+  TContext
+> => {
+  const mutationKey = ["chaosLesson"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof chaosLesson>>,
+    void
+  > = () => {
+    return chaosLesson(requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type ChaosLessonMutationResult = NonNullable<
+  Awaited<ReturnType<typeof chaosLesson>>
+>;
+
+export type ChaosLessonMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Generate an instant lesson with no setup
+ */
+export const useChaosLesson = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof chaosLesson>>,
+    TError,
+    void,
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof chaosLesson>>,
+  TError,
+  void,
+  TContext
+> => {
+  return useMutation(getChaosLessonMutationOptions(options));
 };

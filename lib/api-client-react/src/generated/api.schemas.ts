@@ -10,19 +10,19 @@ export interface HealthStatus {
 }
 
 /**
- * Age group of students
+ * Minutes available for the activity
  */
-export type GenerateLessonBodyAgeGroup =
-  (typeof GenerateLessonBodyAgeGroup)[keyof typeof GenerateLessonBodyAgeGroup];
+export type GenerateLessonBodyTimeAvailable =
+  (typeof GenerateLessonBodyTimeAvailable)[keyof typeof GenerateLessonBodyTimeAvailable];
 
-export const GenerateLessonBodyAgeGroup = {
-  "10-12": "10-12",
-  "13-15": "13-15",
-  "16-18": "16-18",
+export const GenerateLessonBodyTimeAvailable = {
+  NUMBER_20: "20",
+  NUMBER_30: "30",
+  NUMBER_45: "45",
 } as const;
 
 /**
- * Energy level of the class
+ * Current energy level of the class
  */
 export type GenerateLessonBodyEnergyLevel =
   (typeof GenerateLessonBodyEnergyLevel)[keyof typeof GenerateLessonBodyEnergyLevel];
@@ -34,31 +34,37 @@ export const GenerateLessonBodyEnergyLevel = {
 } as const;
 
 export interface GenerateLessonBody {
-  /** Age group of students */
-  ageGroup: GenerateLessonBodyAgeGroup;
-  /** Energy level of the class */
+  /** Minutes available for the activity */
+  timeAvailable: GenerateLessonBodyTimeAvailable;
+  /** Current energy level of the class */
   energyLevel: GenerateLessonBodyEnergyLevel;
 }
 
 export interface TimingSegment {
-  /** Duration of this segment (e.g. "5 minutes") */
+  /** Duration e.g. "5 min" */
   duration: string;
-  /** What happens in this segment */
+  /** Phase label e.g. "Hook", "Main Activity", "Debrief" */
+  phase: string;
+  /** What happens in this phase */
   activity: string;
 }
 
 export interface LessonPlan {
-  /** Activity title */
+  /** Short, memorable activity title */
   title: string;
-  /** A strong opening scenario to hook learners */
-  openingScenario: string;
-  /** Step-by-step instructions for the teacher */
+  /** Word-for-word script the teacher reads aloud in the first 60 seconds to hook the class */
+  openingScript: string;
+  /** One concrete classroom management action to take in the first 2 minutes */
+  authorityTip: string;
+  /** Short, numbered steps for the teacher — bold and scannable */
   teacherInstructions: string[];
-  /** Timing breakdown totaling 30 minutes */
+  /** Timed phases totalling the requested duration */
   timingBreakdown: TimingSegment[];
-  /** What learners produce or do */
+  /** What learners produce or do by the end */
   learnerOutput: string;
-  /** Why the activity works pedagogically */
+  /** What to do if learners finish early — keeps the class occupied */
+  extension: string;
+  /** Brief explanation of why this activity works pedagogically */
   whyItWorks: string;
 }
 

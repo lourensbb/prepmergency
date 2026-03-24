@@ -56,12 +56,16 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 
 ### `artifacts/prepmergency` (`@workspace/prepmergency`)
 
-PrepMergency — a mobile-first React + Vite app that allows teachers to generate emergency 30-minute lesson plans using AI.
+PrepMergency — a mobile-first React + Vite app that allows teachers to generate emergency classroom lesson plans using AI.
 
 - Served at `/` (root preview path)
-- Uses `useGenerateLesson` React Query hook from `@workspace/api-client-react`
+- Uses `useGenerateLesson` and `useChaosLesson` React Query hooks from `@workspace/api-client-react`
+- Offline library: `src/lib/offline-library.ts` — 6 pre-seeded activities used as fallback when AI is unavailable
 - Dependencies: `framer-motion`, `react-hook-form`, `@hookform/resolvers`, Shadcn UI components
 - Theme: orange/red emergency palette (HSL vars in `src/index.css`)
+- UI tone: calm and confident — "you've got this" not "clinical dashboard"
+- Filters: timeAvailable (20/30/45 min) + energyLevel (calm/moderate/high)
+- Chaos Mode: one-tap instant lesson with no filters — for teachers already in the room
 
 ### `artifacts/api-server` (`@workspace/api-server`)
 
@@ -115,6 +119,26 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 ## API Endpoints
 
 - `GET /api/healthz` — health check
-- `POST /api/generate-lesson` — generate a 30-minute emergency lesson plan
-  - Body: `{ ageGroup: "10-12" | "13-15" | "16-18", energyLevel: "calm" | "moderate" | "high" }`
-  - Returns: `LessonPlan` with title, openingScenario, teacherInstructions, timingBreakdown, learnerOutput, whyItWorks
+- `POST /api/generate-lesson` — generate an emergency lesson plan with filters
+  - Body: `{ timeAvailable: "20" | "30" | "45", energyLevel: "calm" | "moderate" | "high" }`
+  - Returns: `LessonPlan` with title, openingScript, authorityTip, teacherInstructions, timingBreakdown, learnerOutput, extension, whyItWorks
+- `POST /api/chaos-lesson` — instant lesson with no filters (for Chaos Mode)
+  - No body required
+  - Returns same `LessonPlan` schema
+
+## LessonPlan Card Fields
+- `openingScript` — word-for-word script teacher reads aloud in first 60 seconds
+- `authorityTip` — one concrete classroom management action to take in first 2 minutes
+- `teacherInstructions` — short, numbered, one sentence per step (scannable in <10 seconds)
+- `timingBreakdown` — 3–5 timed phases with phase label (Hook / Main Activity / Sharing / Debrief)
+- `extension` — what to do if learners finish early
+- `learnerOutput` — what learners produce by the end
+- `whyItWorks` — brief pedagogical rationale
+
+## Design Principles (per product brief)
+- Paper and pens only — no tech, no printing required
+- Three-phase structure: hook → doing → sharing/debrief
+- Treat teenagers as near-adults — no infantilising language
+- No subject-specific content, no silent reading, no politically sensitive topics
+- No activities pitting learners against each other individually
+- Max 3 taps to get a lesson card (Chaos Mode is 1 tap)
