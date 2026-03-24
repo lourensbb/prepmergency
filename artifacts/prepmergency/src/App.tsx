@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useGenerateLesson } from "@workspace/api-client-react";
 import type { LessonPlan, GenerateLessonBody } from "@workspace/api-client-react";
@@ -51,9 +51,25 @@ function SavedIcon() {
   );
 }
 
+function useFadeKey(value: string) {
+  const [fadeIn, setFadeIn] = useState(true);
+
+  useEffect(() => {
+    setFadeIn(false);
+    const t = requestAnimationFrame(() => {
+      requestAnimationFrame(() => setFadeIn(true));
+    });
+    return () => cancelAnimationFrame(t);
+  }, [value]);
+
+  return fadeIn;
+}
+
 function AppInner() {
   const [tab, setTab] = useState<Tab>("home");
   const [activeLesson, setActiveLesson] = useState<ActiveLesson | null>(null);
+  const [lessonVisible, setLessonVisible] = useState(false);
+  const fadingIn = useFadeKey(tab);
 
   const nextMutation = useGenerateLesson({
     mutation: {
@@ -74,6 +90,16 @@ function AppInner() {
     },
   });
 
+  useEffect(() => {
+    if (activeLesson) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => setLessonVisible(true));
+      });
+    } else {
+      setLessonVisible(false);
+    }
+  }, [activeLesson]);
+
   const handleChaosMode = () => {
     setActiveLesson({ lesson: getRandomOfflineLesson(), source: "chaos" });
   };
@@ -87,7 +113,8 @@ function AppInner() {
   };
 
   const handleClose = () => {
-    setActiveLesson(null);
+    setLessonVisible(false);
+    setTimeout(() => setActiveLesson(null), 250);
   };
 
   const handleNext = () => {
@@ -105,24 +132,17 @@ function AppInner() {
     { id: "saved", label: "Saved", Icon: SavedIcon },
   ];
 
-  if (activeLesson) {
-    return (
-      <LessonCard
-        lesson={activeLesson.lesson}
-        source={activeLesson.source}
-        onClose={handleClose}
-        onNext={handleNext}
-        nextLoading={nextMutation.isPending}
-      />
-    );
-  }
-
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100dvh", backgroundColor: "var(--color-background)", color: "var(--color-foreground)" }}>
-      <div style={{ flex: 1, overflowY: "auto" }}>
-        {tab === "home" && <Home onChaosMode={handleChaosMode} onBrowse={() => setTab("browse")} />}
-        {tab === "browse" && <Browse onLessonGenerated={handleLessonGenerated} onChaosMode={handleChaosMode} />}
-        {tab === "saved" && <Saved onLessonSelect={handleSavedSelect} />}
+    <div style={{ display: "flex", flexDirection: "column", height: "100dvh", backgroundColor: "var(--color-background)", color: "var(--color-foreground)", position: "relative", overflow: "hidden" }}>
+      <div style={{ flex: 1, overflowY: "auto", position: "relative" }}>
+        <div style={{
+          opacity: fadingIn ? 1 : 0,
+          transition: "opacity 0.18s ease",
+        }}>
+          {tab === "home" && <Home onChaosMode={handleChaosMode} onBrowse={() => setTab("browse")} />}
+          {tab === "browse" && <Browse onLessonGenerated={handleLessonGenerated} onChaosMode={handleChaosMode} />}
+          {tab === "saved" && <Saved onLessonSelect={handleSavedSelect} />}
+        </div>
       </div>
 
       <nav
@@ -188,6 +208,27 @@ function AppInner() {
           All activities are designed for supervised classroom use only. Teachers remain fully responsible for learner welfare. No learner data is ever collected or stored.
         </p>
       </div>
+
+      {activeLesson && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: 50,
+            opacity: lessonVisible ? 1 : 0,
+            transform: lessonVisible ? "translateY(0)" : "translateY(32px)",
+            transition: "opacity 0.25s ease, transform 0.25s ease",
+          }}
+        >
+          <LessonCard
+            lesson={activeLesson.lesson}
+            source={activeLesson.source}
+            onClose={handleClose}
+            onNext={handleNext}
+            nextLoading={nextMutation.isPending}
+          />
+        </div>
+      )}
     </div>
   );
 }

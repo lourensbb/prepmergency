@@ -39,9 +39,9 @@ function buildUserPrompt(timeAvailable: string, classSize: string, classEnergy?:
   };
 
   const energyDescriptions: Record<string, string> = {
-    calm: "calm and settled — learners are focused. Choose a reflective or analytical activity. Avoid high-energy group games.",
-    wired: "restless, high-energy, possibly post-break or unfocused. Choose an activity that channels energy productively — movement, debate, fast-paced storytelling. Avoid quiet solo work.",
-    mixed: "mixed energy — some learners are engaged, some are distracted. Choose an activity with clear structure and flexible pacing that works for both engaged and reluctant learners.",
+    calm: "calm and settled — learners are focused and ready to concentrate. Choose a structured, quiet, reflective or analytical activity that suits individual or pair work. Avoid high-energy group games or movement.",
+    normal: "typical classroom energy — a mix of engagement and distraction. Choose a well-paced activity with clear structure that draws learners in. Standard group sizes and pacing work well.",
+    high: "high energy — learners are restless, possibly post-break or wound up. Channel the energy productively with movement, debate, competitive challenge, or fast-paced storytelling. Avoid long silent or solo tasks.",
   };
 
   const energyLine = classEnergy && energyDescriptions[classEnergy]

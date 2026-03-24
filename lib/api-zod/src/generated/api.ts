@@ -17,6 +17,8 @@ export const HealthCheckResponse = zod.object({
 /**
  * @summary Generate an emergency lesson with filters
  */
+export const generateLessonBodyClassEnergyDefault = `normal`;
+
 export const GenerateLessonBody = zod.object({
   timeAvailable: zod
     .enum(["10", "20", "30", "45"])
@@ -25,10 +27,10 @@ export const GenerateLessonBody = zod.object({
     .enum(["small", "medium", "large"])
     .describe("small = under 15, medium = 15-30, large = 30+"),
   classEnergy: zod
-    .enum(["calm", "wired", "mixed"])
-    .optional()
+    .enum(["calm", "normal", "high"])
+    .default(generateLessonBodyClassEnergyDefault)
     .describe(
-      "calm = settled and focused, wired = restless or post-break, mixed = varied energy levels",
+      "calm = settled and focused, normal = typical classroom energy, high = restless or post-break energy",
     ),
 });
 

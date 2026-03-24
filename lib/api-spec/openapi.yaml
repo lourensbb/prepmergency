@@ -95,8 +95,9 @@ components:
           description: "small = under 15, medium = 15-30, large = 30+"
         classEnergy:
           type: string
-          enum: ["calm", "wired", "mixed"]
-          description: "calm = settled and focused, wired = restless or post-break, mixed = varied energy levels"
+          enum: ["calm", "normal", "high"]
+          default: "normal"
+          description: "calm = settled and focused, normal = typical classroom energy, high = restless or post-break energy"
       required:
         - timeAvailable
         - classSize

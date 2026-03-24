@@ -35,15 +35,15 @@ export const GenerateLessonBodyClassSize = {
 } as const;
 
 /**
- * calm = settled and focused, wired = restless or post-break, mixed = varied energy levels
+ * calm = settled and focused, normal = typical classroom energy, high = restless or post-break energy
  */
 export type GenerateLessonBodyClassEnergy =
   (typeof GenerateLessonBodyClassEnergy)[keyof typeof GenerateLessonBodyClassEnergy];
 
 export const GenerateLessonBodyClassEnergy = {
   calm: "calm",
-  wired: "wired",
-  mixed: "mixed",
+  normal: "normal",
+  high: "high",
 } as const;
 
 export interface GenerateLessonBody {
@@ -51,7 +51,7 @@ export interface GenerateLessonBody {
   timeAvailable: GenerateLessonBodyTimeAvailable;
   /** small = under 15, medium = 15-30, large = 30+ */
   classSize: GenerateLessonBodyClassSize;
-  /** calm = settled and focused, wired = restless or post-break, mixed = varied energy levels */
+  /** calm = settled and focused, normal = typical classroom energy, high = restless or post-break energy */
   classEnergy?: GenerateLessonBodyClassEnergy;
 }
 

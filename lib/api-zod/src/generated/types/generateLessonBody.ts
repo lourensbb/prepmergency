@@ -14,6 +14,6 @@ export interface GenerateLessonBody {
   timeAvailable: GenerateLessonBodyTimeAvailable;
   /** small = under 15, medium = 15-30, large = 30+ */
   classSize: GenerateLessonBodyClassSize;
-  /** calm = settled and focused, wired = restless or post-break, mixed = varied energy levels */
+  /** calm = settled and focused, normal = typical classroom energy, high = restless or post-break energy */
   classEnergy?: GenerateLessonBodyClassEnergy;
 }

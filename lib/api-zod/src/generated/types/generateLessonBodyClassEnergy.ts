@@ -7,13 +7,13 @@
  */
 
 /**
- * calm = settled and focused, wired = restless or post-break, mixed = varied energy levels
+ * calm = settled and focused, normal = typical classroom energy, high = restless or post-break energy
  */
 export type GenerateLessonBodyClassEnergy =
   (typeof GenerateLessonBodyClassEnergy)[keyof typeof GenerateLessonBodyClassEnergy];
 
 export const GenerateLessonBodyClassEnergy = {
   calm: "calm",
-  wired: "wired",
-  mixed: "mixed",
+  normal: "normal",
+  high: "high",
 } as const;

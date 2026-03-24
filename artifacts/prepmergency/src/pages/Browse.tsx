@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useGenerateLesson, type LessonPlan, type GenerateLessonBody } from "@workspace/api-client-react";
 import { getRandomOfflineLesson } from "@/lib/offline-library";
 
@@ -39,8 +39,14 @@ const SIZE_OPTIONS: { value: FilterState["classSize"]; label: string; sub: strin
 
 const ENERGY_OPTIONS: { value: NonNullable<FilterState["classEnergy"]>; label: string; sub: string }[] = [
   { value: "calm", label: "😌 Calm", sub: "Focused" },
-  { value: "mixed", label: "🌀 Mixed", sub: "Varied" },
-  { value: "wired", label: "⚡ Wired", sub: "Restless" },
+  { value: "normal", label: "⚖️ Normal", sub: "Typical" },
+  { value: "high", label: "⚡ High", sub: "Restless" },
+];
+
+const GENERATING_STEPS = [
+  "Reading your timing…",
+  "Building the lesson structure…",
+  "Adding the finishing touches…",
 ];
 
 function FilterChip({
@@ -82,16 +88,132 @@ function FilterChip({
   );
 }
 
+function GeneratingScreen() {
+  const [visibleSteps, setVisibleSteps] = useState(0);
+
+  useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    GENERATING_STEPS.forEach((_, idx) => {
+      timers.push(setTimeout(() => setVisibleSteps(idx + 1), idx * 1800));
+    });
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      aria-label="Generating your lesson plan"
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        minHeight: "60vh",
+        padding: "40px 32px",
+        textAlign: "center",
+      }}
+    >
+      <div style={{
+        width: "72px",
+        height: "72px",
+        borderRadius: "20px",
+        backgroundColor: "hsl(var(--primary) / 0.15)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        marginBottom: "32px",
+        animation: "pulse 2s ease-in-out infinite",
+      }}>
+        <span style={{ fontSize: "32px" }}>⚡</span>
+      </div>
+
+      <h2 style={{
+        fontFamily: "var(--font-display)",
+        fontSize: "22px",
+        fontWeight: 700,
+        color: "hsl(var(--foreground))",
+        margin: "0 0 8px",
+      }}>
+        Building your lesson…
+      </h2>
+      <p style={{
+        fontSize: "13px",
+        color: "hsl(var(--muted-foreground))",
+        margin: "0 0 36px",
+      }}>
+        Usually takes 10–20 seconds
+      </p>
+
+      <div style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "16px",
+        width: "100%",
+        maxWidth: "300px",
+      }}>
+        {GENERATING_STEPS.map((step, idx) => (
+          <div
+            key={step}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "12px",
+              opacity: idx < visibleSteps ? 1 : 0,
+              transform: idx < visibleSteps ? "translateY(0)" : "translateY(8px)",
+              transition: "opacity 0.5s ease, transform 0.5s ease",
+            }}
+          >
+            <span style={{
+              width: "24px",
+              height: "24px",
+              borderRadius: "50%",
+              backgroundColor: "hsl(var(--primary) / 0.15)",
+              border: "2px solid hsl(var(--primary))",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
+              fontSize: "11px",
+              color: "hsl(var(--primary))",
+              fontWeight: 800,
+            }}>
+              {idx < visibleSteps ? "✓" : idx + 1}
+            </span>
+            <span style={{
+              fontSize: "15px",
+              fontWeight: 500,
+              color: idx < visibleSteps ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground))",
+              transition: "color 0.3s ease",
+              textAlign: "left",
+            }}>
+              {step}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <style>{`
+        @keyframes pulse {
+          0%, 100% { transform: scale(1); opacity: 1; }
+          50% { transform: scale(1.05); opacity: 0.85; }
+        }
+      `}</style>
+    </div>
+  );
+}
+
 export default function Browse({ onLessonGenerated, onChaosMode }: BrowseProps) {
   const [time, setTime] = useState<FilterState["timeAvailable"] | null>(null);
   const [size, setSize] = useState<FilterState["classSize"] | null>(null);
-  const [energy, setEnergy] = useState<FilterState["classEnergy"] | null>(null);
+  const [energy, setEnergy] = useState<FilterState["classEnergy"]>("normal");
   const isOnline = useOnlineStatus();
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   const { mutate, isPending } = useGenerateLesson({
     mutation: {
       onSuccess: (data) => {
-        onLessonGenerated(data, { timeAvailable: time!, classSize: size!, classEnergy: energy ?? undefined });
+        onLessonGenerated(data, { timeAvailable: time!, classSize: size!, classEnergy: energy });
       },
       onError: () => {
         const fallback = getRandomOfflineLesson();
@@ -104,11 +226,16 @@ export default function Browse({ onLessonGenerated, onChaosMode }: BrowseProps) 
 
   const handleGenerate = () => {
     if (!canGenerate || !isOnline) return;
-    mutate({ data: { timeAvailable: time!, classSize: size!, classEnergy: energy ?? undefined } });
+    scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    mutate({ data: { timeAvailable: time!, classSize: size!, classEnergy: energy } });
   };
 
+  if (isPending) {
+    return <GeneratingScreen />;
+  }
+
   return (
-    <div style={{ padding: "28px 20px 32px", maxWidth: "480px", margin: "0 auto" }}>
+    <div ref={scrollRef} style={{ padding: "28px 20px 32px", maxWidth: "480px", margin: "0 auto" }}>
       {!isOnline && (
         <div
           role="status"
@@ -236,12 +363,8 @@ export default function Browse({ onLessonGenerated, onChaosMode }: BrowseProps) 
           letterSpacing: "0.08em",
           textTransform: "uppercase",
           margin: "0 0 12px",
-          display: "flex",
-          alignItems: "center",
-          gap: "6px",
         }}>
           Class energy
-          <span style={{ fontWeight: 400, textTransform: "none", letterSpacing: 0, fontSize: "12px", opacity: 0.7 }}>(optional)</span>
         </p>
         <div style={{ display: "flex", gap: "8px" }}>
           {ENERGY_OPTIONS.map(({ value, label, sub }) => (
@@ -250,7 +373,7 @@ export default function Browse({ onLessonGenerated, onChaosMode }: BrowseProps) 
               label={label}
               sub={sub}
               selected={energy === value}
-              onClick={() => setEnergy(energy === value ? null : value)}
+              onClick={() => setEnergy(value)}
             />
           ))}
         </div>
@@ -258,7 +381,7 @@ export default function Browse({ onLessonGenerated, onChaosMode }: BrowseProps) 
 
       <button
         onClick={handleGenerate}
-        disabled={!canGenerate || isPending || !isOnline}
+        disabled={!canGenerate || !isOnline}
         aria-label="Generate a lesson plan using AI"
         style={{
           width: "100%",
@@ -270,7 +393,7 @@ export default function Browse({ onLessonGenerated, onChaosMode }: BrowseProps) 
           fontSize: "16px",
           fontWeight: 700,
           fontFamily: "var(--font-display)",
-          cursor: canGenerate && !isPending && isOnline ? "pointer" : "not-allowed",
+          cursor: canGenerate && isOnline ? "pointer" : "not-allowed",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -282,12 +405,7 @@ export default function Browse({ onLessonGenerated, onChaosMode }: BrowseProps) 
           opacity: !isOnline ? 0.5 : 1,
         }}
       >
-        {isPending ? (
-          <>
-            <span aria-hidden="true" style={{ fontSize: "18px", animation: "spin 1s linear infinite" }}>⏳</span>
-            Generating your lesson…
-          </>
-        ) : !isOnline ? (
+        {!isOnline ? (
           <>
             <span aria-hidden="true" style={{ fontSize: "18px" }}>📵</span>
             AI generation needs internet
@@ -310,19 +428,6 @@ export default function Browse({ onLessonGenerated, onChaosMode }: BrowseProps) 
           Choose a time and class size to continue
         </p>
       )}
-
-      {isPending && (
-        <p style={{
-          textAlign: "center",
-          color: "hsl(var(--muted-foreground))",
-          fontSize: "13px",
-          marginTop: "12px",
-        }}>
-          Building your lesson plan… usually takes 10–20 seconds.
-        </p>
-      )}
-
-      <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
     </div>
   );
 }
