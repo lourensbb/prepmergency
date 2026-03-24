@@ -2,7 +2,7 @@ import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "framer-motion";
-import { AlertTriangle, Zap, Siren, Loader2 } from "lucide-react";
+import { AlertTriangle, Siren, Loader2 } from "lucide-react";
 import { useGenerateLesson } from "@workspace/api-client-react";
 
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -39,9 +39,12 @@ export default function Home() {
           <div className="w-10 h-10 bg-primary text-primary-foreground rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
             <Siren className="w-6 h-6" />
           </div>
-          <h1 className="font-display font-black text-2xl tracking-tight text-foreground">
-            Prep<span className="text-primary">Mergency</span>
-          </h1>
+          <div>
+            <h1 className="font-display font-black text-2xl tracking-tight text-foreground">
+              Prep<span className="text-primary">Mergency</span>
+            </h1>
+            <p className="text-xs text-muted-foreground hidden sm:block">Emergency lessons for unprepared teachers</p>
+          </div>
         </div>
       </header>
 
@@ -146,8 +149,7 @@ export default function Home() {
                       </>
                     ) : (
                       <>
-                        <Zap className="w-6 h-6 mr-3 fill-current" /> 
-                        Generate Emergency Lesson
+                        ⚡ Generate Emergency Lesson
                       </>
                     )}
                   </Button>
