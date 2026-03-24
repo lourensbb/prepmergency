@@ -79,6 +79,7 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
     setSaved(isSavedLesson(lesson));
     setFlagState("idle");
     setDiffOpen(false);
+    setDiffTab("standard");
   }, [lesson]);
 
   const handleFlag = () => {
