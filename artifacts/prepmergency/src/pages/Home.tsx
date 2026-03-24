@@ -1,5 +1,6 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { getAnonymousUsage, FREE_LESSON_LIMIT } from "@/lib/auth";
+import heroImage from "@assets/PrepMergency_by_Lourens_Breytenbach_green_blue_1774396012946.png";
 
 interface HomeProps {
   onChaosMode: () => void;
@@ -19,31 +20,59 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn }: Ho
       display: "flex",
       flexDirection: "column",
       alignItems: "center",
-      justifyContent: "center",
-      padding: "48px 24px 32px",
+      justifyContent: "flex-start",
+      padding: "36px 24px 36px",
       textAlign: "center",
+      position: "relative",
     }}>
-      <div style={{ marginBottom: "48px" }}>
-        <div style={{
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          width: "72px",
-          height: "72px",
-          borderRadius: "20px",
-          backgroundColor: "hsl(var(--primary) / 0.15)",
-          marginBottom: "20px",
-        }}>
-          <span style={{ fontSize: "36px" }}>⚡</span>
+      {/* Ambient background glow */}
+      <div style={{
+        position: "absolute",
+        top: "-60px",
+        left: "50%",
+        transform: "translateX(-50%)",
+        width: "320px",
+        height: "320px",
+        borderRadius: "50%",
+        background: "radial-gradient(ellipse at center, hsl(var(--primary) / 0.12) 0%, transparent 70%)",
+        pointerEvents: "none",
+        zIndex: 0,
+      }} />
+
+      {/* Hero */}
+      <div style={{ marginBottom: "40px", position: "relative", zIndex: 1 }}>
+        {/* Icon with glow ring */}
+        <div style={{ position: "relative", display: "inline-block", marginBottom: "24px" }}>
+          <div style={{
+            position: "absolute",
+            inset: "-12px",
+            borderRadius: "50%",
+            background: "radial-gradient(ellipse at center, hsl(var(--primary) / 0.25) 0%, transparent 70%)",
+            filter: "blur(8px)",
+          }} />
+          <div style={{
+            position: "relative",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: "80px",
+            height: "80px",
+            borderRadius: "24px",
+            background: "linear-gradient(145deg, hsl(var(--primary) / 0.2) 0%, hsl(var(--primary) / 0.08) 100%)",
+            border: "1px solid hsl(var(--primary) / 0.25)",
+            boxShadow: "0 0 0 1px hsl(var(--primary) / 0.08), inset 0 1px 0 hsl(var(--foreground) / 0.06)",
+          }}>
+            <span style={{ fontSize: "40px", lineHeight: 1 }}>⚡</span>
+          </div>
         </div>
 
         <h1 style={{
           fontFamily: "var(--font-display)",
-          fontSize: "clamp(36px, 10vw, 52px)",
+          fontSize: "clamp(38px, 11vw, 56px)",
           fontWeight: 800,
-          lineHeight: 1.1,
-          margin: "0 0 12px",
-          letterSpacing: "-0.02em",
+          lineHeight: 1.05,
+          margin: "0 0 14px",
+          letterSpacing: "-0.03em",
         }}>
           <span style={{ color: "hsl(var(--foreground))" }}>Prep</span>
           <span style={{ color: "hsl(var(--primary))" }}>Mergency</span>
@@ -54,21 +83,26 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn }: Ho
           fontSize: "16px",
           lineHeight: 1.6,
           margin: 0,
-          maxWidth: "280px",
+          maxWidth: "260px",
+          fontWeight: 400,
         }}>
-          Emergency lessons.<br />60 seconds. No prep needed.
+          Emergency lessons.<br />
+          <span style={{ color: "hsl(var(--foreground))", fontWeight: 500 }}>60 seconds.</span> No prep needed.
         </p>
       </div>
 
-      <div style={{ width: "100%", maxWidth: "380px", display: "flex", flexDirection: "column", gap: "12px" }}>
+      {/* Buttons */}
+      <div style={{ width: "100%", maxWidth: "360px", display: "flex", flexDirection: "column", gap: "10px", position: "relative", zIndex: 1 }}>
+        {/* Primary CTA */}
         <button
           onClick={onChaosMode}
           style={{
             width: "100%",
-            padding: "20px 24px",
-            borderRadius: "16px",
-            border: "none",
-            backgroundColor: "hsl(var(--primary))",
+            padding: "0 24px",
+            height: "72px",
+            borderRadius: "20px",
+            border: "1px solid hsl(18 100% 68% / 0.4)",
+            background: "linear-gradient(160deg, hsl(22 100% 62%) 0%, hsl(14 100% 54%) 100%)",
             color: "#fff",
             fontSize: "18px",
             fontWeight: 700,
@@ -78,113 +112,228 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn }: Ho
             alignItems: "center",
             justifyContent: "center",
             gap: "10px",
-            boxShadow: "0 8px 32px hsl(var(--primary) / 0.35)",
-            transition: "opacity 0.15s",
+            boxShadow: "0 4px 24px hsl(var(--primary) / 0.4), 0 1px 0 hsl(22 100% 72% / 0.3) inset",
+            transition: "transform 0.12s ease, box-shadow 0.12s ease",
             WebkitTapHighlightColor: "transparent",
-            minHeight: "68px",
+            letterSpacing: "-0.01em",
           }}
-          onPointerDown={e => (e.currentTarget.style.opacity = "0.85")}
-          onPointerUp={e => (e.currentTarget.style.opacity = "1")}
-          onPointerLeave={e => (e.currentTarget.style.opacity = "1")}
+          onPointerDown={e => {
+            e.currentTarget.style.transform = "scale(0.975)";
+            e.currentTarget.style.boxShadow = "0 2px 12px hsl(var(--primary) / 0.3)";
+          }}
+          onPointerUp={e => {
+            e.currentTarget.style.transform = "scale(1)";
+            e.currentTarget.style.boxShadow = "0 4px 24px hsl(var(--primary) / 0.4), 0 1px 0 hsl(22 100% 72% / 0.3) inset";
+          }}
+          onPointerLeave={e => {
+            e.currentTarget.style.transform = "scale(1)";
+            e.currentTarget.style.boxShadow = "0 4px 24px hsl(var(--primary) / 0.4), 0 1px 0 hsl(22 100% 72% / 0.3) inset";
+          }}
         >
-          <span style={{ fontSize: "22px" }}>⚡</span>
+          <span style={{ fontSize: "24px" }}>⚡</span>
           I need a lesson NOW
         </button>
 
-        <p style={{
-          color: "hsl(var(--muted-foreground))",
-          fontSize: "12px",
-          margin: "2px 0 8px",
-          letterSpacing: "0.06em",
-          textTransform: "uppercase",
-        }}>
-          Instant — no loading, no setup
-        </p>
-
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <div style={{ flex: 1, height: "1px", backgroundColor: "hsl(var(--border))" }} />
-          <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "13px" }}>or</span>
-          <div style={{ flex: 1, height: "1px", backgroundColor: "hsl(var(--border))" }} />
+        {/* Trust pills */}
+        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "16px", padding: "2px 0 8px" }}>
+          {["⚡ Instant", "📴 Works offline", "✏️ No setup"].map((label) => (
+            <span key={label} style={{
+              fontSize: "11px",
+              fontWeight: 500,
+              color: "hsl(var(--muted-foreground))",
+              letterSpacing: "0.01em",
+              opacity: 0.75,
+            }}>
+              {label}
+            </span>
+          ))}
         </div>
 
+        {/* Divider */}
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "0 4px" }}>
+          <div style={{ flex: 1, height: "1px", background: "linear-gradient(to right, transparent, hsl(var(--border)))" }} />
+          <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "12px", fontWeight: 500 }}>or</span>
+          <div style={{ flex: 1, height: "1px", background: "linear-gradient(to left, transparent, hsl(var(--border)))" }} />
+        </div>
+
+        {/* Secondary CTA */}
         <button
           onClick={onBrowse}
           style={{
             width: "100%",
-            padding: "16px 24px",
-            borderRadius: "14px",
-            border: "1px solid hsl(var(--border))",
-            backgroundColor: "hsl(var(--card))",
+            padding: "0 24px",
+            height: "60px",
+            borderRadius: "16px",
+            border: "1px solid hsl(var(--card-border))",
+            background: "linear-gradient(160deg, hsl(var(--card)) 0%, hsl(211 50% 12%) 100%)",
             color: "hsl(var(--foreground))",
-            fontSize: "16px",
+            fontSize: "15px",
             fontWeight: 600,
             cursor: "pointer",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             gap: "8px",
-            transition: "opacity 0.15s",
+            transition: "transform 0.12s ease, border-color 0.15s ease",
             WebkitTapHighlightColor: "transparent",
-            minHeight: "56px",
+            boxShadow: "inset 0 1px 0 hsl(var(--foreground) / 0.05)",
           }}
-          onPointerDown={e => (e.currentTarget.style.opacity = "0.7")}
-          onPointerUp={e => (e.currentTarget.style.opacity = "1")}
-          onPointerLeave={e => (e.currentTarget.style.opacity = "1")}
+          onPointerDown={e => {
+            e.currentTarget.style.transform = "scale(0.98)";
+            e.currentTarget.style.borderColor = "hsl(var(--primary) / 0.4)";
+          }}
+          onPointerUp={e => {
+            e.currentTarget.style.transform = "scale(1)";
+            e.currentTarget.style.borderColor = "hsl(var(--card-border))";
+          }}
+          onPointerLeave={e => {
+            e.currentTarget.style.transform = "scale(1)";
+            e.currentTarget.style.borderColor = "hsl(var(--card-border))";
+          }}
         >
-          Let me choose my situation →
+          <span style={{ opacity: 0.6 }}>🎯</span>
+          Let me choose my situation
+          <span style={{ color: "hsl(var(--primary))", fontWeight: 700 }}>→</span>
         </button>
       </div>
 
-      {!isLoggedIn && lessonsLeft > 0 && (
-        <p style={{
-          marginTop: "24px",
-          color: "hsl(var(--muted-foreground))",
-          fontSize: "13px",
-          lineHeight: 1.6,
-        }}>
-          {lessonsLeft === FREE_LESSON_LIMIT
-            ? `${FREE_LESSON_LIMIT} free AI lessons to try — no account needed.`
-            : `${lessonsLeft} free AI lesson${lessonsLeft === 1 ? "" : "s"} remaining.`
-          }{" "}
-          <button
-            onClick={onSignIn}
-            style={{
-              background: "none",
-              border: "none",
-              color: "hsl(var(--primary))",
-              fontSize: "13px",
-              fontWeight: 600,
-              cursor: "pointer",
-              padding: 0,
-              textDecoration: "underline",
-              WebkitTapHighlightColor: "transparent",
-            }}
-          >
-            Sign in / Create account
-          </button>
-        </p>
-      )}
-
-      {isLoggedIn && user && (
-        <p style={{
-          marginTop: "24px",
-          color: "hsl(var(--muted-foreground))",
-          fontSize: "13px",
-          lineHeight: 1.6,
-        }}>
-          Signed in as <strong style={{ color: "hsl(var(--foreground))" }}>{user.name}</strong>
-        </p>
-      )}
-
-      <p style={{
-        marginTop: isLoggedIn || lessonsLeft === 0 ? "24px" : "12px",
-        color: "hsl(var(--muted-foreground))",
-        fontSize: "13px",
-        lineHeight: 1.6,
-        maxWidth: "280px",
+      {/* Hero image */}
+      <div style={{
+        width: "100%",
+        maxWidth: "360px",
+        marginTop: "24px",
+        position: "relative",
+        zIndex: 1,
       }}>
-        Paper and pens only. Works for any age, any subject, any class.
-      </p>
+        <div style={{
+          borderRadius: "20px",
+          overflow: "hidden",
+          border: "1px solid hsl(var(--border))",
+          boxShadow: "0 8px 32px hsl(0 0% 0% / 0.3)",
+          position: "relative",
+        }}>
+          <img
+            src={heroImage}
+            alt="A teacher confidently showing students a lesson on a laptop with the PrepMergency app"
+            style={{
+              width: "100%",
+              aspectRatio: "16/9",
+              display: "block",
+              objectFit: "cover",
+              objectPosition: "center top",
+            }}
+          />
+          <div style={{
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            right: 0,
+            background: "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 50%, transparent 100%)",
+            padding: "32px 16px 14px",
+          }}>
+            <p style={{
+              margin: 0,
+              fontSize: "13px",
+              fontWeight: 500,
+              color: "rgba(255,255,255,0.92)",
+              lineHeight: 1.5,
+              textAlign: "center",
+              textShadow: "0 1px 3px rgba(0,0,0,0.6)",
+            }}>
+              She was not prepared for how prepared she could get —{" "}
+              <strong style={{ color: "#FFD700", fontWeight: 700 }}>in one minute flat!</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom: quota / signed-in state */}
+      <div style={{ marginTop: "20px", position: "relative", zIndex: 1 }}>
+        {!isLoggedIn && lessonsLeft > 0 && (
+          <div style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: "8px",
+          }}>
+            <div style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              backgroundColor: "hsl(var(--card))",
+              border: "1px solid hsl(var(--border))",
+              borderRadius: "24px",
+              padding: "6px 14px",
+            }}>
+              <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
+                {lessonsLeft === FREE_LESSON_LIMIT
+                  ? `${FREE_LESSON_LIMIT} free AI lessons — no account needed`
+                  : `${lessonsLeft} free AI lesson${lessonsLeft === 1 ? "" : "s"} remaining`}
+              </span>
+            </div>
+            <button
+              onClick={onSignIn}
+              style={{
+                background: "none",
+                border: "none",
+                color: "hsl(var(--primary))",
+                fontSize: "13px",
+                fontWeight: 600,
+                cursor: "pointer",
+                padding: "4px 8px",
+                textDecoration: "none",
+                WebkitTapHighlightColor: "transparent",
+                opacity: 0.9,
+              }}
+            >
+              Sign in / Create account
+            </button>
+          </div>
+        )}
+
+        {isLoggedIn && user && (
+          <div style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            backgroundColor: "hsl(var(--card))",
+            border: "1px solid hsl(var(--border))",
+            borderRadius: "24px",
+            padding: "6px 14px",
+          }}>
+            <span style={{
+              width: "20px",
+              height: "20px",
+              borderRadius: "50%",
+              backgroundColor: "hsl(var(--primary) / 0.2)",
+              color: "hsl(var(--primary))",
+              fontSize: "10px",
+              fontWeight: 700,
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
+            }}>
+              {user.name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2)}
+            </span>
+            <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
+              {user.name}
+            </span>
+          </div>
+        )}
+
+        {/* Trust note */}
+        <p style={{
+          marginTop: "16px",
+          color: "hsl(var(--muted-foreground))",
+          fontSize: "12px",
+          lineHeight: 1.5,
+          maxWidth: "260px",
+          opacity: 0.7,
+        }}>
+          ✏️ Paper and pens only — any age, any subject
+        </p>
+      </div>
     </div>
   );
 }

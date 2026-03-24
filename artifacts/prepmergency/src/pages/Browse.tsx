@@ -23,61 +23,129 @@ interface BrowseProps {
   onChaosMode: () => void;
 }
 
-const TIME_OPTIONS: { value: FilterState["timeAvailable"]; label: string }[] = [
-  { value: "10", label: "10 min" },
-  { value: "20", label: "20 min" },
-  { value: "30", label: "30 min" },
-  { value: "45", label: "45 min" },
+const TIME_OPTIONS: { value: FilterState["timeAvailable"]; label: string; sub: string }[] = [
+  { value: "10", label: "10", sub: "min" },
+  { value: "20", label: "20", sub: "min" },
+  { value: "30", label: "30", sub: "min" },
+  { value: "45", label: "45", sub: "min" },
 ];
 
-const SIZE_OPTIONS: { value: FilterState["classSize"]; label: string; sub: string }[] = [
-  { value: "small", label: "Small", sub: "Under 15" },
-  { value: "medium", label: "Medium", sub: "15–30" },
-  { value: "large", label: "Large", sub: "30+" },
+const SIZE_OPTIONS: { value: FilterState["classSize"]; label: string; sub: string; emoji: string }[] = [
+  { value: "small",  label: "Small",  sub: "Under 15", emoji: "👤" },
+  { value: "medium", label: "Medium", sub: "15–30",    emoji: "👥" },
+  { value: "large",  label: "Large",  sub: "30+",      emoji: "🏫" },
 ];
 
-const ENERGY_OPTIONS: { value: NonNullable<FilterState["classEnergy"]>; label: string; sub: string }[] = [
-  { value: "calm", label: "😌 Calm", sub: "Focused" },
-  { value: "normal", label: "⚖️ Normal", sub: "Typical" },
-  { value: "high", label: "⚡ High", sub: "Restless" },
+const ENERGY_OPTIONS: { value: NonNullable<FilterState["classEnergy"]>; label: string; sub: string; emoji: string }[] = [
+  { value: "calm",   label: "Calm",   sub: "Focused",  emoji: "😌" },
+  { value: "normal", label: "Normal", sub: "Typical",  emoji: "⚖️" },
+  { value: "high",   label: "High",   sub: "Restless", emoji: "⚡" },
 ];
 
 function FilterChip({
   label,
   sub,
+  emoji,
   selected,
   onClick,
+  wide,
 }: {
   label: string;
   sub?: string;
+  emoji?: string;
   selected: boolean;
   onClick: () => void;
+  wide?: boolean;
 }) {
   return (
     <button
       onClick={onClick}
       style={{
-        flex: 1,
-        padding: sub ? "14px 8px" : "16px 8px",
-        borderRadius: "12px",
-        border: selected ? "2px solid hsl(var(--primary))" : "1px solid hsl(var(--border))",
-        backgroundColor: selected ? "hsl(var(--primary) / 0.12)" : "hsl(var(--card))",
+        flex: wide ? "none" : 1,
+        width: wide ? "100%" : undefined,
+        padding: sub ? "12px 8px 10px" : "14px 8px",
+        borderRadius: "14px",
+        border: selected
+          ? "1.5px solid hsl(var(--primary) / 0.7)"
+          : "1.5px solid hsl(var(--border))",
+        background: selected
+          ? "linear-gradient(145deg, hsl(var(--primary) / 0.18) 0%, hsl(var(--primary) / 0.08) 100%)"
+          : "linear-gradient(145deg, hsl(var(--card)) 0%, hsl(211 50% 12%) 100%)",
         color: selected ? "hsl(var(--primary))" : "hsl(var(--foreground))",
         cursor: "pointer",
         transition: "all 0.15s",
         WebkitTapHighlightColor: "transparent",
         textAlign: "center",
-        minHeight: "56px",
+        minHeight: "60px",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        gap: "2px",
+        gap: "3px",
+        boxShadow: selected
+          ? "0 0 0 3px hsl(var(--primary) / 0.08), inset 0 1px 0 hsl(var(--primary) / 0.1)"
+          : "inset 0 1px 0 hsl(var(--foreground) / 0.04)",
+        transform: selected ? "translateY(-1px)" : "none",
+        position: "relative",
+        overflow: "hidden",
       }}
     >
-      <span style={{ fontWeight: 600, fontSize: "14px" }}>{label}</span>
-      {sub && <span style={{ fontSize: "11px", opacity: 0.7 }}>{sub}</span>}
+      {selected && (
+        <div style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: "2px",
+          background: "linear-gradient(90deg, hsl(var(--primary) / 0.6), hsl(var(--primary)))",
+          borderRadius: "14px 14px 0 0",
+        }} />
+      )}
+      {emoji && (
+        <span style={{ fontSize: "16px", lineHeight: 1, marginBottom: "2px" }}>{emoji}</span>
+      )}
+      <span style={{
+        fontWeight: 700,
+        fontSize: emoji ? "13px" : "15px",
+        letterSpacing: "-0.01em",
+        lineHeight: 1.2,
+      }}>
+        {label}
+      </span>
+      {sub && (
+        <span style={{
+          fontSize: "11px",
+          opacity: selected ? 0.85 : 0.55,
+          fontWeight: 500,
+          letterSpacing: "0.01em",
+        }}>
+          {sub}
+        </span>
+      )}
     </button>
+  );
+}
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <div style={{
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+      marginBottom: "10px",
+    }}>
+      <p style={{
+        fontSize: "11px",
+        fontWeight: 700,
+        color: "hsl(var(--muted-foreground))",
+        letterSpacing: "0.1em",
+        textTransform: "uppercase",
+        margin: 0,
+      }}>
+        {children}
+      </p>
+      <div style={{ flex: 1, height: "1px", backgroundColor: "hsl(var(--border))", opacity: 0.5 }} />
+    </div>
   );
 }
 
@@ -95,44 +163,40 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
   };
 
   return (
-    <div style={{ padding: "28px 20px 32px", maxWidth: "480px", margin: "0 auto" }}>
+    <div style={{ padding: "24px 20px 32px", maxWidth: "480px", margin: "0 auto" }}>
       {!isOnline && (
         <div
           role="status"
           aria-live="polite"
           style={{
-            backgroundColor: "rgba(255, 60, 0, 0.1)",
-            border: "1px solid rgba(255, 60, 0, 0.5)",
-            borderRadius: "12px",
+            background: "linear-gradient(135deg, rgba(255,60,0,0.08) 0%, rgba(255,60,0,0.04) 100%)",
+            border: "1px solid rgba(255, 60, 0, 0.3)",
+            borderRadius: "16px",
             padding: "16px",
-            marginBottom: "20px",
+            marginBottom: "24px",
           }}
         >
-          <div style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "8px",
-            marginBottom: "12px",
-          }}>
-            <span aria-hidden="true" style={{ fontSize: "18px" }}>📶</span>
-            <span style={{ fontWeight: 600, fontSize: "14px", color: "hsl(var(--foreground))" }}>
-              No internet — AI generation needs a connection
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
+            <span aria-hidden="true" style={{ fontSize: "16px" }}>📶</span>
+            <span style={{ fontWeight: 700, fontSize: "14px", color: "hsl(var(--foreground))" }}>
+              No internet — AI needs a connection
             </span>
           </div>
-          <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: "0 0 12px" }}>
-            Try Chaos Mode for an instant lesson — no internet needed.
+          <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: "0 0 12px", lineHeight: 1.5 }}>
+            Use Chaos Mode for an instant lesson — no internet needed.
           </p>
           <button
             onClick={onChaosMode}
             aria-label="Launch Chaos Mode for an instant offline lesson"
             style={{
               width: "100%",
-              padding: "14px 20px",
-              borderRadius: "10px",
-              border: "2px solid hsl(var(--primary))",
-              backgroundColor: "hsl(var(--primary))",
+              padding: "0 20px",
+              height: "48px",
+              borderRadius: "12px",
+              border: "1px solid hsl(var(--primary) / 0.4)",
+              background: "linear-gradient(160deg, hsl(22 100% 62%) 0%, hsl(14 100% 54%) 100%)",
               color: "#fff",
-              fontSize: "15px",
+              fontSize: "14px",
               fontWeight: 700,
               fontFamily: "var(--font-display)",
               cursor: "pointer",
@@ -140,8 +204,8 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
               alignItems: "center",
               justifyContent: "center",
               gap: "8px",
-              minHeight: "52px",
               WebkitTapHighlightColor: "transparent",
+              boxShadow: "0 4px 16px hsl(var(--primary) / 0.3)",
             }}
           >
             <span aria-hidden="true">⚡</span>
@@ -150,40 +214,37 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
         </div>
       )}
 
-      <h2 style={{
-        fontFamily: "var(--font-display)",
-        fontSize: "22px",
-        fontWeight: 700,
-        margin: "0 0 6px",
-        color: "hsl(var(--foreground))",
-      }}>
-        Choose your situation
-      </h2>
-      <p style={{
-        color: "hsl(var(--muted-foreground))",
-        fontSize: "14px",
-        margin: "0 0 32px",
-        lineHeight: 1.5,
-      }}>
-        {isOnline ? "We'll generate the right activity for you." : "Connect to the internet to use AI generation."}
-      </p>
-
-      <div style={{ marginBottom: "28px" }}>
-        <p style={{
-          fontSize: "13px",
-          fontWeight: 600,
-          color: "hsl(var(--muted-foreground))",
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
-          margin: "0 0 12px",
+      <div style={{ marginBottom: "8px" }}>
+        <h2 style={{
+          fontFamily: "var(--font-display)",
+          fontSize: "24px",
+          fontWeight: 800,
+          margin: "0 0 4px",
+          color: "hsl(var(--foreground))",
+          letterSpacing: "-0.02em",
         }}>
-          How long do you have?
+          Choose your situation
+        </h2>
+        <p style={{
+          color: "hsl(var(--muted-foreground))",
+          fontSize: "14px",
+          margin: "0 0 28px",
+          lineHeight: 1.5,
+        }}>
+          {isOnline
+            ? "We'll generate the perfect activity for your class."
+            : "Connect to the internet to use AI generation."}
         </p>
+      </div>
+
+      <div style={{ marginBottom: "24px" }}>
+        <SectionLabel>How long do you have?</SectionLabel>
         <div style={{ display: "flex", gap: "8px" }}>
-          {TIME_OPTIONS.map(({ value, label }) => (
+          {TIME_OPTIONS.map(({ value, label, sub }) => (
             <FilterChip
               key={value}
               label={label}
+              sub={sub}
               selected={time === value}
               onClick={() => setTime(value)}
             />
@@ -191,23 +252,15 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
         </div>
       </div>
 
-      <div style={{ marginBottom: "28px" }}>
-        <p style={{
-          fontSize: "13px",
-          fontWeight: 600,
-          color: "hsl(var(--muted-foreground))",
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
-          margin: "0 0 12px",
-        }}>
-          How many learners?
-        </p>
+      <div style={{ marginBottom: "24px" }}>
+        <SectionLabel>Class size</SectionLabel>
         <div style={{ display: "flex", gap: "8px" }}>
-          {SIZE_OPTIONS.map(({ value, label, sub }) => (
+          {SIZE_OPTIONS.map(({ value, label, sub, emoji }) => (
             <FilterChip
               key={value}
               label={label}
               sub={sub}
+              emoji={emoji}
               selected={size === value}
               onClick={() => setSize(value)}
             />
@@ -215,23 +268,15 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
         </div>
       </div>
 
-      <div style={{ marginBottom: "36px" }}>
-        <p style={{
-          fontSize: "13px",
-          fontWeight: 600,
-          color: "hsl(var(--muted-foreground))",
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
-          margin: "0 0 12px",
-        }}>
-          Class energy
-        </p>
+      <div style={{ marginBottom: "32px" }}>
+        <SectionLabel>Class energy</SectionLabel>
         <div style={{ display: "flex", gap: "8px" }}>
-          {ENERGY_OPTIONS.map(({ value, label, sub }) => (
+          {ENERGY_OPTIONS.map(({ value, label, sub, emoji }) => (
             <FilterChip
               key={value}
               label={label}
               sub={sub}
+              emoji={emoji}
               selected={energy === value}
               onClick={() => setEnergy(value)}
             />
@@ -245,10 +290,15 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
         aria-label="Generate a lesson plan using AI"
         style={{
           width: "100%",
-          padding: "18px 24px",
-          borderRadius: "14px",
-          border: "none",
-          backgroundColor: canGenerate && isOnline ? "hsl(var(--primary))" : "hsl(var(--muted))",
+          padding: "0 24px",
+          height: "64px",
+          borderRadius: "18px",
+          border: canGenerate && isOnline
+            ? "1px solid hsl(18 100% 68% / 0.4)"
+            : "1px solid hsl(var(--border))",
+          background: canGenerate && isOnline
+            ? "linear-gradient(160deg, hsl(22 100% 62%) 0%, hsl(14 100% 54%) 100%)"
+            : "hsl(var(--muted))",
           color: canGenerate && isOnline ? "#fff" : "hsl(var(--muted-foreground))",
           fontSize: "16px",
           fontWeight: 700,
@@ -259,16 +309,18 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
           justifyContent: "center",
           gap: "10px",
           transition: "all 0.15s",
-          boxShadow: canGenerate && isOnline ? "0 8px 24px hsl(var(--primary) / 0.3)" : "none",
-          minHeight: "60px",
+          boxShadow: canGenerate && isOnline
+            ? "0 4px 24px hsl(var(--primary) / 0.35), inset 0 1px 0 hsl(22 100% 72% / 0.3)"
+            : "none",
           WebkitTapHighlightColor: "transparent",
           opacity: !isOnline ? 0.5 : 1,
+          letterSpacing: "-0.01em",
         }}
       >
         {!isOnline ? (
           <>
-            <span aria-hidden="true" style={{ fontSize: "18px" }}>📵</span>
-            AI generation needs internet
+            <span aria-hidden="true" style={{ fontSize: "16px" }}>📵</span>
+            AI needs internet
           </>
         ) : (
           <>
@@ -284,6 +336,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
           color: "hsl(var(--muted-foreground))",
           fontSize: "13px",
           marginTop: "12px",
+          opacity: 0.7,
         }}>
           Choose a time and class size to continue
         </p>
