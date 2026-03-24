@@ -31,23 +31,35 @@ WHAT NOT TO DO:
 Respond with valid JSON only. No markdown, no code fences.`;
 }
 
-function buildUserPrompt(timeAvailable: string, classSize: string): string {
+function buildUserPrompt(timeAvailable: string, classSize: string, classEnergy?: string): string {
   const sizeDescriptions: Record<string, string> = {
     small: "a small group (under 15 learners) — pair and trio work is easy, very flexible grouping",
     medium: "a medium class (15–30 learners) — standard group sizes of 3–5 work well",
     large: "a large class (30+ learners) — keep grouping structured, use whole-class moments to maintain order",
   };
 
+  const energyDescriptions: Record<string, string> = {
+    calm: "calm and settled — learners are focused. Choose a reflective or analytical activity. Avoid high-energy group games.",
+    wired: "restless, high-energy, possibly post-break or unfocused. Choose an activity that channels energy productively — movement, debate, fast-paced storytelling. Avoid quiet solo work.",
+    mixed: "mixed energy — some learners are engaged, some are distracted. Choose an activity with clear structure and flexible pacing that works for both engaged and reluctant learners.",
+  };
+
+  const energyLine = classEnergy && energyDescriptions[classEnergy]
+    ? `\nClass energy: ${energyDescriptions[classEnergy]}`
+    : "";
+
   return `Create a ${timeAvailable}-minute emergency classroom activity.
-Class size: ${sizeDescriptions[classSize] ?? "a typical secondary school class"}.
+Class size: ${sizeDescriptions[classSize] ?? "a typical secondary school class"}.${energyLine}
 
 Return a JSON object with EXACTLY this structure:
 {
   "title": "Short catchy activity name (max 5 words)",
   "category": "one of: Debate | Storytelling | Logic | Life Skills | Drawing | Group Game",
   "materialsNeeded": "Paper and pens. Nothing else.",
+  "learningOutcome": "Learners will practise [specific skill in plain English]. One sentence.",
+  "wordOfTheDay": "oneword",
   "openingScript": "Word-for-word script the teacher reads aloud to hook the class. First 60 seconds. Dramatic, direct, intriguing. 3-5 sentences. No teacher preparation needed — just read it out.",
-  "authorityTip": "One specific action to take in the first 2 minutes to establish presence. Concrete and behavioural. Example: 'Name three students by name in the first 2 minutes — it signals you know the room.'",
+  "authorityTip": "One specific action to take in the first 2 minutes to establish presence. Concrete and behavioural.",
   "teacherInstructions": [
     "Step 1: one sentence. Specific action.",
     "Step 2: one sentence. Specific action."
@@ -58,6 +70,10 @@ Return a JSON object with EXACTLY this structure:
     { "duration": "X min", "phase": "Sharing", "activity": "What happens" },
     { "duration": "X min", "phase": "Debrief", "activity": "What happens" }
   ],
+  "supportVariant": "Simpler version: one or two sentences describing reduced steps or sentence starters for learners who need more support.",
+  "standardVariant": "Default version: one sentence describing who this suits and what makes it work.",
+  "extensionVariant": "Higher-order challenge: one or two sentences of stretch activity for learners who finish early or need more.",
+  "closingRitual": "Show your rating out of 5 on your fingers.",
   "learnerOutput": "One sentence: what learners produce or do by the end.",
   "extension": "One or two sentences: what to do if they finish early. Specific and immediate.",
   "whyItWorks": "Two sentences max. Why this works for this class size and time. Pedagogical principle, not marketing."
@@ -66,17 +82,20 @@ Return a JSON object with EXACTLY this structure:
 Requirements:
 - teacherInstructions: 5-7 steps maximum. One sentence each.
 - timingBreakdown: 3-5 phases totalling exactly ${timeAvailable} minutes.
+- closingRitual: ALWAYS exactly the string "Show your rating out of 5 on your fingers." — never change this.
+- wordOfTheDay: a single vocabulary word that fits the activity theme.
+- learningOutcome: must start with "Learners will practise".
 - Content must work for ANY secondary school age group (11-18).
 - No subject knowledge required from teacher or students.`;
 }
 
-async function generateWithAI(timeAvailable: string, classSize: string) {
+async function generateWithAI(timeAvailable: string, classSize: string, classEnergy?: string) {
   const response = await openai.chat.completions.create({
     model: "gpt-5.2",
     max_completion_tokens: 4096,
     messages: [
       { role: "system", content: buildSystemPrompt() },
-      { role: "user", content: buildUserPrompt(timeAvailable, classSize) },
+      { role: "user", content: buildUserPrompt(timeAvailable, classSize, classEnergy) },
     ],
     response_format: { type: "json_object" },
   });
@@ -93,10 +112,10 @@ router.post("/generate-lesson", async (req, res) => {
     return;
   }
 
-  const { timeAvailable, classSize } = parsed.data;
+  const { timeAvailable, classSize, classEnergy } = parsed.data;
 
   try {
-    const lessonPlan = await generateWithAI(timeAvailable, classSize);
+    const lessonPlan = await generateWithAI(timeAvailable, classSize, classEnergy);
     res.json(lessonPlan);
   } catch (err) {
     req.log.error({ err }, "Error generating lesson");

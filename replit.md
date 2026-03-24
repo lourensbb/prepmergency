@@ -66,7 +66,7 @@ PrepMergency — a mobile-first React + Vite app that allows teachers to generat
 - **LessonCard**: `src/components/LessonCard.tsx` — full-screen overlay with category badge, time badge, opening script, authority tip, numbered steps, extension, timing, Save button, "Give me another" button
 - **Pages**: `Home.tsx` (landing), `Browse.tsx` (filter + AI generate), `Saved.tsx` (localStorage list)
 - Theme: deep navy dark mode (#0D1B2A background, #162032 cards, #FF6B35 orange CTA) — always dark, activated via `document.documentElement.classList.add("dark")` in `main.tsx`
-- Filters: timeAvailable ("10"|"20"|"30"|"45") + classSize ("small"|"medium"|"large") — tap buttons, not dropdowns
+- Filters: timeAvailable ("10"|"20"|"30"|"45") + classSize ("small"|"medium"|"large") + classEnergy ("calm"|"wired"|"mixed", optional) — tap buttons, not dropdowns
 - Chaos Mode: one-tap instant lesson pulled from offline library — NO API call, zero loading
 - "Give me another": if from chaos → new random library lesson (instant); if from browse → re-calls API with same filters (falls back to library on error)
 - Activity categories: Debate, Storytelling, Logic, Life Skills, Drawing, Group Game (color-coded badges)
@@ -124,7 +124,7 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 
 - `GET /api/healthz` — health check
 - `POST /api/generate-lesson` — generate an emergency lesson plan with filters
-  - Body: `{ timeAvailable: "10" | "20" | "30" | "45", classSize: "small" | "medium" | "large" }`
+  - Body: `{ timeAvailable: "10" | "20" | "30" | "45", classSize: "small" | "medium" | "large", classEnergy?: "calm" | "wired" | "mixed" }`
   - Returns: `LessonPlan` (see fields below)
 - `POST /api/chaos-lesson` — AI-generated lesson with no filters (used as secondary fallback; primary Chaos Mode now serves from offline library)
   - No body required; returns same `LessonPlan` schema

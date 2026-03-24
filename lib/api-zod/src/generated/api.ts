@@ -24,6 +24,12 @@ export const GenerateLessonBody = zod.object({
   classSize: zod
     .enum(["small", "medium", "large"])
     .describe("small = under 15, medium = 15-30, large = 30+"),
+  classEnergy: zod
+    .enum(["calm", "wired", "mixed"])
+    .optional()
+    .describe(
+      "calm = settled and focused, wired = restless or post-break, mixed = varied energy levels",
+    ),
 });
 
 export const GenerateLessonResponse = zod.object({
@@ -41,6 +47,16 @@ export const GenerateLessonResponse = zod.object({
   materialsNeeded: zod
     .string()
     .describe('One-liner e.g. \"Paper and pens. Nothing else.\"'),
+  learningOutcome: zod
+    .string()
+    .describe(
+      'Plain-English sentence starting with \"Learners will...\" describing what students practise',
+    ),
+  wordOfTheDay: zod
+    .string()
+    .describe(
+      "One vocabulary word to encourage students to use during the activity",
+    ),
   openingScript: zod
     .string()
     .describe("Word-for-word script the teacher reads aloud walking in"),
@@ -57,6 +73,26 @@ export const GenerateLessonResponse = zod.object({
       activity: zod.string(),
     }),
   ),
+  supportVariant: zod
+    .string()
+    .describe(
+      "Simpler version of the activity for learners who need more support — sentence starters or reduced steps",
+    ),
+  standardVariant: zod
+    .string()
+    .describe(
+      "The default activity as described — who it suits and what makes it work",
+    ),
+  extensionVariant: zod
+    .string()
+    .describe(
+      "Higher-order challenge for learners who finish early or need more stretch",
+    ),
+  closingRitual: zod
+    .string()
+    .describe(
+      'Fixed closing line — always \"Show your rating out of 5 on your fingers.\"',
+    ),
   learnerOutput: zod.string().describe("What learners produce by the end"),
   extension: zod.string().describe("What to do if learners finish early"),
   whyItWorks: zod.string().describe("Brief pedagogical rationale"),
@@ -80,6 +116,16 @@ export const ChaosLessonResponse = zod.object({
   materialsNeeded: zod
     .string()
     .describe('One-liner e.g. \"Paper and pens. Nothing else.\"'),
+  learningOutcome: zod
+    .string()
+    .describe(
+      'Plain-English sentence starting with \"Learners will...\" describing what students practise',
+    ),
+  wordOfTheDay: zod
+    .string()
+    .describe(
+      "One vocabulary word to encourage students to use during the activity",
+    ),
   openingScript: zod
     .string()
     .describe("Word-for-word script the teacher reads aloud walking in"),
@@ -96,6 +142,26 @@ export const ChaosLessonResponse = zod.object({
       activity: zod.string(),
     }),
   ),
+  supportVariant: zod
+    .string()
+    .describe(
+      "Simpler version of the activity for learners who need more support — sentence starters or reduced steps",
+    ),
+  standardVariant: zod
+    .string()
+    .describe(
+      "The default activity as described — who it suits and what makes it work",
+    ),
+  extensionVariant: zod
+    .string()
+    .describe(
+      "Higher-order challenge for learners who finish early or need more stretch",
+    ),
+  closingRitual: zod
+    .string()
+    .describe(
+      'Fixed closing line — always \"Show your rating out of 5 on your fingers.\"',
+    ),
   learnerOutput: zod.string().describe("What learners produce by the end"),
   extension: zod.string().describe("What to do if learners finish early"),
   whyItWorks: zod.string().describe("Brief pedagogical rationale"),

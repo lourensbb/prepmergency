@@ -125,18 +125,25 @@ function AppInner() {
         {tab === "saved" && <Saved onLessonSelect={handleSavedSelect} />}
       </div>
 
-      <nav style={{
-        display: "flex",
-        borderTop: "1px solid hsl(var(--border))",
-        backgroundColor: "hsl(var(--card))",
-        flexShrink: 0,
-      }}>
+      <nav
+        data-print-hide
+        role="navigation"
+        aria-label="Main navigation"
+        style={{
+          display: "flex",
+          borderTop: "1px solid hsl(var(--border))",
+          backgroundColor: "hsl(var(--card))",
+          flexShrink: 0,
+        }}
+      >
         {tabs.map(({ id, label, Icon }) => {
           const active = tab === id;
           return (
             <button
               key={id}
               onClick={() => setTab(id)}
+              aria-label={label}
+              aria-current={active ? "page" : undefined}
               style={{
                 flex: 1,
                 display: "flex",
@@ -145,6 +152,7 @@ function AppInner() {
                 justifyContent: "center",
                 gap: "4px",
                 padding: "10px 0 14px",
+                minHeight: "56px",
                 border: "none",
                 background: "none",
                 cursor: "pointer",
@@ -159,6 +167,27 @@ function AppInner() {
           );
         })}
       </nav>
+      <div
+        data-print-hide
+        role="contentinfo"
+        style={{
+          textAlign: "center",
+          padding: "6px 16px 8px",
+          backgroundColor: "hsl(var(--card))",
+          borderTop: "1px solid hsl(var(--border) / 0.5)",
+          flexShrink: 0,
+        }}
+      >
+        <p style={{
+          fontSize: "10px",
+          lineHeight: 1.5,
+          color: "hsl(var(--muted-foreground))",
+          margin: 0,
+          opacity: 0.75,
+        }}>
+          All activities are for supervised classroom use. Teachers remain responsible for learner welfare. No learner data is collected.
+        </p>
+      </div>
     </div>
   );
 }

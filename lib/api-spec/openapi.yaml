@@ -93,6 +93,10 @@ components:
           type: string
           enum: ["small", "medium", "large"]
           description: "small = under 15, medium = 15-30, large = 30+"
+        classEnergy:
+          type: string
+          enum: ["calm", "wired", "mixed"]
+          description: "calm = settled and focused, wired = restless or post-break, mixed = varied energy levels"
       required:
         - timeAvailable
         - classSize
@@ -109,6 +113,12 @@ components:
         materialsNeeded:
           type: string
           description: One-liner e.g. "Paper and pens. Nothing else."
+        learningOutcome:
+          type: string
+          description: Plain-English sentence starting with "Learners will..." describing what students practise
+        wordOfTheDay:
+          type: string
+          description: One vocabulary word to encourage students to use during the activity
         openingScript:
           type: string
           description: Word-for-word script the teacher reads aloud walking in
@@ -124,6 +134,18 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/TimingSegment"
+        supportVariant:
+          type: string
+          description: Simpler version of the activity for learners who need more support — sentence starters or reduced steps
+        standardVariant:
+          type: string
+          description: The default activity as described — who it suits and what makes it work
+        extensionVariant:
+          type: string
+          description: Higher-order challenge for learners who finish early or need more stretch
+        closingRitual:
+          type: string
+          description: Fixed closing line — always "Show your rating out of 5 on your fingers."
         learnerOutput:
           type: string
           description: What learners produce by the end
@@ -137,10 +159,16 @@ components:
         - title
         - category
         - materialsNeeded
+        - learningOutcome
+        - wordOfTheDay
         - openingScript
         - authorityTip
         - teacherInstructions
         - timingBreakdown
+        - supportVariant
+        - standardVariant
+        - extensionVariant
+        - closingRitual
         - learnerOutput
         - extension
         - whyItWorks

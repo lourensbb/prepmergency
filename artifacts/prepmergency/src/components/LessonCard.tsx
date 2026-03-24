@@ -4,6 +4,32 @@ import { saveLesson, removeSavedLesson, isSavedLesson } from "@/lib/saved-lesson
 
 type LessonSource = "chaos" | "browse" | "saved";
 
+const LARGE_TEXT_KEY = "prepmergency_large_text";
+const FLAGGED_KEY = "prepmergency_flagged";
+
+function useLargeText() {
+  const [largeText, setLargeText] = useState(() => {
+    try { return localStorage.getItem(LARGE_TEXT_KEY) === "1"; } catch { return false; }
+  });
+  useEffect(() => {
+    if (largeText) {
+      document.documentElement.classList.add("large-text");
+    } else {
+      document.documentElement.classList.remove("large-text");
+    }
+    try { localStorage.setItem(LARGE_TEXT_KEY, largeText ? "1" : "0"); } catch { /* ignore */ }
+  }, [largeText]);
+  return [largeText, setLargeText] as const;
+}
+
+function flagLesson(lesson: LessonPlan) {
+  try {
+    const existing = JSON.parse(localStorage.getItem(FLAGGED_KEY) ?? "[]");
+    existing.push({ title: lesson.title, flaggedAt: new Date().toISOString() });
+    localStorage.setItem(FLAGGED_KEY, JSON.stringify(existing));
+  } catch { /* ignore */ }
+}
+
 export function categoryStyle(category?: string): { bg: string; text: string; emoji: string } {
   switch (category) {
     case "Debate":      return { bg: "rgba(59,130,246,0.18)", text: "#93C5FD", emoji: "🗣" };
@@ -40,12 +66,28 @@ function BookmarkIcon() {
   );
 }
 
+type DiffTab = "support" | "standard" | "extension";
+
 export default function LessonCard({ lesson, source, onClose, onNext, nextLoading }: LessonCardProps) {
   const [saved, setSaved] = useState(false);
+  const [diffTab, setDiffTab] = useState<DiffTab>("standard");
+  const [largeText, setLargeText] = useLargeText();
+  const [flagState, setFlagState] = useState<"idle" | "flagged">("idle");
 
   useEffect(() => {
     setSaved(isSavedLesson(lesson));
+    setFlagState("idle");
   }, [lesson]);
+
+  const handleFlag = () => {
+    flagLesson(lesson);
+    setFlagState("flagged");
+    setTimeout(() => setFlagState("idle"), 2500);
+  };
+
+  const handlePrint = () => {
+    window.print();
+  };
 
   const toggleSave = () => {
     if (saved) {
@@ -64,6 +106,37 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
 
   const catStyle = categoryStyle(lesson.category);
 
+  const hasDiff = lesson.supportVariant || lesson.standardVariant || lesson.extensionVariant;
+
+  const diffContent: Record<DiffTab, { label: string; icon: string; color: string; bg: string; border: string; content: string | undefined }> = {
+    support: {
+      label: "Support",
+      icon: "🤝",
+      color: "#6EE7B7",
+      bg: "rgba(16,185,129,0.1)",
+      border: "rgba(16,185,129,0.25)",
+      content: lesson.supportVariant,
+    },
+    standard: {
+      label: "Standard",
+      icon: "⭐",
+      color: "#93C5FD",
+      bg: "rgba(59,130,246,0.1)",
+      border: "rgba(59,130,246,0.25)",
+      content: lesson.standardVariant,
+    },
+    extension: {
+      label: "Extension",
+      icon: "🚀",
+      color: "#D8B4FE",
+      bg: "rgba(168,85,247,0.1)",
+      border: "rgba(168,85,247,0.25)",
+      content: lesson.extensionVariant,
+    },
+  };
+
+  const active = diffContent[diffTab];
+
   return (
     <div style={{
       height: "100dvh",
@@ -73,20 +146,25 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
       display: "flex",
       flexDirection: "column",
     }}>
-      <div style={{
-        position: "sticky",
-        top: 0,
-        zIndex: 10,
-        backgroundColor: "hsl(var(--card))",
-        borderBottom: "1px solid hsl(var(--border))",
-        padding: "14px 16px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        backdropFilter: "blur(12px)",
-      }}>
+      <div
+        data-print-hide
+        style={{
+          position: "sticky",
+          top: 0,
+          zIndex: 10,
+          backgroundColor: "hsl(var(--card))",
+          borderBottom: "1px solid hsl(var(--border))",
+          padding: "10px 12px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          backdropFilter: "blur(12px)",
+          gap: "6px",
+        }}
+      >
         <button
           onClick={onClose}
+          aria-label="Back to main screen"
           style={{
             background: "none",
             border: "none",
@@ -94,51 +172,107 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
             cursor: "pointer",
             fontSize: "14px",
             fontWeight: 600,
-            padding: "6px 10px",
+            padding: "8px 10px",
+            minWidth: "44px",
+            minHeight: "44px",
             borderRadius: "8px",
             display: "flex",
             alignItems: "center",
             gap: "6px",
             WebkitTapHighlightColor: "transparent",
+            flexShrink: 0,
           }}
         >
           ← Back
         </button>
 
         <span style={{
-          fontSize: "12px",
+          fontSize: "11px",
           fontWeight: 600,
           letterSpacing: "0.08em",
           textTransform: "uppercase",
           color: source === "chaos" ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
+          flex: 1,
+          textAlign: "center",
         }}>
           {source === "chaos" ? "⚡ Chaos Mode" : source === "saved" ? "📌 Saved" : "✨ AI Generated"}
         </span>
 
-        <button
-          onClick={toggleSave}
-          style={{
-            background: "none",
-            border: "none",
-            color: saved ? "#2ECC71" : "hsl(var(--muted-foreground))",
-            cursor: "pointer",
-            padding: "6px 10px",
-            borderRadius: "8px",
-            display: "flex",
-            alignItems: "center",
-            gap: "4px",
-            fontSize: "13px",
-            fontWeight: 600,
-            WebkitTapHighlightColor: "transparent",
-            transition: "color 0.15s",
-          }}
-        >
-          {saved ? <BookmarkFilledIcon /> : <BookmarkIcon />}
-          {saved ? "Saved" : "Save"}
-        </button>
+        <div style={{ display: "flex", alignItems: "center", gap: "2px", flexShrink: 0 }}>
+          <button
+            onClick={() => setLargeText(!largeText)}
+            aria-label={largeText ? "Disable large text" : "Enable large text"}
+            aria-pressed={largeText}
+            style={{
+              background: largeText ? "hsl(var(--primary) / 0.15)" : "none",
+              border: "none",
+              color: largeText ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
+              cursor: "pointer",
+              padding: "8px",
+              minWidth: "44px",
+              minHeight: "44px",
+              borderRadius: "8px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "13px",
+              fontWeight: 700,
+              WebkitTapHighlightColor: "transparent",
+              transition: "all 0.15s",
+            }}
+          >
+            Aa
+          </button>
+          <button
+            onClick={handlePrint}
+            aria-label="Print this lesson"
+            style={{
+              background: "none",
+              border: "none",
+              color: "hsl(var(--muted-foreground))",
+              cursor: "pointer",
+              padding: "8px",
+              minWidth: "44px",
+              minHeight: "44px",
+              borderRadius: "8px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              WebkitTapHighlightColor: "transparent",
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+          </button>
+          <button
+            onClick={toggleSave}
+            aria-label={saved ? "Remove from saved" : "Save lesson"}
+            style={{
+              background: "none",
+              border: "none",
+              color: saved ? "#2ECC71" : "hsl(var(--muted-foreground))",
+              cursor: "pointer",
+              padding: "8px",
+              minWidth: "44px",
+              minHeight: "44px",
+              borderRadius: "8px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              WebkitTapHighlightColor: "transparent",
+              transition: "color 0.15s",
+            }}
+          >
+            {saved ? <BookmarkFilledIcon /> : <BookmarkIcon />}
+          </button>
+        </div>
       </div>
 
-      <div style={{ flex: 1, padding: "20px 16px 120px", maxWidth: "600px", margin: "0 auto", width: "100%" }}>
+      <div data-lesson-content style={{ flex: 1, padding: "20px 16px 120px", maxWidth: "600px", margin: "0 auto", width: "100%" }}>
+
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px", marginBottom: "16px" }}>
           <span style={{
             fontSize: "12px",
@@ -182,12 +316,59 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
           fontSize: "clamp(24px, 6vw, 32px)",
           fontWeight: 800,
           lineHeight: 1.15,
-          margin: "0 0 24px",
+          margin: "0 0 16px",
           color: "hsl(var(--foreground))",
           letterSpacing: "-0.02em",
         }}>
           {lesson.title}
         </h1>
+
+        {(lesson.learningOutcome || lesson.wordOfTheDay) && (
+          <div style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "8px",
+            marginBottom: "24px",
+          }}>
+            {lesson.learningOutcome && (
+              <div style={{
+                flex: "1 1 200px",
+                backgroundColor: "rgba(16,185,129,0.08)",
+                border: "1px solid rgba(16,185,129,0.2)",
+                borderRadius: "10px",
+                padding: "10px 14px",
+              }}>
+                <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#6EE7B7", margin: "0 0 4px" }}>
+                  Learning outcome
+                </p>
+                <p style={{ fontSize: "13px", lineHeight: 1.5, color: "hsl(var(--foreground))", margin: 0 }}>
+                  {lesson.learningOutcome}
+                </p>
+              </div>
+            )}
+            {lesson.wordOfTheDay && (
+              <div style={{
+                flex: "0 0 auto",
+                backgroundColor: "rgba(245,158,11,0.1)",
+                border: "1px solid rgba(245,158,11,0.2)",
+                borderRadius: "10px",
+                padding: "10px 14px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                minWidth: "100px",
+              }}>
+                <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#FCD34D", margin: "0 0 4px", whiteSpace: "nowrap" }}>
+                  Word of the day
+                </p>
+                <p style={{ fontSize: "16px", fontWeight: 800, color: "hsl(var(--foreground))", margin: 0, textAlign: "center" }}>
+                  {lesson.wordOfTheDay}
+                </p>
+              </div>
+            )}
+          </div>
+        )}
 
         <div style={{
           backgroundColor: "hsl(var(--primary) / 0.12)",
@@ -344,6 +525,7 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
           <div style={{
             borderTop: "1px solid hsl(var(--border))",
             paddingTop: "20px",
+            marginBottom: "20px",
           }}>
             <p style={{
               fontSize: "12px",
@@ -360,76 +542,212 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
             </p>
           </div>
         )}
+
+        {hasDiff && (
+          <div style={{
+            borderTop: "1px solid hsl(var(--border))",
+            paddingTop: "20px",
+            marginBottom: "20px",
+          }}>
+            <p style={{
+              fontSize: "12px",
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "hsl(var(--muted-foreground))",
+              margin: "0 0 12px",
+            }}>
+              Differentiation
+            </p>
+            <div style={{ display: "flex", gap: "6px", marginBottom: "12px" }}>
+              {(["support", "standard", "extension"] as DiffTab[]).map((tab) => {
+                const t = diffContent[tab];
+                const isActive = diffTab === tab;
+                return (
+                  <button
+                    key={tab}
+                    onClick={() => setDiffTab(tab)}
+                    style={{
+                      flex: 1,
+                      padding: "8px 4px",
+                      borderRadius: "10px",
+                      border: `1px solid ${isActive ? t.border : "hsl(var(--border))"}`,
+                      backgroundColor: isActive ? t.bg : "transparent",
+                      color: isActive ? t.color : "hsl(var(--muted-foreground))",
+                      fontSize: "12px",
+                      fontWeight: 700,
+                      cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "4px",
+                      transition: "all 0.15s",
+                      WebkitTapHighlightColor: "transparent",
+                    }}
+                  >
+                    <span>{t.icon}</span>
+                    <span>{t.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div style={{
+              backgroundColor: active.bg,
+              border: `1px solid ${active.border}`,
+              borderRadius: "12px",
+              padding: "14px 16px",
+              minHeight: "60px",
+            }}>
+              <p style={{ fontSize: "14px", lineHeight: 1.65, color: "hsl(var(--foreground))", margin: 0 }}>
+                {active.content ?? "—"}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {lesson.closingRitual && (
+          <div style={{
+            borderTop: "1px solid hsl(var(--border))",
+            paddingTop: "20px",
+            marginBottom: "8px",
+          }}>
+            <p style={{
+              fontSize: "12px",
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "hsl(var(--muted-foreground))",
+              margin: "0 0 8px",
+            }}>
+              Closing ritual
+            </p>
+            <div style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
+              backgroundColor: "hsl(var(--muted))",
+              borderRadius: "10px",
+              padding: "12px 14px",
+            }}>
+              <span style={{ fontSize: "20px", flexShrink: 0 }}>🖐</span>
+              <p style={{ fontSize: "14px", lineHeight: 1.55, color: "hsl(var(--foreground))", margin: 0, fontWeight: 600 }}>
+                {lesson.closingRitual}
+              </p>
+            </div>
+          </div>
+        )}
       </div>
 
-      <div style={{
-        position: "fixed",
-        bottom: 0,
-        left: 0,
-        right: 0,
-        padding: "12px 16px 24px",
-        backgroundColor: "hsl(var(--card))",
-        borderTop: "1px solid hsl(var(--border))",
-        display: "flex",
-        gap: "10px",
-        backdropFilter: "blur(12px)",
-      }}>
-        <button
-          onClick={toggleSave}
-          style={{
-            flex: saved ? 0 : 1,
-            padding: "15px 20px",
-            borderRadius: "12px",
-            border: `1px solid ${saved ? "#2ECC71" : "hsl(var(--border))"}`,
-            backgroundColor: saved ? "rgba(46,204,113,0.12)" : "hsl(var(--card))",
-            color: saved ? "#2ECC71" : "hsl(var(--foreground))",
-            fontSize: "14px",
-            fontWeight: 600,
-            cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "6px",
-            transition: "all 0.15s",
-            WebkitTapHighlightColor: "transparent",
-            whiteSpace: "nowrap",
-          }}
-        >
-          {saved ? <BookmarkFilledIcon /> : <BookmarkIcon />}
-          {saved ? "Saved!" : "Save"}
-        </button>
-
-        {source !== "saved" && (
+      <div
+        data-print-hide
+        style={{
+          position: "fixed",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          padding: "10px 12px 22px",
+          backgroundColor: "hsl(var(--card))",
+          borderTop: "1px solid hsl(var(--border))",
+          backdropFilter: "blur(12px)",
+        }}
+      >
+        {flagState === "flagged" && (
+          <p style={{
+            textAlign: "center",
+            fontSize: "13px",
+            color: "hsl(var(--muted-foreground))",
+            margin: "0 0 8px",
+          }}>
+            🚩 Flagged — thank you for helping improve the library.
+          </p>
+        )}
+        <div style={{ display: "flex", gap: "8px" }}>
           <button
-            onClick={onNext}
-            disabled={nextLoading}
+            onClick={handleFlag}
+            aria-label="Flag this lesson as inappropriate"
+            disabled={flagState === "flagged"}
+            title="Flag this lesson"
             style={{
-              flex: 1,
-              padding: "15px 20px",
+              flexShrink: 0,
+              padding: "12px",
+              minWidth: "48px",
+              minHeight: "48px",
               borderRadius: "12px",
-              border: "none",
-              backgroundColor: "hsl(var(--primary))",
-              color: "#fff",
-              fontSize: "14px",
-              fontWeight: 700,
-              cursor: nextLoading ? "not-allowed" : "pointer",
+              border: "1px solid hsl(var(--border))",
+              backgroundColor: flagState === "flagged" ? "rgba(239,68,68,0.1)" : "hsl(var(--card))",
+              color: flagState === "flagged" ? "#F87171" : "hsl(var(--muted-foreground))",
+              fontSize: "16px",
+              cursor: flagState === "flagged" ? "default" : "pointer",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              gap: "8px",
-              opacity: nextLoading ? 0.7 : 1,
-              transition: "opacity 0.15s",
+              transition: "all 0.15s",
+              WebkitTapHighlightColor: "transparent",
+            }}
+          >
+            🚩
+          </button>
+
+          <button
+            onClick={toggleSave}
+            aria-label={saved ? "Remove from saved" : "Save lesson"}
+            style={{
+              flex: saved ? 0 : 1,
+              padding: "12px 16px",
+              minHeight: "48px",
+              borderRadius: "12px",
+              border: `1px solid ${saved ? "#2ECC71" : "hsl(var(--border))"}`,
+              backgroundColor: saved ? "rgba(46,204,113,0.12)" : "hsl(var(--card))",
+              color: saved ? "#2ECC71" : "hsl(var(--foreground))",
+              fontSize: "14px",
+              fontWeight: 600,
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "6px",
+              transition: "all 0.15s",
               WebkitTapHighlightColor: "transparent",
               whiteSpace: "nowrap",
             }}
           >
-            {nextLoading ? (
-              <>⏳ Loading…</>
-            ) : (
-              <>🔀 Give me another</>
-            )}
+            {saved ? <BookmarkFilledIcon /> : <BookmarkIcon />}
+            {saved ? "Saved!" : "Save"}
           </button>
-        )}
+
+          {source !== "saved" && (
+            <button
+              onClick={onNext}
+              disabled={nextLoading}
+              style={{
+                flex: 1,
+                padding: "12px 16px",
+                minHeight: "48px",
+                borderRadius: "12px",
+                border: "none",
+                backgroundColor: "hsl(var(--primary))",
+                color: "#fff",
+                fontSize: "14px",
+                fontWeight: 700,
+                cursor: nextLoading ? "not-allowed" : "pointer",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "8px",
+                opacity: nextLoading ? 0.7 : 1,
+                transition: "opacity 0.15s",
+                WebkitTapHighlightColor: "transparent",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {nextLoading ? (
+                <>⏳ Loading…</>
+              ) : (
+                <>🔀 Give me another</>
+              )}
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

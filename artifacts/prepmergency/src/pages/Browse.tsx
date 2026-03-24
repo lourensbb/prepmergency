@@ -1,6 +1,21 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useGenerateLesson, type LessonPlan, type GenerateLessonBody } from "@workspace/api-client-react";
 import { getRandomOfflineLesson } from "@/lib/offline-library";
+
+function useOnlineStatus() {
+  const [online, setOnline] = useState(navigator.onLine);
+  useEffect(() => {
+    const on = () => setOnline(true);
+    const off = () => setOnline(false);
+    window.addEventListener("online", on);
+    window.addEventListener("offline", off);
+    return () => {
+      window.removeEventListener("online", on);
+      window.removeEventListener("offline", off);
+    };
+  }, []);
+  return online;
+}
 
 type FilterState = GenerateLessonBody;
 
@@ -19,6 +34,12 @@ const SIZE_OPTIONS: { value: FilterState["classSize"]; label: string; sub: strin
   { value: "small", label: "Small", sub: "Under 15" },
   { value: "medium", label: "Medium", sub: "15–30" },
   { value: "large", label: "Large", sub: "30+" },
+];
+
+const ENERGY_OPTIONS: { value: NonNullable<FilterState["classEnergy"]>; label: string; sub: string }[] = [
+  { value: "calm", label: "😌 Calm", sub: "Focused" },
+  { value: "mixed", label: "🌀 Mixed", sub: "Varied" },
+  { value: "wired", label: "⚡ Wired", sub: "Restless" },
 ];
 
 function FilterChip({
@@ -63,11 +84,13 @@ function FilterChip({
 export default function Browse({ onLessonGenerated }: BrowseProps) {
   const [time, setTime] = useState<FilterState["timeAvailable"] | null>(null);
   const [size, setSize] = useState<FilterState["classSize"] | null>(null);
+  const [energy, setEnergy] = useState<FilterState["classEnergy"] | null>(null);
+  const isOnline = useOnlineStatus();
 
   const { mutate, isPending } = useGenerateLesson({
     mutation: {
       onSuccess: (data) => {
-        onLessonGenerated(data, { timeAvailable: time!, classSize: size! });
+        onLessonGenerated(data, { timeAvailable: time!, classSize: size!, classEnergy: energy ?? undefined });
       },
       onError: () => {
         const fallback = getRandomOfflineLesson();
@@ -80,11 +103,37 @@ export default function Browse({ onLessonGenerated }: BrowseProps) {
 
   const handleGenerate = () => {
     if (!canGenerate) return;
-    mutate({ data: { timeAvailable: time!, classSize: size! } });
+    if (!isOnline) {
+      const fallback = getRandomOfflineLesson();
+      onLessonGenerated(fallback, { timeAvailable: time!, classSize: size!, classEnergy: energy ?? undefined });
+      return;
+    }
+    mutate({ data: { timeAvailable: time!, classSize: size!, classEnergy: energy ?? undefined } });
   };
 
   return (
     <div style={{ padding: "28px 20px 32px", maxWidth: "480px", margin: "0 auto" }}>
+      {!isOnline && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            backgroundColor: "rgba(255, 60, 0, 0.12)",
+            border: "1px solid rgba(255, 60, 0, 0.4)",
+            borderRadius: "10px",
+            padding: "10px 14px",
+            marginBottom: "20px",
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+            fontSize: "13px",
+            color: "hsl(var(--foreground))",
+          }}
+        >
+          <span aria-hidden="true">📶</span>
+          <span>You're offline — generating will use an instant offline activity instead.</span>
+        </div>
+      )}
       <h2 style={{
         fontFamily: "var(--font-display)",
         fontSize: "22px",
@@ -126,7 +175,7 @@ export default function Browse({ onLessonGenerated }: BrowseProps) {
         </div>
       </div>
 
-      <div style={{ marginBottom: "36px" }}>
+      <div style={{ marginBottom: "28px" }}>
         <p style={{
           fontSize: "13px",
           fontWeight: 600,
@@ -145,6 +194,34 @@ export default function Browse({ onLessonGenerated }: BrowseProps) {
               sub={sub}
               selected={size === value}
               onClick={() => setSize(value)}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div style={{ marginBottom: "36px" }}>
+        <p style={{
+          fontSize: "13px",
+          fontWeight: 600,
+          color: "hsl(var(--muted-foreground))",
+          letterSpacing: "0.08em",
+          textTransform: "uppercase",
+          margin: "0 0 12px",
+          display: "flex",
+          alignItems: "center",
+          gap: "6px",
+        }}>
+          Class energy
+          <span style={{ fontWeight: 400, textTransform: "none", letterSpacing: 0, fontSize: "12px", opacity: 0.7 }}>(optional)</span>
+        </p>
+        <div style={{ display: "flex", gap: "8px" }}>
+          {ENERGY_OPTIONS.map(({ value, label, sub }) => (
+            <FilterChip
+              key={value}
+              label={label}
+              sub={sub}
+              selected={energy === value}
+              onClick={() => setEnergy(energy === value ? null : value)}
             />
           ))}
         </div>
@@ -178,6 +255,11 @@ export default function Browse({ onLessonGenerated }: BrowseProps) {
           <>
             <span style={{ fontSize: "18px", animation: "spin 1s linear infinite" }}>⏳</span>
             Generating your lesson…
+          </>
+        ) : !isOnline ? (
+          <>
+            <span style={{ fontSize: "18px" }}>📶</span>
+            Use offline activity
           </>
         ) : (
           <>

@@ -15,6 +15,10 @@ export interface LessonPlan {
   category: LessonPlanCategory;
   /** One-liner e.g. "Paper and pens. Nothing else." */
   materialsNeeded: string;
+  /** Plain-English sentence starting with "Learners will..." describing what students practise */
+  learningOutcome: string;
+  /** One vocabulary word to encourage students to use during the activity */
+  wordOfTheDay: string;
   /** Word-for-word script the teacher reads aloud walking in */
   openingScript: string;
   /** One concrete classroom management action */
@@ -22,6 +26,14 @@ export interface LessonPlan {
   /** Short numbered steps — one sentence each, max 6 */
   teacherInstructions: string[];
   timingBreakdown: TimingSegment[];
+  /** Simpler version of the activity for learners who need more support — sentence starters or reduced steps */
+  supportVariant: string;
+  /** The default activity as described — who it suits and what makes it work */
+  standardVariant: string;
+  /** Higher-order challenge for learners who finish early or need more stretch */
+  extensionVariant: string;
+  /** Fixed closing line — always "Show your rating out of 5 on your fingers." */
+  closingRitual: string;
   /** What learners produce by the end */
   learnerOutput: string;
   /** What to do if learners finish early */
