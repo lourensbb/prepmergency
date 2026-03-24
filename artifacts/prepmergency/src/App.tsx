@@ -121,7 +121,7 @@ function AppInner() {
     <div style={{ display: "flex", flexDirection: "column", height: "100dvh", backgroundColor: "var(--color-background)", color: "var(--color-foreground)" }}>
       <div style={{ flex: 1, overflowY: "auto" }}>
         {tab === "home" && <Home onChaosMode={handleChaosMode} onBrowse={() => setTab("browse")} />}
-        {tab === "browse" && <Browse onLessonGenerated={handleLessonGenerated} />}
+        {tab === "browse" && <Browse onLessonGenerated={handleLessonGenerated} onChaosMode={handleChaosMode} />}
         {tab === "saved" && <Saved onLessonSelect={handleSavedSelect} />}
       </div>
 

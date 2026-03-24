@@ -21,6 +21,7 @@ type FilterState = GenerateLessonBody;
 
 interface BrowseProps {
   onLessonGenerated: (lesson: LessonPlan, filters: FilterState) => void;
+  onChaosMode: () => void;
 }
 
 const TIME_OPTIONS: { value: FilterState["timeAvailable"]; label: string }[] = [
@@ -81,7 +82,7 @@ function FilterChip({
   );
 }
 
-export default function Browse({ onLessonGenerated }: BrowseProps) {
+export default function Browse({ onLessonGenerated, onChaosMode }: BrowseProps) {
   const [time, setTime] = useState<FilterState["timeAvailable"] | null>(null);
   const [size, setSize] = useState<FilterState["classSize"] | null>(null);
   const [energy, setEnergy] = useState<FilterState["classEnergy"] | null>(null);
@@ -102,12 +103,7 @@ export default function Browse({ onLessonGenerated }: BrowseProps) {
   const canGenerate = !!time && !!size;
 
   const handleGenerate = () => {
-    if (!canGenerate) return;
-    if (!isOnline) {
-      const fallback = getRandomOfflineLesson();
-      onLessonGenerated(fallback, { timeAvailable: time!, classSize: size!, classEnergy: energy ?? undefined });
-      return;
-    }
+    if (!canGenerate || !isOnline) return;
     mutate({ data: { timeAvailable: time!, classSize: size!, classEnergy: energy ?? undefined } });
   };
 
@@ -118,22 +114,55 @@ export default function Browse({ onLessonGenerated }: BrowseProps) {
           role="status"
           aria-live="polite"
           style={{
-            backgroundColor: "rgba(255, 60, 0, 0.12)",
-            border: "1px solid rgba(255, 60, 0, 0.4)",
-            borderRadius: "10px",
-            padding: "10px 14px",
+            backgroundColor: "rgba(255, 60, 0, 0.1)",
+            border: "1px solid rgba(255, 60, 0, 0.5)",
+            borderRadius: "12px",
+            padding: "16px",
             marginBottom: "20px",
+          }}
+        >
+          <div style={{
             display: "flex",
             alignItems: "center",
             gap: "8px",
-            fontSize: "13px",
-            color: "hsl(var(--foreground))",
-          }}
-        >
-          <span aria-hidden="true">📶</span>
-          <span>You're offline — generating will use an instant offline activity instead.</span>
+            marginBottom: "12px",
+          }}>
+            <span aria-hidden="true" style={{ fontSize: "18px" }}>📶</span>
+            <span style={{ fontWeight: 600, fontSize: "14px", color: "hsl(var(--foreground))" }}>
+              No internet — AI generation needs a connection
+            </span>
+          </div>
+          <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: "0 0 12px" }}>
+            Try Chaos Mode for an instant lesson — no internet needed.
+          </p>
+          <button
+            onClick={onChaosMode}
+            aria-label="Launch Chaos Mode for an instant offline lesson"
+            style={{
+              width: "100%",
+              padding: "14px 20px",
+              borderRadius: "10px",
+              border: "2px solid hsl(var(--primary))",
+              backgroundColor: "hsl(var(--primary))",
+              color: "#fff",
+              fontSize: "15px",
+              fontWeight: 700,
+              fontFamily: "var(--font-display)",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "8px",
+              minHeight: "52px",
+              WebkitTapHighlightColor: "transparent",
+            }}
+          >
+            <span aria-hidden="true">⚡</span>
+            Chaos Mode — instant lesson
+          </button>
         </div>
       )}
+
       <h2 style={{
         fontFamily: "var(--font-display)",
         fontSize: "22px",
@@ -149,7 +178,7 @@ export default function Browse({ onLessonGenerated }: BrowseProps) {
         margin: "0 0 32px",
         lineHeight: 1.5,
       }}>
-        We'll generate the right activity for you.
+        {isOnline ? "We'll generate the right activity for you." : "Connect to the internet to use AI generation."}
       </p>
 
       <div style={{ marginBottom: "28px" }}>
@@ -229,47 +258,49 @@ export default function Browse({ onLessonGenerated }: BrowseProps) {
 
       <button
         onClick={handleGenerate}
-        disabled={!canGenerate || isPending}
+        disabled={!canGenerate || isPending || !isOnline}
+        aria-label="Generate a lesson plan using AI"
         style={{
           width: "100%",
           padding: "18px 24px",
           borderRadius: "14px",
           border: "none",
-          backgroundColor: canGenerate ? "hsl(var(--primary))" : "hsl(var(--muted))",
-          color: canGenerate ? "#fff" : "hsl(var(--muted-foreground))",
+          backgroundColor: canGenerate && isOnline ? "hsl(var(--primary))" : "hsl(var(--muted))",
+          color: canGenerate && isOnline ? "#fff" : "hsl(var(--muted-foreground))",
           fontSize: "16px",
           fontWeight: 700,
           fontFamily: "var(--font-display)",
-          cursor: canGenerate && !isPending ? "pointer" : "not-allowed",
+          cursor: canGenerate && !isPending && isOnline ? "pointer" : "not-allowed",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           gap: "10px",
           transition: "all 0.15s",
-          boxShadow: canGenerate ? "0 8px 24px hsl(var(--primary) / 0.3)" : "none",
+          boxShadow: canGenerate && isOnline ? "0 8px 24px hsl(var(--primary) / 0.3)" : "none",
           minHeight: "60px",
           WebkitTapHighlightColor: "transparent",
+          opacity: !isOnline ? 0.5 : 1,
         }}
       >
         {isPending ? (
           <>
-            <span style={{ fontSize: "18px", animation: "spin 1s linear infinite" }}>⏳</span>
+            <span aria-hidden="true" style={{ fontSize: "18px", animation: "spin 1s linear infinite" }}>⏳</span>
             Generating your lesson…
           </>
         ) : !isOnline ? (
           <>
-            <span style={{ fontSize: "18px" }}>📶</span>
-            Use offline activity
+            <span aria-hidden="true" style={{ fontSize: "18px" }}>📵</span>
+            AI generation needs internet
           </>
         ) : (
           <>
-            <span style={{ fontSize: "18px" }}>⚡</span>
+            <span aria-hidden="true" style={{ fontSize: "18px" }}>⚡</span>
             Generate my lesson
           </>
         )}
       </button>
 
-      {!canGenerate && (
+      {!canGenerate && isOnline && (
         <p style={{
           textAlign: "center",
           color: "hsl(var(--muted-foreground))",
