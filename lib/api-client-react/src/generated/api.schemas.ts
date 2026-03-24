@@ -8,3 +8,60 @@
 export interface HealthStatus {
   status: string;
 }
+
+/**
+ * Age group of students
+ */
+export type GenerateLessonBodyAgeGroup =
+  (typeof GenerateLessonBodyAgeGroup)[keyof typeof GenerateLessonBodyAgeGroup];
+
+export const GenerateLessonBodyAgeGroup = {
+  "10-12": "10-12",
+  "13-15": "13-15",
+  "16-18": "16-18",
+} as const;
+
+/**
+ * Energy level of the class
+ */
+export type GenerateLessonBodyEnergyLevel =
+  (typeof GenerateLessonBodyEnergyLevel)[keyof typeof GenerateLessonBodyEnergyLevel];
+
+export const GenerateLessonBodyEnergyLevel = {
+  calm: "calm",
+  moderate: "moderate",
+  high: "high",
+} as const;
+
+export interface GenerateLessonBody {
+  /** Age group of students */
+  ageGroup: GenerateLessonBodyAgeGroup;
+  /** Energy level of the class */
+  energyLevel: GenerateLessonBodyEnergyLevel;
+}
+
+export interface TimingSegment {
+  /** Duration of this segment (e.g. "5 minutes") */
+  duration: string;
+  /** What happens in this segment */
+  activity: string;
+}
+
+export interface LessonPlan {
+  /** Activity title */
+  title: string;
+  /** A strong opening scenario to hook learners */
+  openingScenario: string;
+  /** Step-by-step instructions for the teacher */
+  teacherInstructions: string[];
+  /** Timing breakdown totaling 30 minutes */
+  timingBreakdown: TimingSegment[];
+  /** What learners produce or do */
+  learnerOutput: string;
+  /** Why the activity works pedagogically */
+  whyItWorks: string;
+}
+
+export interface ErrorResponse {
+  error: string;
+}

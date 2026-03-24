@@ -1,0 +1,11 @@
+packages:
+  "framer-motion": "For premium entry, interaction, and stagger animations"
+  "@hookform/resolvers": "For Zod form validation"
+  "react-hook-form": "For form state management"
+
+images: []
+
+notes:
+  - Using generated hook useGenerateLesson from @workspace/api-client-react
+  - No auth or database needed on the frontend
+  - Mobile-first layout with high urgency emergency aesthetic

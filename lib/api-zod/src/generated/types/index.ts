@@ -6,4 +6,10 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./errorResponse";
+export * from "./generateLessonBody";
+export * from "./generateLessonBodyAgeGroup";
+export * from "./generateLessonBodyEnergyLevel";
 export * from "./healthStatus";
+export * from "./lessonPlan";
+export * from "./timingSegment";

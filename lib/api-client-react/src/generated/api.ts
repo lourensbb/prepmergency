@@ -5,18 +5,26 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  ErrorResponse,
+  GenerateLessonBody,
+  HealthStatus,
+  LessonPlan,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
-import type { ErrorType } from "../custom-fetch";
+import type { ErrorType, BodyType } from "../custom-fetch";
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -99,3 +107,90 @@ export function useHealthCheck<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * Generates a structured 30-minute emergency classroom activity using AI
+ * @summary Generate an emergency lesson
+ */
+export const getGenerateLessonUrl = () => {
+  return `/api/generate-lesson`;
+};
+
+export const generateLesson = async (
+  generateLessonBody: GenerateLessonBody,
+  options?: RequestInit,
+): Promise<LessonPlan> => {
+  return customFetch<LessonPlan>(getGenerateLessonUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(generateLessonBody),
+  });
+};
+
+export const getGenerateLessonMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof generateLesson>>,
+    TError,
+    { data: BodyType<GenerateLessonBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof generateLesson>>,
+  TError,
+  { data: BodyType<GenerateLessonBody> },
+  TContext
+> => {
+  const mutationKey = ["generateLesson"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof generateLesson>>,
+    { data: BodyType<GenerateLessonBody> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return generateLesson(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type GenerateLessonMutationResult = NonNullable<
+  Awaited<ReturnType<typeof generateLesson>>
+>;
+export type GenerateLessonMutationBody = BodyType<GenerateLessonBody>;
+export type GenerateLessonMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Generate an emergency lesson
+ */
+export const useGenerateLesson = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof generateLesson>>,
+    TError,
+    { data: BodyType<GenerateLessonBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof generateLesson>>,
+  TError,
+  { data: BodyType<GenerateLessonBody> },
+  TContext
+> => {
+  return useMutation(getGenerateLessonMutationOptions(options));
+};

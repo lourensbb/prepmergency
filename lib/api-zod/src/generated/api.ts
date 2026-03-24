@@ -14,3 +14,38 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Generates a structured 30-minute emergency classroom activity using AI
+ * @summary Generate an emergency lesson
+ */
+export const GenerateLessonBody = zod.object({
+  ageGroup: zod
+    .enum(["10-12", "13-15", "16-18"])
+    .describe("Age group of students"),
+  energyLevel: zod
+    .enum(["calm", "moderate", "high"])
+    .describe("Energy level of the class"),
+});
+
+export const GenerateLessonResponse = zod.object({
+  title: zod.string().describe("Activity title"),
+  openingScenario: zod
+    .string()
+    .describe("A strong opening scenario to hook learners"),
+  teacherInstructions: zod
+    .array(zod.string())
+    .describe("Step-by-step instructions for the teacher"),
+  timingBreakdown: zod
+    .array(
+      zod.object({
+        duration: zod
+          .string()
+          .describe('Duration of this segment (e.g. \"5 minutes\")'),
+        activity: zod.string().describe("What happens in this segment"),
+      }),
+    )
+    .describe("Timing breakdown totaling 30 minutes"),
+  learnerOutput: zod.string().describe("What learners produce or do"),
+  whyItWorks: zod.string().describe("Why the activity works pedagogically"),
+});
