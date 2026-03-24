@@ -558,6 +558,7 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
             <button
               onClick={() => setDiffOpen((o) => !o)}
               aria-expanded={diffOpen}
+              aria-label={diffOpen ? "Hide differentiation variants" : "Show differentiation variants"}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -566,7 +567,8 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
                 background: "none",
                 border: "none",
                 cursor: "pointer",
-                padding: "0 0 12px",
+                padding: "4px 0 12px",
+                minHeight: "44px",
                 WebkitTapHighlightColor: "transparent",
               }}
             >
@@ -601,9 +603,12 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
                       <button
                         key={tab}
                         onClick={() => setDiffTab(tab)}
+                        aria-label={`Show ${t.label} variant`}
+                        aria-pressed={isActive}
                         style={{
                           flex: 1,
                           padding: "8px 4px",
+                          minHeight: "44px",
                           borderRadius: "10px",
                           border: `1px solid ${isActive ? t.border : "hsl(var(--border))"}`,
                           backgroundColor: isActive ? t.bg : "transparent",
@@ -619,7 +624,7 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
                           WebkitTapHighlightColor: "transparent",
                         }}
                       >
-                        <span>{t.icon}</span>
+                        <span aria-hidden="true">{t.icon}</span>
                         <span>{t.label}</span>
                       </button>
                     );

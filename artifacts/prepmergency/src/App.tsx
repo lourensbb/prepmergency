@@ -185,7 +185,7 @@ function AppInner() {
           margin: 0,
           opacity: 0.75,
         }}>
-          All activities are for supervised classroom use. Teachers remain responsible for learner welfare. No learner data is collected.
+          All activities are designed for supervised classroom use only. Teachers remain fully responsible for learner welfare. No learner data is ever collected or stored.
         </p>
       </div>
     </div>

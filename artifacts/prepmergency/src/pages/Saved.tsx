@@ -48,14 +48,19 @@ export default function Saved({ onLessonSelect }: SavedProps) {
         {lessons.length > 0 && (
           <button
             onClick={handleClear}
+            aria-label="Clear all saved lessons"
             style={{
               background: "none",
               border: "none",
               color: "hsl(var(--muted-foreground))",
               fontSize: "13px",
               cursor: "pointer",
-              padding: "4px 8px",
-              borderRadius: "6px",
+              padding: "10px 12px",
+              minHeight: "44px",
+              minWidth: "44px",
+              borderRadius: "8px",
+              display: "flex",
+              alignItems: "center",
             }}
           >
             Clear all
@@ -157,18 +162,23 @@ export default function Saved({ onLessonSelect }: SavedProps) {
 
                 <button
                   onClick={(e) => handleRemove(lesson, e)}
+                  aria-label={`Remove ${lesson.title} from saved lessons`}
                   style={{
                     flexShrink: 0,
                     background: "none",
                     border: "none",
                     color: "hsl(var(--muted-foreground))",
                     cursor: "pointer",
-                    padding: "6px",
+                    padding: "10px",
+                    minWidth: "44px",
+                    minHeight: "44px",
                     borderRadius: "8px",
                     fontSize: "16px",
                     lineHeight: 1,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
-                  title="Remove"
                 >
                   ✕
                 </button>

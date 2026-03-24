@@ -183,15 +183,19 @@
 
 /* Large text mode */
 .large-text [data-lesson-content] {
-  font-size: 18px;
+  font-size: 20px;
 }
 .large-text [data-lesson-content] h1 {
-  font-size: clamp(28px, 7vw, 38px);
+  font-size: clamp(30px, 7vw, 40px);
 }
 .large-text [data-lesson-content] p,
 .large-text [data-lesson-content] span {
-  font-size: 18px;
-  line-height: 1.8;
+  font-size: 20px;
+  line-height: 1.85;
+}
+.large-text [data-lesson-content] li {
+  font-size: 20px;
+  line-height: 1.85;
 }
 
 /* Focus rings for keyboard accessibility */
