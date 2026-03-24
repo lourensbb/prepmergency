@@ -16,55 +16,71 @@ export type GenerateLessonBodyTimeAvailable =
   (typeof GenerateLessonBodyTimeAvailable)[keyof typeof GenerateLessonBodyTimeAvailable];
 
 export const GenerateLessonBodyTimeAvailable = {
+  NUMBER_10: "10",
   NUMBER_20: "20",
   NUMBER_30: "30",
   NUMBER_45: "45",
 } as const;
 
 /**
- * Current energy level of the class
+ * small = under 15, medium = 15-30, large = 30+
  */
-export type GenerateLessonBodyEnergyLevel =
-  (typeof GenerateLessonBodyEnergyLevel)[keyof typeof GenerateLessonBodyEnergyLevel];
+export type GenerateLessonBodyClassSize =
+  (typeof GenerateLessonBodyClassSize)[keyof typeof GenerateLessonBodyClassSize];
 
-export const GenerateLessonBodyEnergyLevel = {
-  calm: "calm",
-  moderate: "moderate",
-  high: "high",
+export const GenerateLessonBodyClassSize = {
+  small: "small",
+  medium: "medium",
+  large: "large",
 } as const;
 
 export interface GenerateLessonBody {
   /** Minutes available for the activity */
   timeAvailable: GenerateLessonBodyTimeAvailable;
-  /** Current energy level of the class */
-  energyLevel: GenerateLessonBodyEnergyLevel;
+  /** small = under 15, medium = 15-30, large = 30+ */
+  classSize: GenerateLessonBodyClassSize;
 }
 
+/**
+ * Activity type category
+ */
+export type LessonPlanCategory =
+  (typeof LessonPlanCategory)[keyof typeof LessonPlanCategory];
+
+export const LessonPlanCategory = {
+  Debate: "Debate",
+  Storytelling: "Storytelling",
+  Logic: "Logic",
+  Life_Skills: "Life Skills",
+  Drawing: "Drawing",
+  Group_Game: "Group Game",
+} as const;
+
 export interface TimingSegment {
-  /** Duration e.g. "5 min" */
   duration: string;
-  /** Phase label e.g. "Hook", "Main Activity", "Debrief" */
   phase: string;
-  /** What happens in this phase */
   activity: string;
 }
 
 export interface LessonPlan {
-  /** Short, memorable activity title */
+  /** Short, punchy, memorable activity name */
   title: string;
-  /** Word-for-word script the teacher reads aloud in the first 60 seconds to hook the class */
+  /** Activity type category */
+  category: LessonPlanCategory;
+  /** One-liner e.g. "Paper and pens. Nothing else." */
+  materialsNeeded: string;
+  /** Word-for-word script the teacher reads aloud walking in */
   openingScript: string;
-  /** One concrete classroom management action to take in the first 2 minutes */
+  /** One concrete classroom management action */
   authorityTip: string;
-  /** Short, numbered steps for the teacher — bold and scannable */
+  /** Short numbered steps — one sentence each, max 6 */
   teacherInstructions: string[];
-  /** Timed phases totalling the requested duration */
   timingBreakdown: TimingSegment[];
-  /** What learners produce or do by the end */
+  /** What learners produce by the end */
   learnerOutput: string;
-  /** What to do if learners finish early — keeps the class occupied */
+  /** What to do if learners finish early */
   extension: string;
-  /** Brief explanation of why this activity works pedagogically */
+  /** Brief pedagogical rationale */
   whyItWorks: string;
 }
 

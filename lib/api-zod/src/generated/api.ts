@@ -8,7 +8,6 @@
 import * as zod from "zod";
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({
@@ -16,96 +15,88 @@ export const HealthCheckResponse = zod.object({
 });
 
 /**
- * Generates a structured emergency classroom activity using AI
- * @summary Generate an emergency lesson
+ * @summary Generate an emergency lesson with filters
  */
 export const GenerateLessonBody = zod.object({
   timeAvailable: zod
-    .enum(["20", "30", "45"])
+    .enum(["10", "20", "30", "45"])
     .describe("Minutes available for the activity"),
-  energyLevel: zod
-    .enum(["calm", "moderate", "high"])
-    .describe("Current energy level of the class"),
+  classSize: zod
+    .enum(["small", "medium", "large"])
+    .describe("small = under 15, medium = 15-30, large = 30+"),
 });
 
 export const GenerateLessonResponse = zod.object({
-  title: zod.string().describe("Short, memorable activity title"),
+  title: zod.string().describe("Short, punchy, memorable activity name"),
+  category: zod
+    .enum([
+      "Debate",
+      "Storytelling",
+      "Logic",
+      "Life Skills",
+      "Drawing",
+      "Group Game",
+    ])
+    .describe("Activity type category"),
+  materialsNeeded: zod
+    .string()
+    .describe('One-liner e.g. \"Paper and pens. Nothing else.\"'),
   openingScript: zod
     .string()
-    .describe(
-      "Word-for-word script the teacher reads aloud in the first 60 seconds to hook the class",
-    ),
+    .describe("Word-for-word script the teacher reads aloud walking in"),
   authorityTip: zod
     .string()
-    .describe(
-      "One concrete classroom management action to take in the first 2 minutes",
-    ),
+    .describe("One concrete classroom management action"),
   teacherInstructions: zod
     .array(zod.string())
-    .describe("Short, numbered steps for the teacher — bold and scannable"),
-  timingBreakdown: zod
-    .array(
-      zod.object({
-        duration: zod.string().describe('Duration e.g. \"5 min\"'),
-        phase: zod
-          .string()
-          .describe(
-            'Phase label e.g. \"Hook\", \"Main Activity\", \"Debrief\"',
-          ),
-        activity: zod.string().describe("What happens in this phase"),
-      }),
-    )
-    .describe("Timed phases totalling the requested duration"),
-  learnerOutput: zod
-    .string()
-    .describe("What learners produce or do by the end"),
-  extension: zod
-    .string()
-    .describe("What to do if learners finish early — keeps the class occupied"),
-  whyItWorks: zod
-    .string()
-    .describe("Brief explanation of why this activity works pedagogically"),
+    .describe("Short numbered steps — one sentence each, max 6"),
+  timingBreakdown: zod.array(
+    zod.object({
+      duration: zod.string(),
+      phase: zod.string(),
+      activity: zod.string(),
+    }),
+  ),
+  learnerOutput: zod.string().describe("What learners produce by the end"),
+  extension: zod.string().describe("What to do if learners finish early"),
+  whyItWorks: zod.string().describe("Brief pedagogical rationale"),
 });
 
 /**
- * One-tap emergency lesson with no filters — works for any class, any situation
- * @summary Generate an instant lesson with no setup
+ * @summary Generate an instant lesson — no filters
  */
 export const ChaosLessonResponse = zod.object({
-  title: zod.string().describe("Short, memorable activity title"),
+  title: zod.string().describe("Short, punchy, memorable activity name"),
+  category: zod
+    .enum([
+      "Debate",
+      "Storytelling",
+      "Logic",
+      "Life Skills",
+      "Drawing",
+      "Group Game",
+    ])
+    .describe("Activity type category"),
+  materialsNeeded: zod
+    .string()
+    .describe('One-liner e.g. \"Paper and pens. Nothing else.\"'),
   openingScript: zod
     .string()
-    .describe(
-      "Word-for-word script the teacher reads aloud in the first 60 seconds to hook the class",
-    ),
+    .describe("Word-for-word script the teacher reads aloud walking in"),
   authorityTip: zod
     .string()
-    .describe(
-      "One concrete classroom management action to take in the first 2 minutes",
-    ),
+    .describe("One concrete classroom management action"),
   teacherInstructions: zod
     .array(zod.string())
-    .describe("Short, numbered steps for the teacher — bold and scannable"),
-  timingBreakdown: zod
-    .array(
-      zod.object({
-        duration: zod.string().describe('Duration e.g. \"5 min\"'),
-        phase: zod
-          .string()
-          .describe(
-            'Phase label e.g. \"Hook\", \"Main Activity\", \"Debrief\"',
-          ),
-        activity: zod.string().describe("What happens in this phase"),
-      }),
-    )
-    .describe("Timed phases totalling the requested duration"),
-  learnerOutput: zod
-    .string()
-    .describe("What learners produce or do by the end"),
-  extension: zod
-    .string()
-    .describe("What to do if learners finish early — keeps the class occupied"),
-  whyItWorks: zod
-    .string()
-    .describe("Brief explanation of why this activity works pedagogically"),
+    .describe("Short numbered steps — one sentence each, max 6"),
+  timingBreakdown: zod.array(
+    zod.object({
+      duration: zod.string(),
+      phase: zod.string(),
+      activity: zod.string(),
+    }),
+  ),
+  learnerOutput: zod.string().describe("What learners produce by the end"),
+  extension: zod.string().describe("What to do if learners finish early"),
+  whyItWorks: zod.string().describe("Brief pedagogical rationale"),
 });

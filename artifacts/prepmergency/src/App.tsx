@@ -1,37 +1,172 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { useGenerateLesson } from "@workspace/api-client-react";
+import type { LessonPlan, GenerateLessonBody } from "@workspace/api-client-react";
+import { getRandomOfflineLesson } from "@/lib/offline-library";
 import Home from "@/pages/Home";
-import NotFound from "@/pages/not-found";
+import Browse from "@/pages/Browse";
+import Saved from "@/pages/Saved";
+import LessonCard from "@/components/LessonCard";
 
 const queryClient = new QueryClient({
   defaultOptions: {
-    queries: {
-      refetchOnWindowFocus: false,
-      retry: 1,
-    }
-  }
+    queries: { refetchOnWindowFocus: false, retry: 1 },
+  },
 });
 
-function Router() {
+type Tab = "home" | "browse" | "saved";
+type LessonSource = "chaos" | "browse" | "saved";
+
+interface ActiveLesson {
+  lesson: LessonPlan;
+  source: LessonSource;
+  filters?: GenerateLessonBody;
+}
+
+function HomeIcon() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route component={NotFound} />
-    </Switch>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z" />
+      <path d="M9 21V12h6v9" />
+    </svg>
+  );
+}
+
+function BrowseIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
+    </svg>
+  );
+}
+
+function SavedIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+    </svg>
+  );
+}
+
+function AppInner() {
+  const [tab, setTab] = useState<Tab>("home");
+  const [activeLesson, setActiveLesson] = useState<ActiveLesson | null>(null);
+
+  const nextMutation = useGenerateLesson({
+    mutation: {
+      onSuccess: (data) => {
+        setActiveLesson((prev) => ({
+          lesson: data,
+          source: "browse",
+          filters: prev?.filters,
+        }));
+      },
+      onError: () => {
+        setActiveLesson((prev) => ({
+          lesson: getRandomOfflineLesson(),
+          source: prev?.source ?? "browse",
+          filters: prev?.filters,
+        }));
+      },
+    },
+  });
+
+  const handleChaosMode = () => {
+    setActiveLesson({ lesson: getRandomOfflineLesson(), source: "chaos" });
+  };
+
+  const handleLessonGenerated = (lesson: LessonPlan, filters: GenerateLessonBody) => {
+    setActiveLesson({ lesson, source: "browse", filters });
+  };
+
+  const handleSavedSelect = (lesson: LessonPlan) => {
+    setActiveLesson({ lesson, source: "saved" });
+  };
+
+  const handleClose = () => {
+    setActiveLesson(null);
+  };
+
+  const handleNext = () => {
+    if (!activeLesson) return;
+    if (activeLesson.source === "chaos") {
+      setActiveLesson({ lesson: getRandomOfflineLesson(), source: "chaos" });
+    } else if (activeLesson.source === "browse" && activeLesson.filters) {
+      nextMutation.mutate({ data: activeLesson.filters! });
+    }
+  };
+
+  const tabs: { id: Tab; label: string; Icon: React.FC }[] = [
+    { id: "home", label: "Home", Icon: HomeIcon },
+    { id: "browse", label: "Browse", Icon: BrowseIcon },
+    { id: "saved", label: "Saved", Icon: SavedIcon },
+  ];
+
+  if (activeLesson) {
+    return (
+      <LessonCard
+        lesson={activeLesson.lesson}
+        source={activeLesson.source}
+        onClose={handleClose}
+        onNext={handleNext}
+        nextLoading={nextMutation.isPending}
+      />
+    );
+  }
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", height: "100dvh", backgroundColor: "var(--color-background)", color: "var(--color-foreground)" }}>
+      <div style={{ flex: 1, overflowY: "auto" }}>
+        {tab === "home" && <Home onChaosMode={handleChaosMode} onBrowse={() => setTab("browse")} />}
+        {tab === "browse" && <Browse onLessonGenerated={handleLessonGenerated} />}
+        {tab === "saved" && <Saved onLessonSelect={handleSavedSelect} />}
+      </div>
+
+      <nav style={{
+        display: "flex",
+        borderTop: "1px solid hsl(var(--border))",
+        backgroundColor: "hsl(var(--card))",
+        flexShrink: 0,
+      }}>
+        {tabs.map(({ id, label, Icon }) => {
+          const active = tab === id;
+          return (
+            <button
+              key={id}
+              onClick={() => setTab(id)}
+              style={{
+                flex: 1,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "4px",
+                padding: "10px 0 14px",
+                border: "none",
+                background: "none",
+                cursor: "pointer",
+                color: active ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
+                transition: "color 0.15s",
+                WebkitTapHighlightColor: "transparent",
+              }}
+            >
+              <Icon />
+              <span style={{ fontSize: "11px", fontWeight: active ? 600 : 400, letterSpacing: "0.02em" }}>{label}</span>
+            </button>
+          );
+        })}
+      </nav>
+    </div>
   );
 }
 
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
+      <AppInner />
     </QueryClientProvider>
   );
 }

@@ -13,6 +13,7 @@ export type GenerateLessonBodyTimeAvailable =
   (typeof GenerateLessonBodyTimeAvailable)[keyof typeof GenerateLessonBodyTimeAvailable];
 
 export const GenerateLessonBodyTimeAvailable = {
+  NUMBER_10: "10",
   NUMBER_20: "20",
   NUMBER_30: "30",
   NUMBER_45: "45",

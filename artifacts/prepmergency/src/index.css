@@ -113,25 +113,26 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: 20 40% 5%;
-  --foreground: 20 10% 98%;
-  
-  --card: 20 30% 8%;
-  --card-foreground: 20 10% 98%;
-  --card-border: 20 30% 15%;
+  /* Deep navy theme — PrepMergency dark */
+  --background: 211 52% 11%;   /* #0D1B2A */
+  --foreground: 60 11% 95%;    /* #F4F4F0 */
 
-  --popover: 20 30% 8%;
-  --popover-foreground: 20 10% 98%;
-  --popover-border: 20 30% 15%;
+  --card: 211 43% 14%;         /* #162032 */
+  --card-foreground: 60 11% 95%;
+  --card-border: 211 35% 20%;
 
-  --primary: 12 90% 60%;
+  --popover: 211 43% 14%;
+  --popover-foreground: 60 11% 95%;
+  --popover-border: 211 35% 20%;
+
+  --primary: 18 100% 60%;      /* #FF6B35 emergency orange */
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 24 30% 15%;
-  --secondary-foreground: 24 20% 95%;
+  --secondary: 211 35% 20%;
+  --secondary-foreground: 60 11% 95%;
 
-  --muted: 24 30% 15%;
-  --muted-foreground: 24 15% 70%;
+  --muted: 211 35% 18%;
+  --muted-foreground: 215 20% 63%;  /* #8B9BB4 */
 
   --accent: 38 95% 55%;
   --accent-foreground: 20 40% 10%;
@@ -139,9 +140,9 @@
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 20 30% 15%;
-  --input: 20 30% 20%;
-  --ring: 12 90% 60%;
+  --border: 211 35% 20%;
+  --input: 211 35% 22%;
+  --ring: 18 100% 60%;
 }
 
 @layer base {

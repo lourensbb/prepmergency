@@ -18,7 +18,6 @@ paths:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -30,8 +29,7 @@ paths:
     post:
       operationId: generateLesson
       tags: [lesson]
-      summary: Generate an emergency lesson
-      description: Generates a structured emergency classroom activity using AI
+      summary: Generate an emergency lesson with filters
       requestBody:
         required: true
         content:
@@ -61,8 +59,7 @@ paths:
     post:
       operationId: chaosLesson
       tags: [lesson]
-      summary: Generate an instant lesson with no setup
-      description: One-tap emergency lesson with no filters — works for any class, any situation
+      summary: Generate an instant lesson — no filters
       responses:
         "200":
           description: Generated lesson plan
@@ -90,48 +87,56 @@ components:
       properties:
         timeAvailable:
           type: string
-          enum: ["20", "30", "45"]
+          enum: ["10", "20", "30", "45"]
           description: Minutes available for the activity
-        energyLevel:
+        classSize:
           type: string
-          enum: ["calm", "moderate", "high"]
-          description: Current energy level of the class
+          enum: ["small", "medium", "large"]
+          description: "small = under 15, medium = 15-30, large = 30+"
       required:
         - timeAvailable
-        - energyLevel
+        - classSize
     LessonPlan:
       type: object
       properties:
         title:
           type: string
-          description: Short, memorable activity title
+          description: Short, punchy, memorable activity name
+        category:
+          type: string
+          enum: ["Debate", "Storytelling", "Logic", "Life Skills", "Drawing", "Group Game"]
+          description: Activity type category
+        materialsNeeded:
+          type: string
+          description: One-liner e.g. "Paper and pens. Nothing else."
         openingScript:
           type: string
-          description: Word-for-word script the teacher reads aloud in the first 60 seconds to hook the class
+          description: Word-for-word script the teacher reads aloud walking in
         authorityTip:
           type: string
-          description: One concrete classroom management action to take in the first 2 minutes
+          description: One concrete classroom management action
         teacherInstructions:
           type: array
           items:
             type: string
-          description: Short, numbered steps for the teacher — bold and scannable
+          description: Short numbered steps — one sentence each, max 6
         timingBreakdown:
           type: array
           items:
             $ref: "#/components/schemas/TimingSegment"
-          description: Timed phases totalling the requested duration
         learnerOutput:
           type: string
-          description: What learners produce or do by the end
+          description: What learners produce by the end
         extension:
           type: string
-          description: What to do if learners finish early — keeps the class occupied
+          description: What to do if learners finish early
         whyItWorks:
           type: string
-          description: Brief explanation of why this activity works pedagogically
+          description: Brief pedagogical rationale
       required:
         - title
+        - category
+        - materialsNeeded
         - openingScript
         - authorityTip
         - teacherInstructions
@@ -144,13 +149,10 @@ components:
       properties:
         duration:
           type: string
-          description: Duration e.g. "5 min"
         phase:
           type: string
-          description: Phase label e.g. "Hook", "Main Activity", "Debrief"
         activity:
           type: string
-          description: What happens in this phase
       required:
         - duration
         - phase

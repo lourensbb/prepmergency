@@ -7,10 +7,7 @@
  */
 
 export interface TimingSegment {
-  /** Duration e.g. "5 min" */
   duration: string;
-  /** Phase label e.g. "Hook", "Main Activity", "Debrief" */
   phase: string;
-  /** What happens in this phase */
   activity: string;
 }

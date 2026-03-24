@@ -59,13 +59,17 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 PrepMergency — a mobile-first React + Vite app that allows teachers to generate emergency classroom lesson plans using AI.
 
 - Served at `/` (root preview path)
-- Uses `useGenerateLesson` and `useChaosLesson` React Query hooks from `@workspace/api-client-react`
-- Offline library: `src/lib/offline-library.ts` — 6 pre-seeded activities used as fallback when AI is unavailable
-- Dependencies: `framer-motion`, `react-hook-form`, `@hookform/resolvers`, Shadcn UI components
-- Theme: orange/red emergency palette (HSL vars in `src/index.css`)
-- UI tone: calm and confident — "you've got this" not "clinical dashboard"
-- Filters: timeAvailable (20/30/45 min) + energyLevel (calm/moderate/high)
-- Chaos Mode: one-tap instant lesson with no filters — for teachers already in the room
+- Uses `useGenerateLesson` React Query hook from `@workspace/api-client-react`
+- **3-screen navigation**: state-based tabs (Home / Browse / Saved) with a bottom nav bar — no URL routing
+- **Offline library**: `src/lib/offline-library.ts` — 30 pre-seeded activities with `category` and `materialsNeeded` fields; used for instant Chaos Mode and as fallback when AI fails
+- **Saved lessons**: `src/lib/saved-lessons.ts` — localStorage persistence with save/remove/isSaved/clear utilities
+- **LessonCard**: `src/components/LessonCard.tsx` — full-screen overlay with category badge, time badge, opening script, authority tip, numbered steps, extension, timing, Save button, "Give me another" button
+- **Pages**: `Home.tsx` (landing), `Browse.tsx` (filter + AI generate), `Saved.tsx` (localStorage list)
+- Theme: deep navy dark mode (#0D1B2A background, #162032 cards, #FF6B35 orange CTA) — always dark, activated via `document.documentElement.classList.add("dark")` in `main.tsx`
+- Filters: timeAvailable ("10"|"20"|"30"|"45") + classSize ("small"|"medium"|"large") — tap buttons, not dropdowns
+- Chaos Mode: one-tap instant lesson pulled from offline library — NO API call, zero loading
+- "Give me another": if from chaos → new random library lesson (instant); if from browse → re-calls API with same filters (falls back to library on error)
+- Activity categories: Debate, Storytelling, Logic, Life Skills, Drawing, Group Game (color-coded badges)
 
 ### `artifacts/api-server` (`@workspace/api-server`)
 
@@ -120,16 +124,18 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 
 - `GET /api/healthz` — health check
 - `POST /api/generate-lesson` — generate an emergency lesson plan with filters
-  - Body: `{ timeAvailable: "20" | "30" | "45", energyLevel: "calm" | "moderate" | "high" }`
-  - Returns: `LessonPlan` with title, openingScript, authorityTip, teacherInstructions, timingBreakdown, learnerOutput, extension, whyItWorks
-- `POST /api/chaos-lesson` — instant lesson with no filters (for Chaos Mode)
-  - No body required
-  - Returns same `LessonPlan` schema
+  - Body: `{ timeAvailable: "10" | "20" | "30" | "45", classSize: "small" | "medium" | "large" }`
+  - Returns: `LessonPlan` (see fields below)
+- `POST /api/chaos-lesson` — AI-generated lesson with no filters (used as secondary fallback; primary Chaos Mode now serves from offline library)
+  - No body required; returns same `LessonPlan` schema
 
-## LessonPlan Card Fields
+## LessonPlan Schema Fields
+- `title` — short, punchy, memorable activity name
+- `category` — enum: "Debate" | "Storytelling" | "Logic" | "Life Skills" | "Drawing" | "Group Game"
+- `materialsNeeded` — one-liner, e.g. "Paper and pens. Nothing else."
 - `openingScript` — word-for-word script teacher reads aloud in first 60 seconds
 - `authorityTip` — one concrete classroom management action to take in first 2 minutes
-- `teacherInstructions` — short, numbered, one sentence per step (scannable in <10 seconds)
+- `teacherInstructions` — short, numbered, one sentence per step (scannable in <10 seconds), max 6-7 steps
 - `timingBreakdown` — 3–5 timed phases with phase label (Hook / Main Activity / Sharing / Debrief)
 - `extension` — what to do if learners finish early
 - `learnerOutput` — what learners produce by the end

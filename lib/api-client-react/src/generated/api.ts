@@ -33,7 +33,6 @@ type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const getHealthCheckUrl = () => {
@@ -109,8 +108,7 @@ export function useHealthCheck<
 }
 
 /**
- * Generates a structured emergency classroom activity using AI
- * @summary Generate an emergency lesson
+ * @summary Generate an emergency lesson with filters
  */
 export const getGenerateLessonUrl = () => {
   return `/api/generate-lesson`;
@@ -173,7 +171,7 @@ export type GenerateLessonMutationBody = BodyType<GenerateLessonBody>;
 export type GenerateLessonMutationError = ErrorType<ErrorResponse>;
 
 /**
- * @summary Generate an emergency lesson
+ * @summary Generate an emergency lesson with filters
  */
 export const useGenerateLesson = <
   TError = ErrorType<ErrorResponse>,
@@ -196,8 +194,7 @@ export const useGenerateLesson = <
 };
 
 /**
- * One-tap emergency lesson with no filters — works for any class, any situation
- * @summary Generate an instant lesson with no setup
+ * @summary Generate an instant lesson — no filters
  */
 export const getChaosLessonUrl = () => {
   return `/api/chaos-lesson`;
@@ -255,7 +252,7 @@ export type ChaosLessonMutationResult = NonNullable<
 export type ChaosLessonMutationError = ErrorType<ErrorResponse>;
 
 /**
- * @summary Generate an instant lesson with no setup
+ * @summary Generate an instant lesson — no filters
  */
 export const useChaosLesson = <
   TError = ErrorType<ErrorResponse>,

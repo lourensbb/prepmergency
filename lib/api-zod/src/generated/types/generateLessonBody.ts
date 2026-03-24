@@ -5,12 +5,12 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import type { GenerateLessonBodyEnergyLevel } from "./generateLessonBodyEnergyLevel";
+import type { GenerateLessonBodyClassSize } from "./generateLessonBodyClassSize";
 import type { GenerateLessonBodyTimeAvailable } from "./generateLessonBodyTimeAvailable";
 
 export interface GenerateLessonBody {
   /** Minutes available for the activity */
   timeAvailable: GenerateLessonBodyTimeAvailable;
-  /** Current energy level of the class */
-  energyLevel: GenerateLessonBodyEnergyLevel;
+  /** small = under 15, medium = 15-30, large = 30+ */
+  classSize: GenerateLessonBodyClassSize;
 }

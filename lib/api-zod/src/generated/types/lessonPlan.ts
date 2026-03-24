@@ -5,23 +5,27 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { LessonPlanCategory } from "./lessonPlanCategory";
 import type { TimingSegment } from "./timingSegment";
 
 export interface LessonPlan {
-  /** Short, memorable activity title */
+  /** Short, punchy, memorable activity name */
   title: string;
-  /** Word-for-word script the teacher reads aloud in the first 60 seconds to hook the class */
+  /** Activity type category */
+  category: LessonPlanCategory;
+  /** One-liner e.g. "Paper and pens. Nothing else." */
+  materialsNeeded: string;
+  /** Word-for-word script the teacher reads aloud walking in */
   openingScript: string;
-  /** One concrete classroom management action to take in the first 2 minutes */
+  /** One concrete classroom management action */
   authorityTip: string;
-  /** Short, numbered steps for the teacher — bold and scannable */
+  /** Short numbered steps — one sentence each, max 6 */
   teacherInstructions: string[];
-  /** Timed phases totalling the requested duration */
   timingBreakdown: TimingSegment[];
-  /** What learners produce or do by the end */
+  /** What learners produce by the end */
   learnerOutput: string;
-  /** What to do if learners finish early — keeps the class occupied */
+  /** What to do if learners finish early */
   extension: string;
-  /** Brief explanation of why this activity works pedagogically */
+  /** Brief pedagogical rationale */
   whyItWorks: string;
 }

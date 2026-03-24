@@ -8,8 +8,9 @@
 
 export * from "./errorResponse";
 export * from "./generateLessonBody";
-export * from "./generateLessonBodyEnergyLevel";
+export * from "./generateLessonBodyClassSize";
 export * from "./generateLessonBodyTimeAvailable";
 export * from "./healthStatus";
 export * from "./lessonPlan";
+export * from "./lessonPlanCategory";
 export * from "./timingSegment";

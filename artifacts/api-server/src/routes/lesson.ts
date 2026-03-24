@@ -31,19 +31,21 @@ WHAT NOT TO DO:
 Respond with valid JSON only. No markdown, no code fences.`;
 }
 
-function buildUserPrompt(timeAvailable: string, energyLevel: string): string {
-  const energyDescriptions: Record<string, string> = {
-    calm: "calm and settled — they need quiet, focused tasks with individual writing and clear structure",
-    moderate: "moderate energy — they can handle collaborative group work with clear phases",
-    high: "high energy and restless — channel it productively with movement of ideas, roles, and clear time limits",
+function buildUserPrompt(timeAvailable: string, classSize: string): string {
+  const sizeDescriptions: Record<string, string> = {
+    small: "a small group (under 15 learners) — pair and trio work is easy, very flexible grouping",
+    medium: "a medium class (15–30 learners) — standard group sizes of 3–5 work well",
+    large: "a large class (30+ learners) — keep grouping structured, use whole-class moments to maintain order",
   };
 
   return `Create a ${timeAvailable}-minute emergency classroom activity.
-Class energy level: ${energyDescriptions[energyLevel]}.
+Class size: ${sizeDescriptions[classSize] ?? "a typical secondary school class"}.
 
 Return a JSON object with EXACTLY this structure:
 {
   "title": "Short catchy activity name (max 5 words)",
+  "category": "one of: Debate | Storytelling | Logic | Life Skills | Drawing | Group Game",
+  "materialsNeeded": "Paper and pens. Nothing else.",
   "openingScript": "Word-for-word script the teacher reads aloud to hook the class. First 60 seconds. Dramatic, direct, intriguing. 3-5 sentences. No teacher preparation needed — just read it out.",
   "authorityTip": "One specific action to take in the first 2 minutes to establish presence. Concrete and behavioural. Example: 'Name three students by name in the first 2 minutes — it signals you know the room.'",
   "teacherInstructions": [
@@ -58,7 +60,7 @@ Return a JSON object with EXACTLY this structure:
   ],
   "learnerOutput": "One sentence: what learners produce or do by the end.",
   "extension": "One or two sentences: what to do if they finish early. Specific and immediate.",
-  "whyItWorks": "Two sentences max. Why this works for this energy level. Pedagogical principle, not marketing."
+  "whyItWorks": "Two sentences max. Why this works for this class size and time. Pedagogical principle, not marketing."
 }
 
 Requirements:
@@ -68,13 +70,13 @@ Requirements:
 - No subject knowledge required from teacher or students.`;
 }
 
-async function generateWithAI(timeAvailable: string, energyLevel: string) {
+async function generateWithAI(timeAvailable: string, classSize: string) {
   const response = await openai.chat.completions.create({
     model: "gpt-5.2",
     max_completion_tokens: 4096,
     messages: [
       { role: "system", content: buildSystemPrompt() },
-      { role: "user", content: buildUserPrompt(timeAvailable, energyLevel) },
+      { role: "user", content: buildUserPrompt(timeAvailable, classSize) },
     ],
     response_format: { type: "json_object" },
   });
@@ -91,10 +93,10 @@ router.post("/generate-lesson", async (req, res) => {
     return;
   }
 
-  const { timeAvailable, energyLevel } = parsed.data;
+  const { timeAvailable, classSize } = parsed.data;
 
   try {
-    const lessonPlan = await generateWithAI(timeAvailable, energyLevel);
+    const lessonPlan = await generateWithAI(timeAvailable, classSize);
     res.json(lessonPlan);
   } catch (err) {
     req.log.error({ err }, "Error generating lesson");
@@ -104,7 +106,7 @@ router.post("/generate-lesson", async (req, res) => {
 
 router.post("/chaos-lesson", async (req, res) => {
   try {
-    const lessonPlan = await generateWithAI("30", "moderate");
+    const lessonPlan = await generateWithAI("30", "medium");
     res.json(lessonPlan);
   } catch (err) {
     req.log.error({ err }, "Error generating chaos lesson");
