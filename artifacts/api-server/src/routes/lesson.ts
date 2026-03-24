@@ -1,6 +1,8 @@
-import { Router, type IRouter } from "express";
+import { Router, type IRouter, type Request, type Response } from "express";
 import { GenerateLessonBody } from "@workspace/api-zod";
 import { openai } from "@workspace/integrations-openai-ai-server";
+import { db, lessons } from "@workspace/db";
+import { optionalAuth } from "../middleware/auth";
 
 const router: IRouter = Router();
 
@@ -105,7 +107,31 @@ async function generateWithAI(timeAvailable: string, classSize: string, classEne
   return JSON.parse(content);
 }
 
-router.post("/generate-lesson", async (req, res) => {
+async function persistLesson(
+  lessonPlan: Record<string, unknown>,
+  timeAvailable: string,
+  classSize: string,
+  authorUserId?: string,
+): Promise<number | undefined> {
+  try {
+    const [inserted] = await db.insert(lessons).values({
+      title: String(lessonPlan.title ?? "Untitled"),
+      category: String(lessonPlan.category ?? ""),
+      source: "ai",
+      authorUserId: authorUserId ?? null,
+      fullLessonJson: lessonPlan,
+      status: "active",
+      timeAvailable,
+      classSize,
+    }).returning({ id: lessons.id });
+    return inserted?.id;
+  } catch (err) {
+    console.error("Failed to persist lesson to DB:", err);
+    return undefined;
+  }
+}
+
+router.post("/generate-lesson", optionalAuth, async (req: Request, res: Response): Promise<void> => {
   const parsed = GenerateLessonBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: "Invalid request body" });
@@ -113,20 +139,25 @@ router.post("/generate-lesson", async (req, res) => {
   }
 
   const { timeAvailable, classSize, classEnergy } = parsed.data;
+  const userId = req.user?.sub;
 
   try {
     const lessonPlan = await generateWithAI(timeAvailable, classSize, classEnergy);
-    res.json(lessonPlan);
+    const lessonId = await persistLesson(lessonPlan, timeAvailable, classSize, userId);
+    res.json({ ...lessonPlan, lessonId });
   } catch (err) {
     req.log.error({ err }, "Error generating lesson");
     res.status(500).json({ error: "Failed to generate lesson" });
   }
 });
 
-router.post("/chaos-lesson", async (req, res) => {
+router.post("/chaos-lesson", optionalAuth, async (req: Request, res: Response): Promise<void> => {
+  const userId = req.user?.sub;
+
   try {
     const lessonPlan = await generateWithAI("30", "medium");
-    res.json(lessonPlan);
+    const lessonId = await persistLesson(lessonPlan, "30", "medium", userId);
+    res.json({ ...lessonPlan, lessonId });
   } catch (err) {
     req.log.error({ err }, "Error generating chaos lesson");
     res.status(500).json({ error: "Failed to generate lesson" });

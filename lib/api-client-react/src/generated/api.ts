@@ -19,8 +19,13 @@ import type {
 import type {
   ErrorResponse,
   GenerateLessonBody,
+  GeneratedLessonResponse,
+  GetLessonCategories200,
+  GetLessonsParams,
   HealthStatus,
-  LessonPlan,
+  LessonListResponse,
+  LessonRecord,
+  SubmitLessonBody,
 } from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
@@ -117,8 +122,8 @@ export const getGenerateLessonUrl = () => {
 export const generateLesson = async (
   generateLessonBody: GenerateLessonBody,
   options?: RequestInit,
-): Promise<LessonPlan> => {
-  return customFetch<LessonPlan>(getGenerateLessonUrl(), {
+): Promise<GeneratedLessonResponse> => {
+  return customFetch<GeneratedLessonResponse>(getGenerateLessonUrl(), {
     ...options,
     method: "POST",
     headers: { "Content-Type": "application/json", ...options?.headers },
@@ -202,8 +207,8 @@ export const getChaosLessonUrl = () => {
 
 export const chaosLesson = async (
   options?: RequestInit,
-): Promise<LessonPlan> => {
-  return customFetch<LessonPlan>(getChaosLessonUrl(), {
+): Promise<GeneratedLessonResponse> => {
+  return customFetch<GeneratedLessonResponse>(getChaosLessonUrl(), {
     ...options,
     method: "POST",
   });
@@ -273,3 +278,345 @@ export const useChaosLesson = <
 > => {
   return useMutation(getChaosLessonMutationOptions(options));
 };
+
+/**
+ * @summary Get all lesson categories (default + any new server-side categories)
+ */
+export const getGetLessonCategoriesUrl = () => {
+  return `/api/lessons/categories`;
+};
+
+export const getLessonCategories = async (
+  options?: RequestInit,
+): Promise<GetLessonCategories200> => {
+  return customFetch<GetLessonCategories200>(getGetLessonCategoriesUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetLessonCategoriesQueryKey = () => {
+  return [`/api/lessons/categories`] as const;
+};
+
+export const getGetLessonCategoriesQueryOptions = <
+  TData = Awaited<ReturnType<typeof getLessonCategories>>,
+  TError = ErrorType<ErrorResponse>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getLessonCategories>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetLessonCategoriesQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getLessonCategories>>
+  > = ({ signal }) => getLessonCategories({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getLessonCategories>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetLessonCategoriesQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getLessonCategories>>
+>;
+export type GetLessonCategoriesQueryError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Get all lesson categories (default + any new server-side categories)
+ */
+
+export function useGetLessonCategories<
+  TData = Awaited<ReturnType<typeof getLessonCategories>>,
+  TError = ErrorType<ErrorResponse>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getLessonCategories>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetLessonCategoriesQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary List lessons from the library
+ */
+export const getGetLessonsUrl = (params?: GetLessonsParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/lessons?${stringifiedParams}`
+    : `/api/lessons`;
+};
+
+export const getLessons = async (
+  params?: GetLessonsParams,
+  options?: RequestInit,
+): Promise<LessonListResponse> => {
+  return customFetch<LessonListResponse>(getGetLessonsUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetLessonsQueryKey = (params?: GetLessonsParams) => {
+  return [`/api/lessons`, ...(params ? [params] : [])] as const;
+};
+
+export const getGetLessonsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getLessons>>,
+  TError = ErrorType<ErrorResponse>,
+>(
+  params?: GetLessonsParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getLessons>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetLessonsQueryKey(params);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getLessons>>> = ({
+    signal,
+  }) => getLessons(params, { signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getLessons>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetLessonsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getLessons>>
+>;
+export type GetLessonsQueryError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary List lessons from the library
+ */
+
+export function useGetLessons<
+  TData = Awaited<ReturnType<typeof getLessons>>,
+  TError = ErrorType<ErrorResponse>,
+>(
+  params?: GetLessonsParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getLessons>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetLessonsQueryOptions(params, options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Submit a community lesson
+ */
+export const getSubmitLessonUrl = () => {
+  return `/api/lessons`;
+};
+
+export const submitLesson = async (
+  submitLessonBody: SubmitLessonBody,
+  options?: RequestInit,
+): Promise<LessonRecord> => {
+  return customFetch<LessonRecord>(getSubmitLessonUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(submitLessonBody),
+  });
+};
+
+export const getSubmitLessonMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof submitLesson>>,
+    TError,
+    { data: BodyType<SubmitLessonBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof submitLesson>>,
+  TError,
+  { data: BodyType<SubmitLessonBody> },
+  TContext
+> => {
+  const mutationKey = ["submitLesson"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof submitLesson>>,
+    { data: BodyType<SubmitLessonBody> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return submitLesson(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type SubmitLessonMutationResult = NonNullable<
+  Awaited<ReturnType<typeof submitLesson>>
+>;
+export type SubmitLessonMutationBody = BodyType<SubmitLessonBody>;
+export type SubmitLessonMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Submit a community lesson
+ */
+export const useSubmitLesson = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof submitLesson>>,
+    TError,
+    { data: BodyType<SubmitLessonBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof submitLesson>>,
+  TError,
+  { data: BodyType<SubmitLessonBody> },
+  TContext
+> => {
+  return useMutation(getSubmitLessonMutationOptions(options));
+};
+
+/**
+ * @summary Get a single lesson by ID
+ */
+export const getGetLessonByIdUrl = (id: number) => {
+  return `/api/lessons/${id}`;
+};
+
+export const getLessonById = async (
+  id: number,
+  options?: RequestInit,
+): Promise<LessonRecord> => {
+  return customFetch<LessonRecord>(getGetLessonByIdUrl(id), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetLessonByIdQueryKey = (id: number) => {
+  return [`/api/lessons/${id}`] as const;
+};
+
+export const getGetLessonByIdQueryOptions = <
+  TData = Awaited<ReturnType<typeof getLessonById>>,
+  TError = ErrorType<ErrorResponse>,
+>(
+  id: number,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getLessonById>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetLessonByIdQueryKey(id);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getLessonById>>> = ({
+    signal,
+  }) => getLessonById(id, { signal, ...requestOptions });
+
+  return {
+    queryKey,
+    queryFn,
+    enabled: !!id,
+    ...queryOptions,
+  } as UseQueryOptions<
+    Awaited<ReturnType<typeof getLessonById>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetLessonByIdQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getLessonById>>
+>;
+export type GetLessonByIdQueryError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Get a single lesson by ID
+ */
+
+export function useGetLessonById<
+  TData = Awaited<ReturnType<typeof getLessonById>>,
+  TError = ErrorType<ErrorResponse>,
+>(
+  id: number,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getLessonById>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetLessonByIdQueryOptions(id, options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}

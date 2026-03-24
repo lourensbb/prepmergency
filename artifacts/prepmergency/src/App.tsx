@@ -7,6 +7,7 @@ import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import Home from "@/pages/Home";
 import Browse from "@/pages/Browse";
 import Saved from "@/pages/Saved";
+import Library from "@/pages/Library";
 import LessonCard from "@/components/LessonCard";
 import AuthGate from "@/components/AuthGate";
 import GeneratingScreen from "@/components/GeneratingScreen";
@@ -17,12 +18,13 @@ const queryClient = new QueryClient({
   },
 });
 
-type Tab = "home" | "browse" | "saved";
-type LessonSource = "chaos" | "browse" | "saved";
+type Tab = "home" | "browse" | "saved" | "library";
+type LessonSource = "chaos" | "browse" | "saved" | "library";
 
 interface ActiveLesson {
   lesson: LessonPlan;
   source: LessonSource;
+  dbSource?: "ai" | "community";
   filters?: GenerateLessonBody;
 }
 
@@ -50,6 +52,15 @@ function SavedIcon() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+    </svg>
+  );
+}
+
+function LibraryIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
     </svg>
   );
 }
@@ -180,6 +191,7 @@ function AppInner() {
   const tabs: { id: Tab; label: string; Icon: React.FC }[] = [
     { id: "home", label: "Home", Icon: HomeIcon },
     { id: "browse", label: "Browse", Icon: BrowseIcon },
+    { id: "library", label: "Library", Icon: LibraryIcon },
     { id: "saved", label: "Saved", Icon: SavedIcon },
   ];
 
@@ -242,6 +254,11 @@ function AppInner() {
               <Browse
                 onGenerateRequest={handleGenerateRequest}
                 onChaosMode={handleChaosMode}
+              />
+            )}
+            {tab === "library" && (
+              <Library
+                onLessonSelect={(lesson, dbSource) => setActiveLesson({ lesson, source: "library", dbSource })}
               />
             )}
             {tab === "saved" && <Saved onLessonSelect={handleSavedSelect} />}
@@ -327,6 +344,7 @@ function AppInner() {
           <LessonCard
             lesson={activeLesson.lesson}
             source={activeLesson.source}
+            dbSource={activeLesson.dbSource}
             onClose={handleClose}
             onNext={handleNext}
             nextLoading={nextMutation.isPending}

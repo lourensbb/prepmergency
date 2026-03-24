@@ -34,137 +34,374 @@ export const GenerateLessonBody = zod.object({
     ),
 });
 
-export const GenerateLessonResponse = zod.object({
-  title: zod.string().describe("Short, punchy, memorable activity name"),
-  category: zod
-    .enum([
-      "Debate",
-      "Storytelling",
-      "Logic",
-      "Life Skills",
-      "Drawing",
-      "Group Game",
-    ])
-    .describe("Activity type category"),
-  materialsNeeded: zod
-    .string()
-    .describe('One-liner e.g. \"Paper and pens. Nothing else.\"'),
-  learningOutcome: zod
-    .string()
-    .describe(
-      'Plain-English sentence starting with \"Learners will...\" describing what students practise',
+export const GenerateLessonResponse = zod
+  .object({
+    title: zod.string().describe("Short, punchy, memorable activity name"),
+    category: zod
+      .enum([
+        "Debate",
+        "Storytelling",
+        "Logic",
+        "Life Skills",
+        "Drawing",
+        "Group Game",
+      ])
+      .describe("Activity type category"),
+    materialsNeeded: zod
+      .string()
+      .describe('One-liner e.g. \"Paper and pens. Nothing else.\"'),
+    learningOutcome: zod
+      .string()
+      .describe(
+        'Plain-English sentence starting with \"Learners will...\" describing what students practise',
+      ),
+    wordOfTheDay: zod
+      .string()
+      .describe(
+        "One vocabulary word to encourage students to use during the activity",
+      ),
+    openingScript: zod
+      .string()
+      .describe("Word-for-word script the teacher reads aloud walking in"),
+    authorityTip: zod
+      .string()
+      .describe("One concrete classroom management action"),
+    teacherInstructions: zod
+      .array(zod.string())
+      .describe("Short numbered steps — one sentence each, max 6"),
+    timingBreakdown: zod.array(
+      zod.object({
+        duration: zod.string(),
+        phase: zod.string(),
+        activity: zod.string(),
+      }),
     ),
-  wordOfTheDay: zod
-    .string()
-    .describe(
-      "One vocabulary word to encourage students to use during the activity",
-    ),
-  openingScript: zod
-    .string()
-    .describe("Word-for-word script the teacher reads aloud walking in"),
-  authorityTip: zod
-    .string()
-    .describe("One concrete classroom management action"),
-  teacherInstructions: zod
-    .array(zod.string())
-    .describe("Short numbered steps — one sentence each, max 6"),
-  timingBreakdown: zod.array(
+    supportVariant: zod
+      .string()
+      .describe(
+        "Simpler version of the activity for learners who need more support — sentence starters or reduced steps",
+      ),
+    standardVariant: zod
+      .string()
+      .describe(
+        "The default activity as described — who it suits and what makes it work",
+      ),
+    extensionVariant: zod
+      .string()
+      .describe(
+        "Higher-order challenge for learners who finish early or need more stretch",
+      ),
+    closingRitual: zod
+      .string()
+      .describe(
+        'Fixed closing line — always \"Show your rating out of 5 on your fingers.\"',
+      ),
+    learnerOutput: zod.string().describe("What learners produce by the end"),
+    extension: zod.string().describe("What to do if learners finish early"),
+    whyItWorks: zod.string().describe("Brief pedagogical rationale"),
+  })
+  .and(
     zod.object({
-      duration: zod.string(),
-      phase: zod.string(),
-      activity: zod.string(),
+      lessonId: zod
+        .number()
+        .optional()
+        .describe("ID of the persisted lesson record"),
     }),
-  ),
-  supportVariant: zod
-    .string()
-    .describe(
-      "Simpler version of the activity for learners who need more support — sentence starters or reduced steps",
-    ),
-  standardVariant: zod
-    .string()
-    .describe(
-      "The default activity as described — who it suits and what makes it work",
-    ),
-  extensionVariant: zod
-    .string()
-    .describe(
-      "Higher-order challenge for learners who finish early or need more stretch",
-    ),
-  closingRitual: zod
-    .string()
-    .describe(
-      'Fixed closing line — always \"Show your rating out of 5 on your fingers.\"',
-    ),
-  learnerOutput: zod.string().describe("What learners produce by the end"),
-  extension: zod.string().describe("What to do if learners finish early"),
-  whyItWorks: zod.string().describe("Brief pedagogical rationale"),
-});
+  );
 
 /**
  * @summary Generate an instant lesson — no filters
  */
-export const ChaosLessonResponse = zod.object({
-  title: zod.string().describe("Short, punchy, memorable activity name"),
-  category: zod
-    .enum([
-      "Debate",
-      "Storytelling",
-      "Logic",
-      "Life Skills",
-      "Drawing",
-      "Group Game",
-    ])
-    .describe("Activity type category"),
-  materialsNeeded: zod
-    .string()
-    .describe('One-liner e.g. \"Paper and pens. Nothing else.\"'),
-  learningOutcome: zod
-    .string()
-    .describe(
-      'Plain-English sentence starting with \"Learners will...\" describing what students practise',
+export const ChaosLessonResponse = zod
+  .object({
+    title: zod.string().describe("Short, punchy, memorable activity name"),
+    category: zod
+      .enum([
+        "Debate",
+        "Storytelling",
+        "Logic",
+        "Life Skills",
+        "Drawing",
+        "Group Game",
+      ])
+      .describe("Activity type category"),
+    materialsNeeded: zod
+      .string()
+      .describe('One-liner e.g. \"Paper and pens. Nothing else.\"'),
+    learningOutcome: zod
+      .string()
+      .describe(
+        'Plain-English sentence starting with \"Learners will...\" describing what students practise',
+      ),
+    wordOfTheDay: zod
+      .string()
+      .describe(
+        "One vocabulary word to encourage students to use during the activity",
+      ),
+    openingScript: zod
+      .string()
+      .describe("Word-for-word script the teacher reads aloud walking in"),
+    authorityTip: zod
+      .string()
+      .describe("One concrete classroom management action"),
+    teacherInstructions: zod
+      .array(zod.string())
+      .describe("Short numbered steps — one sentence each, max 6"),
+    timingBreakdown: zod.array(
+      zod.object({
+        duration: zod.string(),
+        phase: zod.string(),
+        activity: zod.string(),
+      }),
     ),
-  wordOfTheDay: zod
-    .string()
-    .describe(
-      "One vocabulary word to encourage students to use during the activity",
-    ),
-  openingScript: zod
-    .string()
-    .describe("Word-for-word script the teacher reads aloud walking in"),
-  authorityTip: zod
-    .string()
-    .describe("One concrete classroom management action"),
-  teacherInstructions: zod
-    .array(zod.string())
-    .describe("Short numbered steps — one sentence each, max 6"),
-  timingBreakdown: zod.array(
+    supportVariant: zod
+      .string()
+      .describe(
+        "Simpler version of the activity for learners who need more support — sentence starters or reduced steps",
+      ),
+    standardVariant: zod
+      .string()
+      .describe(
+        "The default activity as described — who it suits and what makes it work",
+      ),
+    extensionVariant: zod
+      .string()
+      .describe(
+        "Higher-order challenge for learners who finish early or need more stretch",
+      ),
+    closingRitual: zod
+      .string()
+      .describe(
+        'Fixed closing line — always \"Show your rating out of 5 on your fingers.\"',
+      ),
+    learnerOutput: zod.string().describe("What learners produce by the end"),
+    extension: zod.string().describe("What to do if learners finish early"),
+    whyItWorks: zod.string().describe("Brief pedagogical rationale"),
+  })
+  .and(
     zod.object({
-      duration: zod.string(),
-      phase: zod.string(),
-      activity: zod.string(),
+      lessonId: zod
+        .number()
+        .optional()
+        .describe("ID of the persisted lesson record"),
+    }),
+  );
+
+/**
+ * @summary Get all lesson categories (default + any new server-side categories)
+ */
+export const GetLessonCategoriesResponse = zod.object({
+  categories: zod.array(zod.string()),
+});
+
+/**
+ * @summary List lessons from the library
+ */
+export const getLessonsQueryLimitDefault = 50;
+export const getLessonsQueryOffsetDefault = 0;
+
+export const GetLessonsQueryParams = zod.object({
+  category: zod.coerce.string().optional().describe("Filter by category"),
+  source: zod.enum(["ai", "community"]).optional().describe("Filter by source"),
+  mine: zod.coerce
+    .boolean()
+    .optional()
+    .describe("Only return lessons belonging to the logged-in user"),
+  limit: zod.coerce
+    .number()
+    .default(getLessonsQueryLimitDefault)
+    .describe("Number of results to return"),
+  offset: zod.coerce
+    .number()
+    .default(getLessonsQueryOffsetDefault)
+    .describe("Offset for pagination"),
+});
+
+export const GetLessonsResponse = zod.object({
+  lessons: zod.array(
+    zod.object({
+      id: zod.number(),
+      title: zod.string(),
+      category: zod.string(),
+      source: zod.enum(["ai", "community"]),
+      authorUserId: zod.string().nullish(),
+      generatedAt: zod.date(),
+      status: zod.enum(["active", "pending_review"]),
+      timeAvailable: zod.string().nullish(),
+      classSize: zod.string().nullish(),
+      instructions: zod.string().nullish(),
+      fullLessonJson: zod.object({
+        title: zod.string().describe("Short, punchy, memorable activity name"),
+        category: zod
+          .enum([
+            "Debate",
+            "Storytelling",
+            "Logic",
+            "Life Skills",
+            "Drawing",
+            "Group Game",
+          ])
+          .describe("Activity type category"),
+        materialsNeeded: zod
+          .string()
+          .describe('One-liner e.g. \"Paper and pens. Nothing else.\"'),
+        learningOutcome: zod
+          .string()
+          .describe(
+            'Plain-English sentence starting with \"Learners will...\" describing what students practise',
+          ),
+        wordOfTheDay: zod
+          .string()
+          .describe(
+            "One vocabulary word to encourage students to use during the activity",
+          ),
+        openingScript: zod
+          .string()
+          .describe("Word-for-word script the teacher reads aloud walking in"),
+        authorityTip: zod
+          .string()
+          .describe("One concrete classroom management action"),
+        teacherInstructions: zod
+          .array(zod.string())
+          .describe("Short numbered steps — one sentence each, max 6"),
+        timingBreakdown: zod.array(
+          zod.object({
+            duration: zod.string(),
+            phase: zod.string(),
+            activity: zod.string(),
+          }),
+        ),
+        supportVariant: zod
+          .string()
+          .describe(
+            "Simpler version of the activity for learners who need more support — sentence starters or reduced steps",
+          ),
+        standardVariant: zod
+          .string()
+          .describe(
+            "The default activity as described — who it suits and what makes it work",
+          ),
+        extensionVariant: zod
+          .string()
+          .describe(
+            "Higher-order challenge for learners who finish early or need more stretch",
+          ),
+        closingRitual: zod
+          .string()
+          .describe(
+            'Fixed closing line — always \"Show your rating out of 5 on your fingers.\"',
+          ),
+        learnerOutput: zod
+          .string()
+          .describe("What learners produce by the end"),
+        extension: zod.string().describe("What to do if learners finish early"),
+        whyItWorks: zod.string().describe("Brief pedagogical rationale"),
+      }),
     }),
   ),
-  supportVariant: zod
+  total: zod.number(),
+});
+
+/**
+ * @summary Submit a community lesson
+ */
+export const SubmitLessonBody = zod.object({
+  title: zod.string().describe("Lesson title"),
+  category: zod
     .string()
     .describe(
-      "Simpler version of the activity for learners who need more support — sentence starters or reduced steps",
+      "Activity category (e.g. Debate, Storytelling, Logic, Life Skills, Drawing, Group Game)",
     ),
-  standardVariant: zod
+  timeAvailable: zod
+    .enum(["10", "20", "30", "45"])
+    .describe("Duration in minutes"),
+  classSize: zod.enum(["small", "medium", "large"]).describe("Class size"),
+  instructions: zod
     .string()
-    .describe(
-      "The default activity as described — who it suits and what makes it work",
+    .describe("Step-by-step instructions for the lesson"),
+});
+
+/**
+ * @summary Get a single lesson by ID
+ */
+export const GetLessonByIdParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetLessonByIdResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  category: zod.string(),
+  source: zod.enum(["ai", "community"]),
+  authorUserId: zod.string().nullish(),
+  generatedAt: zod.date(),
+  status: zod.enum(["active", "pending_review"]),
+  timeAvailable: zod.string().nullish(),
+  classSize: zod.string().nullish(),
+  instructions: zod.string().nullish(),
+  fullLessonJson: zod.object({
+    title: zod.string().describe("Short, punchy, memorable activity name"),
+    category: zod
+      .enum([
+        "Debate",
+        "Storytelling",
+        "Logic",
+        "Life Skills",
+        "Drawing",
+        "Group Game",
+      ])
+      .describe("Activity type category"),
+    materialsNeeded: zod
+      .string()
+      .describe('One-liner e.g. \"Paper and pens. Nothing else.\"'),
+    learningOutcome: zod
+      .string()
+      .describe(
+        'Plain-English sentence starting with \"Learners will...\" describing what students practise',
+      ),
+    wordOfTheDay: zod
+      .string()
+      .describe(
+        "One vocabulary word to encourage students to use during the activity",
+      ),
+    openingScript: zod
+      .string()
+      .describe("Word-for-word script the teacher reads aloud walking in"),
+    authorityTip: zod
+      .string()
+      .describe("One concrete classroom management action"),
+    teacherInstructions: zod
+      .array(zod.string())
+      .describe("Short numbered steps — one sentence each, max 6"),
+    timingBreakdown: zod.array(
+      zod.object({
+        duration: zod.string(),
+        phase: zod.string(),
+        activity: zod.string(),
+      }),
     ),
-  extensionVariant: zod
-    .string()
-    .describe(
-      "Higher-order challenge for learners who finish early or need more stretch",
-    ),
-  closingRitual: zod
-    .string()
-    .describe(
-      'Fixed closing line — always \"Show your rating out of 5 on your fingers.\"',
-    ),
-  learnerOutput: zod.string().describe("What learners produce by the end"),
-  extension: zod.string().describe("What to do if learners finish early"),
-  whyItWorks: zod.string().describe("Brief pedagogical rationale"),
+    supportVariant: zod
+      .string()
+      .describe(
+        "Simpler version of the activity for learners who need more support — sentence starters or reduced steps",
+      ),
+    standardVariant: zod
+      .string()
+      .describe(
+        "The default activity as described — who it suits and what makes it work",
+      ),
+    extensionVariant: zod
+      .string()
+      .describe(
+        "Higher-order challenge for learners who finish early or need more stretch",
+      ),
+    closingRitual: zod
+      .string()
+      .describe(
+        'Fixed closing line — always \"Show your rating out of 5 on your fingers.\"',
+      ),
+    learnerOutput: zod.string().describe("What learners produce by the end"),
+    extension: zod.string().describe("What to do if learners finish early"),
+    whyItWorks: zod.string().describe("Brief pedagogical rationale"),
+  }),
 });

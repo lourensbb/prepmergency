@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import type { LessonPlan } from "@workspace/api-client-react";
 import { saveLesson, removeSavedLesson, isSavedLesson } from "@/lib/saved-lessons";
 
-type LessonSource = "chaos" | "browse" | "saved";
+type LessonSource = "chaos" | "browse" | "saved" | "library";
 
 const LARGE_TEXT_KEY = "prepmergency_large_text";
 const FLAGGED_KEY = "prepmergency_flagged";
@@ -45,6 +45,7 @@ export function categoryStyle(category?: string): { bg: string; text: string; em
 interface LessonCardProps {
   lesson: LessonPlan;
   source: LessonSource;
+  dbSource?: "ai" | "community";
   onClose: () => void;
   onNext: () => void;
   nextLoading?: boolean;
@@ -68,7 +69,7 @@ function BookmarkIcon() {
 
 type DiffTab = "support" | "standard" | "extension";
 
-export default function LessonCard({ lesson, source, onClose, onNext, nextLoading }: LessonCardProps) {
+export default function LessonCard({ lesson, source, dbSource, onClose, onNext, nextLoading }: LessonCardProps) {
   const [saved, setSaved] = useState(false);
   const [diffTab, setDiffTab] = useState<DiffTab>("standard");
   const [largeText, setLargeText] = useLargeText();
@@ -198,7 +199,7 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
           flex: 1,
           textAlign: "center",
         }}>
-          {source === "chaos" ? "⚡ Chaos Mode" : source === "saved" ? "📌 Saved" : "✨ AI Generated"}
+          {source === "chaos" ? "⚡ Chaos Mode" : source === "saved" ? "📌 Saved" : source === "library" ? "📚 Library" : "✨ AI Generated"}
         </span>
 
         <div style={{ display: "flex", alignItems: "center", gap: "2px", flexShrink: 0 }}>
@@ -310,6 +311,20 @@ export default function LessonCard({ lesson, source, onClose, onNext, nextLoadin
               color: "hsl(var(--muted-foreground))",
             }}>
               ✏️ {lesson.materialsNeeded}
+            </span>
+          )}
+          {dbSource && (
+            <span style={{
+              fontSize: "11px",
+              fontWeight: 700,
+              padding: "4px 10px",
+              borderRadius: "8px",
+              backgroundColor: dbSource === "ai" ? "rgba(59,130,246,0.15)" : "rgba(16,185,129,0.15)",
+              color: dbSource === "ai" ? "#93C5FD" : "#6EE7B7",
+              letterSpacing: "0.05em",
+              textTransform: "uppercase",
+            }}>
+              {dbSource === "ai" ? "✨ AI-generated" : "👥 Community"}
             </span>
           )}
         </div>

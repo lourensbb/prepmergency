@@ -12,6 +12,8 @@ tags:
     description: Health operations
   - name: lesson
     description: Lesson generation operations
+  - name: library
+    description: Lesson library operations
 paths:
   /healthz:
     get:
@@ -42,7 +44,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/LessonPlan"
+                $ref: "#/components/schemas/GeneratedLessonResponse"
         "400":
           description: Bad request
           content:
@@ -66,7 +68,138 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/LessonPlan"
+                $ref: "#/components/schemas/GeneratedLessonResponse"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /lessons/categories:
+    get:
+      operationId: getLessonCategories
+      tags: [library]
+      summary: Get all lesson categories (default + any new server-side categories)
+      responses:
+        "200":
+          description: List of category names
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  categories:
+                    type: array
+                    items:
+                      type: string
+                required:
+                  - categories
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /lessons:
+    get:
+      operationId: getLessons
+      tags: [library]
+      summary: List lessons from the library
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+          description: Filter by category
+        - name: source
+          in: query
+          schema:
+            type: string
+            enum: ["ai", "community"]
+          description: Filter by source
+        - name: mine
+          in: query
+          schema:
+            type: boolean
+          description: Only return lessons belonging to the logged-in user
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+          description: Number of results to return
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+          description: Offset for pagination
+      responses:
+        "200":
+          description: List of lessons
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LessonListResponse"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      operationId: submitLesson
+      tags: [library]
+      summary: Submit a community lesson
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmitLessonBody"
+      responses:
+        "201":
+          description: Community lesson submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LessonRecord"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /lessons/{id}:
+    get:
+      operationId: getLessonById
+      tags: [library]
+      summary: Get a single lesson by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Lesson record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LessonRecord"
+        "404":
+          description: Lesson not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         "500":
           description: Internal server error
           content:
@@ -101,6 +234,92 @@ components:
       required:
         - timeAvailable
         - classSize
+    SubmitLessonBody:
+      type: object
+      properties:
+        title:
+          type: string
+          description: Lesson title
+        category:
+          type: string
+          description: Activity category (e.g. Debate, Storytelling, Logic, Life Skills, Drawing, Group Game)
+        timeAvailable:
+          type: string
+          enum: ["10", "20", "30", "45"]
+          description: Duration in minutes
+        classSize:
+          type: string
+          enum: ["small", "medium", "large"]
+          description: Class size
+        instructions:
+          type: string
+          description: Step-by-step instructions for the lesson
+      required:
+        - title
+        - category
+        - timeAvailable
+        - classSize
+        - instructions
+    LessonRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        category:
+          type: string
+        source:
+          type: string
+          enum: ["ai", "community"]
+        authorUserId:
+          type: string
+          nullable: true
+        generatedAt:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: ["active", "pending_review"]
+        timeAvailable:
+          type: string
+          nullable: true
+        classSize:
+          type: string
+          nullable: true
+        instructions:
+          type: string
+          nullable: true
+        fullLessonJson:
+          $ref: "#/components/schemas/LessonPlan"
+      required:
+        - id
+        - title
+        - category
+        - source
+        - generatedAt
+        - status
+        - fullLessonJson
+    LessonListResponse:
+      type: object
+      properties:
+        lessons:
+          type: array
+          items:
+            $ref: "#/components/schemas/LessonRecord"
+        total:
+          type: integer
+      required:
+        - lessons
+        - total
+    GeneratedLessonResponse:
+      allOf:
+        - $ref: "#/components/schemas/LessonPlan"
+        - type: object
+          properties:
+            lessonId:
+              type: integer
+              description: ID of the persisted lesson record
     LessonPlan:
       type: object
       properties:

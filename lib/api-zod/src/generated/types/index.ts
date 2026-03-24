@@ -7,11 +7,22 @@
  */
 
 export * from "./errorResponse";
+export * from "./generatedLessonResponse";
 export * from "./generateLessonBody";
 export * from "./generateLessonBodyClassEnergy";
 export * from "./generateLessonBodyClassSize";
 export * from "./generateLessonBodyTimeAvailable";
+export * from "./getLessonCategories200";
+export * from "./getLessonsParams";
+export * from "./getLessonsSource";
 export * from "./healthStatus";
+export * from "./lessonListResponse";
 export * from "./lessonPlan";
 export * from "./lessonPlanCategory";
+export * from "./lessonRecord";
+export * from "./lessonRecordSource";
+export * from "./lessonRecordStatus";
+export * from "./submitLessonBody";
+export * from "./submitLessonBodyClassSize";
+export * from "./submitLessonBodyTimeAvailable";
 export * from "./timingSegment";

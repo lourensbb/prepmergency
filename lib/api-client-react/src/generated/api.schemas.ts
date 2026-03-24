@@ -56,6 +56,60 @@ export interface GenerateLessonBody {
 }
 
 /**
+ * Duration in minutes
+ */
+export type SubmitLessonBodyTimeAvailable =
+  (typeof SubmitLessonBodyTimeAvailable)[keyof typeof SubmitLessonBodyTimeAvailable];
+
+export const SubmitLessonBodyTimeAvailable = {
+  NUMBER_10: "10",
+  NUMBER_20: "20",
+  NUMBER_30: "30",
+  NUMBER_45: "45",
+} as const;
+
+/**
+ * Class size
+ */
+export type SubmitLessonBodyClassSize =
+  (typeof SubmitLessonBodyClassSize)[keyof typeof SubmitLessonBodyClassSize];
+
+export const SubmitLessonBodyClassSize = {
+  small: "small",
+  medium: "medium",
+  large: "large",
+} as const;
+
+export interface SubmitLessonBody {
+  /** Lesson title */
+  title: string;
+  /** Activity category (e.g. Debate, Storytelling, Logic, Life Skills, Drawing, Group Game) */
+  category: string;
+  /** Duration in minutes */
+  timeAvailable: SubmitLessonBodyTimeAvailable;
+  /** Class size */
+  classSize: SubmitLessonBodyClassSize;
+  /** Step-by-step instructions for the lesson */
+  instructions: string;
+}
+
+export type LessonRecordSource =
+  (typeof LessonRecordSource)[keyof typeof LessonRecordSource];
+
+export const LessonRecordSource = {
+  ai: "ai",
+  community: "community",
+} as const;
+
+export type LessonRecordStatus =
+  (typeof LessonRecordStatus)[keyof typeof LessonRecordStatus];
+
+export const LessonRecordStatus = {
+  active: "active",
+  pending_review: "pending_review",
+} as const;
+
+/**
  * Activity type category
  */
 export type LessonPlanCategory =
@@ -110,6 +164,65 @@ export interface LessonPlan {
   whyItWorks: string;
 }
 
+export interface LessonRecord {
+  id: number;
+  title: string;
+  category: string;
+  source: LessonRecordSource;
+  authorUserId?: string | null;
+  generatedAt: string;
+  status: LessonRecordStatus;
+  timeAvailable?: string | null;
+  classSize?: string | null;
+  instructions?: string | null;
+  fullLessonJson: LessonPlan;
+}
+
+export interface LessonListResponse {
+  lessons: LessonRecord[];
+  total: number;
+}
+
+export type GeneratedLessonResponse = LessonPlan & {
+  /** ID of the persisted lesson record */
+  lessonId?: number;
+};
+
 export interface ErrorResponse {
   error: string;
 }
+
+export type GetLessonCategories200 = {
+  categories: string[];
+};
+
+export type GetLessonsParams = {
+  /**
+   * Filter by category
+   */
+  category?: string;
+  /**
+   * Filter by source
+   */
+  source?: GetLessonsSource;
+  /**
+   * Only return lessons belonging to the logged-in user
+   */
+  mine?: boolean;
+  /**
+   * Number of results to return
+   */
+  limit?: number;
+  /**
+   * Offset for pagination
+   */
+  offset?: number;
+};
+
+export type GetLessonsSource =
+  (typeof GetLessonsSource)[keyof typeof GetLessonsSource];
+
+export const GetLessonsSource = {
+  ai: "ai",
+  community: "community",
+} as const;
