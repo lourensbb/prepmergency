@@ -19,6 +19,7 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: "inline",
+      manifestFilename: "manifest.json",
       includeAssets: ["favicon.svg", "icon-192.png", "icon-512.png", "icon-512-maskable.png"],
       manifest: {
         name: "PrepMergency",
