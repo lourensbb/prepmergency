@@ -160,7 +160,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn }: Ho
               WebkitTapHighlightColor: "transparent",
             }}
           >
-            Create free account
+            Sign in / Create account
           </button>
         </p>
       )}

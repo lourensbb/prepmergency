@@ -43,7 +43,7 @@ router.post("/register", async (req: Request, res: Response): Promise<void> => {
   const { name, email, school, subjectArea, referredBy, freeUsageCount } = parsed.data;
 
   const existing = await db
-    .select({ id: users.id })
+    .select({ id: users.id, name: users.name })
     .from(users)
     .where(eq(users.email, email))
     .limit(1);
@@ -56,7 +56,7 @@ router.post("/register", async (req: Request, res: Response): Promise<void> => {
       .set({ otpHash: hashOTP(otp), otpExpiresAt: expiresAt, lastActiveAt: new Date() })
       .where(eq(users.email, email));
     try {
-      await sendOTPEmail(email, name, otp);
+      await sendOTPEmail(email, existing[0].name, otp);
     } catch (e) {
       req.log.error(e, "Failed to send OTP email");
     }
