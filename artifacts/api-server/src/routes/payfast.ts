@@ -37,13 +37,17 @@ router.post("/payfast/notify", async (req: Request, res: Response): Promise<void
     const body = req.body as Record<string, string>;
 
     const sourceIp = (req.headers["x-forwarded-for"] as string)?.split(",")[0]?.trim() ?? req.socket.remoteAddress ?? "";
-    const isKnownIp = PAYFAST_VALID_IPS.includes(sourceIp);
     const signatureValid = verifyPayFastSignature(body);
 
-    if (!isKnownIp && !signatureValid) {
-      console.warn(`PayFast notify rejected — IP: ${sourceIp}, sig valid: ${signatureValid}`);
+    if (!signatureValid) {
+      console.warn(`PayFast notify rejected — invalid signature from IP: ${sourceIp}`);
       res.status(400).send("invalid");
       return;
+    }
+
+    const isKnownIp = PAYFAST_VALID_IPS.includes(sourceIp);
+    if (!isKnownIp) {
+      console.warn(`PayFast notify warning — valid signature but unexpected IP: ${sourceIp}`);
     }
 
     const pfPaymentId = body["pf_payment_id"] ?? `unknown_${Date.now()}`;
