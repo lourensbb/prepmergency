@@ -4,6 +4,22 @@ import { z } from "zod";
 
 const router: IRouter = Router();
 
+const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
+const RATE_LIMIT_MAX = 10;
+const ipHits = new Map<string, { count: number; resetAt: number }>();
+
+function checkRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const entry = ipHits.get(ip);
+  if (!entry || now > entry.resetAt) {
+    ipHits.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return true;
+  }
+  if (entry.count >= RATE_LIMIT_MAX) return false;
+  entry.count++;
+  return true;
+}
+
 const TipRequestBody = z.object({
   lessonTitle: z.string().min(1).max(200),
   openingScript: z.string().min(1).max(1000).optional(),
@@ -11,6 +27,12 @@ const TipRequestBody = z.object({
 });
 
 router.post("/teaching-tip", async (req: Request, res: Response): Promise<void> => {
+  const ip = (req.headers["x-forwarded-for"] as string | undefined)?.split(",")[0].trim() ?? req.socket.remoteAddress ?? "unknown";
+  if (!checkRateLimit(ip)) {
+    res.status(429).json({ error: "Too many requests. Please try again later." });
+    return;
+  }
+
   const parse = TipRequestBody.safeParse(req.body);
   if (!parse.success) {
     res.status(400).json({ error: "Invalid request" });
