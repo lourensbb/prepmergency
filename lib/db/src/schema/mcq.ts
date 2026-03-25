@@ -71,7 +71,6 @@ export const mcqAttempts = pgTable(
   {
     id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
     userId: text("user_id")
-      .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
     questionId: integer("question_id")
       .notNull()

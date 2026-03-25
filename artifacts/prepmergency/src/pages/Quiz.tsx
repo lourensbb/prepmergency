@@ -241,6 +241,8 @@ export default function Quiz({ onSignIn }: QuizProps) {
     setIsLocked(false);
     setFinalStats(null);
 
+    const requiredCount = mode === "challenge" ? 15 : 10;
+
     try {
       const params = new URLSearchParams({ mode });
       if (selectedCategory) params.set("category", selectedCategory);
@@ -250,7 +252,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
       const data = await res.json();
       const qs: McqQuestion[] = data.questions ?? [];
 
-      if (qs.length === 0) {
+      if (qs.length < requiredCount) {
         setScreen("empty");
         return;
       }
@@ -387,8 +389,8 @@ export default function Quiz({ onSignIn }: QuizProps) {
         </h2>
         <p style={{ color: "hsl(var(--muted-foreground))", fontSize: "15px", lineHeight: 1.6, margin: "0 0 28px" }}>
           {selectedCategory
-            ? `No questions found for "${selectedCategory}" with the selected difficulty.`
-            : "The question bank is empty. Questions will appear here once they've been added."}
+            ? `Not enough questions for "${selectedCategory}" with the selected settings. Try a different category or difficulty.`
+            : `Not enough questions available for ${mode === "challenge" ? "a 15-question Challenge" : "a 10-question Quick Quiz"} yet. Try relaxing the filters or come back soon.`}
         </p>
         <button
           onClick={resetToStart}

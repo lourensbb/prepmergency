@@ -91,11 +91,7 @@ router.post("/mcq/attempts", optionalAuth, async (req, res) => {
     return;
   }
 
-  const userId = req.user?.sub;
-  if (!userId) {
-    res.status(201).json({ saved: false });
-    return;
-  }
+  const userId = req.user?.sub ?? null;
 
   try {
     const [attempt] = await db
