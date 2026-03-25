@@ -6,26 +6,32 @@ const SLIDES = [
   {
     emoji: "🚨",
     emojiColor: "#FF3C00",
-    title: "Welcome to PrepMergency!",
-    body: "The emergency lesson generator for teachers. When class goes sideways — we've got you covered in under 60 seconds.",
+    title: "PrepMergency",
+    body: "Emergency lessons for teachers. 60 seconds. No prep needed.",
   },
   {
     emoji: "⚡",
     emojiColor: "#ff8c00",
-    title: "One tap. Instant lesson.",
-    body: "Hit the big orange button and our AI generates a full classroom activity instantly. Paper and pens only — any age, any subject.",
+    title: "AI Lessons",
+    body: "Describe your class and get a full paper-and-pen lesson plan instantly.",
+  },
+  {
+    emoji: "🎯",
+    emojiColor: "#22c55e",
+    title: "26 Missions",
+    body: "Pre-built offline classroom activities. No internet? No problem.",
   },
   {
     emoji: "🎤",
-    emojiColor: "#22c55e",
-    title: "Speak your emergency",
-    body: 'Tap "Voice Emergency" and describe your situation out loud. AI listens and picks the 3 best missions for your exact situation.',
+    emojiColor: "#818cf8",
+    title: "Voice Emergency",
+    body: "Speak your situation. Get 3 matched missions in seconds.",
   },
   {
-    emoji: "📚",
-    emojiColor: "#818cf8",
-    title: "26 Missions. Always ready.",
-    body: "No internet? No problem. Browse 26 pre-built offline activities in the Missions tab and build your personal lesson library.",
+    emoji: "🧠",
+    emojiColor: "#a855f7",
+    title: "Galaxy MCQ",
+    body: "Turn any topic into a multiplayer quiz with XP and levels.",
   },
 ];
 
@@ -258,11 +264,7 @@ export default function Onboarding({ onDone }: OnboardingProps) {
           onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; }}
           onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
         >
-          {isLast ? (
-            <>⚡ Get started!</>
-          ) : (
-            <>Next →</>
-          )}
+          {isLast ? "Let's go →" : "Next →"}
         </button>
       </div>
 

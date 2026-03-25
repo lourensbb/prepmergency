@@ -12,6 +12,7 @@ interface HomeProps {
   onSignIn: () => void;
   isLoggedIn: boolean;
   onVoiceMission?: (mission: StandardMission) => void;
+  onShowOnboarding?: () => void;
 }
 
 const HOW_IT_WORKS = [
@@ -20,7 +21,7 @@ const HOW_IT_WORKS = [
   { icon: "✏️", label: "Teach instantly" },
 ];
 
-export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVoiceMission }: HomeProps) {
+export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVoiceMission, onShowOnboarding }: HomeProps) {
   const { user } = useAuth();
   const usageCount = getAnonymousUsage();
   const lessonsLeft = Math.max(0, FREE_LESSON_LIMIT - usageCount);
@@ -294,6 +295,39 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           </div>
         ) : null}
       </div>
+
+      {/* "?" help button — reopens onboarding walkthrough */}
+      {onShowOnboarding && (
+        <button
+          onClick={onShowOnboarding}
+          title="How to use PrepMergency"
+          aria-label="Show onboarding guide"
+          style={{
+            position: "absolute",
+            bottom: "14px",
+            right: "14px",
+            width: "34px",
+            height: "34px",
+            borderRadius: "50%",
+            border: "1px solid hsl(var(--border))",
+            background: "hsl(var(--card))",
+            color: "hsl(var(--muted-foreground))",
+            fontSize: "15px",
+            fontWeight: 700,
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            WebkitTapHighlightColor: "transparent",
+            opacity: 0.7,
+            transition: "opacity 0.15s",
+          }}
+          onPointerEnter={e => { e.currentTarget.style.opacity = "1"; }}
+          onPointerLeave={e => { e.currentTarget.style.opacity = "0.7"; }}
+        >
+          ?
+        </button>
+      )}
     </div>
   );
 }
