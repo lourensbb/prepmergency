@@ -3,6 +3,7 @@ import { useGetLessons, useSubmitLesson, useGetLessonCategories } from "@workspa
 import type { LessonPlan, LessonRecord } from "@workspace/api-client-react";
 import { categoryStyle } from "@/components/LessonCard";
 import { useAuth } from "@/contexts/AuthContext";
+import { getSession } from "@/lib/auth";
 
 const API_BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 const DEFAULT_CATEGORIES = ["Debate", "Storytelling", "Logic", "Life Skills", "Drawing", "Group Game"];
@@ -381,9 +382,10 @@ export default function Library({ onLessonSelect }: LibraryProps) {
     if (sheetsState === "loading") return;
     setSheetsState("loading");
     try {
+      const session = getSession();
       const res = await fetch(`${API_BASE}/api/export/google-sheets`, {
         method: "POST",
-        credentials: "include",
+        headers: session ? { Authorization: `Bearer ${session.token}` } : {},
       });
       const data = await res.json();
       if (res.ok && data.url) {
