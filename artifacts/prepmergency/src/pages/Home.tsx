@@ -5,6 +5,7 @@ import VoiceEmergency from "@/components/VoiceEmergency";
 import type { StandardMission } from "@/lib/missions-library";
 
 const API_BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+const WAITLIST_LS_KEY = "prepmergency_waitlist_email";
 
 interface HomeProps {
   onChaosMode: () => void;
@@ -27,7 +28,13 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
   const usageCount = getAnonymousUsage();
   const lessonsLeft = Math.max(0, FREE_LESSON_LIMIT - usageCount);
   const panicRef = useRef<HTMLButtonElement>(null);
-  const [teacherCount, setTeacherCount] = useState<number | null>(null);
+  const [lessonsGenerated, setLessonsGenerated] = useState<number | null>(null);
+  const savedEmail = localStorage.getItem(WAITLIST_LS_KEY);
+  const [waitlistEmail, setWaitlistEmail] = useState("");
+  const [waitlistState, setWaitlistState] = useState<"idle" | "loading" | "done" | "error">(
+    savedEmail ? "done" : "idle"
+  );
+  const [waitlistCount, setWaitlistCount] = useState<number | null>(null);
 
   useEffect(() => {
     if (panicRef.current) {
@@ -35,9 +42,34 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
     }
     fetch(`${API_BASE}/api/stats`)
       .then(r => r.ok ? r.json() : null)
-      .then(d => { if (d?.teacherCount != null) setTeacherCount(d.teacherCount); })
+      .then(d => {
+        if (d?.lessonsGenerated != null) setLessonsGenerated(d.lessonsGenerated);
+        if (d?.waitlistCount != null) setWaitlistCount(d.waitlistCount);
+      })
       .catch(() => {});
   }, []);
+
+  const handleWaitlistSubmit = async () => {
+    if (!waitlistEmail.trim()) return;
+    setWaitlistState("loading");
+    try {
+      const res = await fetch(`${API_BASE}/api/waitlist`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: waitlistEmail.trim(), source: "home" }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        localStorage.setItem(WAITLIST_LS_KEY, waitlistEmail.trim());
+        if (data.waitlistCount != null) setWaitlistCount(data.waitlistCount);
+        setWaitlistState("done");
+      } else {
+        setWaitlistState("error");
+      }
+    } catch {
+      setWaitlistState("error");
+    }
+  };
 
   return (
     <div style={{
@@ -70,17 +102,15 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       {/* Ambient glow */}
       <div style={{
         position: "absolute",
-        top: "-80px",
-        left: "50%",
+        top: "-80px", left: "50%",
         transform: "translateX(-50%)",
-        width: "360px",
-        height: "360px",
+        width: "360px", height: "360px",
         borderRadius: "50%",
         background: "radial-gradient(ellipse, hsl(var(--primary)/0.14) 0%, transparent 70%)",
         pointerEvents: "none",
       }} />
 
-      {/* Title */}
+      {/* Title + live stats badge */}
       <div className="pm-anim" style={{ animationDelay: "0ms", marginBottom: "18px" }}>
         <h1 style={{
           fontFamily: "var(--font-display)",
@@ -102,7 +132,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         }}>
           Emergency lessons. 60 seconds. No prep needed.
         </p>
-        {teacherCount !== null && teacherCount > 0 && (
+        {lessonsGenerated !== null && (
           <div style={{
             display: "inline-flex",
             alignItems: "center",
@@ -112,9 +142,11 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             borderRadius: "20px",
             padding: "3px 11px",
           }}>
-            <span style={{ fontSize: "12px" }}>🎓</span>
+            <span style={{ fontSize: "12px" }}>⚡</span>
             <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--primary))", letterSpacing: "0.02em" }}>
-              {teacherCount.toLocaleString()}+ teachers using this
+              {lessonsGenerated > 0
+                ? `${lessonsGenerated.toLocaleString()} emergency lesson${lessonsGenerated === 1 ? "" : "s"} generated`
+                : "Be one of the first teachers to try it"}
             </span>
           </div>
         )}
@@ -126,17 +158,14 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           ref={panicRef}
           onClick={onChaosMode}
           style={{
-            width: "168px",
-            height: "168px",
+            width: "168px", height: "168px",
             borderRadius: "50%",
             border: "2px solid hsl(18 100% 68% / 0.5)",
             background: "linear-gradient(160deg, hsl(22 100% 60%) 0%, hsl(10 100% 50%) 100%)",
             color: "#fff",
             cursor: "pointer",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
+            display: "flex", flexDirection: "column",
+            alignItems: "center", justifyContent: "center",
             gap: "4px",
             animation: "panicGlow 2.4s ease-in-out infinite",
             WebkitTapHighlightColor: "transparent",
@@ -151,10 +180,8 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           <span style={{ fontSize: "34px", lineHeight: 1 }}>⚡</span>
           <span style={{
             fontFamily: "var(--font-display)",
-            fontSize: "15px",
-            fontWeight: 800,
-            lineHeight: 1.2,
-            letterSpacing: "-0.01em",
+            fontSize: "15px", fontWeight: 800,
+            lineHeight: 1.2, letterSpacing: "-0.01em",
           }}>
             I need a<br />lesson NOW
           </span>
@@ -164,14 +191,9 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       {/* How it works strip */}
       <div className="pm-anim" style={{ animationDelay: "220ms", marginBottom: "14px", width: "100%", maxWidth: "320px" }}>
         <div style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: "0",
-          background: "hsl(var(--card))",
-          border: "1px solid hsl(var(--border))",
-          borderRadius: "14px",
-          padding: "8px 0",
+          display: "flex", alignItems: "center", justifyContent: "center",
+          background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
+          borderRadius: "14px", padding: "8px 0",
         }}>
           {HOW_IT_WORKS.map((step, i) => (
             <div key={i} style={{ display: "flex", alignItems: "center" }}>
@@ -204,18 +226,14 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         <button
           onClick={onBrowse}
           style={{
-            width: "100%",
-            height: "52px",
+            width: "100%", height: "52px",
             borderRadius: "16px",
             border: "1px solid hsl(var(--card-border))",
             background: "linear-gradient(160deg, hsl(var(--card)) 0%, hsl(211 50% 12%) 100%)",
             color: "hsl(var(--foreground))",
-            fontSize: "14px",
-            fontWeight: 600,
+            fontSize: "14px", fontWeight: 600,
             cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            display: "flex", alignItems: "center", justifyContent: "center",
             gap: "8px",
             transition: "transform 0.12s ease, border-color 0.15s ease",
             WebkitTapHighlightColor: "transparent",
@@ -231,18 +249,16 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </button>
       </div>
 
-      {/* Quota / auth */}
-      <div className="pm-anim" style={{ animationDelay: "460ms" }}>
+      {/* Bottom section: waitlist form or user info */}
+      <div className="pm-anim" style={{ animationDelay: "460ms", width: "100%", maxWidth: "360px" }}>
         {!isLoggedIn ? (
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
+            {/* Quota pill */}
             <div style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
+              display: "inline-flex", alignItems: "center", gap: "6px",
               backgroundColor: "hsl(var(--card))",
               border: "1px solid hsl(var(--border))",
-              borderRadius: "24px",
-              padding: "5px 12px",
+              borderRadius: "24px", padding: "4px 12px",
             }}>
               <span style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
                 {lessonsLeft === FREE_LESSON_LIMIT
@@ -250,18 +266,72 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
                   : `${lessonsLeft} free AI lesson${lessonsLeft === 1 ? "" : "s"} remaining`}
               </span>
             </div>
+
+            {/* Waitlist form */}
+            {waitlistState === "done" ? (
+              <div style={{
+                fontSize: "12px", color: "#22c55e", fontWeight: 600,
+                display: "flex", alignItems: "center", gap: "5px",
+              }}>
+                ✓ You're on the list!
+                {waitlistCount != null && waitlistCount > 1 && (
+                  <span style={{ color: "hsl(var(--muted-foreground))", fontWeight: 400 }}>
+                    {waitlistCount.toLocaleString()} teachers signed up.
+                  </span>
+                )}
+              </div>
+            ) : (
+              <div style={{ display: "flex", gap: "6px", width: "100%" }}>
+                <input
+                  type="email"
+                  placeholder="your@email.com"
+                  value={waitlistEmail}
+                  onChange={e => setWaitlistState("idle") || setWaitlistEmail(e.target.value)}
+                  onKeyDown={e => { if (e.key === "Enter") handleWaitlistSubmit(); }}
+                  style={{
+                    flex: 1, height: "38px",
+                    borderRadius: "10px",
+                    border: "1px solid hsl(var(--border))",
+                    background: "hsl(var(--card))",
+                    color: "hsl(var(--foreground))",
+                    padding: "0 12px",
+                    fontSize: "13px",
+                    outline: "none",
+                    WebkitTapHighlightColor: "transparent",
+                  }}
+                />
+                <button
+                  onClick={handleWaitlistSubmit}
+                  disabled={waitlistState === "loading" || !waitlistEmail.trim()}
+                  style={{
+                    height: "38px", padding: "0 14px",
+                    borderRadius: "10px", border: "none",
+                    background: waitlistEmail.trim() ? "hsl(var(--primary))" : "hsl(var(--muted))",
+                    color: "#fff",
+                    fontSize: "12px", fontWeight: 700,
+                    cursor: waitlistEmail.trim() ? "pointer" : "default",
+                    WebkitTapHighlightColor: "transparent",
+                    transition: "background 0.15s",
+                    flexShrink: 0,
+                  }}
+                >
+                  {waitlistState === "loading" ? "…" : "Join waitlist"}
+                </button>
+              </div>
+            )}
+            {waitlistState === "error" && (
+              <p style={{ fontSize: "11px", color: "hsl(var(--destructive))", margin: 0 }}>
+                Something went wrong — try again.
+              </p>
+            )}
+
             <button
               onClick={onSignIn}
               style={{
-                background: "none",
-                border: "none",
-                color: "hsl(var(--primary))",
-                fontSize: "12px",
-                fontWeight: 600,
-                cursor: "pointer",
-                padding: "2px 8px",
-                WebkitTapHighlightColor: "transparent",
-                opacity: 0.85,
+                background: "none", border: "none",
+                color: "hsl(var(--primary))", fontSize: "12px", fontWeight: 600,
+                cursor: "pointer", padding: "2px 8px",
+                WebkitTapHighlightColor: "transparent", opacity: 0.85,
               }}
             >
               Sign in / Create account
@@ -269,26 +339,15 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           </div>
         ) : user ? (
           <div style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "7px",
-            backgroundColor: "hsl(var(--card))",
-            border: "1px solid hsl(var(--border))",
-            borderRadius: "24px",
-            padding: "5px 12px",
+            display: "inline-flex", alignItems: "center", gap: "7px",
+            backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
+            borderRadius: "24px", padding: "5px 12px",
           }}>
             <span style={{
-              width: "18px",
-              height: "18px",
-              borderRadius: "50%",
-              backgroundColor: "hsl(var(--primary)/0.2)",
-              color: "hsl(var(--primary))",
-              fontSize: "9px",
-              fontWeight: 700,
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexShrink: 0,
+              width: "18px", height: "18px", borderRadius: "50%",
+              backgroundColor: "hsl(var(--primary)/0.2)", color: "hsl(var(--primary))",
+              fontSize: "9px", fontWeight: 700,
+              display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
             }}>
               {user.name.split(" ").map((w: string) => w[0]).join("").toUpperCase().slice(0, 2)}
             </span>
@@ -304,23 +363,17 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           title="PrepMergency Pro — R365/year"
           aria-label="Upgrade to PrepMergency Pro"
           style={{
-            position: "absolute",
-            bottom: "14px",
-            left: "14px",
-            height: "34px",
-            padding: "0 12px",
+            position: "absolute", bottom: "14px", left: "14px",
+            height: "34px", padding: "0 12px",
             borderRadius: "17px",
             border: "1px solid hsl(var(--primary)/0.35)",
             background: "linear-gradient(135deg, hsl(var(--primary)/0.15), hsl(var(--primary)/0.05))",
             color: "hsl(var(--primary))",
-            fontSize: "11px",
-            fontWeight: 700,
+            fontSize: "11px", fontWeight: 700,
             cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            gap: "4px",
+            display: "flex", alignItems: "center", gap: "4px",
             WebkitTapHighlightColor: "transparent",
-            letterSpacing: "0.02em",
+            letterSpacing: "0.02em", opacity: 0.85,
             transition: "opacity 0.15s",
           }}
           onPointerEnter={e => { e.currentTarget.style.opacity = "1"; e.currentTarget.style.borderColor = "hsl(var(--primary)/0.6)"; }}
@@ -337,23 +390,16 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           title="How to use PrepMergency"
           aria-label="Show onboarding guide"
           style={{
-            position: "absolute",
-            bottom: "14px",
-            right: "14px",
-            width: "34px",
-            height: "34px",
+            position: "absolute", bottom: "14px", right: "14px",
+            width: "34px", height: "34px",
             borderRadius: "50%",
             border: "1px solid hsl(var(--border))",
             background: "hsl(var(--card))",
             color: "hsl(var(--muted-foreground))",
-            fontSize: "15px",
-            fontWeight: 700,
+            fontSize: "15px", fontWeight: 700,
             cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            WebkitTapHighlightColor: "transparent",
-            opacity: 0.7,
+            display: "flex", alignItems: "center", justifyContent: "center",
+            WebkitTapHighlightColor: "transparent", opacity: 0.7,
             transition: "opacity 0.15s",
           }}
           onPointerEnter={e => { e.currentTarget.style.opacity = "1"; }}
