@@ -1,6 +1,7 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { getAnonymousUsage, FREE_LESSON_LIMIT } from "@/lib/auth";
 import heroImage from "@assets/Blue_and_Yellow_Minimalist_Productivity_Tips_Youtube_Thumbnail_1774399069399.png";
+import VoiceEmergency from "@/components/VoiceEmergency";
 
 interface HomeProps {
   onChaosMode: () => void;
@@ -206,6 +207,16 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn }: Ho
           Let me choose my situation
           <span style={{ color: "hsl(var(--primary))", fontWeight: 700 }}>→</span>
         </button>
+
+        {/* Divider before Voice Emergency */}
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "4px 4px 0" }}>
+          <div style={{ flex: 1, height: "1px", background: "linear-gradient(to right, transparent, hsl(var(--border)))" }} />
+          <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "12px", fontWeight: 500 }}>or speak it</span>
+          <div style={{ flex: 1, height: "1px", background: "linear-gradient(to left, transparent, hsl(var(--border)))" }} />
+        </div>
+
+        {/* Voice Emergency */}
+        <VoiceEmergency />
       </div>
 
       {/* Hero image */}
