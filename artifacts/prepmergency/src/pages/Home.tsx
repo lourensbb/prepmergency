@@ -1,6 +1,6 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { getAnonymousUsage, FREE_LESSON_LIMIT } from "@/lib/auth";
-import heroImage from "@assets/Blue_and_Yellow_Minimalist_Productivity_Tips_Youtube_Thumbnail_1774398882167.png";
+import heroImage from "@assets/Blue_and_Yellow_Minimalist_Productivity_Tips_Youtube_Thumbnail_1774399069399.png";
 
 interface HomeProps {
   onChaosMode: () => void;
