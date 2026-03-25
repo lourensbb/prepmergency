@@ -143,7 +143,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
             <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "14px", alignSelf: "center" }}>/ year</span>
           </div>
           <p style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", margin: 0 }}>
-            Billed in ZAR · pay in your local currency at checkout
+            Billed in ZAR · pay in your local currency via PayFast multi-currency
           </p>
         </div>
 
