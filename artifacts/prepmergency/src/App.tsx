@@ -344,6 +344,15 @@ function AppInner() {
         }}>
           All activities are designed for supervised classroom use only. Teachers remain fully responsible for learner welfare. No learner data is ever collected or stored.
         </p>
+        <p style={{
+          fontSize: "11px",
+          lineHeight: 1.5,
+          color: "hsl(var(--muted-foreground))",
+          margin: "6px 0 0",
+          opacity: 0.75,
+        }}>
+          © 2026 Lourens Breytenbach. All Rights Reserved.
+        </p>
       </div>
 
       {activeLesson && (
