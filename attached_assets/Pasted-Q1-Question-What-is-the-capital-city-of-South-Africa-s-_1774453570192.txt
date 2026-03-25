@@ -1,0 +1,251 @@
+Q1
+Question: What is the capital city of South Africa’s administrative branch?
+A. Cape Town
+B. Pretoria
+C. Bloemfontein
+D. Johannesburg
+Answer: B
+Explanation: South Africa has three capitals. Pretoria is the administrative capital where the government operates.
+Difficulty: 2
+Tags: South Africa, capitals
+________________________________________
+Q2
+Question: Which river is the longest in the world?
+A. Amazon
+B. Nile
+C. Yangtze
+D. Mississippi
+Answer: B
+Explanation: The Nile River in Africa is generally accepted as the longest river in the world.
+Difficulty: 2
+________________________________________
+Q3
+Question: Which continent is the Sahara Desert located in?
+A. Asia
+B. Australia
+C. Africa
+D. South America
+Answer: C
+Explanation: The Sahara is the largest hot desert in the world and is found in North Africa.
+Difficulty: 1
+________________________________________
+Q4
+Question: What is the capital of Japan?
+A. Kyoto
+B. Osaka
+C. Tokyo
+D. Hiroshima
+Answer: C
+Explanation: Tokyo is Japan’s capital and one of the largest cities in the world.
+Difficulty: 1
+________________________________________
+Q5
+Question: Which ocean lies on the east coast of Africa?
+A. Atlantic Ocean
+B. Indian Ocean
+C. Pacific Ocean
+D. Arctic Ocean
+Answer: B
+Explanation: The Indian Ocean borders Africa on the east.
+Difficulty: 1
+________________________________________
+Q6
+Question: Mount Everest is located in which mountain range?
+A. Andes
+B. Alps
+C. Himalayas
+D. Rockies
+Answer: C
+Explanation: Mount Everest is part of the Himalayan mountain range between Nepal and China.
+Difficulty: 2
+________________________________________
+Q7
+Question: Which country has the largest population in the world (as of recent estimates)?
+A. USA
+B. India
+C. China
+D. Indonesia
+Answer: B
+Explanation: India recently surpassed China as the most populous country.
+Difficulty: 3
+________________________________________
+Q8
+Question: What is the capital of France?
+A. Lyon
+B. Marseille
+C. Paris
+D. Nice
+Answer: C
+Explanation: Paris is the capital and largest city of France.
+Difficulty: 1
+________________________________________
+Q9
+Question: Which African country is completely surrounded by South Africa?
+A. Eswatini
+B. Lesotho
+C. Namibia
+D. Botswana
+Answer: B
+Explanation: Lesotho is an enclave entirely within South Africa.
+Difficulty: 3
+________________________________________
+Q10
+Question: Which line divides the Earth into Northern and Southern Hemispheres?
+A. Prime Meridian
+B. Tropic of Cancer
+C. Equator
+D. Arctic Circle
+Answer: C
+Explanation: The Equator is an imaginary line at 0° latitude dividing the Earth.
+Difficulty: 1
+________________________________________
+🧪 SCIENCE (Q11–20)
+Q11
+Question: What is the chemical symbol for water?
+A. O₂
+B. H₂O
+C. CO₂
+D. HO₂
+Answer: B
+Explanation: Water is made of two hydrogen atoms and one oxygen atom.
+Difficulty: 1
+________________________________________
+Q12
+Question: What force pulls objects toward the Earth?
+A. Magnetism
+B. Friction
+C. Gravity
+D. Tension
+Answer: C
+Explanation: Gravity is the force that attracts objects with mass toward each other.
+Difficulty: 1
+________________________________________
+Q13
+Question: Which planet is known as the Red Planet?
+A. Venus
+B. Mars
+C. Jupiter
+D. Saturn
+Answer: B
+Explanation: Mars appears red due to iron oxide on its surface.
+Difficulty: 1
+________________________________________
+Q14
+Question: What part of the cell contains genetic material?
+A. Cytoplasm
+B. Nucleus
+C. Membrane
+D. Ribosome
+Answer: B
+Explanation: The nucleus stores DNA, which carries genetic information.
+Difficulty: 2
+________________________________________
+Q15
+Question: What gas do plants absorb during photosynthesis?
+A. Oxygen
+B. Nitrogen
+C. Carbon dioxide
+D. Hydrogen
+Answer: C
+Explanation: Plants use carbon dioxide to produce food during photosynthesis.
+Difficulty: 1
+________________________________________
+Q16
+Question: What is the boiling point of water at sea level?
+A. 90°C
+B. 95°C
+C. 100°C
+D. 120°C
+Answer: C
+Explanation: Water boils at 100°C under normal atmospheric pressure.
+Difficulty: 1
+________________________________________
+Q17
+Question: Which organ pumps blood through the body?
+A. Brain
+B. Liver
+C. Heart
+D. Lungs
+Answer: C
+Explanation: The heart circulates blood through the circulatory system.
+Difficulty: 1
+________________________________________
+Q18
+Question: What type of energy is stored in food?
+A. Kinetic
+B. Chemical
+C. Nuclear
+D. Thermal
+Answer: B
+Explanation: Food stores chemical energy that the body uses.
+Difficulty: 2
+________________________________________
+Q19
+Question: Which planet has the most moons?
+A. Earth
+B. Mars
+C. Jupiter
+D. Mercury
+Answer: C
+Explanation: Jupiter has the largest number of known moons.
+Difficulty: 3
+________________________________________
+Q20
+Question: What is the centre of an atom called?
+A. Electron
+B. Proton
+C. Nucleus
+D. Neutron
+Answer: C
+Explanation: The nucleus contains protons and neutrons.
+Difficulty: 2
+________________________________________
+Q21
+Question: Who was the first President of democratic South Africa?
+A. Thabo Mbeki
+B. Nelson Mandela
+C. Jacob Zuma
+D. FW de Klerk
+Answer: B
+Explanation: Nelson Mandela became president in 1994 after apartheid ended.
+Difficulty: 1
+________________________________________
+Q22
+Question: In which year did World War II end?
+A. 1942
+B. 1945
+C. 1939
+D. 1950
+Answer: B
+Explanation: WWII ended in 1945 after the surrender of Germany and Japan.
+Difficulty: 2
+________________________________________
+Q23
+Question: Which civilisation built the pyramids of Giza?
+A. Romans
+B. Greeks
+C. Egyptians
+D. Persians
+Answer: C
+Explanation: Ancient Egyptians built the pyramids as tombs for pharaohs.
+Difficulty: 1
+________________________________________
+Q24
+Question: What was apartheid?
+A. Economic system
+B. Political party
+C. Racial segregation system
+D. War
+Answer: C
+Explanation: Apartheid was a system enforcing racial separation in South Africa.
+Difficulty: 2
+________________________________________
+Q25
+Question: Who was known as the “Iron Lady”?
+A. Angela Merkel
+B. Margaret Thatcher
+C. Queen Elizabeth II
+D. Indira Gandhi
+Answer: B
+Explanation: Margaret Thatcher was the UK Prime Minister known for strong leadership.
+Difficulty: 3
