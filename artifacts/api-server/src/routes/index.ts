@@ -5,6 +5,7 @@ import authRouter from "./auth";
 import libraryRouter from "./library";
 import searchRouter from "./search";
 import lessonLogsRouter from "./lesson-logs";
+import communityRouter from "./community";
 
 const router: IRouter = Router();
 
@@ -14,5 +15,6 @@ router.use(lessonRouter);
 router.use(libraryRouter);
 router.use(searchRouter);
 router.use(lessonLogsRouter);
+router.use(communityRouter);
 
 export default router;

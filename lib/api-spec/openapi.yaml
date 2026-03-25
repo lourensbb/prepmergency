@@ -16,6 +16,8 @@ tags:
     description: Lesson library operations
   - name: lesson-logs
     description: Lesson logging and ratings
+  - name: community
+    description: Community feed and voting operations
 paths:
   /healthz:
     get:
@@ -207,6 +209,60 @@ paths:
                 $ref: "#/components/schemas/LessonRecord"
         "400":
           description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /community/trending:
+    get:
+      operationId: getCommunityTrending
+      tags: [community]
+      summary: Get trending lessons and recommended-by-colleagues feed
+      responses:
+        "200":
+          description: Community feed data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityFeedResponse"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /community/votes/{lessonId}:
+    post:
+      operationId: toggleCommunityVote
+      tags: [community]
+      summary: Toggle an upvote on a lesson (requires login)
+      parameters:
+        - name: lessonId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Vote toggled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VoteToggleResponse"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Unauthorized
           content:
             application/json:
               schema:
@@ -611,3 +667,76 @@ components:
       required:
         - lessonId
         - totalLogs
+    CommunityLessonRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        category:
+          type: string
+        source:
+          type: string
+          enum: ["ai", "community"]
+        generatedAt:
+          type: string
+          format: date-time
+        status:
+          type: string
+        timeAvailable:
+          type: string
+          nullable: true
+        classSize:
+          type: string
+          nullable: true
+        instructions:
+          type: string
+          nullable: true
+        fullLessonJson:
+          $ref: "#/components/schemas/LessonPlan"
+        voteCount:
+          type: integer
+      required:
+        - id
+        - title
+        - category
+        - source
+        - generatedAt
+        - status
+        - fullLessonJson
+        - voteCount
+    CommunityFeedResponse:
+      type: object
+      properties:
+        trending:
+          type: array
+          items:
+            $ref: "#/components/schemas/CommunityLessonRecord"
+        recommended:
+          type: array
+          items:
+            $ref: "#/components/schemas/CommunityLessonRecord"
+        userVotes:
+          type: array
+          items:
+            type: integer
+          description: List of lesson IDs the current user has upvoted
+        skoolUrl:
+          type: string
+          description: Skool community URL from environment config
+      required:
+        - trending
+        - recommended
+        - userVotes
+        - skoolUrl
+    VoteToggleResponse:
+      type: object
+      properties:
+        voted:
+          type: boolean
+        lessonId:
+          type: integer
+      required:
+        - voted
+        - lessonId

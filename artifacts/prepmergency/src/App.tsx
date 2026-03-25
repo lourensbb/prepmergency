@@ -8,6 +8,7 @@ import Home from "@/pages/Home";
 import Browse from "@/pages/Browse";
 import Saved from "@/pages/Saved";
 import Library from "@/pages/Library";
+import Community from "@/pages/Community";
 import LessonCard from "@/components/LessonCard";
 import AuthGate from "@/components/AuthGate";
 import GeneratingScreen from "@/components/GeneratingScreen";
@@ -18,7 +19,7 @@ const queryClient = new QueryClient({
   },
 });
 
-type Tab = "home" | "browse" | "saved" | "library";
+type Tab = "home" | "browse" | "saved" | "library" | "community";
 type LessonSource = "chaos" | "browse" | "saved" | "library";
 
 interface ActiveLesson {
@@ -61,6 +62,17 @@ function LibraryIcon() {
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
       <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+    </svg>
+  );
+}
+
+function CommunityIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
     </svg>
   );
 }
@@ -193,6 +205,7 @@ function AppInner() {
     { id: "browse", label: "Browse", Icon: BrowseIcon },
     { id: "library", label: "Library", Icon: LibraryIcon },
     { id: "saved", label: "Saved", Icon: SavedIcon },
+    { id: "community", label: "Community", Icon: CommunityIcon },
   ];
 
   const initials = user
@@ -262,6 +275,9 @@ function AppInner() {
               />
             )}
             {tab === "saved" && <Saved onLessonSelect={handleSavedSelect} />}
+            {tab === "community" && (
+              <Community onSignIn={() => setShowAuthGate(true)} />
+            )}
           </div>
         )}
       </div>

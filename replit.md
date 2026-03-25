@@ -60,11 +60,11 @@ PrepMergency — a mobile-first React + Vite app that allows teachers to generat
 
 - Served at `/` (root preview path)
 - Uses `useGenerateLesson` React Query hook from `@workspace/api-client-react`
-- **3-screen navigation**: state-based tabs (Home / Browse / Saved) with a bottom nav bar — no URL routing
+- **5-tab navigation**: state-based tabs (Home / Browse / Library / Saved / Community) with a bottom nav bar — no URL routing
 - **Offline library**: `src/lib/offline-library.ts` — 30 pre-seeded activities with `category` and `materialsNeeded` fields; used for instant Chaos Mode and as fallback when AI fails
 - **Saved lessons**: `src/lib/saved-lessons.ts` — localStorage persistence with save/remove/isSaved/clear utilities
 - **LessonCard**: `src/components/LessonCard.tsx` — full-screen overlay with category badge, time badge, opening script, authority tip, numbered steps, extension, timing, Save button, "Give me another" button
-- **Pages**: `Home.tsx` (landing), `Browse.tsx` (filter + AI generate), `Saved.tsx` (localStorage list)
+- **Pages**: `Home.tsx` (landing), `Browse.tsx` (filter + AI generate), `Saved.tsx` (localStorage list), `Library.tsx` (lesson library), `Community.tsx` (trending feed, Skool CTA, upvoting)
 - Theme: deep navy dark mode (#0D1B2A background, #162032 cards, #FF6B35 orange CTA) — always dark, activated via `document.documentElement.classList.add("dark")` in `main.tsx`
 - Filters: timeAvailable ("10"|"20"|"30"|"45") + classSize ("small"|"medium"|"large") + classEnergy ("calm"|"normal"|"high", default "normal") — tap buttons, not dropdowns
 - Chaos Mode: one-tap instant lesson pulled from offline library — NO API call, zero loading
@@ -161,6 +161,11 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
   - Returns: array of `LessonLog`
 - `GET /api/lessons/:lessonId/rating` — get aggregate rating for a lesson
   - Returns: `{ lessonId, averageRating, totalLogs }`
+- `GET /api/community/trending` — community feed: top 3 trending lessons by votes (past week) + 5 community-recommended lessons
+  - Returns: `{ trending: CommunityLessonRecord[], recommended: CommunityLessonRecord[], userVotes: number[], skoolUrl: string }`
+  - Optional auth (userVotes populated when logged in)
+- `POST /api/community/votes/:lessonId` — toggle upvote on a lesson (requires auth)
+  - Returns: `{ voted: boolean, lessonId: number }`
 
 ## Lesson Logging & Ratings
 
@@ -184,6 +189,13 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 - `extension` — what to do if learners finish early
 - `learnerOutput` — what learners produce by the end
 - `whyItWorks` — brief pedagogical rationale
+
+## Community Feature
+
+- **`community_votes` table**: `id`, `userId`, `lessonId`, `createdAt` — one vote per user per lesson (unique index)
+- **Skool link**: Configured via `SKOOL_COMMUNITY_URL` env var (defaults to `https://skool.com` if not set). Change this to your actual Skool group URL without a redeploy.
+- **Voting**: Anonymous users can view the feed but must log in to upvote; logged-in users can toggle votes (one per lesson)
+- **Trending**: Top 3 most-upvoted lessons in the past 7 days; tiebroken by recency
 
 ## Design Principles (per product brief)
 - Paper and pens only — no tech, no printing required
