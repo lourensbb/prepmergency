@@ -279,6 +279,7 @@ function AppInner() {
                 onBrowse={() => setTab("browse")}
                 onSignIn={() => setShowAuthGate(true)}
                 isLoggedIn={!!user}
+                onVoiceMission={() => setTab("missions")}
               />
             )}
             {tab === "browse" && (

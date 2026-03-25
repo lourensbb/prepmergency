@@ -3,14 +3,17 @@ import { getAnonymousUsage, FREE_LESSON_LIMIT } from "@/lib/auth";
 import heroImage from "@assets/Blue_and_Yellow_Minimalist_Productivity_Tips_Youtube_Thumbnail_1774399069399.png";
 import VoiceEmergency from "@/components/VoiceEmergency";
 
+import type { StandardMission } from "@/lib/missions-library";
+
 interface HomeProps {
   onChaosMode: () => void;
   onBrowse: () => void;
   onSignIn: () => void;
   isLoggedIn: boolean;
+  onVoiceMission?: (mission: StandardMission) => void;
 }
 
-export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn }: HomeProps) {
+export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVoiceMission }: HomeProps) {
   const { user } = useAuth();
   const usageCount = getAnonymousUsage();
   const lessonsLeft = Math.max(0, FREE_LESSON_LIMIT - usageCount);
@@ -216,7 +219,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn }: Ho
         </div>
 
         {/* Voice Emergency */}
-        <VoiceEmergency />
+        <VoiceEmergency onVoiceMission={onVoiceMission} />
       </div>
 
       {/* Hero image */}

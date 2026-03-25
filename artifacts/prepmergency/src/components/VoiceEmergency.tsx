@@ -112,16 +112,28 @@ function WaveAnimation() {
   );
 }
 
-function MissionResultCard({ mission }: { mission: StandardMission }) {
+function MissionResultCard({ mission, onSelect }: { mission: StandardMission; onSelect?: (m: StandardMission) => void }) {
+  const [expanded, setExpanded] = useState(false);
+
   return (
-    <div style={{
-      background: "linear-gradient(145deg, hsl(var(--card)) 0%, hsl(211 50% 12%) 100%)",
-      border: "1.5px solid hsl(var(--border))",
-      borderRadius: "16px",
-      padding: "16px",
-      position: "relative",
-      overflow: "hidden",
-    }}>
+    <div
+      role="button"
+      tabIndex={0}
+      aria-expanded={expanded}
+      onClick={() => { setExpanded((v) => !v); onSelect?.(mission); }}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setExpanded((v) => !v); } }}
+      style={{
+        background: "linear-gradient(145deg, hsl(var(--card)) 0%, hsl(211 50% 12%) 100%)",
+        border: `1.5px solid ${expanded ? "rgba(34,197,94,0.5)" : "hsl(var(--border))"}`,
+        borderRadius: "16px",
+        padding: "16px",
+        position: "relative",
+        overflow: "hidden",
+        cursor: "pointer",
+        WebkitTapHighlightColor: "transparent",
+        transition: "border-color 0.15s",
+      }}
+    >
       <div style={{
         position: "absolute",
         top: 0, left: 0, right: 0,
@@ -146,16 +158,22 @@ function MissionResultCard({ mission }: { mission: StandardMission }) {
           {mission.number}
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <h4 style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "15px",
-            fontWeight: 800,
-            margin: "0 0 4px",
-            color: "hsl(var(--foreground))",
-            letterSpacing: "-0.01em",
-          }}>
-            {mission.title}
-          </h4>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", marginBottom: "4px" }}>
+            <h4 style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "15px",
+              fontWeight: 800,
+              margin: 0,
+              color: "hsl(var(--foreground))",
+              letterSpacing: "-0.01em",
+              flex: 1,
+            }}>
+              {mission.title}
+            </h4>
+            <span style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", flexShrink: 0, transition: "transform 0.15s", transform: expanded ? "rotate(180deg)" : "rotate(0deg)" }}>
+              ▼
+            </span>
+          </div>
           <p style={{
             fontSize: "13px",
             color: "hsl(var(--muted-foreground))",
@@ -182,6 +200,25 @@ function MissionResultCard({ mission }: { mission: StandardMission }) {
           </div>
         </div>
       </div>
+
+      {expanded && (
+        <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: "1px solid hsl(var(--border))" }}>
+          <p style={{ fontSize: "11px", fontWeight: 700, color: "#22c55e", margin: "0 0 6px", textTransform: "uppercase", letterSpacing: "0.07em" }}>
+            Checklist
+          </p>
+          <ul style={{ listStyle: "none", margin: "0 0 10px", padding: 0, display: "flex", flexDirection: "column", gap: "4px" }}>
+            {mission.checklist.map((item, i) => (
+              <li key={i} style={{ display: "flex", alignItems: "flex-start", gap: "6px", fontSize: "13px", color: "hsl(var(--foreground))" }}>
+                <span style={{ color: "#22c55e", fontWeight: 700, flexShrink: 0 }}>✓</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p style={{ fontSize: "13px", color: "hsl(var(--primary))", fontWeight: 600, margin: 0, fontStyle: "italic" }}>
+            "{mission.praise}"
+          </p>
+        </div>
+      )}
     </div>
   );
 }
@@ -246,7 +283,11 @@ function SessionHistory() {
   );
 }
 
-export default function VoiceEmergency() {
+interface VoiceEmergencyProps {
+  onVoiceMission?: (mission: StandardMission) => void;
+}
+
+export default function VoiceEmergency({ onVoiceMission }: VoiceEmergencyProps) {
   const [screen, setScreen] = useState<VoiceScreen>(
     hasSpeechSupport() ? "idle" : "fallback"
   );
@@ -258,6 +299,7 @@ export default function VoiceEmergency() {
   const recognitionRef = useRef<ISpeechRecognition | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const transcriptRef = useRef("");
 
   const stopRecognition = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -304,6 +346,7 @@ export default function VoiceEmergency() {
     recognition.onresult = (event: ISpeechRecognitionEvent) => {
       const result = event.results[event.results.length - 1];
       const text = result[0].transcript;
+      transcriptRef.current = text;
       setTranscript(text);
       if (result.isFinal) {
         stopRecognition();
@@ -313,7 +356,7 @@ export default function VoiceEmergency() {
 
     recognition.onerror = () => {
       stopRecognition();
-      if (transcript.trim()) {
+      if (transcriptRef.current.trim()) {
         setScreen("heard");
       } else {
         setScreen("idle");
@@ -333,15 +376,14 @@ export default function VoiceEmergency() {
 
     timeoutRef.current = setTimeout(() => {
       stopRecognition();
-      setTranscript((t) => t);
       setScreen((s) => {
         if (s === "listening") {
-          return transcript.trim() ? "heard" : "idle";
+          return transcriptRef.current.trim() ? "heard" : "idle";
         }
         return s;
       });
     }, LISTEN_TIMEOUT_MS);
-  }, [stopRecognition, transcript]);
+  }, [stopRecognition]);
 
   useEffect(() => () => stopRecognition(), [stopRecognition]);
 
@@ -645,7 +687,7 @@ export default function VoiceEmergency() {
           </div>
           <div style={{ padding: "0 12px 16px", display: "flex", flexDirection: "column", gap: "10px" }}>
             {missions.length > 0 ? (
-              missions.map((m) => <MissionResultCard key={m.number} mission={m} />)
+              missions.map((m) => <MissionResultCard key={m.number} mission={m} onSelect={onVoiceMission} />)
             ) : (
               <p style={{ fontSize: "14px", color: "hsl(var(--muted-foreground))", textAlign: "center", padding: "16px 0" }}>
                 Could not match missions. Please try again.
