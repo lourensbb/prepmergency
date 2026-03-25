@@ -1,6 +1,5 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { getAnonymousUsage, FREE_LESSON_LIMIT } from "@/lib/auth";
-import heroImage from "@assets/PrepMergency_by_Lourens_Breytenbach_green_1774397907310.png";
 
 interface HomeProps {
   onChaosMode: () => void;
@@ -20,8 +19,8 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn }: Ho
       display: "flex",
       flexDirection: "column",
       alignItems: "center",
-      justifyContent: "flex-start",
-      padding: "36px 24px 36px",
+      justifyContent: "center",
+      padding: "40px 24px 32px",
       textAlign: "center",
       position: "relative",
     }}>
@@ -197,58 +196,8 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn }: Ho
         </button>
       </div>
 
-      {/* Hero image */}
-      <div style={{
-        width: "100%",
-        maxWidth: "360px",
-        marginTop: "24px",
-        position: "relative",
-        zIndex: 1,
-      }}>
-        <div style={{
-          borderRadius: "20px",
-          overflow: "hidden",
-          border: "1px solid hsl(var(--border))",
-          boxShadow: "0 8px 32px hsl(0 0% 0% / 0.3)",
-          position: "relative",
-        }}>
-          <img
-            src={heroImage}
-            alt="A teacher confidently showing students a lesson on a laptop with the PrepMergency app"
-            style={{
-              width: "100%",
-              aspectRatio: "16/9",
-              display: "block",
-              objectFit: "cover",
-              objectPosition: "center top",
-            }}
-          />
-          <div style={{
-            position: "absolute",
-            bottom: 0,
-            left: 0,
-            right: 0,
-            background: "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 50%, transparent 100%)",
-            padding: "32px 16px 14px",
-          }}>
-            <p style={{
-              margin: 0,
-              fontSize: "13px",
-              fontWeight: 500,
-              color: "rgba(255,255,255,0.92)",
-              lineHeight: 1.5,
-              textAlign: "center",
-              textShadow: "0 1px 3px rgba(0,0,0,0.6)",
-            }}>
-              She was not prepared for how prepared she could get —{" "}
-              <strong style={{ color: "#FFD700", fontWeight: 700 }}>in one minute flat!</strong>
-            </p>
-          </div>
-        </div>
-      </div>
-
       {/* Bottom: quota / signed-in state */}
-      <div style={{ marginTop: "20px", position: "relative", zIndex: 1 }}>
+      <div style={{ marginTop: "28px", position: "relative", zIndex: 1 }}>
         {!isLoggedIn && lessonsLeft > 0 && (
           <div style={{
             display: "flex",
