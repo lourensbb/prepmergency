@@ -1,5 +1,6 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { getAnonymousUsage, FREE_LESSON_LIMIT } from "@/lib/auth";
+import heroImage from "@assets/Blue_and_Yellow_Minimalist_Productivity_Tips_Youtube_Thumbnail_1774398882167.png";
 
 interface HomeProps {
   onChaosMode: () => void;
@@ -19,8 +20,8 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn }: Ho
       display: "flex",
       flexDirection: "column",
       alignItems: "center",
-      justifyContent: "center",
-      padding: "40px 24px 32px",
+      justifyContent: "flex-start",
+      padding: "36px 24px 36px",
       textAlign: "center",
       position: "relative",
     }}>
@@ -196,8 +197,37 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn }: Ho
         </button>
       </div>
 
+      {/* Hero image */}
+      <div style={{
+        width: "100%",
+        maxWidth: "360px",
+        marginTop: "24px",
+        position: "relative",
+        zIndex: 1,
+      }}>
+        <div style={{
+          borderRadius: "20px",
+          overflow: "hidden",
+          border: "1px solid hsl(var(--border))",
+          boxShadow: "0 8px 32px hsl(0 0% 0% / 0.3)",
+          position: "relative",
+        }}>
+          <img
+            src={heroImage}
+            alt="A teacher confidently showing students a lesson on a laptop with the PrepMergency app"
+            style={{
+              width: "100%",
+              aspectRatio: "16/9",
+              display: "block",
+              objectFit: "cover",
+              objectPosition: "center top",
+            }}
+          />
+        </div>
+      </div>
+
       {/* Bottom: quota / signed-in state */}
-      <div style={{ marginTop: "28px", position: "relative", zIndex: 1 }}>
+      <div style={{ marginTop: "20px", position: "relative", zIndex: 1 }}>
         {!isLoggedIn && lessonsLeft > 0 && (
           <div style={{
             display: "flex",
