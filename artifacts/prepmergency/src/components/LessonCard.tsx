@@ -97,6 +97,35 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
   const [logSheetOpen, setLogSheetOpen] = useState(false);
   const [loggedSuccess, setLoggedSuccess] = useState(false);
   const [rating, setRating] = useState<LessonRating | null>(null);
+  const tipsKey = `prepmergency_tips_${lesson.title}`;
+  const cachedTipsRaw = (() => { try { return localStorage.getItem(tipsKey); } catch { return null; } })();
+  const cachedTips: string[] | null = cachedTipsRaw ? JSON.parse(cachedTipsRaw) : null;
+  const [claudeTips, setClaudeTips] = useState<string[] | null>(cachedTips);
+  const [tipsExpanded, setTipsExpanded] = useState(!!cachedTips);
+  const [tipLoading, setTipLoading] = useState(false);
+
+  const fetchClaudeTips = async () => {
+    if (tipLoading || claudeTips) { setTipsExpanded(true); return; }
+    setTipLoading(true);
+    try {
+      const res = await fetch(`${getApiBase()}/api/teaching-tips`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lessonTitle: lesson.title,
+          category: lesson.category,
+          learningOutcome: lesson.learningOutcome,
+        }),
+      });
+      const data = await res.json();
+      if (data.tips?.length) {
+        setClaudeTips(data.tips);
+        setTipsExpanded(true);
+        try { localStorage.setItem(tipsKey, JSON.stringify(data.tips)); } catch {}
+      }
+    } catch {}
+    setTipLoading(false);
+  };
 
   useEffect(() => {
     setSaved(isSavedLesson(lesson));
@@ -521,6 +550,64 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Claude Teaching Tips */}
+        <div style={{
+          background: "linear-gradient(145deg, hsl(252 50% 12%) 0%, hsl(252 50% 9%) 100%)",
+          border: "1.5px solid hsl(252 60% 35% / 0.5)",
+          borderRadius: "16px",
+          padding: "16px",
+          marginBottom: "20px",
+          position: "relative",
+          overflow: "hidden",
+        }}>
+          <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, #818cf8, #a78bfa)" }} />
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: claudeTips && tipsExpanded ? "12px" : "0" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <span style={{ fontSize: "15px" }}>✨</span>
+              <span style={{ fontSize: "11px", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: "#818cf8" }}>
+                Teaching Tips
+              </span>
+              <span style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", color: "#a78bfa", background: "hsl(252 60% 25% / 0.5)", padding: "2px 7px", borderRadius: "8px" }}>
+                Powered by Claude
+              </span>
+            </div>
+            {claudeTips && (
+              <button
+                onClick={() => setTipsExpanded(prev => !prev)}
+                style={{ background: "none", border: "none", color: "#a78bfa", fontSize: "12px", fontWeight: 600, cursor: "pointer", padding: "2px 6px", WebkitTapHighlightColor: "transparent" }}
+              >
+                {tipsExpanded ? "▲" : "▼"}
+              </button>
+            )}
+          </div>
+          {claudeTips && tipsExpanded ? (
+            <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "8px" }}>
+              {claudeTips.map((tip, i) => (
+                <li key={i} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
+                  <span style={{ flexShrink: 0, width: "20px", height: "20px", borderRadius: "50%", background: "hsl(252 60% 30% / 0.6)", color: "#c4b5fd", fontSize: "10px", fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>
+                  <p style={{ margin: 0, color: "hsl(var(--foreground)/0.85)", fontSize: "13px", lineHeight: 1.6 }}>{tip}</p>
+                </li>
+              ))}
+            </ol>
+          ) : !claudeTips ? (
+            <button
+              onClick={fetchClaudeTips}
+              disabled={tipLoading}
+              style={{
+                width: "100%", height: "40px", borderRadius: "10px", marginTop: "10px",
+                border: "1px solid hsl(252 60% 40% / 0.4)",
+                background: tipLoading ? "hsl(252 60% 20% / 0.5)" : "hsl(252 60% 25% / 0.4)",
+                color: "#c4b5fd", fontSize: "13px", fontWeight: 600,
+                cursor: tipLoading ? "default" : "pointer",
+                display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
+                WebkitTapHighlightColor: "transparent", transition: "background 0.15s",
+              }}
+            >
+              {tipLoading ? <>✨ Claude is thinking…</> : <>✨ Get 3 teaching tips from Claude</>}
+            </button>
+          ) : null}
         </div>
 
         <div style={{
