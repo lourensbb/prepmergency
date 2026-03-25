@@ -430,7 +430,7 @@ const CALMER_ACTIVITIES: LessonJson[] = [
 async function seed() {
   console.log("Seeding 12 calmer activities...");
   let inserted = 0;
-  let updated = 0;
+  let skipped = 0;
 
   for (const activity of CALMER_ACTIVITIES) {
     const existing = await db
@@ -439,39 +439,28 @@ async function seed() {
       .where(eq(lessons.title, activity.title))
       .limit(1);
 
-    const instructionsText = activity.teacherInstructions.join("\n");
-
     if (existing.length > 0) {
-      await db
-        .update(lessons)
-        .set({
-          fullLessonJson: activity,
-          instructions: instructionsText,
-          category: activity.category,
-          timeAvailable: activity.timeAvailable,
-          classSize: activity.classSize,
-        })
-        .where(eq(lessons.id, existing[0].id));
-      console.log(`  UPDATE "${activity.title}" (${activity.category})`);
-      updated++;
-    } else {
-      await db.insert(lessons).values({
-        title: activity.title,
-        category: activity.category,
-        source: "community",
-        authorUserId: null,
-        fullLessonJson: activity,
-        status: "active",
-        timeAvailable: activity.timeAvailable,
-        classSize: activity.classSize,
-        instructions: instructionsText,
-      });
-      console.log(`  INSERT "${activity.title}" (${activity.category})`);
-      inserted++;
+      console.log(`  SKIP  "${activity.title}" (already exists)`);
+      skipped++;
+      continue;
     }
+
+    await db.insert(lessons).values({
+      title: activity.title,
+      category: activity.category,
+      source: "community",
+      authorUserId: null,
+      fullLessonJson: activity,
+      status: "active",
+      timeAvailable: activity.timeAvailable,
+      classSize: activity.classSize,
+      instructions: activity.teacherInstructions.join("\n"),
+    });
+    console.log(`  INSERT "${activity.title}" (${activity.category})`);
+    inserted++;
   }
 
-  console.log(`\nDone: ${inserted} inserted, ${updated} updated.`);
+  console.log(`\nDone: ${inserted} inserted, ${skipped} skipped.`);
   process.exit(0);
 }
 
