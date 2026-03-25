@@ -365,7 +365,7 @@ function DualTechCard({
             WebkitTapHighlightColor: "transparent",
           }}
         >
-          ← {fromBrowse ? "Back to list" : "Back"}
+          ← Back to list
         </button>
         <span style={{
           fontSize: "12px",
