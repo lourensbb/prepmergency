@@ -134,7 +134,7 @@ function StandardMissionCard({
             WebkitTapHighlightColor: "transparent",
           }}
         >
-          ← {fromBrowse ? "Back to list" : "Back"}
+          ← Back to list
         </button>
         <span style={{
           fontSize: "12px",
@@ -724,7 +724,7 @@ export default function Missions() {
           total={STANDARD_MISSIONS.length}
           onPrev={() => setCurrentIdx((i) => Math.max(0, i - 1))}
           onNext={() => setCurrentIdx((i) => Math.min(STANDARD_MISSIONS.length - 1, i + 1))}
-          onBack={() => setScreen(fromBrowse ? "list" : "landing")}
+          onBack={() => setScreen("list")}
           fromBrowse={fromBrowse}
         />
       );
@@ -737,7 +737,7 @@ export default function Missions() {
           total={DUAL_TECH_MISSIONS.length}
           onPrev={() => setCurrentIdx((i) => Math.max(0, i - 1))}
           onNext={() => setCurrentIdx((i) => Math.min(DUAL_TECH_MISSIONS.length - 1, i + 1))}
-          onBack={() => setScreen(fromBrowse ? "list" : "landing")}
+          onBack={() => setScreen("list")}
           fromBrowse={fromBrowse}
         />
       );
