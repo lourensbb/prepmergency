@@ -252,12 +252,12 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
           </button>
           <button
             onClick={async () => {
-              const url = "https://prepmergency.replit.app";
-              if (navigator.share) {
-                try { await navigator.share({ title: "PrepMergency", text: `Emergency lesson: ${plan.title}`, url }); } catch {}
-              } else {
+              const url = "https://lesson-generator.replit.app";
+              try {
                 await navigator.clipboard.writeText(url);
                 alert("Link copied!");
+              } catch {
+                prompt("Copy this link:", url);
               }
             }}
             style={{

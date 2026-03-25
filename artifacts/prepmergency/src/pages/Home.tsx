@@ -286,7 +286,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
                   type="email"
                   placeholder="your@email.com"
                   value={waitlistEmail}
-                  onChange={e => setWaitlistState("idle") || setWaitlistEmail(e.target.value)}
+                  onChange={e => { setWaitlistState("idle"); setWaitlistEmail(e.target.value); }}
                   onKeyDown={e => { if (e.key === "Enter") handleWaitlistSubmit(); }}
                   style={{
                     flex: 1, height: "38px",
