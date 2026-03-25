@@ -134,6 +134,12 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
     setDiffTab("standard");
     setLoggedSuccess(false);
     setRating(null);
+    const newKey = `prepmergency_tips_${lesson.title}`;
+    const rawCached = (() => { try { return localStorage.getItem(newKey); } catch { return null; } })();
+    const parsedCached: string[] | null = rawCached ? JSON.parse(rawCached) : null;
+    setClaudeTips(parsedCached);
+    setTipsExpanded(!!parsedCached);
+    setTipLoading(false);
     const slug = lessonSlug(lesson);
     fetchLessonRating(slug)
       .then(setRating)
