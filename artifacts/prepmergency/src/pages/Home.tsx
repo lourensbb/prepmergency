@@ -79,15 +79,26 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn }: Ho
         </h1>
 
         <p style={{
-          color: "hsl(var(--muted-foreground))",
+          color: "hsl(var(--foreground))",
           fontSize: "16px",
           lineHeight: 1.6,
           margin: 0,
-          maxWidth: "260px",
-          fontWeight: 400,
+          maxWidth: "300px",
+          fontWeight: 700,
+          textAlign: "center",
         }}>
-          Emergency lessons.<br />
-          <span style={{ color: "hsl(var(--foreground))", fontWeight: 500 }}>60 seconds.</span> No prep needed.
+          Emergency lessons. 60 seconds. No prep needed.
+        </p>
+        <p style={{
+          color: "hsl(var(--muted-foreground))",
+          fontSize: "15px",
+          lineHeight: 1.5,
+          margin: "6px 0 0",
+          maxWidth: "300px",
+          fontStyle: "italic",
+          textAlign: "center",
+        }}>
+          For when you just don't have a plan!
         </p>
       </div>
 
@@ -246,7 +257,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn }: Ho
             }}>
               <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
                 {lessonsLeft === FREE_LESSON_LIMIT
-                  ? `${FREE_LESSON_LIMIT} free AI lessons — no account needed`
+                  ? `${FREE_LESSON_LIMIT} free INSTANT lessons — no account needed`
                   : `${lessonsLeft} free AI lesson${lessonsLeft === 1 ? "" : "s"} remaining`}
               </span>
             </div>
