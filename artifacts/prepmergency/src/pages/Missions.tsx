@@ -134,7 +134,7 @@ function StandardMissionCard({
             WebkitTapHighlightColor: "transparent",
           }}
         >
-          ← {fromBrowse ? "List" : "Home"}
+          ← {fromBrowse ? "Back to list" : "Back"}
         </button>
         <span style={{
           fontSize: "12px",
@@ -159,21 +159,6 @@ function StandardMissionCard({
         }} />
 
         <div style={{ padding: "20px 20px 24px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
-            <span style={{
-              fontSize: "11px",
-              fontWeight: 800,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              color: "hsl(var(--primary))",
-              background: "hsl(var(--primary) / 0.12)",
-              borderRadius: "8px",
-              padding: "3px 10px",
-            }}>
-              Mission {mission.number}
-            </span>
-          </div>
-
           <h2 style={{
             fontFamily: "var(--font-display)",
             fontSize: "22px",
@@ -183,6 +168,7 @@ function StandardMissionCard({
             letterSpacing: "-0.02em",
             lineHeight: 1.2,
           }}>
+            <span style={{ color: "hsl(var(--primary))" }}>Mission {mission.number}:</span>{" "}
             {mission.title}
           </h2>
 
@@ -280,7 +266,7 @@ function StandardMissionCard({
                 color: "hsl(var(--foreground))",
                 margin: 0,
               }}>
-                Show your rating out of 5 on your fingers.
+                Show me fingers out of 5!
               </p>
             </div>
           </div>
@@ -379,7 +365,7 @@ function DualTechCard({
             WebkitTapHighlightColor: "transparent",
           }}
         >
-          ← {fromBrowse ? "List" : "Home"}
+          ← {fromBrowse ? "Back to list" : "Back"}
         </button>
         <span style={{
           fontSize: "12px",
@@ -404,21 +390,6 @@ function DualTechCard({
         }} />
 
         <div style={{ padding: "20px 20px 24px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
-            <span style={{
-              fontSize: "11px",
-              fontWeight: 800,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              color: "#8b5cf6",
-              background: "rgba(139, 92, 246, 0.12)",
-              borderRadius: "8px",
-              padding: "3px 10px",
-            }}>
-              Dual-Tech {mission.number}
-            </span>
-          </div>
-
           <h2 style={{
             fontFamily: "var(--font-display)",
             fontSize: "22px",
@@ -428,6 +399,7 @@ function DualTechCard({
             letterSpacing: "-0.02em",
             lineHeight: 1.2,
           }}>
+            <span style={{ color: "#8b5cf6" }}>Dual-Tech {mission.number}:</span>{" "}
             {mission.title}
           </h2>
 
