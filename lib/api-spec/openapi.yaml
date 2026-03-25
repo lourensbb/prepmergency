@@ -57,6 +57,45 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /lessons/search:
+    get:
+      operationId: searchLessons
+      tags: [lesson]
+      summary: Full-text search across the lesson library
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Search query string
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["Debate", "Storytelling", "Logic", "Life Skills", "Drawing", "Group Game"]
+          description: Filter by category
+        - name: time
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["10", "20", "30", "45"]
+          description: Filter by time available in minutes
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchResponse"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /chaos-lesson:
     post:
       operationId: chaosLesson
@@ -405,6 +444,18 @@ components:
         - duration
         - phase
         - activity
+    SearchResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: "#/components/schemas/LessonPlan"
+        total:
+          type: integer
+      required:
+        - results
+        - total
     ErrorResponse:
       type: object
       properties:
