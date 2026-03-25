@@ -1,28 +1,54 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const BASE = import.meta.env.BASE_URL;
 
 const SCENES = [
-  { id: "hook", duration: 8000 },
-  { id: "intro", duration: 5000 },
-  { id: "solution_generate", duration: 8000 },
-  { id: "solution_results", duration: 8000 },
-  { id: "features", duration: 8000 },
-  { id: "success", duration: 7000 },
-  { id: "outro", duration: 6000 },
+  { id: "hook", duration: 9000 },
+  { id: "intro", duration: 6000 },
+  { id: "solution_generate", duration: 10000 },
+  { id: "solution_results", duration: 9000 },
+  { id: "features", duration: 9000 },
+  { id: "success", duration: 8000 },
+  { id: "outro", duration: 7000 },
 ];
 
 export function ExplainerVideo() {
   const [currentScene, setCurrentScene] = useState(0);
+  const [needsTap, setNeedsTap] = useState(false);
+  const [started, setStarted] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
-    let t: ReturnType<typeof setTimeout>;
-    t = setTimeout(() => {
+    if (!audioRef.current) return;
+    const audio = audioRef.current;
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          setStarted(true);
+        })
+        .catch(() => {
+          setNeedsTap(true);
+        });
+    }
+  }, []);
+
+  const handleTap = () => {
+    if (!audioRef.current) return;
+    audioRef.current.play().then(() => {
+      setStarted(true);
+      setNeedsTap(false);
+    });
+  };
+
+  useEffect(() => {
+    if (!started) return;
+    const t = setTimeout(() => {
       setCurrentScene((prev) => (prev + 1) % SCENES.length);
     }, SCENES[currentScene].duration);
     return () => clearTimeout(t);
-  }, [currentScene]);
+  }, [currentScene, started]);
 
   return (
     <div
@@ -33,6 +59,34 @@ export function ExplainerVideo() {
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap"
         rel="stylesheet"
       />
+
+      <audio
+        ref={audioRef}
+        src={`${BASE}voiceover.mp3`}
+        preload="auto"
+      />
+
+      {needsTap && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="absolute inset-0 z-50 flex flex-col items-center justify-center cursor-pointer"
+          style={{ background: "rgba(2,6,23,0.92)", backdropFilter: "blur(12px)" }}
+          onClick={handleTap}
+        >
+          <motion.div
+            animate={{ scale: [1, 1.08, 1] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            className="rounded-full flex items-center justify-center mb-6"
+            style={{ width: "10vw", height: "10vw", background: "#F04E23" }}
+          >
+            <svg width="40%" height="40%" viewBox="0 0 24 24" fill="white">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </motion.div>
+          <p className="font-bold text-white" style={{ fontSize: "3vw" }}>Tap anywhere to play</p>
+        </motion.div>
+      )}
 
       {/* Persistent background */}
       <motion.div
@@ -96,9 +150,9 @@ function SceneHook() {
   const [step, setStep] = useState(0);
   useEffect(() => {
     const ts = [
-      setTimeout(() => setStep(1), 2000),
-      setTimeout(() => setStep(2), 4000),
-      setTimeout(() => setStep(3), 6000),
+      setTimeout(() => setStep(1), 2500),
+      setTimeout(() => setStep(2), 5000),
+      setTimeout(() => setStep(3), 7000),
     ];
     return () => ts.forEach(clearTimeout);
   }, []);
@@ -168,9 +222,9 @@ function SceneGenerate() {
   useEffect(() => {
     const ts = [
       setTimeout(() => setStep(1), 1500),
-      setTimeout(() => setStep(2), 3000),
-      setTimeout(() => setStep(3), 4500),
-      setTimeout(() => setStep(4), 6000),
+      setTimeout(() => setStep(2), 3500),
+      setTimeout(() => setStep(3), 5500),
+      setTimeout(() => setStep(4), 7500),
     ];
     return () => ts.forEach(clearTimeout);
   }, []);
@@ -220,7 +274,7 @@ function SceneGenerate() {
 function SceneResults() {
   const [step, setStep] = useState(0);
   useEffect(() => {
-    const ts = [setTimeout(() => setStep(1), 500), setTimeout(() => setStep(2), 1500), setTimeout(() => setStep(3), 2500)];
+    const ts = [setTimeout(() => setStep(1), 500), setTimeout(() => setStep(2), 1800), setTimeout(() => setStep(3), 3100)];
     return () => ts.forEach(clearTimeout);
   }, []);
 
