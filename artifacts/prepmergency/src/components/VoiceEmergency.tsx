@@ -455,7 +455,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
           <input
             value={textInput}
             onChange={e => setTextInput(e.target.value)}
-            placeholder="Type your emergency…"
+            placeholder="Type your emergency"
             onKeyDown={e => { if (e.key === "Enter") handleTextSubmit(); }}
             style={{
               flex: 1,
