@@ -14,6 +14,7 @@ import Missions from "@/pages/Missions";
 import LessonCard from "@/components/LessonCard";
 import AuthGate from "@/components/AuthGate";
 import GeneratingScreen from "@/components/GeneratingScreen";
+import Onboarding, { ONBOARDING_KEY } from "@/components/Onboarding";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -114,6 +115,7 @@ function AppInner() {
   const [lessonVisible, setLessonVisible] = useState(false);
   const [showAuthGate, setShowAuthGate] = useState(false);
   const [pendingFilters, setPendingFilters] = useState<GenerateLessonBody | null>(null);
+  const [showOnboarding, setShowOnboarding] = useState(() => !localStorage.getItem(ONBOARDING_KEY));
   const fadingIn = useFadeKey(tab);
 
   const generateMutation = useGenerateLesson({
@@ -234,6 +236,9 @@ function AppInner() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100dvh", backgroundColor: "var(--color-background)", color: "var(--color-foreground)", position: "relative", overflow: "hidden" }}>
+      {showOnboarding && (
+        <Onboarding onDone={() => setShowOnboarding(false)} />
+      )}
       {initials && (
         <div
           title={`${user!.name} — tap to sign out`}

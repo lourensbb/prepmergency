@@ -1,6 +1,9 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import type { LessonPlan } from "@workspace/api-client-react";
 import { Clock, CheckCircle2, Info, Mic, Shield, Zap } from "lucide-react";
+
+const API_BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 interface LessonDisplayProps {
   plan: LessonPlan;
@@ -20,6 +23,44 @@ const itemVariants = {
 };
 
 export function LessonDisplay({ plan }: LessonDisplayProps) {
+  const [waitlistEmail, setWaitlistEmail] = useState("");
+  const [waitlistState, setWaitlistState] = useState<"idle" | "loading" | "done" | "error">("idle");
+  const [claudeTip, setClaudeTip] = useState<string | null>(null);
+  const [tipLoading, setTipLoading] = useState(false);
+
+  const fetchClaudeTip = async () => {
+    if (tipLoading || claudeTip) return;
+    setTipLoading(true);
+    try {
+      const res = await fetch(`${API_BASE}/api/teaching-tip`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lessonTitle: plan.title,
+          openingScript: plan.openingScript,
+        }),
+      });
+      const data = await res.json();
+      if (data.tip) setClaudeTip(data.tip);
+    } catch {}
+    setTipLoading(false);
+  };
+
+  const handleWaitlistSubmit = async () => {
+    if (!waitlistEmail.trim()) return;
+    setWaitlistState("loading");
+    try {
+      const res = await fetch(`${API_BASE}/api/waitlist`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: waitlistEmail.trim(), source: "lesson" }),
+      });
+      setWaitlistState(res.ok ? "done" : "error");
+    } catch {
+      setWaitlistState("error");
+    }
+  };
+
   return (
     <motion.div
       variants={containerVariants}
@@ -115,6 +156,192 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
       <motion.div variants={itemVariants} className="flex gap-3 px-1 pb-2">
         <Info className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-0.5" />
         <p className="text-muted-foreground text-sm leading-relaxed">{plan.whyItWorks}</p>
+      </motion.div>
+
+      {/* Claude Teaching Tip */}
+      <motion.div variants={itemVariants} style={{
+        background: "linear-gradient(145deg, hsl(252 50% 12%) 0%, hsl(252 50% 9%) 100%)",
+        border: "1.5px solid hsl(252 60% 35% / 0.5)",
+        borderRadius: "16px",
+        padding: "16px",
+        position: "relative",
+        overflow: "hidden",
+      }}>
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, #818cf8, #a78bfa)" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
+          <span style={{ fontSize: "16px" }}>🤖</span>
+          <span style={{ fontSize: "11px", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: "#818cf8" }}>
+            Claude's Teaching Tip
+          </span>
+          <span style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", color: "#a78bfa", background: "hsl(252 60% 25% / 0.5)", padding: "2px 7px", borderRadius: "8px" }}>
+            Powered by Anthropic
+          </span>
+        </div>
+        {claudeTip ? (
+          <p style={{ color: "hsl(var(--foreground)/0.85)", fontSize: "14px", lineHeight: 1.65, margin: 0 }}>
+            {claudeTip}
+          </p>
+        ) : (
+          <button
+            onClick={fetchClaudeTip}
+            disabled={tipLoading}
+            style={{
+              width: "100%",
+              height: "40px",
+              borderRadius: "10px",
+              border: "1px solid hsl(252 60% 40% / 0.4)",
+              background: tipLoading ? "hsl(252 60% 20% / 0.5)" : "hsl(252 60% 25% / 0.4)",
+              color: "#c4b5fd",
+              fontSize: "13px",
+              fontWeight: 600,
+              cursor: tipLoading ? "default" : "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "8px",
+              WebkitTapHighlightColor: "transparent",
+              transition: "background 0.15s",
+            }}
+          >
+            {tipLoading ? (
+              <>✨ Claude is thinking…</>
+            ) : (
+              <>✨ Get a teaching tip from Claude</>
+            )}
+          </button>
+        )}
+      </motion.div>
+
+      {/* Share section */}
+      <motion.div
+        variants={itemVariants}
+        className="border border-border rounded-2xl p-5"
+        style={{ background: "linear-gradient(145deg, hsl(var(--card)) 0%, hsl(211 50% 12%) 100%)" }}
+      >
+        <p style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "hsl(var(--muted-foreground))", marginBottom: "10px" }}>
+          Know another teacher who needs this?
+        </p>
+        <div style={{ display: "flex", gap: "10px" }}>
+          <button
+            onClick={() => {
+              const text = encodeURIComponent(
+                `⚡ Just used PrepMergency to save my class in 60 seconds!\n\n"${plan.title}" — an AI-generated emergency lesson, paper and pens only.\n\nTry it FREE 👉 https://prepmergency.replit.app`
+              );
+              window.open(`https://wa.me/?text=${text}`, "_blank", "noopener");
+            }}
+            style={{
+              flex: 1,
+              height: "44px",
+              borderRadius: "12px",
+              border: "none",
+              background: "linear-gradient(160deg, #25D366, #128C7E)",
+              color: "#fff",
+              fontSize: "13px",
+              fontWeight: 700,
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "7px",
+              WebkitTapHighlightColor: "transparent",
+              boxShadow: "0 4px 14px rgba(37,211,102,0.35)",
+            }}
+            aria-label="Share on WhatsApp"
+          >
+            <span style={{ fontSize: "17px" }}>💬</span> WhatsApp
+          </button>
+          <button
+            onClick={async () => {
+              const url = "https://prepmergency.replit.app";
+              if (navigator.share) {
+                try { await navigator.share({ title: "PrepMergency", text: `Emergency lesson: ${plan.title}`, url }); } catch {}
+              } else {
+                await navigator.clipboard.writeText(url);
+                alert("Link copied!");
+              }
+            }}
+            style={{
+              flex: 1,
+              height: "44px",
+              borderRadius: "12px",
+              border: "1px solid hsl(var(--border))",
+              background: "hsl(var(--card))",
+              color: "hsl(var(--foreground))",
+              fontSize: "13px",
+              fontWeight: 600,
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "7px",
+              WebkitTapHighlightColor: "transparent",
+            }}
+            aria-label="Copy share link"
+          >
+            <span style={{ fontSize: "15px" }}>🔗</span> Copy link
+          </button>
+        </div>
+
+        {/* Waitlist */}
+        <div style={{ marginTop: "12px", borderTop: "1px solid hsl(var(--border))", paddingTop: "12px" }}>
+          {waitlistState === "done" ? (
+            <p style={{ fontSize: "13px", color: "#22c55e", fontWeight: 600, textAlign: "center" }}>
+              ✅ You're on the list! We'll keep you posted.
+            </p>
+          ) : (
+            <>
+              <p style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", marginBottom: "8px", textAlign: "center" }}>
+                💌 Get notified of new features & lesson packs
+              </p>
+              <div style={{ display: "flex", gap: "8px" }}>
+                <input
+                  type="email"
+                  value={waitlistEmail}
+                  onChange={e => setWaitlistEmail(e.target.value)}
+                  onKeyDown={e => { if (e.key === "Enter") handleWaitlistSubmit(); }}
+                  placeholder="your@email.com"
+                  style={{
+                    flex: 1,
+                    height: "38px",
+                    borderRadius: "10px",
+                    border: "1px solid hsl(var(--border))",
+                    background: "hsl(var(--background))",
+                    color: "hsl(var(--foreground))",
+                    fontSize: "13px",
+                    padding: "0 12px",
+                    outline: "none",
+                    fontFamily: "var(--font-sans)",
+                  }}
+                />
+                <button
+                  onClick={handleWaitlistSubmit}
+                  disabled={waitlistState === "loading" || !waitlistEmail.trim()}
+                  style={{
+                    height: "38px",
+                    padding: "0 14px",
+                    borderRadius: "10px",
+                    border: "none",
+                    background: waitlistEmail.trim() && waitlistState !== "loading"
+                      ? "hsl(var(--primary))" : "hsl(var(--muted))",
+                    color: "#fff",
+                    fontSize: "13px",
+                    fontWeight: 700,
+                    cursor: waitlistEmail.trim() ? "pointer" : "default",
+                    whiteSpace: "nowrap",
+                    WebkitTapHighlightColor: "transparent",
+                  }}
+                >
+                  {waitlistState === "loading" ? "…" : "Join"}
+                </button>
+              </div>
+              {waitlistState === "error" && (
+                <p style={{ fontSize: "11px", color: "hsl(var(--destructive))", marginTop: "4px" }}>
+                  Something went wrong. Please try again.
+                </p>
+              )}
+            </>
+          )}
+        </div>
       </motion.div>
     </motion.div>
   );

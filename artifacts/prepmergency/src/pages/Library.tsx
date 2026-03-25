@@ -350,6 +350,31 @@ export default function Library({ onLessonSelect }: LibraryProps) {
     onLessonSelect(record.fullLessonJson as LessonPlan, record.source as "ai" | "community");
   };
 
+  const exportToCSV = () => {
+    if (!lessons.length) return;
+    const escape = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const headers = ["Title", "Category", "Time (min)", "Class Size", "Source", "AI Instructions"];
+    const rows = lessons.map((r: LessonRecord) => {
+      const plan = r.fullLessonJson as LessonPlan | null;
+      return [
+        escape(r.title),
+        escape(r.category),
+        escape(r.timeAvailable),
+        escape(r.classSize),
+        escape(r.source),
+        escape(plan?.teacherInstructions?.join(" | ") ?? ""),
+      ].join(",");
+    });
+    const csv = [headers.join(","), ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "prepmergency-lessons.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   if (view === "submit") {
     return (
       <SubmitForm
@@ -378,6 +403,7 @@ export default function Library({ onLessonSelect }: LibraryProps) {
         >
           Lesson Library
         </h2>
+        <div style={{ display: "flex", gap: "8px", alignItems: "center", flexShrink: 0 }}>
         <button
           onClick={() => setView("submit")}
           style={{
@@ -398,6 +424,31 @@ export default function Library({ onLessonSelect }: LibraryProps) {
         >
           <span>+</span> Submit
         </button>
+        {lessons.length > 0 && (
+          <button
+            onClick={exportToCSV}
+            title="Export lessons as CSV (open in Google Sheets)"
+            style={{
+              height: "36px",
+              padding: "0 12px",
+              borderRadius: "10px",
+              border: "1px solid hsl(var(--border))",
+              backgroundColor: "hsl(211 50% 14%)",
+              color: "hsl(var(--muted-foreground))",
+              fontSize: "12px",
+              fontWeight: 600,
+              cursor: "pointer",
+              WebkitTapHighlightColor: "transparent",
+              display: "flex",
+              alignItems: "center",
+              gap: "5px",
+              flexShrink: 0,
+            }}
+          >
+            <span>📊</span> Export CSV
+          </button>
+        )}
+        </div>
       </div>
       <p
         style={{

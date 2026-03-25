@@ -8,6 +8,8 @@ import lessonLogsRouter from "./lesson-logs";
 import communityRouter from "./community";
 import mcqRouter from "./mcq";
 import voiceMissionsRouter from "./voice-missions";
+import marketingRouter from "./marketing";
+import teachingTipsRouter from "./teaching-tips";
 
 const router: IRouter = Router();
 
@@ -20,5 +22,7 @@ router.use(lessonLogsRouter);
 router.use(communityRouter);
 router.use(mcqRouter);
 router.use(voiceMissionsRouter);
+router.use(marketingRouter);
+router.use(teachingTipsRouter);
 
 export default router;

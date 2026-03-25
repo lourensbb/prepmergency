@@ -285,9 +285,10 @@ function SessionHistory() {
 
 interface VoiceEmergencyProps {
   onVoiceMission?: (mission: StandardMission) => void;
+  compact?: boolean;
 }
 
-export default function VoiceEmergency({ onVoiceMission }: VoiceEmergencyProps) {
+export default function VoiceEmergency({ onVoiceMission, compact = false }: VoiceEmergencyProps) {
   const [screen, setScreen] = useState<VoiceScreen>(
     hasSpeechSupport() ? "idle" : "fallback"
   );
@@ -415,7 +416,88 @@ export default function VoiceEmergency({ onVoiceMission }: VoiceEmergencyProps) 
         }
       `}</style>
 
-      {screen === "idle" && (
+      {screen === "idle" && compact && (
+        <button
+          onClick={startListening}
+          style={{
+            width: "100%",
+            height: "50px",
+            borderRadius: "14px",
+            border: "1.5px solid rgba(34,197,94,0.35)",
+            background: "linear-gradient(160deg, hsl(211 50% 14%) 0%, hsl(211 50% 11%) 100%)",
+            color: "hsl(var(--foreground))",
+            display: "flex",
+            alignItems: "center",
+            gap: "10px",
+            padding: "0 16px",
+            cursor: "pointer",
+            WebkitTapHighlightColor: "transparent",
+            transition: "border-color 0.15s, transform 0.1s",
+          }}
+          onPointerDown={e => { e.currentTarget.style.transform = "scale(0.98)"; e.currentTarget.style.borderColor = "rgba(34,197,94,0.7)"; }}
+          onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.borderColor = "rgba(34,197,94,0.35)"; }}
+          onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.borderColor = "rgba(34,197,94,0.35)"; }}
+          aria-label="Start voice emergency"
+        >
+          <span style={{ fontSize: "20px", flexShrink: 0 }}>🎤</span>
+          <span style={{ flex: 1, textAlign: "left", fontSize: "14px", fontWeight: 600, color: "hsl(var(--foreground))" }}>Voice Emergency</span>
+          <span style={{ fontSize: "11px", color: "#22c55e", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase" }}>Speak now →</span>
+        </button>
+      )}
+
+      {screen === "fallback" && compact && (
+        <div style={{
+          width: "100%",
+          display: "flex",
+          gap: "8px",
+          alignItems: "center",
+        }}>
+          <input
+            value={textInput}
+            onChange={e => setTextInput(e.target.value)}
+            placeholder="Type your emergency…"
+            onKeyDown={e => { if (e.key === "Enter") handleTextSubmit(); }}
+            style={{
+              flex: 1,
+              height: "50px",
+              borderRadius: "14px",
+              border: "1.5px solid hsl(var(--border))",
+              background: "hsl(var(--card))",
+              color: "hsl(var(--foreground))",
+              fontSize: "13px",
+              padding: "0 14px",
+              outline: "none",
+              caretColor: "#22c55e",
+              fontFamily: "var(--font-sans)",
+            }}
+            aria-label="Type your class emergency"
+          />
+          <button
+            onClick={handleTextSubmit}
+            disabled={!textInput.trim()}
+            style={{
+              height: "50px",
+              width: "50px",
+              borderRadius: "14px",
+              border: "none",
+              background: textInput.trim() ? "linear-gradient(160deg,#22c55e,#16a34a)" : "hsl(var(--muted))",
+              color: "#fff",
+              fontSize: "18px",
+              cursor: textInput.trim() ? "pointer" : "default",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
+              WebkitTapHighlightColor: "transparent",
+            }}
+            aria-label="Find missions"
+          >
+            →
+          </button>
+        </div>
+      )}
+
+      {screen === "idle" && !compact && (
         <div style={{
           background: "linear-gradient(145deg, hsl(211 50% 14%) 0%, hsl(211 50% 10%) 100%)",
           border: "1.5px solid rgba(34, 197, 94, 0.3)",
@@ -698,7 +780,7 @@ export default function VoiceEmergency({ onVoiceMission }: VoiceEmergencyProps) 
         </div>
       )}
 
-      {screen === "fallback" && (
+      {screen === "fallback" && !compact && (
         <div style={{
           background: "linear-gradient(145deg, hsl(211 50% 14%) 0%, hsl(211 50% 10%) 100%)",
           border: "1.5px solid hsl(var(--border))",

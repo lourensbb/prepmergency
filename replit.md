@@ -15,7 +15,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
-- **AI**: OpenAI via Replit AI Integrations (gpt-5.2, no user API key required)
+- **AI**: OpenAI via Replit AI Integrations (gpt-5.2, no user API key required) + Anthropic Claude via Replit AI Integrations (claude-haiku-4-5, for teaching tips)
 
 ## Structure
 
@@ -30,7 +30,8 @@ artifacts-monorepo/
 │   ├── api-zod/            # Generated Zod schemas from OpenAPI
 │   ├── db/                 # Drizzle ORM schema + DB connection
 │   ├── integrations-openai-ai-server/  # OpenAI server-side client
-│   └── integrations-openai-ai-react/   # OpenAI React-side hooks
+│   ├── integrations-openai-ai-react/   # OpenAI React-side hooks
+│   └── integrations-anthropic-ai/      # Anthropic Claude server-side client
 ├── scripts/                # Utility scripts (single workspace package)
 │   └── src/                # Individual .ts scripts, run via `pnpm --filter @workspace/scripts run <script>`
 ├── pnpm-workspace.yaml     # pnpm workspace (artifacts/*, lib/*, lib/integrations/*, scripts)
