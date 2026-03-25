@@ -6,6 +6,7 @@ import libraryRouter from "./library";
 import searchRouter from "./search";
 import lessonLogsRouter from "./lesson-logs";
 import communityRouter from "./community";
+import mcqRouter from "./mcq";
 
 const router: IRouter = Router();
 
@@ -16,5 +17,6 @@ router.use(libraryRouter);
 router.use(searchRouter);
 router.use(lessonLogsRouter);
 router.use(communityRouter);
+router.use(mcqRouter);
 
 export default router;
