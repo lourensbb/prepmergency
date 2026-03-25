@@ -21,31 +21,32 @@ export function ExplainerVideo() {
 
   useEffect(() => {
     if (!audioRef.current) return;
-    const audio = audioRef.current;
-    const playPromise = audio.play();
-    if (playPromise !== undefined) {
-      playPromise
-        .then(() => {
-          setStarted(true);
-        })
-        .catch(() => {
-          setNeedsTap(true);
-        });
-    }
+    audioRef.current.play()
+      .then(() => {
+        setStarted(true);
+      })
+      .catch(() => {
+        setNeedsTap(true);
+      });
   }, []);
 
   const handleTap = () => {
     if (!audioRef.current) return;
-    audioRef.current.play().then(() => {
-      setStarted(true);
-      setNeedsTap(false);
-    });
+    audioRef.current.play()
+      .then(() => {
+        setStarted(true);
+        setNeedsTap(false);
+      })
+      .catch(() => {
+        // Keep overlay visible so user can try again
+      });
   };
 
   useEffect(() => {
     if (!started) return;
+    if (currentScene === SCENES.length - 1) return;
     const t = setTimeout(() => {
-      setCurrentScene((prev) => (prev + 1) % SCENES.length);
+      setCurrentScene((prev) => prev + 1);
     }, SCENES[currentScene].duration);
     return () => clearTimeout(t);
   }, [currentScene, started]);
@@ -60,11 +61,7 @@ export function ExplainerVideo() {
         rel="stylesheet"
       />
 
-      <audio
-        ref={audioRef}
-        src={`${BASE}voiceover.mp3`}
-        preload="auto"
-      />
+      <audio ref={audioRef} src={`${BASE}voiceover.mp3`} preload="auto" />
 
       {needsTap && (
         <motion.div
@@ -111,7 +108,7 @@ export function ExplainerVideo() {
         />
       </div>
 
-      {/* Floating accent orbs */}
+      {/* Floating accent orb */}
       <motion.div
         className="absolute w-[40vw] h-[40vw] rounded-full pointer-events-none z-0"
         style={{ background: "radial-gradient(circle, rgba(240,78,35,0.12) 0%, transparent 70%)" }}
@@ -122,10 +119,10 @@ export function ExplainerVideo() {
       {/* Scene content */}
       <div className="relative z-10 w-full h-full">
         <AnimatePresence mode="wait">
-          {currentScene === 0 && <SceneHook key="hook" />}
+          {currentScene === 0 && <SceneHook key="hook" started={started} />}
           {currentScene === 1 && <SceneIntro key="intro" />}
-          {currentScene === 2 && <SceneGenerate key="generate" />}
-          {currentScene === 3 && <SceneResults key="results" />}
+          {currentScene === 2 && <SceneGenerate key="generate" started={started} />}
+          {currentScene === 3 && <SceneResults key="results" started={started} />}
           {currentScene === 4 && <SceneFeatures key="features" />}
           {currentScene === 5 && <SceneSuccess key="success" />}
           {currentScene === 6 && <SceneOutro key="outro" />}
@@ -138,7 +135,10 @@ export function ExplainerVideo() {
           <div
             key={i}
             className="w-2 h-2 rounded-full transition-all duration-500"
-            style={{ background: i === currentScene ? "#F04E23" : "rgba(255,255,255,0.25)", transform: i === currentScene ? "scale(1.4)" : "scale(1)" }}
+            style={{
+              background: i === currentScene ? "#F04E23" : "rgba(255,255,255,0.25)",
+              transform: i === currentScene ? "scale(1.4)" : "scale(1)",
+            }}
           />
         ))}
       </div>
@@ -146,16 +146,18 @@ export function ExplainerVideo() {
   );
 }
 
-function SceneHook() {
+function SceneHook({ started }: { started: boolean }) {
   const [step, setStep] = useState(0);
+
   useEffect(() => {
+    if (!started) return;
     const ts = [
       setTimeout(() => setStep(1), 2500),
       setTimeout(() => setStep(2), 5000),
       setTimeout(() => setStep(3), 7000),
     ];
     return () => ts.forEach(clearTimeout);
-  }, []);
+  }, [started]);
 
   return (
     <motion.div
@@ -217,9 +219,11 @@ function SceneIntro() {
   );
 }
 
-function SceneGenerate() {
+function SceneGenerate({ started }: { started: boolean }) {
   const [step, setStep] = useState(0);
+
   useEffect(() => {
+    if (!started) return;
     const ts = [
       setTimeout(() => setStep(1), 1500),
       setTimeout(() => setStep(2), 3500),
@@ -227,7 +231,7 @@ function SceneGenerate() {
       setTimeout(() => setStep(4), 7500),
     ];
     return () => ts.forEach(clearTimeout);
-  }, []);
+  }, [started]);
 
   return (
     <motion.div className="absolute inset-0 flex items-center justify-center gap-[8vw] px-[5vw]"
@@ -271,12 +275,18 @@ function SceneGenerate() {
   );
 }
 
-function SceneResults() {
+function SceneResults({ started }: { started: boolean }) {
   const [step, setStep] = useState(0);
+
   useEffect(() => {
-    const ts = [setTimeout(() => setStep(1), 500), setTimeout(() => setStep(2), 1800), setTimeout(() => setStep(3), 3100)];
+    if (!started) return;
+    const ts = [
+      setTimeout(() => setStep(1), 500),
+      setTimeout(() => setStep(2), 1800),
+      setTimeout(() => setStep(3), 3100),
+    ];
     return () => ts.forEach(clearTimeout);
-  }, []);
+  }, [started]);
 
   const cards = [
     { tag: "AI Generated", tagColor: "#F04E23", title: "Silent Space Station", desc: "Students draw their own space station modules in silence.", border: "#F04E23", borderWidth: 2 },
