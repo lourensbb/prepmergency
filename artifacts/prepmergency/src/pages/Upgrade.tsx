@@ -1,6 +1,8 @@
-const RETURN_URL = "https://lesson-generator.replit.app/payment-success.html";
-const CANCEL_URL = "https://lesson-generator.replit.app/payment-cancel.html";
-const NOTIFY_URL = "https://lesson-generator.replit.app/api/payfast/notify";
+const FALLBACK_ORIGIN = "https://lesson-generator.replit.app";
+const APP_ORIGIN = typeof window !== "undefined" ? window.location.origin : FALLBACK_ORIGIN;
+const RETURN_URL = `${APP_ORIGIN}/payment-success.html`;
+const CANCEL_URL = `${APP_ORIGIN}/payment-cancel.html`;
+const NOTIFY_URL = `${APP_ORIGIN}/api/payfast/notify`;
 
 const FEATURES = [
   { icon: "⚡", label: "Unlimited AI lesson generation" },

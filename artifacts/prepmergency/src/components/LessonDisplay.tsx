@@ -225,7 +225,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
           <button
             onClick={() => {
               const text = encodeURIComponent(
-                `⚡ Just used PrepMergency to save my class in 60 seconds!\n\n"${plan.title}" — an AI-generated emergency lesson, paper and pens only.\n\nTry it FREE 👉 https://lesson-generator.replit.app`
+                `⚡ Just used PrepMergency to save my class in 60 seconds!\n\n"${plan.title}" — an AI-generated emergency lesson, paper and pens only.\n\nTry it FREE 👉 ${window.location.origin}`
               );
               window.open(`https://wa.me/?text=${text}`, "_blank", "noopener");
             }}
@@ -252,7 +252,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
           </button>
           <button
             onClick={async () => {
-              const url = "https://lesson-generator.replit.app";
+              const url = window.location.origin;
               try {
                 await navigator.clipboard.writeText(url);
                 alert("Link copied!");
