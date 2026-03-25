@@ -53,6 +53,8 @@ export interface GenerateLessonBody {
   classSize: GenerateLessonBodyClassSize;
   /** calm = settled and focused, normal = typical classroom energy, high = restless or post-break energy */
   classEnergy?: GenerateLessonBodyClassEnergy;
+  /** primary = ages 5-12, middle = ages 11-14, secondary = ages 14-18 */
+  gradeLevel?: string;
 }
 
 /**
@@ -162,6 +164,8 @@ export interface LessonPlan {
   extension: string;
   /** Brief pedagogical rationale */
   whyItWorks: string;
+  /** Database ID of the persisted lesson — present for AI-generated and library lessons */
+  lessonId?: number;
 }
 
 export interface LessonRecord {

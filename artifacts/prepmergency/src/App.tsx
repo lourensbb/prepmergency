@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useGenerateLesson } from "@workspace/api-client-react";
 import type { LessonPlan, GenerateLessonBody } from "@workspace/api-client-react";
-import { getRandomOfflineLesson } from "@/lib/offline-library";
+import { getRandomOfflineLesson, OFFLINE_LIBRARY } from "@/lib/offline-library";
+import { categoryStyle } from "@/components/LessonCard";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import Home from "@/pages/Home";
 import Browse from "@/pages/Browse";
@@ -31,6 +32,169 @@ interface ActiveLesson {
   source: LessonSource;
   dbSource?: "ai" | "community";
   filters?: GenerateLessonBody;
+}
+
+interface LessonPickerData {
+  aiLesson: LessonPlan;
+  alternatives: LessonPlan[];
+  filters?: GenerateLessonBody;
+}
+
+function getApiBase(): string {
+  return import.meta.env.BASE_URL.replace(/\/$/, "");
+}
+
+function pickAlternatives(energy: string | undefined, excludeTitle: string): LessonPlan[] {
+  let pool = OFFLINE_LIBRARY.filter(l => l.title !== excludeTitle);
+  if (energy === "calm") {
+    const preferred = pool.filter(l => l.category === "Logic" || l.category === "Life Skills" || l.category === "Drawing");
+    pool = [...preferred, ...pool.filter(l => !preferred.includes(l))];
+  } else if (energy === "high") {
+    const preferred = pool.filter(l => l.category === "Debate" || l.category === "Group Game" || l.category === "Storytelling");
+    pool = [...preferred, ...pool.filter(l => !preferred.includes(l))];
+  }
+  const seen = new Set<string>();
+  const result: LessonPlan[] = [];
+  for (const l of pool) {
+    if (!seen.has(l.title)) {
+      seen.add(l.title);
+      result.push(l);
+    }
+    if (result.length >= 2) break;
+  }
+  return result;
+}
+
+function LessonPickerScreen({
+  data,
+  onPick,
+  onClose,
+}: {
+  data: LessonPickerData;
+  onPick: (lesson: LessonPlan, source: LessonSource) => void;
+  onClose: () => void;
+}) {
+  const CATEGORY_EMOJI: Record<string, string> = {
+    Debate: "🗣️", Storytelling: "📖", Logic: "🧠",
+    "Life Skills": "🌱", Drawing: "✏️", "Group Game": "🎮",
+  };
+  const cards = [
+    { lesson: data.aiLesson, badge: "✨ AI generated for you", badgeColor: "hsl(var(--primary))", source: "browse" as LessonSource },
+    ...data.alternatives.map(l => ({ lesson: l, badge: "📚 From the library", badgeColor: "hsl(var(--muted-foreground))", source: "library" as LessonSource })),
+  ];
+  return (
+    <div style={{
+      position: "absolute", inset: 0, zIndex: 50,
+      backgroundColor: "hsl(var(--background))",
+      overflowY: "auto",
+      display: "flex", flexDirection: "column",
+    }}>
+      <div style={{
+        position: "sticky", top: 0, zIndex: 10,
+        backgroundColor: "hsl(var(--card))",
+        borderBottom: "1px solid hsl(var(--border))",
+        padding: "14px 16px",
+        display: "flex", alignItems: "center", gap: "10px",
+      }}>
+        <button
+          onClick={onClose}
+          style={{
+            background: "none", border: "none",
+            color: "hsl(var(--muted-foreground))",
+            cursor: "pointer", fontSize: "14px", fontWeight: 600,
+            padding: "4px 8px", borderRadius: "8px",
+            WebkitTapHighlightColor: "transparent",
+          }}
+        >
+          ← Back
+        </button>
+        <div>
+          <h2 style={{
+            fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 800,
+            margin: 0, letterSpacing: "-0.01em", color: "hsl(var(--foreground))",
+          }}>
+            Pick a lesson
+          </h2>
+          <p style={{ margin: 0, fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
+            3 options for your class — tap to open
+          </p>
+        </div>
+      </div>
+      <div style={{ padding: "16px", flex: 1 }}>
+        {cards.map(({ lesson, badge, badgeColor, source }, i) => {
+          const catStyle = categoryStyle(lesson.category);
+          const emoji = CATEGORY_EMOJI[lesson.category] ?? "📋";
+          return (
+            <button
+              key={i}
+              onClick={() => onPick(lesson, source)}
+              style={{
+                width: "100%", textAlign: "left",
+                background: "linear-gradient(145deg, hsl(var(--card)) 0%, hsl(211 50% 12%) 100%)",
+                border: i === 0 ? "1.5px solid hsl(var(--primary) / 0.4)" : "1.5px solid hsl(var(--border))",
+                borderRadius: "18px", padding: "16px",
+                marginBottom: "12px", cursor: "pointer",
+                WebkitTapHighlightColor: "transparent",
+                display: "block",
+                transition: "transform 0.12s ease",
+                boxShadow: i === 0 ? "0 0 0 3px hsl(var(--primary) / 0.08)" : "none",
+              }}
+              onPointerDown={e => { e.currentTarget.style.transform = "scale(0.98)"; }}
+              onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; }}
+              onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
+            >
+              {i === 0 && (
+                <div style={{ height: "3px", background: "linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary)/0.3))", borderRadius: "18px 18px 0 0", margin: "-16px -16px 12px" }} />
+              )}
+              <div style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
+                <span style={{ fontSize: "28px", lineHeight: 1, flexShrink: 0, marginTop: "2px" }}>{emoji}</span>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <span style={{
+                    display: "inline-block", fontSize: "10px", fontWeight: 700,
+                    color: badgeColor, letterSpacing: "0.05em",
+                    marginBottom: "5px",
+                  }}>
+                    {badge}
+                  </span>
+                  <h3 style={{
+                    fontFamily: "var(--font-display)", fontSize: "17px", fontWeight: 800,
+                    margin: "0 0 4px", color: "hsl(var(--foreground))", letterSpacing: "-0.01em", lineHeight: 1.2,
+                  }}>
+                    {lesson.title}
+                  </h3>
+                  <span style={{
+                    display: "inline-block", fontSize: "10px", fontWeight: 700,
+                    color: catStyle.text, background: catStyle.bg,
+                    borderRadius: "6px", padding: "2px 7px", marginBottom: "7px",
+                    letterSpacing: "0.05em", textTransform: "uppercase",
+                  }}>
+                    {lesson.category}
+                  </span>
+                  <p style={{
+                    fontSize: "13px", color: "hsl(var(--muted-foreground))",
+                    margin: 0, lineHeight: 1.4,
+                  }}>
+                    {lesson.learningOutcome}
+                  </p>
+                </div>
+              </div>
+              <div style={{
+                marginTop: "12px", padding: "8px 12px",
+                background: i === 0 ? "hsl(var(--primary) / 0.08)" : "hsl(var(--muted) / 0.5)",
+                borderRadius: "10px",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                gap: "6px",
+              }}>
+                <span style={{ fontSize: "12px", fontWeight: 700, color: i === 0 ? "hsl(var(--primary))" : "hsl(var(--foreground))" }}>
+                  {i === 0 ? "Use this lesson →" : "Use this lesson →"}
+                </span>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 function HomeIcon() {
@@ -118,14 +282,32 @@ function AppInner() {
   const [pendingFilters, setPendingFilters] = useState<GenerateLessonBody | null>(null);
   const [showOnboarding, setShowOnboarding] = useState(() => !localStorage.getItem(ONBOARDING_KEY));
   const [showUpgrade, setShowUpgrade] = useState(false);
+  const [lessonChoices, setLessonChoices] = useState<LessonPickerData | null>(null);
   const fadingIn = useFadeKey(tab);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const shareId = params.get("share");
+    if (shareId) {
+      const id = parseInt(shareId);
+      if (!isNaN(id)) {
+        fetch(`${getApiBase()}/api/lessons/${id}`)
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            if (data) setActiveLesson({ lesson: data, source: "library" });
+          })
+          .catch(() => {});
+      }
+    }
+  }, []);
 
   const generateMutation = useGenerateLesson({
     mutation: {
       onSuccess: (data, variables) => {
-        setActiveLesson({
-          lesson: data,
-          source: "browse",
+        const alternatives = pickAlternatives(variables.data.classEnergy, data.title);
+        setLessonChoices({
+          aiLesson: data,
+          alternatives,
           filters: variables.data,
         });
       },
@@ -170,7 +352,20 @@ function AppInner() {
 
   const doGenerate = (filters: GenerateLessonBody) => {
     setTab("browse");
+    setLessonChoices(null);
     generateMutation.mutate({ data: filters });
+  };
+
+  const handlePickLesson = (lesson: LessonPlan, source: LessonSource) => {
+    const filters = lessonChoices?.filters;
+    setLessonChoices(null);
+    setActiveLesson({ lesson, source, filters });
+  };
+
+  const handleRegenerateCalmer = () => {
+    if (!activeLesson?.filters) return;
+    const calmerFilters = { ...activeLesson.filters, classEnergy: "calm" as const };
+    nextMutation.mutate({ data: calmerFilters });
   };
 
   const handleChaosMode = () => {
@@ -275,6 +470,12 @@ function AppInner() {
       <div style={{ flex: 1, overflowY: "auto", position: "relative" }}>
         {isGenerating ? (
           <GeneratingScreen />
+        ) : lessonChoices ? (
+          <LessonPickerScreen
+            data={lessonChoices}
+            onPick={handlePickLesson}
+            onClose={() => setLessonChoices(null)}
+          />
         ) : (
           <div style={{
             opacity: fadingIn ? 1 : 0,
@@ -405,6 +606,7 @@ function AppInner() {
             onClose={handleClose}
             onNext={handleNext}
             nextLoading={nextMutation.isPending}
+            onRegenerateCalmer={activeLesson.source === "browse" && activeLesson.filters ? handleRegenerateCalmer : undefined}
           />
         </div>
       )}

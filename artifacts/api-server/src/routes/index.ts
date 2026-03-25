@@ -12,6 +12,7 @@ import marketingRouter from "./marketing";
 import teachingTipsRouter from "./teaching-tips";
 import payfastRouter from "./payfast";
 import exportRouter from "./export";
+import shareRouter from "./share";
 
 const router: IRouter = Router();
 
@@ -19,6 +20,7 @@ router.use(healthRouter);
 router.use("/auth", authRouter);
 router.use(lessonRouter);
 router.use(libraryRouter);
+router.use(shareRouter);
 router.use(searchRouter);
 router.use(lessonLogsRouter);
 router.use(communityRouter);

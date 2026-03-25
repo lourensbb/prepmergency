@@ -33,7 +33,7 @@ WHAT NOT TO DO:
 Respond with valid JSON only. No markdown, no code fences.`;
 }
 
-function buildUserPrompt(timeAvailable: string, classSize: string, classEnergy?: string): string {
+function buildUserPrompt(timeAvailable: string, classSize: string, classEnergy?: string, gradeLevel?: string): string {
   const sizeDescriptions: Record<string, string> = {
     small: "a small group (under 15 learners) — pair and trio work is easy, very flexible grouping",
     medium: "a medium class (15–30 learners) — standard group sizes of 3–5 work well",
@@ -46,12 +46,22 @@ function buildUserPrompt(timeAvailable: string, classSize: string, classEnergy?:
     high: "high energy — learners are restless, possibly post-break or wound up. Channel the energy productively with movement, debate, competitive challenge, or fast-paced storytelling. Avoid long silent or solo tasks.",
   };
 
+  const gradeLevelDescriptions: Record<string, string> = {
+    primary: "Primary school (ages 5–12) — keep language simple, use imaginative play elements, short attention spans, lots of movement and concrete thinking.",
+    middle: "Middle school (ages 11–14) — bridge between concrete and abstract thinking, peer validation is important, works well with group roles and light competition.",
+    secondary: "Secondary school (ages 14–18) — treat as near-adults, use real-world stakes, debate-style framing, and abstract reasoning. Content must be genuinely interesting to teenagers.",
+  };
+
   const energyLine = classEnergy && energyDescriptions[classEnergy]
     ? `\nClass energy: ${energyDescriptions[classEnergy]}`
     : "";
 
+  const gradeLine = gradeLevel && gradeLevelDescriptions[gradeLevel]
+    ? `\nGrade level: ${gradeLevelDescriptions[gradeLevel]}`
+    : "\nGrade level: Secondary school (ages 14–18) — treat as near-adults.";
+
   return `Create a ${timeAvailable}-minute emergency classroom activity.
-Class size: ${sizeDescriptions[classSize] ?? "a typical secondary school class"}.${energyLine}
+Class size: ${sizeDescriptions[classSize] ?? "a typical secondary school class"}.${energyLine}${gradeLine}
 
 Return a JSON object with EXACTLY this structure:
 {
@@ -91,13 +101,13 @@ Requirements:
 - No subject knowledge required from teacher or students.`;
 }
 
-async function generateWithAI(timeAvailable: string, classSize: string, classEnergy?: string) {
+async function generateWithAI(timeAvailable: string, classSize: string, classEnergy?: string, gradeLevel?: string) {
   const response = await openai.chat.completions.create({
     model: "gpt-5.2",
     max_completion_tokens: 4096,
     messages: [
       { role: "system", content: buildSystemPrompt() },
-      { role: "user", content: buildUserPrompt(timeAvailable, classSize, classEnergy) },
+      { role: "user", content: buildUserPrompt(timeAvailable, classSize, classEnergy, gradeLevel) },
     ],
     response_format: { type: "json_object" },
   });
@@ -139,10 +149,11 @@ router.post("/generate-lesson", optionalAuth, async (req: Request, res: Response
   }
 
   const { timeAvailable, classSize, classEnergy } = parsed.data;
+  const gradeLevel = typeof req.body.gradeLevel === "string" ? req.body.gradeLevel : undefined;
   const userId = req.user?.sub;
 
   try {
-    const lessonPlan = await generateWithAI(timeAvailable, classSize, classEnergy);
+    const lessonPlan = await generateWithAI(timeAvailable, classSize, classEnergy, gradeLevel);
     const lessonId = await persistLesson(lessonPlan, timeAvailable, classSize, userId);
     res.json({ ...lessonPlan, lessonId });
   } catch (err) {

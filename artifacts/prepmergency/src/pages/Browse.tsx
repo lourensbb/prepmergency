@@ -44,6 +44,12 @@ const ENERGY_OPTIONS: { value: NonNullable<FilterState["classEnergy"]>; label: s
   { value: "high",   label: "High",   sub: "Restless", emoji: "⚡" },
 ];
 
+const GRADE_OPTIONS: { value: string; label: string; sub: string; emoji: string }[] = [
+  { value: "primary",   label: "Primary",   sub: "Ages 5–12",  emoji: "🌱" },
+  { value: "middle",    label: "Middle",    sub: "Ages 11–14", emoji: "📚" },
+  { value: "secondary", label: "Secondary", sub: "Ages 14–18", emoji: "🎓" },
+];
+
 const CATEGORY_OPTIONS = ["Debate", "Storytelling", "Logic", "Life Skills", "Drawing", "Group Game"] as const;
 
 function FilterChip({
@@ -332,6 +338,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
   const [time, setTime] = useState<FilterState["timeAvailable"] | null>(null);
   const [size, setSize] = useState<FilterState["classSize"] | null>(null);
   const [energy, setEnergy] = useState<FilterState["classEnergy"]>("normal");
+  const [gradeLevel, setGradeLevel] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [searchCategory, setSearchCategory] = useState<string | null>(null);
@@ -345,7 +352,12 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
 
   const handleGenerate = () => {
     if (!canGenerate || !isOnline) return;
-    onGenerateRequest({ timeAvailable: time!, classSize: size!, classEnergy: energy });
+    onGenerateRequest({
+      timeAvailable: time!,
+      classSize: size!,
+      classEnergy: energy,
+      ...(gradeLevel ? { gradeLevel } : {}),
+    });
   };
 
   useEffect(() => {
@@ -693,7 +705,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
             </div>
           </div>
 
-          <div style={{ marginBottom: "32px" }}>
+          <div style={{ marginBottom: "24px" }}>
             <SectionLabel>Class energy</SectionLabel>
             <div style={{ display: "flex", gap: "8px" }}>
               {ENERGY_OPTIONS.map(({ value, label, sub, emoji }) => (
@@ -704,6 +716,22 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
                   emoji={emoji}
                   selected={energy === value}
                   onClick={() => setEnergy(value)}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div style={{ marginBottom: "32px" }}>
+            <SectionLabel>Grade level <span style={{ fontWeight: 400, textTransform: "none", fontSize: "10px", opacity: 0.7 }}>(optional)</span></SectionLabel>
+            <div style={{ display: "flex", gap: "8px" }}>
+              {GRADE_OPTIONS.map(({ value, label, sub, emoji }) => (
+                <FilterChip
+                  key={value}
+                  label={label}
+                  sub={sub}
+                  emoji={emoji}
+                  selected={gradeLevel === value}
+                  onClick={() => setGradeLevel(gradeLevel === value ? null : value)}
                 />
               ))}
             </div>

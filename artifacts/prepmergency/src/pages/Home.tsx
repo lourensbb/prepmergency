@@ -23,6 +23,27 @@ const HOW_IT_WORKS = [
   { icon: "✏️", label: "Teach instantly" },
 ];
 
+const PAIN_BULLETS = [
+  { icon: "🚨", text: "Class starts in 2 minutes. No lesson. No plan." },
+  { icon: "📵", text: "Nothing printed. Projector's dead. Kids are waiting." },
+  { icon: "💡", text: "One tap. 60 seconds. Full lesson, zero prep." },
+];
+
+const TEACHER_TIPS = [
+  "Give learners a role before you give them a task — they engage better when they know who they are.",
+  "Silence is a tool. Wait 10 seconds after asking a question before accepting answers.",
+  "Pair the most talkative learner with the quietest. Collaboration changes both of them.",
+  "When a class is chaotic, lower your voice — don't raise it. It forces them to listen.",
+  "Start every lesson with a 60-second hook. If the first minute loses them, the rest doesn't matter.",
+  "Praise the process, not the result. 'I like how you approached that problem' beats 'Well done.'",
+  "When in doubt, give them a job: timekeeper, scribe, presenter. Idle hands cause trouble.",
+  "Name three learners who are doing the right thing — the rest will follow within 30 seconds.",
+  "Write the learning goal on the board. Learners who know why they're doing something work harder.",
+  "End every lesson with learners writing one sentence they'll remember. It cements learning instantly.",
+];
+
+const PWA_DISMISSED_KEY = "prepmergency_pwa_dismissed";
+
 export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVoiceMission, onShowOnboarding, onUpgrade }: HomeProps) {
   const { user } = useAuth();
   const usageCount = getAnonymousUsage();
@@ -35,6 +56,20 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
     savedEmail ? "done" : "idle"
   );
   const [waitlistCount, setWaitlistCount] = useState<number | null>(null);
+  const [installPrompt, setInstallPrompt] = useState<Event | null>(null);
+  const [pwaDismissed, setPwaDismissed] = useState(() => {
+    try { return localStorage.getItem(PWA_DISMISSED_KEY) === "1"; } catch { return false; }
+  });
+  const todaysTip = TEACHER_TIPS[Math.floor(Date.now() / 86400000) % TEACHER_TIPS.length];
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    window.addEventListener("beforeinstallprompt", handler);
+    return () => window.removeEventListener("beforeinstallprompt", handler);
+  }, []);
 
   useEffect(() => {
     if (panicRef.current) {
@@ -110,6 +145,76 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         pointerEvents: "none",
       }} />
 
+      {/* PWA Install Banner */}
+      {installPrompt && !pwaDismissed && (
+        <div className="pm-anim" style={{
+          position: "absolute",
+          top: "8px",
+          left: "12px",
+          right: "12px",
+          background: "hsl(var(--card))",
+          border: "1px solid hsl(var(--primary) / 0.3)",
+          borderRadius: "14px",
+          padding: "10px 12px",
+          display: "flex",
+          alignItems: "center",
+          gap: "10px",
+          zIndex: 5,
+          boxShadow: "0 4px 16px rgba(0,0,0,0.2)",
+        }}>
+          <span style={{ fontSize: "20px", flexShrink: 0 }}>📲</span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "hsl(var(--foreground))" }}>
+              Add to your home screen
+            </p>
+            <p style={{ margin: 0, fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
+              One tap — works offline for instant lessons
+            </p>
+          </div>
+          <button
+            onClick={async () => {
+              const prompt = installPrompt as any;
+              if (prompt?.prompt) {
+                await prompt.prompt();
+                setInstallPrompt(null);
+              }
+            }}
+            style={{
+              padding: "5px 12px",
+              borderRadius: "8px",
+              border: "none",
+              background: "hsl(var(--primary))",
+              color: "#fff",
+              fontSize: "11px",
+              fontWeight: 700,
+              cursor: "pointer",
+              flexShrink: 0,
+              WebkitTapHighlightColor: "transparent",
+            }}
+          >
+            Install
+          </button>
+          <button
+            onClick={() => {
+              setPwaDismissed(true);
+              try { localStorage.setItem(PWA_DISMISSED_KEY, "1"); } catch {}
+            }}
+            style={{
+              background: "none",
+              border: "none",
+              color: "hsl(var(--muted-foreground))",
+              fontSize: "16px",
+              cursor: "pointer",
+              padding: "4px",
+              flexShrink: 0,
+              WebkitTapHighlightColor: "transparent",
+            }}
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
       {/* Title + live stats badge */}
       <div className="pm-anim" style={{ animationDelay: "0ms", marginBottom: "18px" }}>
         <h1 style={{
@@ -127,11 +232,27 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           color: "hsl(var(--muted-foreground))",
           fontSize: "14px",
           lineHeight: 1.4,
-          margin: "0 0 8px",
+          margin: "0 0 10px",
           fontStyle: "italic",
         }}>
           Emergency lessons. 60 seconds. No prep needed.
         </p>
+        <div style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "4px",
+          marginBottom: "10px",
+          textAlign: "left",
+          width: "100%",
+          maxWidth: "300px",
+        }}>
+          {PAIN_BULLETS.map((b, i) => (
+            <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: "7px" }}>
+              <span style={{ fontSize: "13px", flexShrink: 0, lineHeight: "18px" }}>{b.icon}</span>
+              <span style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", lineHeight: "18px" }}>{b.text}</span>
+            </div>
+          ))}
+        </div>
         {lessonsGenerated !== null && (
           <div style={{
             display: "inline-flex",
@@ -209,8 +330,44 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </div>
       </div>
 
+      {/* Teacher Tip of the Day */}
+      <div className="pm-anim" style={{ animationDelay: "280ms", width: "100%", maxWidth: "360px", marginBottom: "10px" }}>
+        <div style={{
+          background: "linear-gradient(135deg, hsl(var(--card)) 0%, hsl(211 50% 12%) 100%)",
+          border: "1px solid hsl(var(--border))",
+          borderRadius: "14px",
+          padding: "12px 14px",
+          display: "flex",
+          alignItems: "flex-start",
+          gap: "10px",
+          textAlign: "left",
+        }}>
+          <span style={{ fontSize: "16px", flexShrink: 0, lineHeight: 1, marginTop: "2px" }}>💡</span>
+          <div style={{ minWidth: 0 }}>
+            <p style={{
+              margin: "0 0 3px",
+              fontSize: "9px",
+              fontWeight: 700,
+              color: "hsl(var(--primary))",
+              letterSpacing: "0.1em",
+              textTransform: "uppercase",
+            }}>
+              Teacher Tip of the Day
+            </p>
+            <p style={{
+              margin: 0,
+              fontSize: "12px",
+              color: "hsl(var(--muted-foreground))",
+              lineHeight: 1.5,
+            }}>
+              {todaysTip}
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Compact Voice Emergency */}
-      <div className="pm-anim" style={{ animationDelay: "300ms", width: "100%", maxWidth: "360px", marginBottom: "10px" }}>
+      <div className="pm-anim" style={{ animationDelay: "320ms", width: "100%", maxWidth: "360px", marginBottom: "10px" }}>
         <VoiceEmergency onVoiceMission={onVoiceMission} compact />
       </div>
 

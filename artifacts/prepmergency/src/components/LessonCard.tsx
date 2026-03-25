@@ -67,6 +67,7 @@ interface LessonCardProps {
   onClose: () => void;
   onNext: () => void;
   nextLoading?: boolean;
+  onRegenerateCalmer?: () => void;
 }
 
 function BookmarkFilledIcon() {
@@ -87,7 +88,7 @@ function BookmarkIcon() {
 
 type DiffTab = "support" | "standard" | "extension";
 
-export default function LessonCard({ lesson, source, dbSource, onClose, onNext, nextLoading }: LessonCardProps) {
+export default function LessonCard({ lesson, source, dbSource, onClose, onNext, nextLoading, onRegenerateCalmer }: LessonCardProps) {
   const { isLoggedIn } = useAuth();
   const [saved, setSaved] = useState(false);
   const [diffTab, setDiffTab] = useState<DiffTab>("standard");
@@ -97,6 +98,8 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
   const [logSheetOpen, setLogSheetOpen] = useState(false);
   const [loggedSuccess, setLoggedSuccess] = useState(false);
   const [rating, setRating] = useState<LessonRating | null>(null);
+  const [showGoMessage, setShowGoMessage] = useState(false);
+  const [shareState, setShareState] = useState<"idle" | "loading" | "copied">("idle");
   const tipsKey = `prepmergency_tips_${lesson.title}`;
   const cachedTipsRaw = (() => { try { return localStorage.getItem(tipsKey); } catch { return null; } })();
   const cachedTips: string[] | null = cachedTipsRaw ? JSON.parse(cachedTipsRaw) : null;
@@ -154,6 +157,27 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
 
   const handlePrint = () => {
     window.print();
+    setShowGoMessage(true);
+    setTimeout(() => setShowGoMessage(false), 5000);
+  };
+
+  const handleShare = async () => {
+    const lessonId = lesson.lessonId;
+    if (!lessonId) return;
+    setShareState("loading");
+    try {
+      const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+      const shareUrl = `${window.location.origin}${base}?share=${lessonId}`;
+      if (navigator.share) {
+        await navigator.share({ title: lesson.title, text: lesson.learningOutcome, url: shareUrl });
+      } else {
+        await navigator.clipboard.writeText(shareUrl);
+      }
+      setShareState("copied");
+      setTimeout(() => setShareState("idle"), 3000);
+    } catch {
+      setShareState("idle");
+    }
   };
 
   const toggleSave = () => {
@@ -290,9 +314,48 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           >
             Aa
           </button>
+          {lesson.lessonId && (
+            <button
+              onClick={handleShare}
+              aria-label={shareState === "copied" ? "Link copied!" : "Share this lesson"}
+              title={shareState === "copied" ? "Copied!" : "Share lesson link"}
+              style={{
+                background: shareState === "copied" ? "hsl(var(--primary) / 0.15)" : "none",
+                border: "none",
+                color: shareState === "copied" ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
+                cursor: shareState === "loading" ? "wait" : "pointer",
+                padding: "8px",
+                minWidth: "44px",
+                minHeight: "44px",
+                borderRadius: "8px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                WebkitTapHighlightColor: "transparent",
+                transition: "all 0.15s",
+                fontSize: shareState === "copied" ? "11px" : undefined,
+                fontWeight: shareState === "copied" ? 700 : undefined,
+              }}
+            >
+              {shareState === "copied" ? "✓" : shareState === "loading" ? (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" style={{ opacity: 0.5 }}>
+                  <circle cx="12" cy="12" r="10" />
+                </svg>
+              ) : (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                </svg>
+              )}
+            </button>
+          )}
           <button
             onClick={handlePrint}
-            aria-label="Print this lesson"
+            aria-label="Save as PDF — use browser print dialog"
+            title="Save as PDF (browser print)"
             style={{
               background: "none",
               border: "none",
@@ -841,6 +904,30 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           backdropFilter: "blur(12px)",
         }}
       >
+        {showGoMessage && (
+          <p style={{
+            textAlign: "center",
+            fontSize: "14px",
+            fontWeight: 800,
+            color: "hsl(var(--primary))",
+            margin: "0 0 8px",
+            fontFamily: "var(--font-display)",
+            letterSpacing: "-0.01em",
+          }}>
+            You've got this, teacher! 💪
+          </p>
+        )}
+        {shareState === "copied" && (
+          <p style={{
+            textAlign: "center",
+            fontSize: "13px",
+            color: "#2ECC71",
+            margin: "0 0 8px",
+            fontWeight: 600,
+          }}>
+            ✓ Link copied — share it with a colleague!
+          </p>
+        )}
         {flagState === "flagged" && (
           <p style={{
             textAlign: "center",
@@ -975,6 +1062,34 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             </button>
           )}
         </div>
+        {onRegenerateCalmer && source === "browse" && (
+          <button
+            onClick={onRegenerateCalmer}
+            disabled={nextLoading}
+            style={{
+              width: "100%",
+              marginTop: "8px",
+              padding: "10px 16px",
+              minHeight: "40px",
+              borderRadius: "10px",
+              border: "1px solid hsl(var(--border))",
+              backgroundColor: "transparent",
+              color: "hsl(var(--muted-foreground))",
+              fontSize: "13px",
+              fontWeight: 600,
+              cursor: nextLoading ? "not-allowed" : "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "6px",
+              opacity: nextLoading ? 0.5 : 0.8,
+              transition: "all 0.15s",
+              WebkitTapHighlightColor: "transparent",
+            }}
+          >
+            😌 Regenerate with calmer tone
+          </button>
+        )}
       </div>
 
       {logSheetOpen && (
