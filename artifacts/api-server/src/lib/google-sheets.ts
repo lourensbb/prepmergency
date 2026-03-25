@@ -1,16 +1,18 @@
 import { google } from "googleapis";
 
-let connectionSettings: any;
+interface ConnectionSettings {
+  settings: {
+    access_token?: string;
+    oauth?: {
+      credentials?: {
+        access_token?: string;
+      };
+    };
+    expires_at?: string;
+  };
+}
 
-async function getAccessToken() {
-  if (
-    connectionSettings &&
-    connectionSettings.settings.expires_at &&
-    new Date(connectionSettings.settings.expires_at).getTime() > Date.now()
-  ) {
-    return connectionSettings.settings.access_token;
-  }
-
+async function fetchConnectionSettings(): Promise<ConnectionSettings> {
   const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
   const xReplitToken = process.env.REPL_IDENTITY
     ? "repl " + process.env.REPL_IDENTITY
@@ -18,11 +20,11 @@ async function getAccessToken() {
     ? "depl " + process.env.WEB_REPL_RENEWAL
     : null;
 
-  if (!xReplitToken) {
-    throw new Error("X-Replit-Token not found for repl/depl");
+  if (!hostname || !xReplitToken) {
+    throw new Error("Google Sheet not connected");
   }
 
-  connectionSettings = await fetch(
+  const res = await fetch(
     "https://" + hostname + "/api/v2/connection?include_secrets=true&connector_names=google-sheet",
     {
       headers: {
@@ -30,18 +32,25 @@ async function getAccessToken() {
         "X-Replit-Token": xReplitToken,
       },
     }
-  )
-    .then((res) => res.json())
-    .then((data) => data.items?.[0]);
+  );
 
-  const accessToken =
-    connectionSettings?.settings?.access_token ||
-    connectionSettings?.settings?.oauth?.credentials?.access_token;
-
-  if (!connectionSettings || !accessToken) {
+  const data = await res.json();
+  const item = data.items?.[0] as ConnectionSettings | undefined;
+  if (!item) {
     throw new Error("Google Sheet not connected");
   }
-  return accessToken;
+  return item;
+}
+
+async function getAccessToken(): Promise<string> {
+  const conn = await fetchConnectionSettings();
+  const token =
+    conn.settings?.access_token ||
+    conn.settings?.oauth?.credentials?.access_token;
+  if (!token) {
+    throw new Error("Google Sheet not connected");
+  }
+  return token;
 }
 
 export async function getGoogleClients() {
@@ -51,9 +60,4 @@ export async function getGoogleClients() {
   const sheets = google.sheets({ version: "v4", auth: oauth2Client });
   const drive = google.drive({ version: "v3", auth: oauth2Client });
   return { sheets, drive };
-}
-
-export async function getUncachableGoogleSheetClient() {
-  const { sheets } = await getGoogleClients();
-  return sheets;
 }

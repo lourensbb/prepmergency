@@ -6,8 +6,12 @@ import { authMiddleware } from "../middleware/auth";
 
 const router: IRouter = Router();
 
-const SHEET_TITLE = "My PrepMergency Lessons";
-const HEADERS = ["Date", "Title", "Category", "Time Available", "Learning Outcome", "Lesson Steps", "Rating"];
+const HEADERS = ["Date", "Subject", "Grade", "Duration", "Objective", "Lesson Plan", "Rating"];
+
+function sheetTitleForUser(userId: string): string {
+  const shortId = userId.replace(/[^a-zA-Z0-9]/g, "").slice(0, 8);
+  return `PrepMergency Lessons (${shortId})`;
+}
 
 router.post("/export/google-sheets", authMiddleware, async (req: Request, res: Response): Promise<void> => {
   const userId = req.user?.sub;
@@ -26,8 +30,10 @@ router.post("/export/google-sheets", authMiddleware, async (req: Request, res: R
 
     const { sheets, drive } = await getGoogleClients();
 
+    const sheetTitle = sheetTitleForUser(userId);
+
     const existing = await drive.files.list({
-      q: `name='${SHEET_TITLE}' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false`,
+      q: `name='${sheetTitle}' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false`,
       fields: "files(id,webViewLink)",
       spaces: "drive",
     });
@@ -37,8 +43,8 @@ router.post("/export/google-sheets", authMiddleware, async (req: Request, res: R
 
     if (existing.data.files && existing.data.files.length > 0) {
       const file = existing.data.files[0];
-      spreadsheetId = file.id!;
-      spreadsheetUrl = file.webViewLink!;
+      spreadsheetId = file.id as string;
+      spreadsheetUrl = file.webViewLink as string;
 
       await sheets.spreadsheets.values.clear({
         spreadsheetId,
@@ -47,27 +53,30 @@ router.post("/export/google-sheets", authMiddleware, async (req: Request, res: R
     } else {
       const created = await sheets.spreadsheets.create({
         requestBody: {
-          properties: { title: SHEET_TITLE },
+          properties: { title: sheetTitle },
         },
       });
-      spreadsheetId = created.data.spreadsheetId!;
-      spreadsheetUrl = created.data.spreadsheetUrl!;
+      spreadsheetId = created.data.spreadsheetId as string;
+      spreadsheetUrl = created.data.spreadsheetUrl as string;
     }
 
     const rows: string[][] = [HEADERS];
 
     for (const lesson of userLessons) {
-      const plan = lesson.fullLessonJson as Record<string, any>;
-      const steps = Array.isArray(plan.teacherInstructions)
-        ? (plan.teacherInstructions as string[]).join(" | ")
+      const plan = lesson.fullLessonJson as {
+        teacherInstructions?: string[];
+        learningOutcome?: string;
+      };
+      const lessonPlan = Array.isArray(plan?.teacherInstructions)
+        ? plan.teacherInstructions.join(" | ")
         : "";
       rows.push([
         lesson.generatedAt ? new Date(lesson.generatedAt).toLocaleDateString("en-ZA") : "",
-        lesson.title ?? "",
         lesson.category ?? "",
+        "N/A",
         lesson.timeAvailable ?? "",
-        plan.learningOutcome ?? "",
-        steps,
+        (plan?.learningOutcome as string | undefined) ?? "",
+        lessonPlan,
         "",
       ]);
     }
@@ -100,9 +109,10 @@ router.post("/export/google-sheets", authMiddleware, async (req: Request, res: R
     });
 
     res.json({ success: true, url: spreadsheetUrl, rowCount: userLessons.length });
-  } catch (err: any) {
-    console.error("Google Sheets export error:", err?.message ?? err);
-    if (err?.message?.includes("not connected")) {
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.error("Google Sheets export error:", message);
+    if (message.includes("not connected")) {
       res.status(503).json({ error: "Google Sheets not connected. Please reconnect in Replit settings." });
     } else {
       res.status(500).json({ error: "Export failed. Please try again." });
