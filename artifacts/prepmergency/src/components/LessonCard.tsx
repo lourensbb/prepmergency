@@ -1,6 +1,24 @@
 import { useState, useEffect } from "react";
 import type { LessonPlan } from "@workspace/api-client-react";
 import { saveLesson, removeSavedLesson, isSavedLesson } from "@/lib/saved-lessons";
+import { useAuth } from "@/contexts/AuthContext";
+import LogLessonSheet from "./LogLessonSheet";
+import { lessonSlug } from "@/lib/lesson-id";
+
+function getApiBase(): string {
+  return import.meta.env.BASE_URL.replace(/\/$/, "");
+}
+
+interface LessonRating {
+  averageRating: number | null;
+  totalLogs: number;
+}
+
+async function fetchLessonRating(slug: string): Promise<LessonRating> {
+  const res = await fetch(`${getApiBase()}/api/lessons/${encodeURIComponent(slug)}/rating`);
+  if (!res.ok) throw new Error("Failed to fetch rating");
+  return res.json();
+}
 
 type LessonSource = "chaos" | "browse" | "saved" | "library";
 
@@ -70,17 +88,27 @@ function BookmarkIcon() {
 type DiffTab = "support" | "standard" | "extension";
 
 export default function LessonCard({ lesson, source, dbSource, onClose, onNext, nextLoading }: LessonCardProps) {
+  const { isLoggedIn } = useAuth();
   const [saved, setSaved] = useState(false);
   const [diffTab, setDiffTab] = useState<DiffTab>("standard");
   const [largeText, setLargeText] = useLargeText();
   const [flagState, setFlagState] = useState<"idle" | "flagged">("idle");
   const [diffOpen, setDiffOpen] = useState(false);
+  const [logSheetOpen, setLogSheetOpen] = useState(false);
+  const [loggedSuccess, setLoggedSuccess] = useState(false);
+  const [rating, setRating] = useState<LessonRating | null>(null);
 
   useEffect(() => {
     setSaved(isSavedLesson(lesson));
     setFlagState("idle");
     setDiffOpen(false);
     setDiffTab("standard");
+    setLoggedSuccess(false);
+    setRating(null);
+    const slug = lessonSlug(lesson);
+    fetchLessonRating(slug)
+      .then(setRating)
+      .catch(() => {});
   }, [lesson]);
 
   const handleFlag = () => {
@@ -325,6 +353,19 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               textTransform: "uppercase",
             }}>
               {dbSource === "ai" ? "✨ AI-generated" : "👥 Community"}
+            </span>
+          )}
+          {rating && rating.totalLogs > 0 && rating.averageRating !== null && (
+            <span style={{
+              fontSize: "12px",
+              fontWeight: 700,
+              padding: "4px 10px",
+              borderRadius: "8px",
+              backgroundColor: rating.averageRating >= 4.5 ? "rgba(245,158,11,0.15)" : "hsl(var(--muted))",
+              color: rating.averageRating >= 4.5 ? "#F59E0B" : "hsl(var(--muted-foreground))",
+              border: rating.averageRating >= 4.5 ? "1px solid rgba(245,158,11,0.3)" : "none",
+            }}>
+              {rating.averageRating >= 4.5 ? "🏆" : "⭐"} {rating.averageRating.toFixed(1)} ({rating.totalLogs})
             </span>
           )}
         </div>
@@ -717,6 +758,17 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             🚩 Flagged — thank you for helping improve the library.
           </p>
         )}
+        {loggedSuccess && (
+          <p style={{
+            textAlign: "center",
+            fontSize: "13px",
+            color: "#2ECC71",
+            margin: "0 0 8px",
+            fontWeight: 600,
+          }}>
+            ✓ Lesson logged!
+          </p>
+        )}
         <div style={{ display: "flex", gap: "8px" }}>
           <button
             onClick={handleFlag}
@@ -748,28 +800,54 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             onClick={toggleSave}
             aria-label={saved ? "Remove from saved" : "Save lesson"}
             style={{
-              flex: saved ? 0 : 1,
-              padding: "12px 16px",
+              flexShrink: 0,
+              padding: "12px",
+              minWidth: "48px",
               minHeight: "48px",
               borderRadius: "12px",
               border: `1px solid ${saved ? "#2ECC71" : "hsl(var(--border))"}`,
               backgroundColor: saved ? "rgba(46,204,113,0.12)" : "hsl(var(--card))",
-              color: saved ? "#2ECC71" : "hsl(var(--foreground))",
-              fontSize: "14px",
-              fontWeight: 600,
+              color: saved ? "#2ECC71" : "hsl(var(--muted-foreground))",
+              fontSize: "16px",
               cursor: "pointer",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              gap: "6px",
               transition: "all 0.15s",
               WebkitTapHighlightColor: "transparent",
-              whiteSpace: "nowrap",
             }}
           >
             {saved ? <BookmarkFilledIcon /> : <BookmarkIcon />}
-            {saved ? "Saved!" : "Save"}
           </button>
+
+          {isLoggedIn && (
+            <button
+              onClick={() => !loggedSuccess && setLogSheetOpen(true)}
+              aria-label={loggedSuccess ? "Lesson logged" : "Log this lesson"}
+              disabled={loggedSuccess}
+              style={{
+                flex: 1,
+                padding: "12px 16px",
+                minHeight: "48px",
+                borderRadius: "12px",
+                border: loggedSuccess ? "1px solid #2ECC71" : "1px solid hsl(var(--border))",
+                backgroundColor: loggedSuccess ? "rgba(46,204,113,0.12)" : "hsl(var(--card))",
+                color: loggedSuccess ? "#2ECC71" : "hsl(var(--foreground))",
+                fontSize: "14px",
+                fontWeight: 600,
+                cursor: loggedSuccess ? "default" : "pointer",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "6px",
+                transition: "all 0.15s",
+                WebkitTapHighlightColor: "transparent",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {loggedSuccess ? "✓ Logged" : "📋 Log lesson"}
+            </button>
+          )}
 
           {source !== "saved" && (
             <button
@@ -799,12 +877,24 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               {nextLoading ? (
                 <>⏳ Loading…</>
               ) : (
-                <>🔀 Give me another</>
+                <>🔀 Next</>
               )}
             </button>
           )}
         </div>
       </div>
+
+      {logSheetOpen && (
+        <LogLessonSheet
+          lesson={lesson}
+          onClose={() => setLogSheetOpen(false)}
+          onSuccess={() => {
+            setLogSheetOpen(false);
+            setLoggedSuccess(true);
+            fetchLessonRating(lessonSlug(lesson)).then(setRating).catch(() => {});
+          }}
+        />
+      )}
     </div>
   );
 }

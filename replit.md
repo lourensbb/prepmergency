@@ -154,6 +154,24 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
   - Returns: `LessonPlan` (see fields below)
 - `POST /api/chaos-lesson` — AI-generated lesson with no filters (used as secondary fallback; primary Chaos Mode now serves from offline library)
   - No body required; returns same `LessonPlan` schema
+- `POST /api/lesson-logs` — create a lesson log (requires auth)
+  - Body: `{ lessonId, lessonTitle, usedAt (ISO), starRating (1-5), reviewText?, recommended? }`
+  - Returns: created `LessonLog`
+- `GET /api/lesson-logs/my` — get current user's lesson history (requires auth)
+  - Returns: array of `LessonLog`
+- `GET /api/lessons/:lessonId/rating` — get aggregate rating for a lesson
+  - Returns: `{ lessonId, averageRating, totalLogs }`
+
+## Lesson Logging & Ratings
+
+- **lesson_logs table**: `lib/db/src/schema/lesson-logs.ts` — id, userId, lessonId (slug from title), lessonTitle, usedAt, starRating (1-5), reviewText (max 280 chars), recommended (bool)
+- **Star rating labels**: 1=Waste of time, 2=Not completely useless, 3=This one worked, 4=Surprisingly successful, 5=Secret Weapon (🏆)
+- **lesson-id utility**: `src/lib/lesson-id.ts` — `lessonSlug(lesson)` generates consistent slug from lesson title
+- **LogLessonSheet**: `src/components/LogLessonSheet.tsx` — bottom-sheet modal for logging a lesson (date, star rating, review text, recommend toggle)
+- **Lesson log history client**: `src/lib/lesson-logs.ts` — `fetchMyLogs()` fetches user's history from API
+- **LessonCard integration**: "📋 Log lesson" button shown to logged-in users; aggregate rating badge shows on lesson card header
+- **Saved tab History**: "📋 History" tab visible to logged-in users in `Saved.tsx` showing past logs ordered by date, with star badge (🏆 for Secret Weapon), review preview, recommended badge
+- **Secret Weapon badge**: golden styling (#F59E0B) for 5-star rated lessons in history and on lesson cards (avg >= 4.5)
 
 ## LessonPlan Schema Fields
 - `title` — short, punchy, memorable activity name
