@@ -1,0 +1,49 @@
+Yes we will build just now - I need a plan first.
+INSTRUCTIONS: (Some of this may be repetitivr - just work around that please) 
+1. Create a plan for everything you think is needed now.
+Note: There will be no stripe payments - not available in South Africa. I do have Paypal though. 
+THEN plan these:
+2. Please completely remove the large hero image of the teacher holding the laptop. We are going for a minimal, 'Panic Button' interface. Bring the '3 free AI lessons' and 'Sign in' text up so they sit cleanly below the 'Let me choose my situation' button. Ensure the entire layout fits on a single mobile screen without needing to scroll. Make the panic button round.
+3. Problem: Voice mode is Chrome/Edge only — Safari doesn't support the Web Speech API, which matters for mobile judges on iPhones. Have to fix this.
+⚠️ The voice feature only works on Chrome/Edge — worth noting for judges using iPhones
+4. ⚠️ A judge hitting the app cold has no 30-second onboarding — they must explore to understand all 7 features exist
+Create a walkthrough of what to do. 
+5. The home screen is good but not guided. Improve this setup significantly. 
+6. PWA install — the manifest is set up, but it hasn't been verified that "Add to Home Screen" actually works end-to-end.
+7. ⚠️ The "Voice Emergency" feature — arguably the most impressive — is buried below the fold and not explained until you scroll.
+
+8. ⚠️ No "How it works" narrative on the page; judges may not dig in far enough
+9. What's missing: A single visible "3-step explainer" or demo GIF/video on the home screen, and a hero that leads with the AI + voice angle.
+10. ⚠️ The hero image is a YouTube thumbnail stock photo — it undercuts the premium feel significantly. 
+11. The home screen feels like a list of buttons rather than a designed experience.
+12. ⚠️ No animation on page load — competitors will have motion
+13. What's missing: A premium hero visual (replace the stock image), a subtle entrance animation on the headline.
+14. ⚠️ The mockup-sandbox artifact is invisible to judges — it's a build tool, not a user feature
+15. ⚠️ No use of Replit Connectors (e.g. Google Sheets) — judges specifically call out "connectors"
+16. ⚠️ No multi-model AI usage — only OpenAI. Or Claude. Or Notebooklm ... (HELP!)
+17. What's missing: At minimum one visible connector (e.g. Paypal for payments, or a Google Sheets export), and making the multi-artifact nature obvious in the submission notes.
+--------
+Remember your comments now:
+That's the right instinct to flag — and it actually changes the advice significantly. Let me be strategic about this.
+
+The Day 2 Lens
+Judges at a buildathon know it's day 2. Their rubric language for Marketing & Distribution says "social traction, clear market validation, paying customers, growing waitlist" — but they're not expecting 500 signups on day 2. What they're actually asking is: "Does this builder have a distribution plan and have they started executing it?"
+
+That reframes the priority list entirely:
+
+What actually matters at Checkpoint 1 (Day 2)
+High impact, low effort — do these now:
+
+A visible waitlist sign-up on the home screen. Even 1 real email proves intent. A judge typing their own email in counts as validation.
+A live usage counter ("X lessons generated so far") — real data from the database, visible on the home screen. This is a 30-minute build and it's compelling social proof.
+A share button after lesson generation ("Share this lesson on WhatsApp"). Shows distribution thinking.
+These three things would move your Marketing score from ~1/5 to ~3.5/5 with a day's work and are completely appropriate for day 2.
+
+Premature — save for later checkpoints:
+
+Stripe / payments — judges won't expect this on day 2, and a broken Stripe flow hurts more than it helps
+Full social traction / proof — give it the 3 weeks
+One thing to do right now (not a feature)
+Your API server has gone down. Since the app is deployed live, that means the AI lesson generation, voice missions, community, and quiz features are all broken for any judge who visits the URL right now. That's the most urgent fix before any checkpoint submission.
+
+
