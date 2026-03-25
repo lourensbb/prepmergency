@@ -42,9 +42,9 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       "Give 3 minutes for each learner to start a calm adventure story with 2 sentences on their paper.",
       "Signal a quiet pass to the right — learners add 2 more sentences to the story they receive.",
       "Signal a second quiet pass — learners write the ending of the story they receive.",
-      "Pairs read their finished story together and each person shares one thing they liked.",
-      "Praise the calm collaboration: 'I'm so proud of how calmly you worked together.'",
-      "Close with finger rating: show your rating out of 5.",
+      "Pairs read their finished story together.",
+      "Each person tells their partner one thing they liked about the story.",
+      "Praise the calm collaboration and close with finger rating.",
     ],
     timingBreakdown: [
       { duration: "3 min", phase: "Start", activity: "Write 2 opening story sentences" },
@@ -52,15 +52,15 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       { duration: "12 min", phase: "Read & praise", activity: "Read finished story in pairs and share one liked thing" },
       { duration: "5 min", phase: "Rating", activity: "Finger rating out of 5" },
     ],
-    extension: "Read your finished story aloud to your pair and tell each other one thing you would change.",
+    extension: "Read together and share one nice thing about the story.",
     materialsNeeded: "Paper and pens/pencils.",
     wordOfTheDay: "resilient",
     supportVariant: "Give learners a sentence starter: 'Once there was a person who felt...'",
     standardVariant: "Standard collaborative storytelling with two paper-passing rounds.",
-    extensionVariant: "Add a plot twist when the paper returns — change one detail in the ending.",
+    extensionVariant: "If learners finish early, give your story a title using one of the three new words.",
     closingRitual: "Show your rating out of 5 on your fingers.",
     learnerOutput: "A collaboratively written short story with a beginning, middle, and ending.",
-    whyItWorks: "Passing work builds accountability and curiosity. Quiet collaboration lowers anxiety while maintaining engagement.",
+    whyItWorks: "Passing work builds accountability and curiosity. Quiet collaboration lowers anxiety while maintaining creative engagement.",
   },
   {
     title: "Peaceful Invention Sketch",
@@ -76,7 +76,7 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       "Signal a quiet pass to a neighbour — they add one improvement to the invention.",
       "Pass back — the original owner adds one more detail.",
       "Learners share their final invention quietly with the person next to them.",
-      "Pairs give each other one kind comment about the invention.",
+      "Pairs give each other one kind comment.",
       "Praise: 'You did such thoughtful work.' Close with finger rating.",
     ],
     timingBreakdown: [
@@ -85,15 +85,15 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       { duration: "11 min", phase: "Share", activity: "Share invention and give kind comment" },
       { duration: "5 min", phase: "Rating", activity: "Finger rating out of 5" },
     ],
-    extension: "Write a short advertisement for your invention using all three new words.",
+    extension: "Share and say one nice thing about each other's invention.",
     materialsNeeded: "Paper and pens/pencils.",
     wordOfTheDay: "innovative",
     supportVariant: "Give learners a prompt: 'My invention helps people by...'",
     standardVariant: "Standard invention sketch with two collaborative additions.",
-    extensionVariant: "Write a 3-step instruction manual for how to use your invention.",
+    extensionVariant: "If learners finish early, give your invention a name and write one sentence about who it would help most.",
     closingRitual: "Show your rating out of 5 on your fingers.",
     learnerOutput: "A sketched invention with a description, an improvement, and a kind peer comment.",
-    whyItWorks: "Design thinking activates creative confidence. Short collaborative bursts maintain focus without overwhelming.",
+    whyItWorks: "Design thinking activates creative confidence. Short collaborative bursts maintain focus without overwhelming learners.",
   },
   {
     title: "Empathy Letter Pass",
@@ -109,21 +109,21 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       "Signal a quiet pass — learners add 2 kind sentences to the letter they receive.",
       "Signal a second pass — learners finish the letter with a warm closing.",
       "Pairs read the finished letter together quietly.",
-      "Each person shares one thing in the letter that felt particularly kind.",
+      "Each person shares one nice part of the letter.",
       "Praise: 'Great calm teamwork.' Close with finger rating.",
     ],
     timingBreakdown: [
       { duration: "4 min", phase: "Start", activity: "Begin kind letter to a worried friend" },
       { duration: "10 min", phase: "Additions", activity: "Add 2 kind sentences, then finish the letter" },
-      { duration: "11 min", phase: "Read", activity: "Read letter together and share one kind part" },
+      { duration: "11 min", phase: "Read", activity: "Read letter together and share one nice part" },
       { duration: "5 min", phase: "Rating", activity: "Finger rating out of 5" },
     ],
-    extension: "Reread the letter and underline the most empathetic sentence — share it with your partner.",
+    extension: "Read together and share one nice part of the finished letter.",
     materialsNeeded: "Paper and pens/pencils.",
     wordOfTheDay: "empathetic",
     supportVariant: "Give a sentence opener: 'I know you are feeling worried, and I want you to know...'",
     standardVariant: "Standard collaborative letter writing with two passing rounds.",
-    extensionVariant: "Write a one-paragraph reply from the friend who received the letter.",
+    extensionVariant: "If learners finish early, underline the most empathetic sentence in the letter and tell your partner why you chose it.",
     closingRitual: "Show your rating out of 5 on your fingers.",
     learnerOutput: "A collaboratively written empathy letter with an opening, supportive body, and warm closing.",
     whyItWorks: "Letter writing activates perspective-taking. Collaborative passing ensures every letter receives multiple caring voices.",
@@ -141,8 +141,9 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       "Give 3 minutes for each learner to draw a small map of a peaceful place and label it with one new word.",
       "Signal a quiet pass — learners add one more word and a small picture to the map.",
       "Signal a second pass — learners add one short sentence describing part of the map.",
-      "Pairs look at their map together and share one thing they like about it.",
-      "Praise the thoughtful work. Close with finger rating.",
+      "Pairs look at their map together.",
+      "Each person shares one thing they like about the completed map.",
+      "Praise the thoughtful work and close with finger rating.",
     ],
     timingBreakdown: [
       { duration: "3 min", phase: "Start", activity: "Draw map and label with one new word" },
@@ -150,12 +151,12 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       { duration: "12 min", phase: "Share", activity: "Look at map together and share one liked thing" },
       { duration: "5 min", phase: "Rating", activity: "Finger rating out of 5" },
     ],
-    extension: "Write three more words that describe your peaceful place.",
+    extension: "Share one nice thing about the completed map with your neighbour.",
     materialsNeeded: "Paper and pens/pencils.",
     wordOfTheDay: "curious",
     supportVariant: "Give a place prompt: 'Draw a beach, forest, or garden.'",
     standardVariant: "Standard vocabulary map with two collaborative additions.",
-    extensionVariant: "Write a 2-sentence story about a visitor arriving at the peaceful place on the map.",
+    extensionVariant: "If learners finish early, give your map a name that uses one of the three new words.",
     closingRitual: "Show your rating out of 5 on your fingers.",
     learnerOutput: "A collaboratively built vocabulary map with labels, a picture, and a sentence.",
     whyItWorks: "Visual mapping activates spatial memory for new vocabulary. Quiet collaboration keeps energy grounded.",
@@ -183,12 +184,12 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       { duration: "12 min", phase: "Read", activity: "Read poem together and share one favourite line" },
       { duration: "5 min", phase: "Rating", activity: "Finger rating out of 5" },
     ],
-    extension: "Give your poem a title that uses one of the three new words.",
+    extension: "Read and share one favourite line from the completed poem.",
     materialsNeeded: "Paper and pens/pencils.",
     wordOfTheDay: "serene",
     supportVariant: "Give a first line: 'In a quiet corner of the world...'",
     standardVariant: "Standard collaborative poem with two passing rounds.",
-    extensionVariant: "Illustrate one line of the poem with a small drawing in the margin.",
+    extensionVariant: "If learners finish early, give the poem a title that uses one of the three new words.",
     closingRitual: "Show your rating out of 5 on your fingers.",
     learnerOutput: "A collaboratively written 6-line poem with a shared favourite line identified.",
     whyItWorks: "Poetry's short form lowers the fear of blank pages. Collaborative passing gives everyone a creative stake in the result.",
@@ -208,7 +209,7 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       "Pass back — learners add why that new activity feels good.",
       "Pairs share their plan quietly with each other.",
       "Each person gives one kind comment about the plan.",
-      "Praise the thoughtful ideas. Close with finger rating.",
+      "Praise the thoughtful ideas and close with finger rating.",
     ],
     timingBreakdown: [
       { duration: "4 min", phase: "Plan", activity: "Write 3 calm day activities" },
@@ -216,12 +217,12 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       { duration: "11 min", phase: "Share", activity: "Share plan and give a kind comment" },
       { duration: "5 min", phase: "Rating", activity: "Finger rating out of 5" },
     ],
-    extension: "Choose your favourite activity from the plan and write 2 sentences explaining why it matters to you.",
+    extension: "Share and comment kindly on each other's calm day plan.",
     materialsNeeded: "Paper and pens/pencils.",
     wordOfTheDay: "balanced",
     supportVariant: "Give examples: 'A calm morning walk, a good meal, time with a friend.'",
     standardVariant: "Standard reflective planning with two collaborative additions.",
-    extensionVariant: "Write a one-sentence gratitude note for each of the three original activities.",
+    extensionVariant: "If learners finish early, choose your favourite activity from the plan and write one sentence explaining why it matters to you.",
     closingRitual: "Show your rating out of 5 on your fingers.",
     learnerOutput: "A collaboratively built calm day plan with added ideas and a kind peer comment.",
     whyItWorks: "Positive future-planning activates wellbeing and goal-setting skills. Collaborative additions encourage empathy for others' values.",
@@ -249,12 +250,12 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       { duration: "11 min", phase: "Talk", activity: "Discuss character and say one nice thing" },
       { duration: "5 min", phase: "Rating", activity: "Finger rating out of 5" },
     ],
-    extension: "Write one challenge your character faces and how their best quality helps them overcome it.",
+    extension: "Share one nice thing you noticed about your partner's character.",
     materialsNeeded: "Paper and pens/pencils.",
     wordOfTheDay: "caring",
     supportVariant: "Give a character prompt: 'Your character loves to help and is very patient.'",
     standardVariant: "Standard character design with two collaborative additions.",
-    extensionVariant: "Write a short dialogue between your character and one other person they meet.",
+    extensionVariant: "If learners finish early, write one challenge your character faces and how their best quality helps them overcome it.",
     closingRitual: "Show your rating out of 5 on your fingers.",
     learnerOutput: "A collaboratively developed character with a description, a detail, and a helping quality.",
     whyItWorks: "Character creation builds empathy and perspective-taking. Adding to someone else's character develops respect for others' creative choices.",
@@ -273,7 +274,7 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       "Signal a quiet pass — learners add an example sentence using a new word.",
       "Signal a second pass — learners add a small drawing that represents one of the words.",
       "Pairs read their journal entry with their neighbour.",
-      "Each person shares one thing they liked about the entry.",
+      "Each person shares one part of the entry they liked.",
       "Praise: 'You did this so calmly.' Close with finger rating.",
     ],
     timingBreakdown: [
@@ -282,12 +283,12 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       { duration: "12 min", phase: "Read", activity: "Read entry with neighbour and share one liked part" },
       { duration: "5 min", phase: "Rating", activity: "Finger rating out of 5" },
     ],
-    extension: "Write a second journal entry for one of the other two words.",
+    extension: "Read and share one part you liked from the journal entry.",
     materialsNeeded: "Paper and pens/pencils.",
     wordOfTheDay: "wonder",
     supportVariant: "Give a starter: 'Wonder means... to me because...'",
     standardVariant: "Standard vocabulary journal with two collaborative additions.",
-    extensionVariant: "Write a short paragraph connecting all three new words in one story.",
+    extensionVariant: "If learners finish early, write one more sentence connecting your word to something you saw or felt today.",
     closingRitual: "Show your rating out of 5 on your fingers.",
     learnerOutput: "A collaboratively built vocabulary journal entry with a personal definition, example sentence, and drawing.",
     whyItWorks: "Personal reflection deepens vocabulary retention. Drawing activates different memory pathways for word meaning.",
@@ -315,12 +316,12 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       { duration: "11 min", phase: "Share", activity: "Look at completed scene and share what you like" },
       { duration: "5 min", phase: "Rating", activity: "Finger rating out of 5" },
     ],
-    extension: "Write 2 sentences describing what life feels like in your future scene.",
+    extension: "Share what you like most about the completed future scene.",
     materialsNeeded: "Paper and pens/pencils.",
     wordOfTheDay: "hopeful",
     supportVariant: "Give a scene prompt: 'A calm street where people look after each other.'",
     standardVariant: "Standard collaborative future scene with two addition passes.",
-    extensionVariant: "Write the name and one sentence about the person you added to the scene.",
+    extensionVariant: "If learners finish early, write 2 sentences describing what life feels like in the future scene.",
     closingRitual: "Show your rating out of 5 on your fingers.",
     learnerOutput: "A collaboratively built future scene drawing with an object and person added by peers.",
     whyItWorks: "Future visualisation activates optimism and social imagination. Adding to a peer's scene builds ownership and respect.",
@@ -348,12 +349,12 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       { duration: "12 min", phase: "Read", activity: "Read chain together and say thank you" },
       { duration: "5 min", phase: "Rating", activity: "Finger rating out of 5" },
     ],
-    extension: "Write one sentence of gratitude for something small you often overlook.",
+    extension: "Read the gratitude chain together and thank your partner.",
     materialsNeeded: "Paper and pens/pencils.",
     wordOfTheDay: "grateful",
     supportVariant: "Give a starter: 'I am grateful for... because it makes me feel...'",
     standardVariant: "Standard gratitude chain with two collaborative additions.",
-    extensionVariant: "Write a short thank-you note to someone in your life using all three new words.",
+    extensionVariant: "If learners finish early, write one sentence of gratitude for something small they often overlook.",
     closingRitual: "Show your rating out of 5 on your fingers.",
     learnerOutput: "A collaboratively built gratitude chain with a personal note, a reason, and an extra grateful thought.",
     whyItWorks: "Gratitude practice has measurable wellbeing benefits. Collaborative chains show learners that appreciation resonates across people.",
@@ -381,15 +382,15 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       { duration: "11 min", phase: "Share", activity: "Share story and say one liked calm moment" },
       { duration: "5 min", phase: "Rating", activity: "Finger rating out of 5" },
     ],
-    extension: "Write a second story about a different object from a different perspective — tell it from the object's point of view.",
+    extension: "Share one calm moment you liked from the completed story.",
     materialsNeeded: "Paper and pens/pencils.",
     wordOfTheDay: "mindful",
     supportVariant: "Suggest objects: a pen, a chair, a window. Give a starter: 'Every day the [object] watched...'",
     standardVariant: "Standard object story with two collaborative passing rounds.",
-    extensionVariant: "Retell the story in exactly 3 sentences — one for beginning, one for middle, one for end.",
+    extensionVariant: "If learners finish early, retell the story in exactly 3 sentences — one for beginning, middle, and end.",
     closingRitual: "Show your rating out of 5 on your fingers.",
     learnerOutput: "A collaboratively written short story about an everyday object with a beginning, middle, and ending.",
-    whyItWorks: "Object-based storytelling lowers the stakes — there's no wrong answer. Mindful observation connects learners to the immediate environment.",
+    whyItWorks: "Object-based storytelling lowers the stakes — there's no wrong answer. Mindful observation connects learners to their immediate environment.",
   },
   {
     title: "Calm Dream Team Plan",
@@ -414,12 +415,12 @@ const CALMER_ACTIVITIES: LessonJson[] = [
       { duration: "12 min", phase: "Read", activity: "Read team plan and share one liked part" },
       { duration: "5 min", phase: "Rating", activity: "Finger rating out of 5" },
     ],
-    extension: "Write one thing you personally would do this week to support the group goal.",
+    extension: "Read the team plan and share one part you liked with your partner.",
     materialsNeeded: "Paper and pens/pencils.",
     wordOfTheDay: "achieve",
     supportVariant: "Give a goal example: 'Our group could support each other during busy times by...'",
     standardVariant: "Standard collaborative team planning with two addition passes.",
-    extensionVariant: "Write a short team motto (one sentence) that captures the spirit of your plan.",
+    extensionVariant: "If learners finish early, write one thing you personally would do this week to support the group goal.",
     closingRitual: "Show your rating out of 5 on your fingers.",
     learnerOutput: "A collaboratively built team plan with a goal, a way to help, and a positive outcome.",
     whyItWorks: "Goal-setting in groups builds collective efficacy. Collaborative planning gives every learner a visible stake in the team's success.",
@@ -429,7 +430,7 @@ const CALMER_ACTIVITIES: LessonJson[] = [
 async function seed() {
   console.log("Seeding 12 calmer activities...");
   let inserted = 0;
-  let skipped = 0;
+  let updated = 0;
 
   for (const activity of CALMER_ACTIVITIES) {
     const existing = await db
@@ -438,29 +439,39 @@ async function seed() {
       .where(eq(lessons.title, activity.title))
       .limit(1);
 
+    const instructionsText = activity.teacherInstructions.join("\n");
+
     if (existing.length > 0) {
-      console.log(`  SKIP  "${activity.title}" (already exists)`);
-      skipped++;
-      continue;
+      await db
+        .update(lessons)
+        .set({
+          fullLessonJson: activity,
+          instructions: instructionsText,
+          category: activity.category,
+          timeAvailable: activity.timeAvailable,
+          classSize: activity.classSize,
+        })
+        .where(eq(lessons.id, existing[0].id));
+      console.log(`  UPDATE "${activity.title}" (${activity.category})`);
+      updated++;
+    } else {
+      await db.insert(lessons).values({
+        title: activity.title,
+        category: activity.category,
+        source: "community",
+        authorUserId: null,
+        fullLessonJson: activity,
+        status: "active",
+        timeAvailable: activity.timeAvailable,
+        classSize: activity.classSize,
+        instructions: instructionsText,
+      });
+      console.log(`  INSERT "${activity.title}" (${activity.category})`);
+      inserted++;
     }
-
-    await db.insert(lessons).values({
-      title: activity.title,
-      category: activity.category,
-      source: "community",
-      authorUserId: null,
-      fullLessonJson: activity,
-      status: "active",
-      timeAvailable: activity.timeAvailable,
-      classSize: activity.classSize,
-      instructions: activity.teacherInstructions.join("\n"),
-    });
-
-    console.log(`  INSERT "${activity.title}" (${activity.category})`);
-    inserted++;
   }
 
-  console.log(`\nDone: ${inserted} inserted, ${skipped} skipped.`);
+  console.log(`\nDone: ${inserted} inserted, ${updated} updated.`);
   process.exit(0);
 }
 
