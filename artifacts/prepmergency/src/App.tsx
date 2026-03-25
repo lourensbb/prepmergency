@@ -10,6 +10,7 @@ import Saved from "@/pages/Saved";
 import Library from "@/pages/Library";
 import Community from "@/pages/Community";
 import Quiz from "@/pages/Quiz";
+import Missions from "@/pages/Missions";
 import LessonCard from "@/components/LessonCard";
 import AuthGate from "@/components/AuthGate";
 import GeneratingScreen from "@/components/GeneratingScreen";
@@ -20,7 +21,7 @@ const queryClient = new QueryClient({
   },
 });
 
-type Tab = "home" | "browse" | "saved" | "library" | "community" | "quiz";
+type Tab = "home" | "browse" | "saved" | "library" | "community" | "quiz" | "missions";
 type LessonSource = "chaos" | "browse" | "saved" | "library";
 
 interface ActiveLesson {
@@ -84,6 +85,16 @@ function QuizIcon() {
       <circle cx="12" cy="12" r="10" />
       <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
       <line x1="12" y1="17" x2="12.01" y2="17" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function MissionsIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 2L2 7l10 5 10-5-10-5z" />
+      <path d="M2 17l10 5 10-5" />
+      <path d="M2 12l10 5 10-5" />
     </svg>
   );
 }
@@ -216,8 +227,9 @@ function AppInner() {
     { id: "browse", label: "Browse", Icon: BrowseIcon },
     { id: "library", label: "Library", Icon: LibraryIcon },
     { id: "saved", label: "Saved", Icon: SavedIcon },
-    { id: "community", label: "Community", Icon: CommunityIcon },
+    { id: "community", label: "Social", Icon: CommunityIcon },
     { id: "quiz", label: "Quiz", Icon: QuizIcon },
+    { id: "missions", label: "Missions", Icon: MissionsIcon },
   ];
 
   const initials = user
@@ -293,6 +305,7 @@ function AppInner() {
             {tab === "quiz" && (
               <Quiz onSignIn={() => setShowAuthGate(true)} />
             )}
+            {tab === "missions" && <Missions />}
           </div>
         )}
       </div>

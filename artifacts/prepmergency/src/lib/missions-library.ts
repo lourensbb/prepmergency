@@ -1,0 +1,333 @@
+export interface StandardMission {
+  type: "standard";
+  number: number;
+  title: string;
+  mission: string;
+  newWord: { word: string; definition: string };
+  checklist: [string, string];
+  praise: string;
+}
+
+export interface DualTechMission {
+  type: "dual-tech";
+  number: number;
+  title: string;
+  baseMode: string;
+  techUpgrade: string;
+}
+
+export type Mission = StandardMission | DualTechMission;
+
+export const STANDARD_MISSIONS: StandardMission[] = [
+  {
+    type: "standard",
+    number: 1,
+    title: "The Silent Architect",
+    mission: "Draw a floor plan for a house with no doors. How do people get in?",
+    newWord: { word: "Threshold", definition: "The strip of wood or stone forming the bottom of a doorway." },
+    checklist: ["3 Rooms clearly labeled", '1 "Secret" entrance'],
+    praise: "I love the logic in that design!",
+  },
+  {
+    type: "standard",
+    number: 2,
+    title: "The 5-Word Story Swap",
+    mission: 'Write 5 words to start a story. Pass your paper to the left. The next person adds 5 words. Repeat 3 times.',
+    newWord: { word: "Collaborate", definition: "To work together to produce something." },
+    checklist: ['Start with "Yesterday…"', "No talking during swaps"],
+    praise: "That's a brilliant plot twist!",
+  },
+  {
+    type: "standard",
+    number: 3,
+    title: "The Reverse Dictionary",
+    mission: "I give you a definition; you draw what it looks like. Definition: A machine that turns sound into colors.",
+    newWord: { word: "Abstract", definition: "Existing in thought but not having a physical existence." },
+    checklist: ["Use at least 3 different shapes", 'Add a "Power" button'],
+    praise: "Your imagination is your greatest tool.",
+  },
+  {
+    type: "standard",
+    number: 4,
+    title: "The Micro-Journalist",
+    mission: 'Interview your neighbor using only 3 questions about their "Future Self." Write the answers.',
+    newWord: { word: "Insight", definition: "An accurate and deep understanding." },
+    checklist: ['No "Yes/No" questions', "Write one surprising fact"],
+    praise: "You are an excellent listener.",
+  },
+  {
+    type: "standard",
+    number: 5,
+    title: "The Brand Master",
+    mission: 'Create a logo for a company that sells "Cloudy Weather."',
+    newWord: { word: "Minimalism", definition: "A style that uses very simple ideas." },
+    checklist: ["No words allowed in the logo", "Use only one color"],
+    praise: "That looks incredibly professional.",
+  },
+  {
+    type: "standard",
+    number: 6,
+    title: "The Emoji Translator",
+    mission: 'If you had to explain "Happiness" using only 3 hand-drawn symbols (no faces or people), what would they be?',
+    newWord: { word: "Symbolism", definition: "The use of symbols to represent ideas." },
+    checklist: ["Symbols must be clear", "Explain it to your partner in 10 seconds"],
+    praise: "You've captured the feeling perfectly.",
+  },
+  {
+    type: "standard",
+    number: 7,
+    title: "The Desk Archaeologist",
+    mission: "Pick one item on your desk (pen, ruler). Imagine it was found in the year 3026. What do people think it was used for?",
+    newWord: { word: "Artifact", definition: "An object made by a human being, typically of historical interest." },
+    checklist: ["1 Drawing", '1 "Incorrect" description'],
+    praise: "What a clever perspective!",
+  },
+  {
+    type: "standard",
+    number: 8,
+    title: "The Sentence Surgeon",
+    mission: "I'll give you a long, boring sentence. You must remove as many words as possible without losing the meaning.",
+    newWord: { word: "Concise", definition: "Giving a lot of information clearly and in a few words." },
+    checklist: ["Less than 5 words left", "Must still be a sentence"],
+    praise: "You've mastered the art of being brief!",
+  },
+  {
+    type: "standard",
+    number: 9,
+    title: "The Shadow Sketcher",
+    mission: "Look at the shadow of an object near you. Draw the shadow, then turn it into a monster or a mountain.",
+    newWord: { word: "Silhouette", definition: "The dark shape and outline of someone or something." },
+    checklist: ["Follow the shadow's lines", 'Add "eyes" to the shadow'],
+    praise: "I never saw that shape there before—great eyes!",
+  },
+  {
+    type: "standard",
+    number: 10,
+    title: "The Alphabet List (Quiet Edition)",
+    mission: "Write the letters A-Z. Next to each, write one thing you can see right now in this room.",
+    newWord: { word: "Observation", definition: "The action or process of closely monitoring something." },
+    checklist: ["A-Z listed", "Whispering only if you need help"],
+    praise: "Your attention to detail is fantastic.",
+  },
+  {
+    type: "standard",
+    number: 11,
+    title: "The Advice Column",
+    mission: 'Write one piece of advice for a 5-year-old starting school. Pass it to the right. The next person adds an "Important Warning."',
+    newWord: { word: "Wisdom", definition: "The quality of having experience and good judgment." },
+    checklist: ["Max 10 words", "Be kind"],
+    praise: "That is very thoughtful advice.",
+  },
+  {
+    type: "standard",
+    number: 12,
+    title: "The Geometric Animal",
+    mission: "Draw a lion using only triangles and squares.",
+    newWord: { word: "Geometry", definition: "The branch of mathematics concerned with shapes." },
+    checklist: ["No circles allowed", "At least 10 shapes used"],
+    praise: "I love how sharp and modern that looks!",
+  },
+  {
+    type: "standard",
+    number: 13,
+    title: "The Dream Schedule",
+    mission: "Write down a schedule for a school day that only has 3 subjects. What are they?",
+    newWord: { word: "Curriculum", definition: "The subjects comprising a course of study." },
+    checklist: ["Only 3 items", 'Must include a "Lunch" time'],
+    praise: "I would love to attend that school!",
+  },
+  {
+    type: "standard",
+    number: 14,
+    title: "The 6-Word Memoir",
+    mission: "You have exactly six words to tell the story of your life so far. Draft 5 versions, then pick the strongest one to write in large letters.",
+    newWord: { word: "Brevity", definition: "The quality of being brief and concise." },
+    checklist: ["Draft 5 versions", "Pick and write the strongest one in large letters"],
+    praise: "That's a powerful story in just six words!",
+  },
+  {
+    type: "standard",
+    number: 15,
+    title: "The Invention of Necessity",
+    mission: "Design a tool that lets someone put on socks without using their hands. Draw a technical diagram of the tool. Label at least 3 parts.",
+    newWord: { word: "Innovation", definition: "The introduction of new ideas or methods." },
+    checklist: ["Technical diagram drawn", "At least 3 parts labeled"],
+    praise: "What a clever invention!",
+  },
+  {
+    type: "standard",
+    number: 16,
+    title: "The Silent Interviewer",
+    mission: "The world has lost the ability to speak. You must interview your neighbor using only drawings. Ask about their favorite food and dream job. They must answer in drawings only.",
+    newWord: { word: "Visual", definition: "Relating to seeing or sight." },
+    checklist: ["Ask two questions in drawings", "Neighbor answers only in drawings"],
+    praise: "You communicated so clearly without words!",
+  },
+  {
+    type: "standard",
+    number: 17,
+    title: "The Dictionary of One",
+    mission: "We need a new word for that feeling when you walk into a room and forget why you're there. Invent the word, write the formal dictionary definition, and use it in a sentence.",
+    newWord: { word: "Neologism", definition: "A newly coined word or expression." },
+    checklist: ["Invent the word and definition", "Use it in one sentence"],
+    praise: "That word feels so real!",
+  },
+  {
+    type: "standard",
+    number: 18,
+    title: "The Reverse Engineering",
+    mission: 'Look at the pen in your hand. How does the ink actually get to the paper? Draw the internal "skeleton" of the pen. Show the spring, the ink tube, and the ballpoint.',
+    newWord: { word: "Mechanism", definition: "The parts of a device that make it work." },
+    checklist: ["Draw the internal skeleton", "Label the spring, ink tube, and ballpoint"],
+    praise: "You really looked inside that pen!",
+  },
+  {
+    type: "standard",
+    number: 19,
+    title: "The Empathy Map",
+    mission: "Imagine you are the school's Security Guard. What are you thinking about right now? Draw a head. Inside, list 3 worries they have and 2 things they are watching for.",
+    newWord: { word: "Empathy", definition: "The ability to understand and share the feelings of another." },
+    checklist: ["Draw a head and list 3 worries", "List 2 things they are watching for"],
+    praise: "You really stepped into their shoes.",
+  },
+  {
+    type: "standard",
+    number: 20,
+    title: "The 100-Year Map",
+    mission: 'It is the year 2126. This school still exists, but everything is different. Draw a map of the "Future School." Label where the robots charge and where the hover-buses land.',
+    newWord: { word: "Futuristic", definition: "Relating to the future." },
+    checklist: ["Draw the map of the future school", "Label robot charging and hover-bus landing"],
+    praise: "I would love to visit this school!",
+  },
+  {
+    type: "standard",
+    number: 21,
+    title: "The Logical Chain",
+    mission: "The sun has stopped setting. It is now daytime forever. Predict the consequence for: 1. Farmers, 2. Wild Animals, and 3. Cinema Owners.",
+    newWord: { word: "Consequence", definition: "A result or effect of an action." },
+    checklist: ["Predict for farmers, animals, and cinema owners", "Choose the scariest one"],
+    praise: "Your thinking is so logical!",
+  },
+  {
+    type: "standard",
+    number: 22,
+    title: "The Brand New Color",
+    mission: "You've discovered a color that has never been seen in the human spectrum. Describe it. What does it smell like? What mood does it put people in? Give it a name.",
+    newWord: { word: "Spectrum", definition: "A range of colors or ideas." },
+    checklist: ["Describe smell and mood", "Give the color a name"],
+    praise: "I can almost see that new color!",
+  },
+  {
+    type: "standard",
+    number: 23,
+    title: "The Moral Compass",
+    mission: 'You find a wallet full of cash and the ID of someone you really don\'t like. Write down your "First Thought" (be honest!) and your "Final Action."',
+    newWord: { word: "Integrity", definition: "The quality of being honest and having strong moral principles." },
+    checklist: ["Write first thought", "Write final action"],
+    praise: "You thought about this so honestly.",
+  },
+  {
+    type: "standard",
+    number: 24,
+    title: "The Blueprint of Calm",
+    mission: 'Design a "Room of Peace" for stressed students and teachers. List 3 items allowed inside (e.g., beanbags) and 3 items strictly banned (e.g., phones).',
+    newWord: { word: "Sanctuary", definition: "A safe, peaceful place." },
+    checklist: ["List 3 items allowed", "List 3 items banned"],
+    praise: "This room sounds so peaceful!",
+  },
+  {
+    type: "standard",
+    number: 25,
+    title: "The Word Architect",
+    mission: 'Combine two animals to create a new species that solves a world problem. Draw the hybrid animal and give it a "Latin-sounding" scientific name.',
+    newWord: { word: "Hybrid", definition: "A thing made by combining two different elements." },
+    checklist: ["Draw the hybrid animal", "Give it a Latin-sounding scientific name"],
+    praise: "That creature could really help the world!",
+  },
+  {
+    type: "standard",
+    number: 26,
+    title: "The Time Capsule List",
+    mission: "People in the year 2126 want to know what it was like to be a teenager in 2026. List 5 items that fit in a shoebox to represent your life. No electronics allowed.",
+    newWord: { word: "Legacy", definition: "Something handed down from the past." },
+    checklist: ["List 5 items that fit in a shoebox", "No electronics allowed"],
+    praise: "These items really tell your story.",
+  },
+];
+
+export const DUAL_TECH_MISSIONS: DualTechMission[] = [
+  {
+    type: "dual-tech",
+    number: 1,
+    title: "The Keyhole View",
+    baseMode: "The teacher draws a tiny, abstracted, zoomed-in portion of a common object (like the teeth of a zipper or the corner of a calculator) on the board. Students must sketch what they think the entire object is.",
+    techUpgrade: 'The teacher uses their phone camera on "Macro/Extreme Close-Up" mode to take a photo of an item on their desk, and walks around showing the screen to the class to guess.',
+  },
+  {
+    type: "dual-tech",
+    number: 2,
+    title: "The Live-Action Mime",
+    baseMode: "Students pair up. They have 3 minutes to plan a 30-second silent \"action movie\" scene. They must perform it live for the row of desks next to them using only dramatic facial expressions and slow-motion movement. No sounds allowed.",
+    techUpgrade: 'Pairs use a student phone to record their 30-second scene, use the built-in "Slow-Mo" editor, and play it back for the class.',
+  },
+  {
+    type: "dual-tech",
+    number: 3,
+    title: "The Mental Math Relay",
+    baseMode: 'The teacher writes a starting number on the board. Each row is a team. The teacher shouts a command ("Multiply by 3!"). The first person in the row writes the answer on a paper and passes it back. The teacher shouts the next command. The first row to get the final correct number at the back wins.',
+    techUpgrade: "Students open their phone calculator apps. The teacher dictates a highly complex, multi-step logic string involving decimals and square roots to see who can input the data the fastest without making an error.",
+  },
+  {
+    type: "dual-tech",
+    number: 4,
+    title: "The Blindspot Guesser",
+    baseMode: "The teacher sits on a chair facing the class, away from the board. A student writes a noun on the board behind the teacher. The entire class must mime and act out the word silently until the teacher guesses it.",
+    techUpgrade: 'The room lights are turned off. The teacher uses their phone flashlight as a "spotlight." Only the student caught in the spotlight is allowed to act out the clue.',
+  },
+  {
+    type: "dual-tech",
+    number: 5,
+    title: "The Whisper Syndicate",
+    baseMode: 'One student stands at the front with their eyes closed. The teacher silently points to another student in the room. That student must disguise their voice and say, "The eagle has landed." The student at the front has 2 guesses to identify the speaker.',
+    techUpgrade: "The teacher records 3 students whispering a secret phrase into the teacher's phone. Play it back at 0.5x speed (slow) or 2.0x speed (fast) and let the class identify the voices.",
+  },
+  {
+    type: "dual-tech",
+    number: 6,
+    title: "The Forensic Botanist",
+    baseMode: "Students find 3 small \"specimens\" from their bags or the floor (a piece of lint, a crumb, a torn paper). They must draw them in microscopic detail and invent a fake, Latin-sounding scientific classification and backstory for what the item is.",
+    techUpgrade: "The teacher uses the Google Lens app (or similar offline image ID) to photograph the students' items and read the actual real-world data to the class to fact-check them.",
+  },
+  {
+    type: "dual-tech",
+    number: 7,
+    title: "The Paper Trail",
+    baseMode: 'Students write a cryptic, 3-clue logic puzzle describing a specific location in the school on a piece of paper. They crumple the paper into a ball. On the teacher\'s mark, they have a 10-second "snowball fight." Everyone picks up a new paper and must solve the location.',
+    techUpgrade: "Students use their phone's offline \"Notes\" app to write the clues, then pass the phone to the person behind them to type in the answer.",
+  },
+  {
+    type: "dual-tech",
+    number: 8,
+    title: "The 6-Panel Comic",
+    baseMode: "Students fold a piece of blank paper into 6 squares. They must draw a silent comic strip that tells a complete story (Beginning, Conflict, Resolution) using zero words or dialogue bubbles.",
+    techUpgrade: "Students use their phone cameras to take exactly 10 photos in sequence around the classroom that tell a story when swiped through quickly like a flip-book.",
+  },
+  {
+    type: "dual-tech",
+    number: 9,
+    title: "The Blindfold Symphony",
+    baseMode: "The teacher instructs the class to close their eyes and put their heads on the desk. The teacher uses physical objects in the room (tapping a ruler, opening a window, ripping paper, dropping a coin) to create a 5-sound sequence. Students must write down the exact 5 items in order.",
+    techUpgrade: "The teacher plays pre-recorded, distorted, or reversed audio clips of common sounds from their phone for the class to identify.",
+  },
+  {
+    type: "dual-tech",
+    number: 10,
+    title: "The Human Protractor",
+    baseMode: 'The teacher designates the front of the room as North. Students stand up. The teacher gives rapid-fire commands: "Face East! Turn 180 degrees! Turn 90 degrees left!" Anyone facing the wrong way sits down.',
+    techUpgrade: 'Students open the Compass app on their phones. The teacher calls out exact degree headings ("Face exactly 215 degrees South-West").',
+  },
+];
+
+export function getRandomStandardMission(): StandardMission {
+  return STANDARD_MISSIONS[Math.floor(Math.random() * STANDARD_MISSIONS.length)];
+}
