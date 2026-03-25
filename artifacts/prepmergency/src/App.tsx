@@ -227,7 +227,7 @@ function AppInner() {
     { id: "browse", label: "Browse", Icon: BrowseIcon },
     { id: "library", label: "Library", Icon: LibraryIcon },
     { id: "saved", label: "Saved", Icon: SavedIcon },
-    { id: "community", label: "Social", Icon: CommunityIcon },
+    { id: "community", label: "Community", Icon: CommunityIcon },
     { id: "quiz", label: "Quiz", Icon: QuizIcon },
     { id: "missions", label: "Missions", Icon: MissionsIcon },
   ];
