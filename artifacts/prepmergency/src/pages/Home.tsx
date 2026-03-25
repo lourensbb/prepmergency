@@ -360,7 +360,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       {onUpgrade && (
         <button
           onClick={onUpgrade}
-          title="PrepMergency Pro — R365/year"
+          title="PrepMergency Pro — Annual Plan"
           aria-label="Upgrade to PrepMergency Pro"
           style={{
             position: "absolute", bottom: "14px", left: "14px",

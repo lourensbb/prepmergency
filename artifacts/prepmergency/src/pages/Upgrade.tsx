@@ -132,18 +132,18 @@ export default function Upgrade({ onBack }: UpgradeProps) {
         {/* Price */}
         <div style={{ marginBottom: "20px" }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: "4px", marginBottom: "4px" }}>
-            <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "18px", fontWeight: 600 }}>R</span>
+            <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "18px", fontWeight: 600 }}>~$</span>
             <span style={{
               fontFamily: "var(--font-display)",
               fontSize: "56px",
               fontWeight: 800,
               letterSpacing: "-0.04em",
               lineHeight: 1,
-            }}>365</span>
+            }}>20</span>
             <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "14px", alignSelf: "center" }}>/ year</span>
           </div>
           <p style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", margin: 0 }}>
-            ≈ R1 per day · Less than one photocopy
+            Billed in ZAR · pay in your local currency at checkout
           </p>
         </div>
 
@@ -198,7 +198,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
       }}>
         {[
           { icon: "🔒", text: "Secure checkout" },
-          { icon: "🇿🇦", text: "PayFast" },
+          { icon: "💳", text: "Visa & Mastercard" },
           { icon: "✅", text: "Instant access" },
         ].map((t, i) => (
           <div key={i} style={{
