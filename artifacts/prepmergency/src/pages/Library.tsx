@@ -4,6 +4,7 @@ import type { LessonPlan, LessonRecord } from "@workspace/api-client-react";
 import { categoryStyle } from "@/components/LessonCard";
 import { useAuth } from "@/contexts/AuthContext";
 
+const API_BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 const DEFAULT_CATEGORIES = ["Debate", "Storytelling", "Logic", "Life Skills", "Drawing", "Group Game"];
 
 interface LibraryProps {
@@ -336,6 +337,7 @@ export default function Library({ onLessonSelect }: LibraryProps) {
   const [selectedSource, setSelectedSource] = useState<"all" | "ai" | "community">("all");
   const { user } = useAuth();
   const [myLessons, setMyLessons] = useState(false);
+  const [sheetsState, setSheetsState] = useState<"idle" | "loading" | "done" | "error">("idle");
 
   const { data: categoriesData } = useGetLessonCategories();
   const categories = categoriesData?.categories ?? DEFAULT_CATEGORIES;
@@ -373,6 +375,29 @@ export default function Library({ onLessonSelect }: LibraryProps) {
     a.download = "prepmergency-lessons.csv";
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const exportToGoogleSheets = async () => {
+    if (sheetsState === "loading") return;
+    setSheetsState("loading");
+    try {
+      const res = await fetch(`${API_BASE}/api/export/google-sheets`, {
+        method: "POST",
+        credentials: "include",
+      });
+      const data = await res.json();
+      if (res.ok && data.url) {
+        setSheetsState("done");
+        window.open(data.url, "_blank", "noopener");
+        setTimeout(() => setSheetsState("idle"), 5000);
+      } else {
+        setSheetsState("error");
+        setTimeout(() => setSheetsState("idle"), 4000);
+      }
+    } catch {
+      setSheetsState("error");
+      setTimeout(() => setSheetsState("idle"), 4000);
+    }
   };
 
   if (view === "submit") {
@@ -427,7 +452,7 @@ export default function Library({ onLessonSelect }: LibraryProps) {
         {lessons.length > 0 && (
           <button
             onClick={exportToCSV}
-            title="Export lessons as CSV (open in Google Sheets)"
+            title="Export lessons as CSV"
             style={{
               height: "36px",
               padding: "0 12px",
@@ -445,7 +470,47 @@ export default function Library({ onLessonSelect }: LibraryProps) {
               flexShrink: 0,
             }}
           >
-            <span>📊</span> Export CSV
+            <span>📊</span> CSV
+          </button>
+        )}
+        {user && (
+          <button
+            onClick={exportToGoogleSheets}
+            disabled={sheetsState === "loading"}
+            title={
+              sheetsState === "done"
+                ? "Sheet opened!"
+                : sheetsState === "error"
+                ? "Export failed — try again"
+                : "Export your lessons to Google Sheets"
+            }
+            style={{
+              height: "36px",
+              padding: "0 12px",
+              borderRadius: "10px",
+              border: `1px solid ${sheetsState === "error" ? "hsl(var(--destructive)/0.4)" : sheetsState === "done" ? "#22c55e40" : "hsl(34 100% 50% / 0.4)"}`,
+              backgroundColor: sheetsState === "done" ? "hsl(142 70% 14%)" : sheetsState === "error" ? "hsl(var(--destructive)/0.1)" : "hsl(34 100% 12%)",
+              color: sheetsState === "done" ? "#22c55e" : sheetsState === "error" ? "hsl(var(--destructive))" : "hsl(34 100% 70%)",
+              fontSize: "12px",
+              fontWeight: 600,
+              cursor: sheetsState === "loading" ? "default" : "pointer",
+              WebkitTapHighlightColor: "transparent",
+              display: "flex",
+              alignItems: "center",
+              gap: "5px",
+              flexShrink: 0,
+              transition: "all 0.15s",
+            }}
+          >
+            {sheetsState === "loading" ? (
+              <><span style={{ fontSize: "13px" }}>⏳</span> Exporting…</>
+            ) : sheetsState === "done" ? (
+              <><span style={{ fontSize: "13px" }}>✅</span> Opened!</>
+            ) : sheetsState === "error" ? (
+              <><span style={{ fontSize: "13px" }}>❌</span> Failed</>
+            ) : (
+              <><span style={{ fontSize: "13px" }}>📗</span> Sheets</>
+            )}
           </button>
         )}
         </div>

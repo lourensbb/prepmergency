@@ -11,6 +11,7 @@ import voiceMissionsRouter from "./voice-missions";
 import marketingRouter from "./marketing";
 import teachingTipsRouter from "./teaching-tips";
 import payfastRouter from "./payfast";
+import exportRouter from "./export";
 
 const router: IRouter = Router();
 
@@ -26,5 +27,6 @@ router.use(voiceMissionsRouter);
 router.use(marketingRouter);
 router.use(teachingTipsRouter);
 router.use(payfastRouter);
+router.use(exportRouter);
 
 export default router;
