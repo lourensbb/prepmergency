@@ -17,6 +17,7 @@ import AuthGate from "@/components/AuthGate";
 import GeneratingScreen from "@/components/GeneratingScreen";
 import Onboarding, { ONBOARDING_KEY } from "@/components/Onboarding";
 import Upgrade from "@/pages/Upgrade";
+import { ExplainerVideo } from "@/pages/ExplainerVideo";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -635,6 +636,8 @@ function AppInner() {
 }
 
 function App() {
+  const isVideoRoute = window.location.pathname.endsWith("/video") || window.location.pathname.endsWith("/video/");
+  if (isVideoRoute) return <ExplainerVideo />;
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
