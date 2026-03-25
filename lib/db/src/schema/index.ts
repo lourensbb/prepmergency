@@ -6,3 +6,4 @@ export * from "./mcq";
 export * from "./waitlist";
 export * from "./conversations";
 export * from "./messages";
+export * from "./payments";

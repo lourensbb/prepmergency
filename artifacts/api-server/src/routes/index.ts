@@ -10,6 +10,7 @@ import mcqRouter from "./mcq";
 import voiceMissionsRouter from "./voice-missions";
 import marketingRouter from "./marketing";
 import teachingTipsRouter from "./teaching-tips";
+import payfastRouter from "./payfast";
 
 const router: IRouter = Router();
 
@@ -24,5 +25,6 @@ router.use(mcqRouter);
 router.use(voiceMissionsRouter);
 router.use(marketingRouter);
 router.use(teachingTipsRouter);
+router.use(payfastRouter);
 
 export default router;

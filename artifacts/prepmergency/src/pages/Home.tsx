@@ -13,6 +13,7 @@ interface HomeProps {
   isLoggedIn: boolean;
   onVoiceMission?: (mission: StandardMission) => void;
   onShowOnboarding?: () => void;
+  onUpgrade?: () => void;
 }
 
 const HOW_IT_WORKS = [
@@ -21,7 +22,7 @@ const HOW_IT_WORKS = [
   { icon: "✏️", label: "Teach instantly" },
 ];
 
-export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVoiceMission, onShowOnboarding }: HomeProps) {
+export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVoiceMission, onShowOnboarding, onUpgrade }: HomeProps) {
   const { user } = useAuth();
   const usageCount = getAnonymousUsage();
   const lessonsLeft = Math.max(0, FREE_LESSON_LIMIT - usageCount);
@@ -295,6 +296,39 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           </div>
         ) : null}
       </div>
+
+      {/* "Go Pro" button — bottom-left */}
+      {onUpgrade && (
+        <button
+          onClick={onUpgrade}
+          title="PrepMergency Pro — R365/year"
+          aria-label="Upgrade to PrepMergency Pro"
+          style={{
+            position: "absolute",
+            bottom: "14px",
+            left: "14px",
+            height: "34px",
+            padding: "0 12px",
+            borderRadius: "17px",
+            border: "1px solid hsl(var(--primary)/0.35)",
+            background: "linear-gradient(135deg, hsl(var(--primary)/0.15), hsl(var(--primary)/0.05))",
+            color: "hsl(var(--primary))",
+            fontSize: "11px",
+            fontWeight: 700,
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            gap: "4px",
+            WebkitTapHighlightColor: "transparent",
+            letterSpacing: "0.02em",
+            transition: "opacity 0.15s",
+          }}
+          onPointerEnter={e => { e.currentTarget.style.opacity = "1"; e.currentTarget.style.borderColor = "hsl(var(--primary)/0.6)"; }}
+          onPointerLeave={e => { e.currentTarget.style.opacity = "0.85"; e.currentTarget.style.borderColor = "hsl(var(--primary)/0.35)"; }}
+        >
+          ⭐ Go Pro
+        </button>
+      )}
 
       {/* "?" help button — reopens onboarding walkthrough */}
       {onShowOnboarding && (

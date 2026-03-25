@@ -15,6 +15,7 @@ import LessonCard from "@/components/LessonCard";
 import AuthGate from "@/components/AuthGate";
 import GeneratingScreen from "@/components/GeneratingScreen";
 import Onboarding, { ONBOARDING_KEY } from "@/components/Onboarding";
+import Upgrade from "@/pages/Upgrade";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -116,6 +117,7 @@ function AppInner() {
   const [showAuthGate, setShowAuthGate] = useState(false);
   const [pendingFilters, setPendingFilters] = useState<GenerateLessonBody | null>(null);
   const [showOnboarding, setShowOnboarding] = useState(() => !localStorage.getItem(ONBOARDING_KEY));
+  const [showUpgrade, setShowUpgrade] = useState(false);
   const fadingIn = useFadeKey(tab);
 
   const generateMutation = useGenerateLesson({
@@ -286,6 +288,7 @@ function AppInner() {
                 isLoggedIn={!!user}
                 onVoiceMission={() => setTab("missions")}
                 onShowOnboarding={() => setShowOnboarding(true)}
+                onUpgrade={() => setShowUpgrade(true)}
               />
             )}
             {tab === "browse" && (
@@ -412,6 +415,18 @@ function AppInner() {
           onDismiss={pendingFilters ? undefined : () => setShowAuthGate(false)}
           trigger={pendingFilters ? "quota" : "voluntary"}
         />
+      )}
+
+      {showUpgrade && (
+        <div style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: 60,
+          background: "hsl(var(--background))",
+          overflowY: "auto",
+        }}>
+          <Upgrade onBack={() => setShowUpgrade(false)} />
+        </div>
       )}
     </div>
   );
