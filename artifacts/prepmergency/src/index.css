@@ -63,6 +63,8 @@
   --card: 0 0% 100%;
   --card-foreground: 20 40% 10%;
   --card-border: 15 20% 92%;
+  --card-gradient-to: 15 20% 90%;
+  --card-gradient-deep: 15 20% 87%;
 
   --popover: 0 0% 100%;
   --popover-foreground: 20 40% 10%;
@@ -120,6 +122,8 @@
   --card: 211 43% 14%;         /* #162032 */
   --card-foreground: 60 11% 95%;
   --card-border: 211 35% 20%;
+  --card-gradient-to: 211 50% 12%;
+  --card-gradient-deep: 211 50% 10%;
 
   --popover: 211 43% 14%;
   --popover-foreground: 60 11% 95%;

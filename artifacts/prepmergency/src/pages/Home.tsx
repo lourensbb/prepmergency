@@ -368,7 +368,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       {/* Teacher Tip of the Day */}
       <div className="pm-anim" style={{ animationDelay: "280ms", width: "100%", maxWidth: "360px", marginBottom: "10px" }}>
         <div style={{
-          background: "linear-gradient(135deg, hsl(var(--card)) 0%, hsl(211 50% 12%) 100%)",
+          background: "linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--card-gradient-to)) 100%)",
           border: "1px solid hsl(var(--border))",
           borderRadius: "14px",
           padding: "12px 14px",
@@ -421,7 +421,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             width: "100%", height: "52px",
             borderRadius: "16px",
             border: "1px solid hsl(var(--card-border))",
-            background: "linear-gradient(160deg, hsl(var(--card)) 0%, hsl(211 50% 12%) 100%)",
+            background: "linear-gradient(160deg, hsl(var(--card)) 0%, hsl(var(--card-gradient-to)) 100%)",
             color: "hsl(var(--foreground))",
             fontSize: "14px", fontWeight: 600,
             cursor: "pointer",

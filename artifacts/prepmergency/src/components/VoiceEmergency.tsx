@@ -123,7 +123,7 @@ function MissionResultCard({ mission, onSelect }: { mission: StandardMission; on
       onClick={() => { setExpanded((v) => !v); onSelect?.(mission); }}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setExpanded((v) => !v); } }}
       style={{
-        background: "linear-gradient(145deg, hsl(var(--card)) 0%, hsl(211 50% 12%) 100%)",
+        background: "linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--card-gradient-to)) 100%)",
         border: `1.5px solid ${expanded ? "rgba(34,197,94,0.5)" : "hsl(var(--border))"}`,
         borderRadius: "16px",
         padding: "16px",
@@ -424,7 +424,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
             height: "50px",
             borderRadius: "14px",
             border: "1.5px solid rgba(34,197,94,0.35)",
-            background: "linear-gradient(160deg, hsl(211 50% 14%) 0%, hsl(211 50% 11%) 100%)",
+            background: "linear-gradient(160deg, hsl(var(--card-gradient-to)) 0%, hsl(var(--card-gradient-deep)) 100%)",
             color: "hsl(var(--foreground))",
             display: "flex",
             alignItems: "center",
@@ -499,7 +499,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
 
       {screen === "idle" && !compact && (
         <div style={{
-          background: "linear-gradient(145deg, hsl(211 50% 14%) 0%, hsl(211 50% 10%) 100%)",
+          background: "linear-gradient(145deg, hsl(var(--card-gradient-to)) 0%, hsl(var(--card-gradient-deep)) 100%)",
           border: "1.5px solid rgba(34, 197, 94, 0.3)",
           borderRadius: "20px",
           padding: "20px",
@@ -609,7 +609,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
 
       {screen === "listening" && (
         <div style={{
-          background: "linear-gradient(145deg, hsl(211 50% 14%) 0%, hsl(211 50% 10%) 100%)",
+          background: "linear-gradient(145deg, hsl(var(--card-gradient-to)) 0%, hsl(var(--card-gradient-deep)) 100%)",
           border: "1.5px solid rgba(34, 197, 94, 0.5)",
           borderRadius: "20px",
           padding: "20px",
@@ -656,7 +656,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
 
       {screen === "heard" && (
         <div style={{
-          background: "linear-gradient(145deg, hsl(211 50% 14%) 0%, hsl(211 50% 10%) 100%)",
+          background: "linear-gradient(145deg, hsl(var(--card-gradient-to)) 0%, hsl(var(--card-gradient-deep)) 100%)",
           border: "1.5px solid rgba(34, 197, 94, 0.4)",
           borderRadius: "20px",
           padding: "20px",
@@ -722,7 +722,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
 
       {screen === "matching" && (
         <div style={{
-          background: "linear-gradient(145deg, hsl(211 50% 14%) 0%, hsl(211 50% 10%) 100%)",
+          background: "linear-gradient(145deg, hsl(var(--card-gradient-to)) 0%, hsl(var(--card-gradient-deep)) 100%)",
           border: "1.5px solid rgba(34, 197, 94, 0.4)",
           borderRadius: "20px",
           padding: "24px 20px",
@@ -736,7 +736,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
 
       {screen === "results" && (
         <div style={{
-          background: "linear-gradient(145deg, hsl(211 50% 14%) 0%, hsl(211 50% 10%) 100%)",
+          background: "linear-gradient(145deg, hsl(var(--card-gradient-to)) 0%, hsl(var(--card-gradient-deep)) 100%)",
           border: "1.5px solid rgba(34, 197, 94, 0.35)",
           borderRadius: "20px",
           overflow: "hidden",
@@ -782,7 +782,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
 
       {screen === "fallback" && !compact && (
         <div style={{
-          background: "linear-gradient(145deg, hsl(211 50% 14%) 0%, hsl(211 50% 10%) 100%)",
+          background: "linear-gradient(145deg, hsl(var(--card-gradient-to)) 0%, hsl(var(--card-gradient-deep)) 100%)",
           border: "1.5px solid hsl(var(--border))",
           borderRadius: "20px",
           padding: "20px",
