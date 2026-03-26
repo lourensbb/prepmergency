@@ -54,6 +54,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
   const panicRef = useRef<HTMLButtonElement>(null);
   const [lessonsGenerated, setLessonsGenerated] = useState<number | null>(null);
   const [salesCount, setSalesCount] = useState<number>(1);
+  const [teacherCount, setTeacherCount] = useState<number | null>(null);
   const savedEmail = localStorage.getItem(WAITLIST_LS_KEY);
   const [waitlistEmail, setWaitlistEmail] = useState("");
   const [waitlistState, setWaitlistState] = useState<"idle" | "loading" | "done" | "error">(
@@ -86,6 +87,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         if (d?.lessonsGenerated != null) setLessonsGenerated(d.lessonsGenerated);
         if (d?.waitlistCount != null) setWaitlistCount(d.waitlistCount);
         if (d?.salesCount != null) setSalesCount(Math.max(1, d.salesCount));
+        if (d?.teacherCount != null && d.teacherCount > 0) setTeacherCount(d.teacherCount);
       })
       .catch(() => {});
   }, []);
@@ -112,7 +114,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
     }
   };
 
-  const totalTeachers = (waitlistCount ?? 0) > 0 ? waitlistCount! : null;
+  const totalTeachers = teacherCount ?? ((waitlistCount ?? 0) > 0 ? waitlistCount! : null);
 
   return (
     <div style={{
@@ -279,6 +281,19 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
               </span>
             </div>
           )}
+          {totalTeachers !== null && (
+            <div style={{
+              display: "inline-flex", alignItems: "center", gap: "5px",
+              backgroundColor: "hsl(var(--card))",
+              border: "1px solid hsl(var(--border))",
+              borderRadius: "20px", padding: "3px 11px",
+            }}>
+              <span style={{ fontSize: "12px" }}>👩‍🏫</span>
+              <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--foreground))", letterSpacing: "0.02em" }}>
+                {totalTeachers.toLocaleString()} {totalTeachers === 1 ? "teacher" : "teachers"} joined
+              </span>
+            </div>
+          )}
           <div style={{
             display: "inline-flex", alignItems: "center", gap: "5px",
             backgroundColor: "hsl(var(--card))",
@@ -288,7 +303,6 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             <span style={{ fontSize: "12px" }}>⭐</span>
             <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--foreground))", letterSpacing: "0.02em" }}>
               {salesCount} Pro {salesCount === 1 ? "member" : "members"}
-              {totalTeachers && totalTeachers > salesCount ? ` · ${totalTeachers.toLocaleString()} teachers joined` : ""}
             </span>
           </div>
         </div>
