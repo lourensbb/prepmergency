@@ -545,8 +545,14 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             </div>
             {!user.isPro && (
               <div style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", opacity: 0.8 }}>
-                {user.freeUsageCount} lesson{user.freeUsageCount === 1 ? "" : "s"} generated
-                {user.bonusCredits > 0 && ` · ${5 + user.bonusCredits - user.freeUsageCount} remaining`}
+                {(() => {
+                  const total = 5 + (user.bonusCredits ?? 0);
+                  const used = user.freeUsageCount ?? 0;
+                  const left = Math.max(0, total - used);
+                  return left > 0
+                    ? `${used} of ${total} free lessons used · ${left} left`
+                    : `All ${total} free lessons used — go Pro for more`;
+                })()}
               </div>
             )}
           </div>

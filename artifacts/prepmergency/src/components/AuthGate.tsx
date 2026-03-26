@@ -6,7 +6,7 @@ type Step = "info" | "otp";
 type Mode = "register" | "login";
 
 interface AuthGateProps {
-  onSuccess: () => void;
+  onSuccess: (isNewUser?: boolean) => void;
   onDismiss?: () => void;
   trigger?: "quota" | "voluntary";
 }
@@ -95,9 +95,9 @@ export default function AuthGate({ onSuccess, onDismiss, trigger = "quota" }: Au
     if (otp.length !== 6) { setError("Enter the 6-digit code from your email."); return; }
     setLoading(true);
     try {
-      const session: AuthSession = await verifyOTP(userId, otp);
-      login(session);
-      onSuccess();
+      const result = await verifyOTP(userId, otp);
+      login(result);
+      onSuccess(result.isNewUser);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Incorrect code. Please try again.");
     } finally {

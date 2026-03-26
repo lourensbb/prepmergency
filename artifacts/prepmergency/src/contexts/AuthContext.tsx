@@ -16,7 +16,8 @@ interface AuthContextValue {
   isLoggedIn: boolean;
   login: (session: AuthSession) => void;
   logout: () => void;
-  checkAndConsumeQuota: () => "ok" | "gate";
+  checkAndConsumeQuota: () => "ok" | "gate" | "benefits";
+  refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -60,8 +61,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSession(null);
   }, []);
 
-  const checkAndConsumeQuota = useCallback((): "ok" | "gate" => {
-    if (session) return "ok";
+  const refreshUser = useCallback(async () => {
+    const stored = getSession();
+    if (!stored) return;
+    try {
+      const res = await fetch(`${getApiBase()}/api/auth/me`, {
+        headers: { Authorization: `Bearer ${stored.token}` },
+      });
+      if (!res.ok) return;
+      const user = (await res.json()) as AuthUser;
+      const refreshed: AuthSession = { token: stored.token, user };
+      saveSession(refreshed);
+      setSession(refreshed);
+    } catch {}
+  }, []);
+
+  const checkAndConsumeQuota = useCallback((): "ok" | "gate" | "benefits" => {
+    if (session?.user) {
+      if (session.user.isPro) return "ok";
+      const limit = 5 + (session.user.bonusCredits ?? 0);
+      if (session.user.freeUsageCount >= limit) return "benefits";
+      return "ok";
+    }
     if (!hasQuotaRemaining(null)) return "gate";
     incrementAnonymousUsage();
     return "ok";
@@ -75,6 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       login,
       logout,
       checkAndConsumeQuota,
+      refreshUser,
     }}>
       {children}
     </AuthContext.Provider>

@@ -1,7 +1,8 @@
 import { Router, type IRouter, type Request, type Response } from "express";
 import { GenerateLessonBody } from "@workspace/api-zod";
 import { openai } from "@workspace/integrations-openai-ai-server";
-import { db, lessons } from "@workspace/db";
+import { db, lessons, users } from "@workspace/db";
+import { eq, sql } from "drizzle-orm";
 import { optionalAuth } from "../middleware/auth";
 
 const router: IRouter = Router();
@@ -152,9 +153,38 @@ router.post("/generate-lesson", optionalAuth, async (req: Request, res: Response
   const gradeLevel = typeof req.body.gradeLevel === "string" ? req.body.gradeLevel : undefined;
   const userId = req.user?.sub;
 
+  if (userId) {
+    const [userData] = await db
+      .select({ freeUsageCount: users.freeUsageCount, bonusCredits: users.bonusCredits, isPro: users.isPro })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1);
+
+    if (userData && !userData.isPro) {
+      const limit = 5 + userData.bonusCredits;
+      if (userData.freeUsageCount >= limit) {
+        res.status(403).json({ error: "quota_exceeded", limit, used: userData.freeUsageCount });
+        return;
+      }
+    }
+  }
+
   try {
     const lessonPlan = await generateWithAI(timeAvailable, classSize, classEnergy, gradeLevel);
     const lessonId = await persistLesson(lessonPlan, timeAvailable, classSize, userId);
+
+    if (userId) {
+      db.select({ isPro: users.isPro }).from(users).where(eq(users.id, userId)).limit(1)
+        .then(([u]) => {
+          if (u && !u.isPro) {
+            return db.update(users)
+              .set({ freeUsageCount: sql`${users.freeUsageCount} + 1`, lastActiveAt: new Date() })
+              .where(eq(users.id, userId));
+          }
+        })
+        .catch(() => {});
+    }
+
     res.json({ ...lessonPlan, lessonId });
   } catch (err) {
     req.log.error({ err }, "Error generating lesson");

@@ -17,6 +17,8 @@ import AuthGate from "@/components/AuthGate";
 import GeneratingScreen from "@/components/GeneratingScreen";
 import Onboarding, { ONBOARDING_KEY } from "@/components/Onboarding";
 import Upgrade from "@/pages/Upgrade";
+import Benefits from "@/pages/Benefits";
+import ProNudge, { shouldShowNudge } from "@/components/ProNudge";
 import { ExplainerVideo } from "@/pages/ExplainerVideo";
 import JoinPage from "@/pages/JoinPage";
 
@@ -276,7 +278,7 @@ function useFadeKey(value: string) {
 }
 
 function AppInner() {
-  const { checkAndConsumeQuota, user, logout } = useAuth();
+  const { checkAndConsumeQuota, user, logout, refreshUser, session } = useAuth();
   const [tab, setTab] = useState<Tab>("home");
   const [activeLesson, setActiveLesson] = useState<ActiveLesson | null>(null);
   const [lessonVisible, setLessonVisible] = useState(false);
@@ -284,6 +286,10 @@ function AppInner() {
   const [pendingFilters, setPendingFilters] = useState<GenerateLessonBody | null>(null);
   const [showOnboarding, setShowOnboarding] = useState(() => !localStorage.getItem(ONBOARDING_KEY));
   const [showUpgrade, setShowUpgrade] = useState(false);
+  const [showBenefits, setShowBenefits] = useState(false);
+  const [benefitsIsNewUser, setBenefitsIsNewUser] = useState(false);
+  const [showProNudge, setShowProNudge] = useState(false);
+  const [proNudgeCount, setProNudgeCount] = useState(0);
   const [lessonChoices, setLessonChoices] = useState<LessonPickerData | null>(null);
   const fadingIn = useFadeKey(tab);
 
@@ -312,8 +318,24 @@ function AppInner() {
           alternatives,
           filters: variables.data,
         });
+        refreshUser().then(() => {
+          const stored = session?.user;
+          if (stored && !stored.isPro) {
+            const nextCount = stored.freeUsageCount + 1;
+            if (shouldShowNudge(nextCount)) {
+              setProNudgeCount(nextCount);
+              setShowProNudge(true);
+            }
+          }
+        });
       },
-      onError: (_, variables) => {
+      onError: (err: unknown, variables) => {
+        const errMsg = err instanceof Error ? err.message : "";
+        if (errMsg.includes("quota_exceeded") || (err as { status?: number })?.status === 403) {
+          setShowBenefits(true);
+          setBenefitsIsNewUser(false);
+          return;
+        }
         setActiveLesson({
           lesson: getRandomOfflineLesson(),
           source: "browse",
@@ -379,18 +401,48 @@ function AppInner() {
     if (result === "gate") {
       setPendingFilters(filters);
       setShowAuthGate(true);
+    } else if (result === "benefits") {
+      setPendingFilters(filters);
+      setBenefitsIsNewUser(false);
+      setShowBenefits(true);
     } else {
       doGenerate(filters);
     }
   };
 
-  const handleAuthSuccess = () => {
+  const handleAuthSuccess = (isNewUser?: boolean) => {
     setShowAuthGate(false);
+    if (isNewUser) {
+      setBenefitsIsNewUser(true);
+      setShowBenefits(true);
+      return;
+    }
     if (pendingFilters) {
       const f = pendingFilters;
       setPendingFilters(null);
       doGenerate(f);
     }
+  };
+
+  const handleBenefitsClosed = () => {
+    setShowBenefits(false);
+    if (pendingFilters) {
+      const f = pendingFilters;
+      setPendingFilters(null);
+      doGenerate(f);
+    }
+  };
+
+  const handleBenefitsUpgrade = () => {
+    setShowBenefits(false);
+    setShowUpgrade(true);
+  };
+
+  const handleContinueFree = (newBonusCredits: number) => {
+    refreshUser().then(() => {
+      handleBenefitsClosed();
+    });
+    void newBonusCredits;
   };
 
   const handleSavedSelect = (lesson: LessonPlan) => {
@@ -411,6 +463,9 @@ function AppInner() {
       if (result === "gate") {
         setPendingFilters(activeLesson.filters);
         setShowAuthGate(true);
+      } else if (result === "benefits") {
+        setBenefitsIsNewUser(false);
+        setShowBenefits(true);
       } else {
         nextMutation.mutate({ data: activeLesson.filters });
       }
@@ -622,6 +677,15 @@ function AppInner() {
         />
       )}
 
+      {showBenefits && session?.token && (
+        <Benefits
+          token={session.token}
+          isNewUser={benefitsIsNewUser}
+          onUpgrade={handleBenefitsUpgrade}
+          onContinueFree={handleContinueFree}
+        />
+      )}
+
       {showUpgrade && (
         <div style={{
           position: "absolute",
@@ -632,6 +696,14 @@ function AppInner() {
         }}>
           <Upgrade onBack={() => setShowUpgrade(false)} />
         </div>
+      )}
+
+      {showProNudge && (
+        <ProNudge
+          lessonCount={proNudgeCount}
+          onUpgrade={() => { setShowProNudge(false); setShowUpgrade(true); }}
+          onDismiss={() => setShowProNudge(false)}
+        />
       )}
     </div>
   );
