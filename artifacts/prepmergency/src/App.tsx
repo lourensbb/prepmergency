@@ -296,6 +296,19 @@ function AppInner() {
   const [showSaveNudge, setShowSaveNudge] = useState(false);
   const [lessonChoices, setLessonChoices] = useState<LessonPickerData | null>(null);
   const fadingIn = useFadeKey(tab);
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("prepmergency_theme") !== "light");
+
+  function toggleTheme() {
+    const next = !darkMode;
+    setDarkMode(next);
+    if (next) {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("prepmergency_theme", "dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("prepmergency_theme", "light");
+    }
+  }
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -514,6 +527,35 @@ function AppInner() {
       {showOnboarding && (
         <Onboarding onDone={() => setShowOnboarding(false)} />
       )}
+      <button
+        onClick={toggleTheme}
+        title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+        aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+        style={{
+          position: "absolute",
+          top: "12px",
+          right: initials ? "60px" : "16px",
+          zIndex: 10,
+          width: "36px",
+          height: "36px",
+          borderRadius: "50%",
+          backgroundColor: "hsl(var(--card))",
+          border: "1.5px solid hsl(var(--card-border))",
+          color: "hsl(var(--foreground))",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: "18px",
+          cursor: "pointer",
+          WebkitTapHighlightColor: "transparent",
+          flexShrink: 0,
+          padding: 0,
+          lineHeight: 1,
+        }}
+      >
+        {darkMode ? "☀️" : "🌙"}
+      </button>
+
       {initials && (
         <div
           title={`${user!.name} — tap to sign out`}
