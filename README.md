@@ -1,8 +1,6 @@
 # PrepMergency
 
-A mobile-first PWA that generates emergency classroom lesson plans using AI. Built for teachers who need a ready-to-run activity in under 60 seconds.
-
-For the full user guide, visit **/docs** in the running app.
+A mobile-first Progressive Web App that generates emergency classroom lesson plans using AI. Targets teachers who need an activity ready to teach with minimal lead time.
 
 ---
 
@@ -47,4 +45,4 @@ The server will not start if any required secret is missing.
 
 ---
 
-See **/docs** for the full teacher user guide.
+For the full user guide, visit **/docs** in the running app.
