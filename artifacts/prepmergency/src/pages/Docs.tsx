@@ -455,7 +455,16 @@ export function Docs() {
 
           <footer className="docs-footer">
             <p>© 2026 PrepMergency · No learner data collected · Built for teachers who care</p>
-            <button className="docs-footer-link" onClick={goBack}>← Back to App</button>
+            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+              <a
+                href={window.location.pathname.replace(/\/docs\/?$/, "") + "/script"}
+                className="docs-footer-link"
+                style={{ textDecoration: "none" }}
+              >
+                🎬 Google Flow Script
+              </a>
+              <button className="docs-footer-link" onClick={goBack}>← Back to App</button>
+            </div>
           </footer>
         </main>
       </div>

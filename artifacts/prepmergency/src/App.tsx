@@ -23,6 +23,7 @@ import ProNudge, { shouldShowNudge, SaveNudge, shouldShowSaveNudge } from "@/com
 import { ExplainerVideo } from "@/pages/ExplainerVideo";
 import JoinPage from "@/pages/JoinPage";
 import { Docs } from "@/pages/Docs";
+import { Script } from "@/pages/Script";
 
 setAuthTokenGetter(() => getSession()?.token ?? null);
 
@@ -788,9 +789,11 @@ function App() {
   const isVideoRoute = path.endsWith("/video") || path.endsWith("/video/");
   const isJoinRoute = path.endsWith("/join") || path.endsWith("/join/");
   const isDocsRoute = path.endsWith("/docs") || path.endsWith("/docs/");
+  const isScriptRoute = path.endsWith("/script") || path.endsWith("/script/");
   if (isVideoRoute) return <ExplainerVideo />;
   if (isJoinRoute) return <JoinPage />;
   if (isDocsRoute) return <Docs />;
+  if (isScriptRoute) return <Script />;
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
