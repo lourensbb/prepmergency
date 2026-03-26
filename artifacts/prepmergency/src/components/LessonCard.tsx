@@ -3,6 +3,7 @@ import type { LessonPlan } from "@workspace/api-client-react";
 import { saveLesson, removeSavedLesson, isSavedLesson } from "@/lib/saved-lessons";
 import { useAuth } from "@/contexts/AuthContext";
 import LogLessonSheet from "./LogLessonSheet";
+import ShareRow from "./ShareRow";
 import { lessonSlug } from "@/lib/lesson-id";
 
 function getApiBase(): string {
@@ -293,6 +294,31 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
 
         <div style={{ display: "flex", alignItems: "center", gap: "2px", flexShrink: 0 }}>
           <button
+            onClick={handlePrint}
+            aria-label="Print / Save as PDF"
+            title="Print or Save as PDF"
+            style={{
+              background: "none",
+              border: "none",
+              color: "hsl(var(--muted-foreground))",
+              cursor: "pointer",
+              padding: "8px",
+              minWidth: "44px",
+              minHeight: "44px",
+              borderRadius: "8px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              WebkitTapHighlightColor: "transparent",
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+          </button>
+          <button
             onClick={() => setLargeText(!largeText)}
             aria-label={largeText ? "Disable large text" : "Enable large text"}
             aria-pressed={largeText}
@@ -354,31 +380,6 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               )}
             </button>
           )}
-          <button
-            onClick={handlePrint}
-            aria-label="Save as PDF — use browser print dialog"
-            title="Save as PDF (browser print)"
-            style={{
-              background: "none",
-              border: "none",
-              color: "hsl(var(--muted-foreground))",
-              cursor: "pointer",
-              padding: "8px",
-              minWidth: "44px",
-              minHeight: "44px",
-              borderRadius: "8px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              WebkitTapHighlightColor: "transparent",
-            }}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polyline points="6 9 6 2 18 2 18 9" />
-              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-              <rect x="6" y="14" width="12" height="8" />
-            </svg>
-          </button>
           <button
             onClick={toggleSave}
             aria-label={saved ? "Remove from saved" : "Save lesson"}
@@ -891,6 +892,26 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             </div>
           </div>
         )}
+
+        {/* Share this lesson */}
+        <div data-print-hide style={{
+          borderTop: "1px solid hsl(var(--border))",
+          paddingTop: "16px",
+          marginBottom: "8px",
+          textAlign: "center",
+        }}>
+          <p style={{
+            fontSize: "11px", fontWeight: 700, color: "hsl(var(--muted-foreground))",
+            letterSpacing: "0.08em", textTransform: "uppercase", margin: "0 0 8px",
+          }}>
+            Share with a colleague
+          </p>
+          <ShareRow
+            message={`Just used PrepMergency to save my lesson in 60 seconds 🚨 "${lesson.title}" — try it free!`}
+            url="https://lesson-generator.replit.app"
+            compact
+          />
+        </div>
       </div>
 
       <div

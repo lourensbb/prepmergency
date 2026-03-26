@@ -4,6 +4,7 @@ import { getAnonymousUsage, FREE_LESSON_LIMIT } from "@/lib/auth";
 import VoiceEmergency from "@/components/VoiceEmergency";
 import TestimonialTicker from "@/components/TestimonialTicker";
 import ShareRow from "@/components/ShareRow";
+import AppRating from "@/components/AppRating";
 import type { StandardMission } from "@/lib/missions-library";
 
 const API_BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -593,6 +594,11 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             <ShareRow />
           </div>
         )}
+      </div>
+
+      {/* App rating widget */}
+      <div className="pm-anim" style={{ animationDelay: "520ms", marginTop: "10px", width: "100%", maxWidth: "360px" }}>
+        <AppRating />
       </div>
 
       {/* Testimonial ticker */}
