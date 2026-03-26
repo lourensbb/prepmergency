@@ -25,7 +25,7 @@ router.post("/waitlist", async (req: Request, res: Response): Promise<void> => {
     const [wl] = await db.select({ count: count() }).from(waitlist);
     const waitlistCount = wl?.count ?? 0;
 
-    subscribeToKit(email, "").catch(() => {});
+    subscribeToKit(email, "", false).catch(() => {});
 
     res.json({ success: true, message: "You're on the list! We'll be in touch.", waitlistCount });
   } catch {

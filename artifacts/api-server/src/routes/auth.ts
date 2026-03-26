@@ -208,7 +208,7 @@ router.post("/verify-otp", async (req: Request, res: Response): Promise<void> =>
     .where(eq(users.id, userId));
 
   if (isNewUser) {
-    subscribeToKit(u.email, u.name).catch(() => {});
+    subscribeToKit(u.email, u.name, false).catch(() => {});
   }
 
   const token = await signToken({ sub: u.id, email: u.email, name: u.name });
