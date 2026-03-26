@@ -8,6 +8,8 @@ import { logger } from "./lib/logger";
 
 const app: Express = express();
 
+app.set("trust proxy", 1);
+
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {
@@ -39,6 +41,24 @@ const authLimiter = rateLimit({
   message: { error: "Too many authentication attempts. Please wait 15 minutes." },
 });
 
+const anonLessonLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (req) => !!req.headers.authorization,
+  message: { error: "Too many lesson requests. Please sign up for a free account to continue." },
+});
+
+const authLessonLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (req) => !req.headers.authorization,
+  message: { error: "Too many lesson requests this hour. Please try again later." },
+});
+
 app.use(
   pinoHttp({
     logger,
@@ -67,6 +87,8 @@ app.use(globalLimiter);
 app.use("/api/auth/register", authLimiter);
 app.use("/api/auth/request-otp", authLimiter);
 app.use("/api/auth/verify-otp", authLimiter);
+app.use("/api/generate-lesson", anonLessonLimiter, authLessonLimiter);
+app.use("/api/chaos-lesson", anonLessonLimiter, authLessonLimiter);
 
 app.use("/api", router);
 

@@ -198,6 +198,41 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 - **Voting**: Anonymous users can view the feed but must log in to upvote; logged-in users can toggle votes (one per lesson)
 - **Trending**: Top 3 most-upvoted lessons in the past 7 days; tiebroken by recency
 
+## Security
+
+### Rate Limiting
+- **Global**: 200 requests / 15 min per IP (all routes)
+- **Auth endpoints** (`/register`, `/request-otp`, `/verify-otp`): 5 requests / 15 min per IP
+- **Lesson generation** (`/generate-lesson`, `/chaos-lesson`): 20/hr anonymous, 60/hr authenticated
+- Trust proxy enabled (`app.set("trust proxy", 1)`) for accurate IP via Replit's reverse proxy
+
+### HTTP Security Headers
+- `helmet` applied with custom CSP permitting: self, PayFast, Google Fonts/CDN, Replit domains
+- `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: no-referrer`
+
+### Error Handling
+- Global Express error handler returns `{ error: "Something went wrong. Please try again." }` in production
+- Dev mode returns actual error message (no stack traces in production)
+
+### OTP Security
+- OTP codes are invalidated after first successful use (`otpHash` set to `null` in `verify-otp`)
+- OTPs expire after 10 minutes (`otpExpiresAt`)
+
+### Required Secrets (Replit Secrets)
+The server **refuses to start** if any of these are missing:
+- `DATABASE_URL` — PostgreSQL connection string (auto-provisioned by Replit)
+- `SESSION_SECRET` — JWT signing key
+
+### Optional Secrets (degraded functionality if missing)
+- `RESEND_API_KEY` — Email delivery via Resend; falls back to console log in dev
+- `ADMIN_SECRET` — Required to approve comments via `POST /api/admin/comments/:id/approve`
+- `KIT_API_KEY` — Kit.com (ConvertKit) API key for email list sync
+- `KIT_FORM_ID` — Kit.com form ID for subscriber sync
+
+### Environment Variable Audit
+All secrets are stored in Replit Secrets (never in `.env` files or hardcoded in source).
+Public non-secret config (`SKOOL_COMMUNITY_URL`) is stored as a shared environment variable.
+
 ## Design Principles (per product brief)
 - Paper and pens only — no tech, no printing required
 - Three-phase structure: hook → doing → sharing/debrief
