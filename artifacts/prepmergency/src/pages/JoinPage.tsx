@@ -125,7 +125,7 @@ export default function JoinPage() {
           © 2026 PrepMergency. No learner data collected.
         </p>
         <a
-          href="/docs"
+          href={`${appUrl}/docs`}
           style={{
             fontSize: "12px", color: "rgba(255,255,255,0.35)", fontWeight: 600,
             textDecoration: "underline", textDecorationColor: "rgba(255,255,255,0.15)",

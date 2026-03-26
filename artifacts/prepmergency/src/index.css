@@ -774,3 +774,15 @@ a:focus-visible {
   cursor: pointer;
 }
 .docs-footer-link:hover { color: hsl(var(--foreground)); }
+
+.docs-link-btn {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
+  transition: opacity 0.15s;
+}
+.docs-link-btn:hover { opacity: 0.75; }

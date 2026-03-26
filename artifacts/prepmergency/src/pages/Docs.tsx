@@ -426,16 +426,19 @@ export function Docs() {
                 <div className="docs-info-icon">👥</div>
                 <strong>Skool Community</strong>
                 <p>Join the PrepMergency Skool group to share lessons, ask questions, and vote on what gets built next. Free to join.</p>
+                <a href="https://www.skool.com/prepmergency" target="_blank" rel="noopener noreferrer" className="docs-link-btn">Join on Skool →</a>
               </div>
               <div className="docs-info-card">
                 <div className="docs-info-icon">📧</div>
-                <strong>Email Updates</strong>
-                <p>Sign up from the app home screen to get monthly tips, new features, and classroom ideas direct to your inbox.</p>
+                <strong>Email Us</strong>
+                <p>Have a question or suggestion? Reach out directly — we read every message.</p>
+                <a href="mailto:hello@prepmergency.com" className="docs-link-btn">hello@prepmergency.com →</a>
               </div>
               <div className="docs-info-card">
                 <div className="docs-info-icon">🐛</div>
                 <strong>Report an Issue</strong>
-                <p>Something not working? Tap the Community tab inside the app and leave a comment, or email us directly from the Skool group.</p>
+                <p>Something not working? Tap the Community tab inside the app and leave a comment, or email us directly.</p>
+                <a href="mailto:support@prepmergency.com" className="docs-link-btn">support@prepmergency.com →</a>
               </div>
             </div>
             <div className="docs-callout docs-callout--primary" style={{ marginTop: "24px", textAlign: "center" }}>
