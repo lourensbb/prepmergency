@@ -264,7 +264,7 @@ Difficulties: **Easy · Medium · Hard** (each question tagged). Category perfor
 
 ### Star Rating Labels
 
-1 ⭐ Not useful · 2 ⭐ Okay · 3 ⭐ Good · 4 ⭐ Great · 5 ⭐ Outstanding
+1 ⭐ Waste of time · 2 ⭐ Not completely useless · 3 ⭐ This one worked · 4 ⭐ Surprisingly successful · 5 ⭐ Secret Weapon
 
 ---
 
@@ -298,7 +298,7 @@ Payment is processed via **PayFast** (South African payment gateway). Bills in Z
 | Email marketing | Kit.com (optional — subscriber sync on signup) |
 | Monorepo | pnpm workspaces (Node 24, TypeScript 5.9) |
 | API codegen | Orval (OpenAPI spec → React Query hooks + Zod schemas) |
-| Build | esbuild (API server, CJS bundle), Vite (frontend) |
+| Build | esbuild (API server, ESM bundle → `.mjs`), Vite (frontend) |
 
 ---
 
@@ -387,7 +387,7 @@ pnpm --filter @workspace/api-server run dev
 pnpm --filter @workspace/prepmergency run dev
 ```
 
-The frontend proxies `/api/*` requests to the API server via Vite's dev server config.
+On Replit, both services share the same proxied domain — API calls resolve automatically. For local development outside Replit, you will need to set `VITE_API_ORIGIN` or add a `server.proxy` entry in `artifacts/prepmergency/vite.config.ts` pointing `/api` to the API server's port. The API server reads its port from the `PORT` environment variable (set this before starting, e.g. `PORT=4000`).
 
 ### Typecheck entire monorepo
 
