@@ -198,6 +198,22 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 - **Voting**: Anonymous users can view the feed but must log in to upvote; logged-in users can toggle votes (one per lesson)
 - **Trending**: Top 3 most-upvoted lessons in the past 7 days; tiebroken by recency
 
+## MCQ Quiz Engine
+
+- **86 questions** seeded across 10 categories: Debate, Drawing, English, Geography, History, Life Skills, Logic, Science, Storytelling, Group Game
+- **Modes**: Quick Quiz (10 Qs) and Challenge (15 Qs)
+- **Filtering**: by category and difficulty (easy=1-2, medium=3, hard=4-5)
+- **Scoring**: XP earned per correct answer, saved to `mcq_user_stats`; streak tracking
+- **Attempts**: logged to `mcq_attempts` per user (fire-and-forget, non-blocking)
+- **Seed scripts**: `artifacts/api-server/src/scripts/seed-mcq-questions.ts` (40 general questions), re-run is idempotent via `onConflictDoNothing`
+- **API routes** (`/api/mcq/*`): `GET /mcq/categories`, `GET /mcq/questions`, `POST /mcq/attempts`, `GET /mcq/user-stats`
+
+## Missions Module
+
+- **26 standard missions** + **10 dual-tech missions** — all static data in `artifacts/prepmergency/src/lib/missions-library.ts`, zero API calls
+- **Screens**: Landing (Browse / Random / Pick a Number / Dual-Tech toggle) → List → Card view with prev/next navigation
+- **Voice Emergency** — mic button on Home screen (Web Speech API, Chrome/Edge). Falls back to text input on Safari/Firefox. Sends transcript to `POST /api/voice-missions`, returns 3 GPT-matched missions. Last 3 sessions saved to localStorage.
+
 ## Security
 
 ### Rate Limiting
