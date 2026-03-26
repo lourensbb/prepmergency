@@ -68,7 +68,7 @@ PrepMergency ships **26 live features** across lesson generation, missions, quiz
 
 | # | Feature | Description |
 |---|---------|-------------|
-| 13 | **MCQ Quiz Engine** | 86 multiple-choice questions across 10 subject categories. Adaptive difficulty (easy / medium / hard). |
+| 13 | **MCQ Quiz Engine** | 41 multiple-choice questions across 9 subject categories (see Content Inventory). Adaptive difficulty (easy / medium / hard). |
 | 14 | **Category Performance Tracking** | After each session, your correct/total per category is saved. Weak areas shown in results. |
 | 15 | **XP System** | Earn XP for correct answers. Shown on results screen to motivate re-play. |
 
@@ -234,20 +234,19 @@ All activities require nothing more than paper and pens.
 | 9 | The Blindfold Symphony |
 | 10 | The Human Protractor |
 
-### MCQ Quiz — 86 Questions across 10 Categories
+### MCQ Quiz — 41 Questions across 9 Categories
 
-| Category | Approx. Questions |
+| Category | Questions |
 |----------|-----------|
-| Science | ~10 |
-| Geography | ~9 |
-| English | ~9 |
-| Life Skills | ~9 |
-| Storytelling | ~8 |
-| Drawing | ~8 |
-| History | ~8 |
-| Logic | ~8 |
-| Debate | ~8 |
-| Maths | ~9 |
+| Science | 6 |
+| Storytelling | 5 |
+| Life Skills | 5 |
+| Geography | 5 |
+| Drawing | 5 |
+| Logic | 4 |
+| History | 4 |
+| English | 4 |
+| Debate | 3 |
 
 Difficulties: **Easy · Medium · Hard** (each question tagged). Category performance tracked per user after each session.
 
@@ -432,7 +431,7 @@ pnpm tsx artifacts/api-server/src/scripts/<script-name>.ts
 
 | Script | What it does |
 |--------|-------------|
-| `seed-mcq-questions.ts` | Seeds MCQ questions (target: 86 across 10 subject categories) |
+| `seed-mcq-questions.ts` | Inserts 41 MCQ questions across 9 subject categories |
 | `seed-calmer-activities.ts` | Inserts the calmer Life Skills offline activities (calm-energy subset) |
 | `seed-wellness-activities.ts` | Inserts wellness-themed lesson activities |
 
