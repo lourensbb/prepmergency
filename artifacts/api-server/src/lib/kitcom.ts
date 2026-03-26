@@ -4,6 +4,10 @@ const KIT_API_KEY = process.env.KIT_API_KEY;
 const KIT_FORM_ID = process.env.KIT_FORM_ID;
 const KIT_PRO_TAG_ID = process.env.KIT_PRO_TAG_ID;
 
+if (!KIT_API_KEY || !KIT_FORM_ID) {
+  logger.warn("[Kit.com] KIT_API_KEY or KIT_FORM_ID not set — subscribe calls will be skipped. Required Replit secrets: KIT_API_KEY, KIT_FORM_ID, KIT_PRO_TAG_ID");
+}
+
 export async function subscribeToKit(email: string, firstName: string): Promise<void> {
   if (!KIT_API_KEY || !KIT_FORM_ID) {
     logger.info({ email }, "[Kit.com] Skipping subscribe — KIT_API_KEY or KIT_FORM_ID not set");

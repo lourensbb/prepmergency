@@ -128,8 +128,6 @@ router.post("/register", async (req: Request, res: Response): Promise<void> => {
     req.log.error(e, "Failed to send welcome email");
   }
 
-  subscribeToKit(email, name).catch(() => {});
-
   res.json({ userId: id, existing: false, bonusCredits: 10 });
 });
 
@@ -208,6 +206,10 @@ router.post("/verify-otp", async (req: Request, res: Response): Promise<void> =>
     .update(users)
     .set({ otpHash: null, otpExpiresAt: null, emailVerified: 1, lastActiveAt: new Date() })
     .where(eq(users.id, userId));
+
+  if (isNewUser) {
+    subscribeToKit(u.email, u.name).catch(() => {});
+  }
 
   const token = await signToken({ sub: u.id, email: u.email, name: u.name });
 
