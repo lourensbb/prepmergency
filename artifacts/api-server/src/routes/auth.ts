@@ -6,6 +6,7 @@ import { signToken } from "../lib/jwt";
 import { generateOTP, hashOTP, verifyOTP, otpExpiresAt } from "../lib/otp";
 import { sendOTPEmail, sendWelcomeEmail } from "../lib/email";
 import { authMiddleware } from "../middleware/auth";
+import { subscribeToKit } from "../lib/kitcom";
 import { z } from "zod";
 
 const router: IRouter = Router();
@@ -33,6 +34,22 @@ const VerifyOTPSchema = z.object({
   userId: z.string(),
   otp: z.string().length(6),
 });
+
+function buildUserResponse(u: typeof users.$inferSelect) {
+  return {
+    id: u.id,
+    name: u.name,
+    email: u.email,
+    school: u.school,
+    subjectArea: u.subjectArea,
+    referralCode: u.referralCode,
+    freeUsageCount: u.freeUsageCount,
+    bonusCredits: u.bonusCredits,
+    isPro: u.isPro,
+    proExpiresAt: u.proExpiresAt,
+    hasSeenBenefits: u.hasSeenBenefits,
+  };
+}
 
 router.post("/register", async (req: Request, res: Response): Promise<void> => {
   const parsed = RegisterSchema.safeParse(req.body);
@@ -89,12 +106,14 @@ router.post("/register", async (req: Request, res: Response): Promise<void> => {
     referralCode,
     referredBy: referrerId,
     freeUsageCount: freeUsageCount ?? 0,
-    bonusCredits: 0,
+    bonusCredits: 10,
     otpHash: hashOTP(otp),
     otpExpiresAt: expiresAt,
     marketingConsent: 1,
     emailVerified: 0,
     unsubscribeToken,
+    isPro: false,
+    hasSeenBenefits: false,
   });
 
   try {
@@ -109,7 +128,9 @@ router.post("/register", async (req: Request, res: Response): Promise<void> => {
     req.log.error(e, "Failed to send welcome email");
   }
 
-  res.json({ userId: id, existing: false });
+  subscribeToKit(email, name).catch(() => {});
+
+  res.json({ userId: id, existing: false, bonusCredits: 10 });
 });
 
 router.post("/request-otp", async (req: Request, res: Response): Promise<void> => {
@@ -181,6 +202,8 @@ router.post("/verify-otp", async (req: Request, res: Response): Promise<void> =>
     return;
   }
 
+  const isNewUser = u.emailVerified === 0;
+
   await db
     .update(users)
     .set({ otpHash: null, otpExpiresAt: null, emailVerified: 1, lastActiveAt: new Date() })
@@ -190,16 +213,8 @@ router.post("/verify-otp", async (req: Request, res: Response): Promise<void> =>
 
   res.json({
     token,
-    user: {
-      id: u.id,
-      name: u.name,
-      email: u.email,
-      school: u.school,
-      subjectArea: u.subjectArea,
-      referralCode: u.referralCode,
-      freeUsageCount: u.freeUsageCount,
-      bonusCredits: u.bonusCredits,
-    },
+    isNewUser,
+    user: buildUserResponse(u),
   });
 });
 
@@ -215,17 +230,42 @@ router.get("/me", authMiddleware, async (req: Request, res: Response): Promise<v
     return;
   }
 
+  res.json(buildUserResponse(user[0]));
+});
+
+router.post("/seen-benefits", authMiddleware, async (req: Request, res: Response): Promise<void> => {
+  await db
+    .update(users)
+    .set({ hasSeenBenefits: true })
+    .where(eq(users.id, req.user!.sub));
+  res.json({ ok: true });
+});
+
+router.post("/claim-free-credits", authMiddleware, async (req: Request, res: Response): Promise<void> => {
+  const user = await db
+    .select({ bonusCredits: users.bonusCredits, hasSeenBenefits: users.hasSeenBenefits })
+    .from(users)
+    .where(eq(users.id, req.user!.sub))
+    .limit(1);
+
+  if (user.length === 0) {
+    res.status(404).json({ error: "User not found" });
+    return;
+  }
+
   const u = user[0];
-  res.json({
-    id: u.id,
-    name: u.name,
-    email: u.email,
-    school: u.school,
-    subjectArea: u.subjectArea,
-    referralCode: u.referralCode,
-    freeUsageCount: u.freeUsageCount,
-    bonusCredits: u.bonusCredits,
-  });
+  if (u.hasSeenBenefits) {
+    res.json({ bonusCredits: u.bonusCredits, alreadyClaimed: true });
+    return;
+  }
+
+  const newCredits = u.bonusCredits + 10;
+  await db
+    .update(users)
+    .set({ bonusCredits: newCredits, hasSeenBenefits: true })
+    .where(eq(users.id, req.user!.sub));
+
+  res.json({ bonusCredits: newCredits, alreadyClaimed: false });
 });
 
 export default router;

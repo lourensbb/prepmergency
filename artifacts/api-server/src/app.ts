@@ -1,10 +1,43 @@
-import express, { type Express } from "express";
+import express, { type Express, type Request, type Response, type NextFunction } from "express";
 import cors from "cors";
 import pinoHttp from "pino-http";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
 import router from "./routes";
 import { logger } from "./lib/logger";
 
 const app: Express = express();
+
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://www.payfast.co.za"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+      fontSrc: ["'self'", "https://fonts.gstatic.com"],
+      imgSrc: ["'self'", "data:", "https:"],
+      connectSrc: ["'self'", "https://api.convertkit.com", "https://www.payfast.co.za", "https://*.replit.app", "https://*.replit.dev"],
+      frameSrc: ["https://www.payfast.co.za"],
+    },
+  },
+  crossOriginEmbedderPolicy: false,
+}));
+
+const globalLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 200,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many requests, please try again later." },
+});
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many authentication attempts. Please wait 15 minutes." },
+});
 
 app.use(
   pinoHttp({
@@ -25,10 +58,24 @@ app.use(
     },
   }),
 );
+
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.use(globalLimiter);
+app.use("/api/auth/register", authLimiter);
+app.use("/api/auth/request-otp", authLimiter);
+app.use("/api/auth/verify-otp", authLimiter);
+
 app.use("/api", router);
+
+app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
+  logger.error(err, "Unhandled error");
+  const isDev = process.env.NODE_ENV !== "production";
+  res.status(500).json({
+    error: isDev ? err.message : "Something went wrong. Please try again.",
+  });
+});
 
 export default app;

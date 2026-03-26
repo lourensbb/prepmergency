@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp, integer } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, integer, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -19,6 +19,9 @@ export const users = pgTable("users", {
   marketingConsent: integer("marketing_consent").default(1).notNull(),
   emailVerified: integer("email_verified").default(0).notNull(),
   unsubscribeToken: text("unsubscribe_token"),
+  isPro: boolean("is_pro").default(false).notNull(),
+  proExpiresAt: timestamp("pro_expires_at", { withTimezone: true }),
+  hasSeenBenefits: boolean("has_seen_benefits").default(false).notNull(),
 });
 
 export const insertUserSchema = createInsertSchema(users).omit({

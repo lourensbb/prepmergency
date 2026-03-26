@@ -18,6 +18,7 @@ import GeneratingScreen from "@/components/GeneratingScreen";
 import Onboarding, { ONBOARDING_KEY } from "@/components/Onboarding";
 import Upgrade from "@/pages/Upgrade";
 import { ExplainerVideo } from "@/pages/ExplainerVideo";
+import JoinPage from "@/pages/JoinPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -491,6 +492,7 @@ function AppInner() {
                 onVoiceMission={() => setTab("missions")}
                 onShowOnboarding={() => setShowOnboarding(true)}
                 onUpgrade={() => setShowUpgrade(true)}
+                onWatchVideo={() => { window.location.href = window.location.pathname.replace(/\/$/, "") + "/video"; }}
               />
             )}
             {tab === "browse" && (
@@ -636,8 +638,11 @@ function AppInner() {
 }
 
 function App() {
-  const isVideoRoute = window.location.pathname.endsWith("/video") || window.location.pathname.endsWith("/video/");
+  const path = window.location.pathname;
+  const isVideoRoute = path.endsWith("/video") || path.endsWith("/video/");
+  const isJoinRoute = path.endsWith("/join") || path.endsWith("/join/");
   if (isVideoRoute) return <ExplainerVideo />;
+  if (isJoinRoute) return <JoinPage />;
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>

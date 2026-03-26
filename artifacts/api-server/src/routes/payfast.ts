@@ -1,6 +1,8 @@
 import { Router, type IRouter, type Request, type Response } from "express";
 import { createHash } from "crypto";
-import { db, payments } from "@workspace/db";
+import { db, payments, users } from "@workspace/db";
+import { eq } from "drizzle-orm";
+import { tagKitSubscriberAsPro } from "../lib/kitcom";
 
 const router: IRouter = Router();
 
@@ -59,6 +61,29 @@ router.post("/payfast/notify", async (req: Request, res: Response): Promise<void
     const buyerLastName = body["name_last"];
     const isComplete = paymentStatus === "COMPLETE";
 
+    let linkedUserId: string | null = null;
+
+    if (isComplete && emailAddress) {
+      const matchedUsers = await db
+        .select({ id: users.id })
+        .from(users)
+        .where(eq(users.email, emailAddress.toLowerCase().trim()))
+        .limit(1);
+
+      if (matchedUsers.length > 0) {
+        linkedUserId = matchedUsers[0].id;
+        const proExpiresAt = new Date();
+        proExpiresAt.setFullYear(proExpiresAt.getFullYear() + 1);
+
+        await db
+          .update(users)
+          .set({ isPro: true, proExpiresAt })
+          .where(eq(users.id, linkedUserId));
+
+        tagKitSubscriberAsPro(emailAddress).catch(() => {});
+      }
+    }
+
     await db.insert(payments).values({
       pfPaymentId,
       paymentStatus,
@@ -68,6 +93,7 @@ router.post("/payfast/notify", async (req: Request, res: Response): Promise<void
       buyerFirstName,
       buyerLastName,
       isComplete,
+      userId: linkedUserId,
       rawPayload: JSON.stringify(body),
     }).onConflictDoNothing();
 

@@ -1,7 +1,8 @@
 import { Router, type IRouter, type Request, type Response } from "express";
-import { db, waitlist, users, lessonLogs } from "@workspace/db";
-import { count } from "drizzle-orm";
+import { db, waitlist, users, lessonLogs, payments } from "@workspace/db";
+import { count, eq } from "drizzle-orm";
 import { z } from "zod";
+import { subscribeToKit } from "../lib/kitcom";
 
 const router: IRouter = Router();
 
@@ -23,6 +24,9 @@ router.post("/waitlist", async (req: Request, res: Response): Promise<void> => {
     await db.insert(waitlist).values({ email, source }).onConflictDoNothing();
     const [wl] = await db.select({ count: count() }).from(waitlist);
     const waitlistCount = wl?.count ?? 0;
+
+    subscribeToKit(email, "").catch(() => {});
+
     res.json({ success: true, message: "You're on the list! We'll be in touch.", waitlistCount });
   } catch {
     res.status(500).json({ error: "Something went wrong. Please try again." });
@@ -34,11 +38,18 @@ router.get("/stats", async (_req: Request, res: Response): Promise<void> => {
     const [userCount] = await db.select({ count: count() }).from(users);
     const [waitlistCount] = await db.select({ count: count() }).from(waitlist);
     const [lessonCount] = await db.select({ count: count() }).from(lessonLogs);
+    const [salesCount] = await db.select({ count: count() }).from(payments).where(eq(payments.isComplete, true));
     const teacherCount = (userCount?.count ?? 0) + (waitlistCount?.count ?? 0);
     const lessonsGenerated = lessonCount?.count ?? 0;
-    res.json({ teacherCount, lessonsGenerated, waitlistCount: waitlistCount?.count ?? 0 });
+    const proSalesCount = salesCount?.count ?? 0;
+    res.json({
+      teacherCount,
+      lessonsGenerated,
+      waitlistCount: waitlistCount?.count ?? 0,
+      salesCount: proSalesCount,
+    });
   } catch {
-    res.status(500).json({ teacherCount: 0, lessonsGenerated: 0, waitlistCount: 0 });
+    res.status(500).json({ teacherCount: 0, lessonsGenerated: 0, waitlistCount: 0, salesCount: 0 });
   }
 });
 

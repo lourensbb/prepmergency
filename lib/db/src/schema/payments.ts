@@ -11,6 +11,7 @@ export const payments = pgTable("payments", {
   buyerLastName: text("buyer_last_name"),
   isComplete: boolean("is_complete").default(false).notNull(),
   rawPayload: text("raw_payload"),
+  userId: text("user_id"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 

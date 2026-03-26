@@ -1,6 +1,6 @@
 const TOKEN_KEY = "prepmergency_session";
 const FREE_USAGE_KEY = "prepmergency_free_usage";
-export const FREE_LESSON_LIMIT = 3;
+export const FREE_LESSON_LIMIT = 5;
 
 export interface AuthUser {
   id: string;
@@ -11,6 +11,9 @@ export interface AuthUser {
   referralCode: string;
   freeUsageCount: number;
   bonusCredits: number;
+  isPro: boolean;
+  proExpiresAt?: string | null;
+  hasSeenBenefits: boolean;
 }
 
 export interface AuthSession {
@@ -61,10 +64,12 @@ function getApiBase(): string {
   return import.meta.env.BASE_URL.replace(/\/$/, "");
 }
 
-async function apiPost<T>(path: string, body: unknown): Promise<T> {
+async function apiPost<T>(path: string, body: unknown, token?: string): Promise<T> {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (token) headers["Authorization"] = `Bearer ${token}`;
   const res = await fetch(`${getApiBase()}/api${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify(body),
   });
   const data = await res.json();
@@ -81,7 +86,7 @@ export interface RegisterPayload {
   freeUsageCount?: number;
 }
 
-export async function register(payload: RegisterPayload): Promise<{ userId: string; existing: boolean }> {
+export async function register(payload: RegisterPayload): Promise<{ userId: string; existing: boolean; bonusCredits?: number }> {
   return apiPost("/auth/register", {
     ...payload,
     freeUsageCount: payload.freeUsageCount ?? getAnonymousUsage(),
@@ -92,6 +97,14 @@ export async function requestOTP(email: string): Promise<{ userId: string }> {
   return apiPost("/auth/request-otp", { email });
 }
 
-export async function verifyOTP(userId: string, otp: string): Promise<AuthSession> {
-  return apiPost<AuthSession>("/auth/verify-otp", { userId, otp });
+export async function verifyOTP(userId: string, otp: string): Promise<{ token: string; user: AuthUser; isNewUser: boolean }> {
+  return apiPost("/auth/verify-otp", { userId, otp });
+}
+
+export async function claimFreeCredits(token: string): Promise<{ bonusCredits: number; alreadyClaimed: boolean }> {
+  return apiPost("/auth/claim-free-credits", {}, token);
+}
+
+export async function markBenefitsSeen(token: string): Promise<void> {
+  await apiPost("/auth/seen-benefits", {}, token);
 }

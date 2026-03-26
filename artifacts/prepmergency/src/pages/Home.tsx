@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { getAnonymousUsage, FREE_LESSON_LIMIT } from "@/lib/auth";
 import VoiceEmergency from "@/components/VoiceEmergency";
+import TestimonialTicker from "@/components/TestimonialTicker";
+import ShareRow from "@/components/ShareRow";
 import type { StandardMission } from "@/lib/missions-library";
 
 const API_BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -15,6 +17,7 @@ interface HomeProps {
   onVoiceMission?: (mission: StandardMission) => void;
   onShowOnboarding?: () => void;
   onUpgrade?: () => void;
+  onWatchVideo?: () => void;
 }
 
 const HOW_IT_WORKS = [
@@ -44,12 +47,13 @@ const TEACHER_TIPS = [
 
 const PWA_DISMISSED_KEY = "prepmergency_pwa_dismissed";
 
-export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVoiceMission, onShowOnboarding, onUpgrade }: HomeProps) {
+export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVoiceMission, onShowOnboarding, onUpgrade, onWatchVideo }: HomeProps) {
   const { user } = useAuth();
   const usageCount = getAnonymousUsage();
   const lessonsLeft = Math.max(0, FREE_LESSON_LIMIT - usageCount);
   const panicRef = useRef<HTMLButtonElement>(null);
   const [lessonsGenerated, setLessonsGenerated] = useState<number | null>(null);
+  const [salesCount, setSalesCount] = useState<number>(1);
   const savedEmail = localStorage.getItem(WAITLIST_LS_KEY);
   const [waitlistEmail, setWaitlistEmail] = useState("");
   const [waitlistState, setWaitlistState] = useState<"idle" | "loading" | "done" | "error">(
@@ -60,6 +64,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
   const [pwaDismissed, setPwaDismissed] = useState(() => {
     try { return localStorage.getItem(PWA_DISMISSED_KEY) === "1"; } catch { return false; }
   });
+  const [showShareSection, setShowShareSection] = useState(false);
   const todaysTip = TEACHER_TIPS[Math.floor(Date.now() / 86400000) % TEACHER_TIPS.length];
 
   useEffect(() => {
@@ -80,6 +85,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       .then(d => {
         if (d?.lessonsGenerated != null) setLessonsGenerated(d.lessonsGenerated);
         if (d?.waitlistCount != null) setWaitlistCount(d.waitlistCount);
+        if (d?.salesCount != null) setSalesCount(Math.max(1, d.salesCount));
       })
       .catch(() => {});
   }, []);
@@ -105,6 +111,8 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       setWaitlistState("error");
     }
   };
+
+  const totalTeachers = (waitlistCount ?? 0) > 0 ? waitlistCount! : null;
 
   return (
     <div style={{
@@ -253,24 +261,37 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             </div>
           ))}
         </div>
-        {lessonsGenerated !== null && (
+
+        {/* Live stats row */}
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px" }}>
+          {lessonsGenerated !== null && (
+            <div style={{
+              display: "inline-flex", alignItems: "center", gap: "5px",
+              backgroundColor: "hsl(var(--primary)/0.12)",
+              border: "1px solid hsl(var(--primary)/0.2)",
+              borderRadius: "20px", padding: "3px 11px",
+            }}>
+              <span style={{ fontSize: "12px" }}>⚡</span>
+              <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--primary))", letterSpacing: "0.02em" }}>
+                {lessonsGenerated > 0
+                  ? `${lessonsGenerated.toLocaleString()} lessons generated`
+                  : "Be one of the first teachers to try it"}
+              </span>
+            </div>
+          )}
           <div style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "5px",
-            backgroundColor: "hsl(var(--primary)/0.12)",
-            border: "1px solid hsl(var(--primary)/0.2)",
-            borderRadius: "20px",
-            padding: "3px 11px",
+            display: "inline-flex", alignItems: "center", gap: "5px",
+            backgroundColor: "hsl(var(--card))",
+            border: "1px solid hsl(var(--border))",
+            borderRadius: "20px", padding: "3px 11px",
           }}>
-            <span style={{ fontSize: "12px" }}>⚡</span>
-            <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--primary))", letterSpacing: "0.02em" }}>
-              {lessonsGenerated > 0
-                ? `${lessonsGenerated.toLocaleString()} emergency lesson${lessonsGenerated === 1 ? "" : "s"} generated`
-                : "Be one of the first teachers to try it"}
+            <span style={{ fontSize: "12px" }}>⭐</span>
+            <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--foreground))", letterSpacing: "0.02em" }}>
+              {salesCount} Pro {salesCount === 1 ? "member" : "members"}
+              {totalTeachers && totalTeachers > salesCount ? ` · ${totalTeachers.toLocaleString()} teachers joined` : ""}
             </span>
           </div>
-        )}
+        </div>
       </div>
 
       {/* Round panic button */}
@@ -495,26 +516,72 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             </button>
           </div>
         ) : user ? (
-          <div style={{
-            display: "inline-flex", alignItems: "center", gap: "7px",
-            backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
-            borderRadius: "24px", padding: "5px 12px",
-          }}>
-            <span style={{
-              width: "18px", height: "18px", borderRadius: "50%",
-              backgroundColor: "hsl(var(--primary)/0.2)", color: "hsl(var(--primary))",
-              fontSize: "9px", fontWeight: 700,
-              display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
+            <div style={{
+              display: "inline-flex", alignItems: "center", gap: "7px",
+              backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
+              borderRadius: "24px", padding: "5px 12px",
             }}>
-              {user.name.split(" ").map((w: string) => w[0]).join("").toUpperCase().slice(0, 2)}
-            </span>
-            <span style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>{user.name}</span>
+              <span style={{
+                width: "18px", height: "18px", borderRadius: "50%",
+                backgroundColor: "hsl(var(--primary)/0.2)", color: "hsl(var(--primary))",
+                fontSize: "9px", fontWeight: 700,
+                display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
+              }}>
+                {user.name.split(" ").map((w: string) => w[0]).join("").toUpperCase().slice(0, 2)}
+              </span>
+              <span style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
+                {user.name}
+              </span>
+              {user.isPro && (
+                <span style={{
+                  fontSize: "10px", fontWeight: 700, color: "#f59e0b",
+                  background: "rgba(245,158,11,0.12)", borderRadius: "8px",
+                  padding: "1px 7px", letterSpacing: "0.04em",
+                }}>
+                  ⭐ PRO
+                </span>
+              )}
+            </div>
+            {!user.isPro && (
+              <div style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", opacity: 0.8 }}>
+                {user.freeUsageCount} lesson{user.freeUsageCount === 1 ? "" : "s"} generated
+                {user.bonusCredits > 0 && ` · ${5 + user.bonusCredits - user.freeUsageCount} remaining`}
+              </div>
+            )}
           </div>
         ) : null}
       </div>
 
-      {/* "Go Pro" button — bottom-left */}
-      {onUpgrade && (
+      {/* Tell a colleague section */}
+      <div className="pm-anim" style={{ animationDelay: "500ms", width: "100%", maxWidth: "360px", marginTop: "10px" }}>
+        <button
+          onClick={() => setShowShareSection(s => !s)}
+          style={{
+            background: "none", border: "none",
+            color: "hsl(var(--muted-foreground))", fontSize: "11px", fontWeight: 600,
+            cursor: "pointer", padding: "4px",
+            WebkitTapHighlightColor: "transparent",
+            display: "flex", alignItems: "center", gap: "4px",
+            margin: "0 auto",
+          }}
+        >
+          <span>👩‍🏫</span> Tell your colleagues about PrepMergency {showShareSection ? "▲" : "▼"}
+        </button>
+        {showShareSection && (
+          <div style={{ marginTop: "8px" }}>
+            <ShareRow />
+          </div>
+        )}
+      </div>
+
+      {/* Testimonial ticker */}
+      <div className="pm-anim" style={{ animationDelay: "540ms", marginTop: "12px", width: "100%", maxWidth: "360px" }}>
+        <TestimonialTicker />
+      </div>
+
+      {/* "Go Pro" button — bottom-left — hidden for Pro users */}
+      {onUpgrade && !user?.isPro && (
         <button
           onClick={onUpgrade}
           title="PrepMergency Pro — Annual Plan"
@@ -537,6 +604,31 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           onPointerLeave={e => { e.currentTarget.style.opacity = "0.85"; e.currentTarget.style.borderColor = "hsl(var(--primary)/0.35)"; }}
         >
           ⭐ Go Pro
+        </button>
+      )}
+
+      {/* Watch video pill — bottom-left if Pro (replaces Go Pro), or alongside it */}
+      {onWatchVideo && user?.isPro && (
+        <button
+          onClick={onWatchVideo}
+          style={{
+            position: "absolute", bottom: "14px", left: "14px",
+            height: "34px", padding: "0 12px",
+            borderRadius: "17px",
+            border: "1px solid hsl(var(--border))",
+            background: "hsl(var(--card))",
+            color: "hsl(var(--muted-foreground))",
+            fontSize: "11px", fontWeight: 600,
+            cursor: "pointer",
+            display: "flex", alignItems: "center", gap: "4px",
+            WebkitTapHighlightColor: "transparent",
+            opacity: 0.7,
+            transition: "opacity 0.15s",
+          }}
+          onPointerEnter={e => { e.currentTarget.style.opacity = "1"; }}
+          onPointerLeave={e => { e.currentTarget.style.opacity = "0.7"; }}
+        >
+          ▶ Intro
         </button>
       )}
 
