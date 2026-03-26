@@ -33,12 +33,20 @@ const globalLimiter = rateLimit({
   message: { error: "Too many requests, please try again later." },
 });
 
-const authLimiter = rateLimit({
+const registerLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 5,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: "Too many authentication attempts. Please wait 15 minutes." },
+  message: { error: "Too many registration attempts. Please wait 15 minutes." },
+});
+
+const verifyOtpLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many verification attempts. Please wait 15 minutes." },
 });
 
 export const otpRequestEmailLimiter = rateLimit({
@@ -81,9 +89,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use(globalLimiter);
-app.use("/api/auth/register", authLimiter);
+app.use("/api/auth/register", registerLimiter);
 app.use("/api/auth/request-otp", otpRequestEmailLimiter);
-app.use("/api/auth/verify-otp", authLimiter);
+app.use("/api/auth/verify-otp", verifyOtpLimiter);
 
 app.use("/api", router);
 
@@ -91,7 +99,7 @@ app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   logger.error(err, "Unhandled error");
   const isDev = process.env.NODE_ENV !== "production";
   res.status(500).json({
-    error: isDev ? err.message : "Something went wrong. Please try again.",
+    error: isDev ? err.message : "Something went wrong",
   });
 });
 
