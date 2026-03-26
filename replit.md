@@ -201,9 +201,10 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 ## Security
 
 ### Rate Limiting
-- **Global**: 200 requests / 15 min per IP (all routes)
-- **Auth endpoints** (`/register`, `/request-otp`, `/verify-otp`): 5 requests / 15 min per IP
-- **Lesson generation** (`/generate-lesson`, `/chaos-lesson`): 20/hr anonymous, 60/hr authenticated
+- **Global**: 200 requests / 15 min per IP (all routes, `app.ts`)
+- **`/register`, `/verify-otp`**: 5 requests / 15 min per IP
+- **`/request-otp`**: 5 requests / 15 min per **email address** (falls back to IP if email invalid)
+- **Lesson generation** (`/generate-lesson`, `/chaos-lesson`): 20/hr per IP for anonymous users; 60/hr per user ID for authenticated users. Limiters run **after** auth middleware — rate bucket is keyed on verified identity, not spoofable request headers.
 - Trust proxy enabled (`app.set("trust proxy", 1)`) for accurate IP via Replit's reverse proxy
 
 ### HTTP Security Headers
@@ -219,13 +220,15 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 - OTPs expire after 10 minutes (`otpExpiresAt`)
 
 ### Required Secrets (Replit Secrets)
-The server **refuses to start** if any of these are missing:
+The server **refuses to start** (in any environment) if these are missing:
 - `DATABASE_URL` — PostgreSQL connection string (auto-provisioned by Replit)
 - `SESSION_SECRET` — JWT signing key
 
-### Optional Secrets (degraded functionality if missing)
+The server **refuses to start in production** if these are missing (warnings only in dev):
 - `RESEND_API_KEY` — Email delivery via Resend; falls back to console log in dev
 - `ADMIN_SECRET` — Required to approve comments via `POST /api/admin/comments/:id/approve`
+
+### Optional Secrets (reduced functionality if missing)
 - `KIT_API_KEY` — Kit.com (ConvertKit) API key for email list sync
 - `KIT_FORM_ID` — Kit.com form ID for subscriber sync
 

@@ -4,8 +4,29 @@ import { openai } from "@workspace/integrations-openai-ai-server";
 import { db, lessons, users } from "@workspace/db";
 import { eq, sql } from "drizzle-orm";
 import { optionalAuth } from "../middleware/auth";
+import rateLimit, { ipKeyGenerator } from "express-rate-limit";
 
 const router: IRouter = Router();
+
+const anonLessonLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => `anon:${ipKeyGenerator(req.ip ?? "unknown")}`,
+  skip: (req) => !!req.user,
+  message: { error: "Too many lesson requests. Please sign in for a free account to continue." },
+});
+
+const authLessonLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => `auth:${req.user!.sub}`,
+  skip: (req) => !req.user,
+  message: { error: "Too many lesson requests this hour. Please try again later." },
+});
 
 function buildSystemPrompt(): string {
   return `You are a trusted colleague giving emergency advice to a teacher who has no lesson plan and is standing outside a classroom door.
@@ -142,7 +163,7 @@ async function persistLesson(
   }
 }
 
-router.post("/generate-lesson", optionalAuth, async (req: Request, res: Response): Promise<void> => {
+router.post("/generate-lesson", optionalAuth, anonLessonLimiter, authLessonLimiter, async (req: Request, res: Response): Promise<void> => {
   const parsed = GenerateLessonBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: "Invalid request body" });
@@ -194,7 +215,7 @@ router.post("/generate-lesson", optionalAuth, async (req: Request, res: Response
   }
 });
 
-router.post("/chaos-lesson", optionalAuth, async (req: Request, res: Response): Promise<void> => {
+router.post("/chaos-lesson", optionalAuth, anonLessonLimiter, authLessonLimiter, async (req: Request, res: Response): Promise<void> => {
   const userId = req.user?.sub;
 
   try {

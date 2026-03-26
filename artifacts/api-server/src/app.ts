@@ -2,7 +2,7 @@ import express, { type Express, type Request, type Response, type NextFunction }
 import cors from "cors";
 import pinoHttp from "pino-http";
 import helmet from "helmet";
-import rateLimit from "express-rate-limit";
+import rateLimit, { ipKeyGenerator } from "express-rate-limit";
 import router from "./routes";
 import { logger } from "./lib/logger";
 
@@ -41,22 +41,19 @@ const authLimiter = rateLimit({
   message: { error: "Too many authentication attempts. Please wait 15 minutes." },
 });
 
-const anonLessonLimiter = rateLimit({
-  windowMs: 60 * 60 * 1000,
-  max: 20,
+export const otpRequestEmailLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
   standardHeaders: true,
   legacyHeaders: false,
-  skip: (req) => !!req.headers.authorization,
-  message: { error: "Too many lesson requests. Please sign up for a free account to continue." },
-});
-
-const authLessonLimiter = rateLimit({
-  windowMs: 60 * 60 * 1000,
-  max: 60,
-  standardHeaders: true,
-  legacyHeaders: false,
-  skip: (req) => !req.headers.authorization,
-  message: { error: "Too many lesson requests this hour. Please try again later." },
+  keyGenerator: (req: Request): string => {
+    const email = req.body?.email;
+    if (typeof email === "string" && email.includes("@")) {
+      return `otp-email:${email.toLowerCase().trim()}`;
+    }
+    return `otp-ip:${ipKeyGenerator(req.ip ?? "unknown")}`;
+  },
+  message: { error: "Too many OTP requests for this email. Please wait 15 minutes." },
 });
 
 app.use(
@@ -85,10 +82,8 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(globalLimiter);
 app.use("/api/auth/register", authLimiter);
-app.use("/api/auth/request-otp", authLimiter);
+app.use("/api/auth/request-otp", otpRequestEmailLimiter);
 app.use("/api/auth/verify-otp", authLimiter);
-app.use("/api/generate-lesson", anonLessonLimiter, authLessonLimiter);
-app.use("/api/chaos-lesson", anonLessonLimiter, authLessonLimiter);
 
 app.use("/api", router);
 
