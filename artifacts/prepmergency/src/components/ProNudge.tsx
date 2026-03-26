@@ -1,7 +1,13 @@
 const SESSION_KEY = "pm_pronudge_shown";
+const SAVE_SESSION_KEY = "pm_savenudge_shown";
 
 interface ProNudgeProps {
   lessonCount: number;
+  onUpgrade: () => void;
+  onDismiss: () => void;
+}
+
+interface SaveNudgeProps {
   onUpgrade: () => void;
   onDismiss: () => void;
 }
@@ -27,12 +33,131 @@ export function shouldShowNudge(lessonCount: number): boolean {
   }
 }
 
+export function shouldShowSaveNudge(): boolean {
+  try {
+    return sessionStorage.getItem(SAVE_SESSION_KEY) !== "1";
+  } catch {
+    return false;
+  }
+}
+
 function markNudgeShown(lessonCount: number) {
   try {
     const shown = JSON.parse(sessionStorage.getItem(SESSION_KEY) ?? "[]") as number[];
     shown.push(lessonCount);
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(shown));
   } catch {}
+}
+
+function markSaveNudgeShown() {
+  try { sessionStorage.setItem(SAVE_SESSION_KEY, "1"); } catch {}
+}
+
+export function SaveNudge({ onUpgrade, onDismiss }: SaveNudgeProps) {
+  markSaveNudgeShown();
+
+  return (
+    <>
+      <div
+        onClick={onDismiss}
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 70,
+          background: "rgba(0,0,0,0.4)",
+        }}
+      />
+      <div style={{
+        position: "fixed",
+        bottom: 0,
+        left: 0,
+        right: 0,
+        zIndex: 71,
+        background: "hsl(var(--card))",
+        borderTop: "1px solid hsl(var(--border))",
+        borderRadius: "20px 20px 0 0",
+        padding: "24px 24px 36px",
+        maxWidth: "480px",
+        margin: "0 auto",
+      }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "14px" }}>
+          <div style={{ flex: 1 }}>
+            <p style={{
+              margin: "0 0 4px",
+              fontFamily: "var(--font-display)",
+              fontSize: "18px",
+              fontWeight: 800,
+              color: "hsl(var(--foreground))",
+              letterSpacing: "-0.02em",
+            }}>
+              📌 Lesson saved to your library!
+            </p>
+            <p style={{
+              margin: 0,
+              fontSize: "13px",
+              color: "hsl(var(--muted-foreground))",
+              lineHeight: 1.5,
+            }}>
+              Go Pro to unlock unlimited saves, lesson history, and your personal lesson library — synced across devices.
+            </p>
+          </div>
+          <button
+            onClick={onDismiss}
+            style={{
+              background: "none",
+              border: "none",
+              color: "hsl(var(--muted-foreground))",
+              fontSize: "20px",
+              cursor: "pointer",
+              padding: "0 0 0 12px",
+              flexShrink: 0,
+              WebkitTapHighlightColor: "transparent",
+              lineHeight: 1,
+            }}
+            aria-label="Dismiss"
+          >
+            ×
+          </button>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+          <button
+            onClick={onUpgrade}
+            style={{
+              width: "100%",
+              padding: "14px",
+              borderRadius: "12px",
+              border: "none",
+              background: "linear-gradient(135deg, hsl(22 100% 60%), hsl(10 100% 50%))",
+              color: "#fff",
+              fontSize: "15px",
+              fontWeight: 700,
+              fontFamily: "var(--font-display)",
+              cursor: "pointer",
+              WebkitTapHighlightColor: "transparent",
+            }}
+          >
+            ⭐ Go Pro — 365 ZAR / year
+          </button>
+          <button
+            onClick={onDismiss}
+            style={{
+              background: "none",
+              border: "none",
+              color: "hsl(var(--muted-foreground))",
+              fontSize: "13px",
+              cursor: "pointer",
+              padding: "6px",
+              WebkitTapHighlightColor: "transparent",
+              textAlign: "center",
+            }}
+          >
+            Maybe later
+          </button>
+        </div>
+      </div>
+    </>
+  );
 }
 
 export default function ProNudge({ lessonCount, onUpgrade, onDismiss }: ProNudgeProps) {

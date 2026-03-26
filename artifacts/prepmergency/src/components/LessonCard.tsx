@@ -68,6 +68,7 @@ interface LessonCardProps {
   onNext: () => void;
   nextLoading?: boolean;
   onRegenerateCalmer?: () => void;
+  onSave?: () => void;
 }
 
 function BookmarkFilledIcon() {
@@ -88,7 +89,7 @@ function BookmarkIcon() {
 
 type DiffTab = "support" | "standard" | "extension";
 
-export default function LessonCard({ lesson, source, dbSource, onClose, onNext, nextLoading, onRegenerateCalmer }: LessonCardProps) {
+export default function LessonCard({ lesson, source, dbSource, onClose, onNext, nextLoading, onRegenerateCalmer, onSave }: LessonCardProps) {
   const { isLoggedIn } = useAuth();
   const [saved, setSaved] = useState(false);
   const [diffTab, setDiffTab] = useState<DiffTab>("standard");
@@ -187,6 +188,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
     } else {
       saveLesson(lesson);
       setSaved(true);
+      onSave?.();
     }
   };
 

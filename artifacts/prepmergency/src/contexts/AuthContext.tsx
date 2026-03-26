@@ -16,7 +16,7 @@ interface AuthContextValue {
   isLoggedIn: boolean;
   login: (session: AuthSession) => void;
   logout: () => void;
-  checkAndConsumeQuota: () => "ok" | "gate" | "benefits";
+  checkAndConsumeQuota: () => "ok" | "gate" | "benefits" | "upgrade";
   refreshUser: () => Promise<void>;
 }
 
@@ -76,11 +76,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch {}
   }, []);
 
-  const checkAndConsumeQuota = useCallback((): "ok" | "gate" | "benefits" => {
+  const checkAndConsumeQuota = useCallback((): "ok" | "gate" | "benefits" | "upgrade" => {
     if (session?.user) {
       if (session.user.isPro) return "ok";
       const limit = 5 + (session.user.bonusCredits ?? 0);
-      if (session.user.freeUsageCount >= limit) return "benefits";
+      if (session.user.freeUsageCount >= limit) {
+        if (session.user.hasSeenBenefits) return "upgrade";
+        return "benefits";
+      }
       return "ok";
     }
     if (!hasQuotaRemaining(null)) return "gate";

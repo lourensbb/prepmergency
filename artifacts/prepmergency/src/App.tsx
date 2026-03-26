@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useGenerateLesson } from "@workspace/api-client-react";
+import { useGenerateLesson, setAuthTokenGetter } from "@workspace/api-client-react";
 import type { LessonPlan, GenerateLessonBody } from "@workspace/api-client-react";
+import { getSession } from "@/lib/auth";
 import { getRandomOfflineLesson, OFFLINE_LIBRARY } from "@/lib/offline-library";
 import { categoryStyle } from "@/components/LessonCard";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
@@ -18,9 +19,11 @@ import GeneratingScreen from "@/components/GeneratingScreen";
 import Onboarding, { ONBOARDING_KEY } from "@/components/Onboarding";
 import Upgrade from "@/pages/Upgrade";
 import Benefits from "@/pages/Benefits";
-import ProNudge, { shouldShowNudge } from "@/components/ProNudge";
+import ProNudge, { shouldShowNudge, SaveNudge, shouldShowSaveNudge } from "@/components/ProNudge";
 import { ExplainerVideo } from "@/pages/ExplainerVideo";
 import JoinPage from "@/pages/JoinPage";
+
+setAuthTokenGetter(() => getSession()?.token ?? null);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -290,6 +293,7 @@ function AppInner() {
   const [benefitsIsNewUser, setBenefitsIsNewUser] = useState(false);
   const [showProNudge, setShowProNudge] = useState(false);
   const [proNudgeCount, setProNudgeCount] = useState(0);
+  const [showSaveNudge, setShowSaveNudge] = useState(false);
   const [lessonChoices, setLessonChoices] = useState<LessonPickerData | null>(null);
   const fadingIn = useFadeKey(tab);
 
@@ -405,6 +409,8 @@ function AppInner() {
       setPendingFilters(filters);
       setBenefitsIsNewUser(false);
       setShowBenefits(true);
+    } else if (result === "upgrade") {
+      setShowUpgrade(true);
     } else {
       doGenerate(filters);
     }
@@ -466,6 +472,8 @@ function AppInner() {
       } else if (result === "benefits") {
         setBenefitsIsNewUser(false);
         setShowBenefits(true);
+      } else if (result === "upgrade") {
+        setShowUpgrade(true);
       } else {
         nextMutation.mutate({ data: activeLesson.filters });
       }
@@ -665,6 +673,9 @@ function AppInner() {
             onNext={handleNext}
             nextLoading={nextMutation.isPending}
             onRegenerateCalmer={activeLesson.source === "browse" && activeLesson.filters ? handleRegenerateCalmer : undefined}
+            onSave={!user?.isPro ? () => {
+              if (shouldShowSaveNudge()) setShowSaveNudge(true);
+            } : undefined}
           />
         </div>
       )}
@@ -703,6 +714,13 @@ function AppInner() {
           lessonCount={proNudgeCount}
           onUpgrade={() => { setShowProNudge(false); setShowUpgrade(true); }}
           onDismiss={() => setShowProNudge(false)}
+        />
+      )}
+
+      {showSaveNudge && (
+        <SaveNudge
+          onUpgrade={() => { setShowSaveNudge(false); setShowUpgrade(true); }}
+          onDismiss={() => setShowSaveNudge(false)}
         />
       )}
     </div>

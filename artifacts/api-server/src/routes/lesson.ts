@@ -152,6 +152,7 @@ router.post("/generate-lesson", optionalAuth, async (req: Request, res: Response
   const { timeAvailable, classSize, classEnergy } = parsed.data;
   const gradeLevel = typeof req.body.gradeLevel === "string" ? req.body.gradeLevel : undefined;
   const userId = req.user?.sub;
+  let userIsPro = false;
 
   if (userId) {
     const [userData] = await db
@@ -160,11 +161,14 @@ router.post("/generate-lesson", optionalAuth, async (req: Request, res: Response
       .where(eq(users.id, userId))
       .limit(1);
 
-    if (userData && !userData.isPro) {
-      const limit = 5 + userData.bonusCredits;
-      if (userData.freeUsageCount >= limit) {
-        res.status(403).json({ error: "quota_exceeded", limit, used: userData.freeUsageCount });
-        return;
+    if (userData) {
+      userIsPro = userData.isPro;
+      if (!userData.isPro) {
+        const limit = 5 + userData.bonusCredits;
+        if (userData.freeUsageCount >= limit) {
+          res.status(403).json({ error: "quota_exceeded", limit, used: userData.freeUsageCount });
+          return;
+        }
       }
     }
   }
@@ -173,16 +177,14 @@ router.post("/generate-lesson", optionalAuth, async (req: Request, res: Response
     const lessonPlan = await generateWithAI(timeAvailable, classSize, classEnergy, gradeLevel);
     const lessonId = await persistLesson(lessonPlan, timeAvailable, classSize, userId);
 
-    if (userId) {
-      db.select({ isPro: users.isPro }).from(users).where(eq(users.id, userId)).limit(1)
-        .then(([u]) => {
-          if (u && !u.isPro) {
-            return db.update(users)
-              .set({ freeUsageCount: sql`${users.freeUsageCount} + 1`, lastActiveAt: new Date() })
-              .where(eq(users.id, userId));
-          }
-        })
-        .catch(() => {});
+    if (userId && !userIsPro) {
+      try {
+        await db.update(users)
+          .set({ freeUsageCount: sql`${users.freeUsageCount} + 1`, lastActiveAt: new Date() })
+          .where(eq(users.id, userId));
+      } catch (updateErr) {
+        req.log.warn({ updateErr, userId }, "Failed to increment freeUsageCount — quota may be stale");
+      }
     }
 
     res.json({ ...lessonPlan, lessonId });
