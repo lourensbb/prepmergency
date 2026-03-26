@@ -613,13 +613,15 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </button>
       )}
 
-      {/* Watch video pill — bottom-left if Pro (replaces Go Pro), or alongside it */}
-      {onWatchVideo && user?.isPro && (
+      {/* Watch video pill — always visible, sits to the left of the ? button */}
+      {onWatchVideo && (
         <button
           onClick={onWatchVideo}
+          title="Watch the PrepMergency intro video"
+          aria-label="Watch intro video"
           style={{
-            position: "absolute", bottom: "14px", left: "14px",
-            height: "34px", padding: "0 12px",
+            position: "absolute", bottom: "14px", right: "58px",
+            height: "34px", padding: "0 11px",
             borderRadius: "17px",
             border: "1px solid hsl(var(--border))",
             background: "hsl(var(--card))",
@@ -634,7 +636,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           onPointerEnter={e => { e.currentTarget.style.opacity = "1"; }}
           onPointerLeave={e => { e.currentTarget.style.opacity = "0.7"; }}
         >
-          ▶ Intro
+          ▶ Watch intro
         </button>
       )}
 

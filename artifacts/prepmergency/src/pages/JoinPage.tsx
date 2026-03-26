@@ -84,6 +84,10 @@ export default function JoinPage() {
           </a>
         </div>
 
+        <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.45)", marginBottom: "28px", fontWeight: 500 }}>
+          Built for the 10 000+ teachers who've had that "oh no" moment
+        </p>
+
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", flexWrap: "wrap" }}>
           {steps.map((s, i) => (
             <div key={i} style={{ display: "flex", alignItems: "center", gap: "8px" }}>
