@@ -80,6 +80,17 @@ export default function ShareRow({ message = DEFAULT_MSG, url = DEFAULT_URL, com
 
   return (
     <div style={{ display: "flex", gap: "7px", flexWrap: "wrap", justifyContent: "center" }}>
+      {typeof navigator !== "undefined" && navigator.share && (
+        <button onClick={handleNativeShare} style={{
+          padding: "7px 14px", borderRadius: "10px",
+          border: "1px solid rgba(240,78,35,0.3)", background: "rgba(240,78,35,0.1)", color: "#F04E23",
+          fontWeight: 700, fontSize: "12px", cursor: "pointer",
+          WebkitTapHighlightColor: "transparent",
+          display: "flex", alignItems: "center", gap: "5px",
+        }}>
+          <span>⚡</span> Share
+        </button>
+      )}
       {buttons.map(b => (
         <button key={b.label} onClick={() => open(b.href)} style={{
           padding: "7px 14px", borderRadius: "10px",

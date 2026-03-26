@@ -32,19 +32,28 @@ export default function AppRating() {
   const usageCount = user ? (user.freeUsageCount ?? 0) : 0;
   const shouldPrompt = isLoggedIn && usageCount >= 3 && !hasRated && !dismissed && !submitted;
 
+  const [rateError, setRateError] = useState<string | null>(null);
+
   const handleRate = async (stars: number) => {
     if (!isLoggedIn) return;
+    setRateError(null);
     try {
       const token = localStorage.getItem("prepmergency_session");
-      await fetch(`${API_BASE}/api/reviews`, {
+      const res = await fetch(`${API_BASE}/api/reviews`, {
         method: "POST",
         headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
         body: JSON.stringify({ rating: stars }),
       });
+      if (!res.ok) {
+        setRateError("Couldn't save your rating. Please try again.");
+        return;
+      }
       try { localStorage.setItem(RATED_KEY, "1"); } catch {}
       setSubmitted(true);
       setSummary(s => s ? { averageRating: s.averageRating ?? stars, totalCount: s.totalCount + 1 } : null);
-    } catch {}
+    } catch {
+      setRateError("Couldn't save your rating. Please try again.");
+    }
   };
 
   const handleDismiss = () => {
@@ -106,11 +115,16 @@ export default function AppRating() {
             </button>
           ))}
         </div>
+        {rateError && (
+          <p style={{ fontSize: "11px", color: "#ef4444", margin: "6px 0 0", fontWeight: 600 }}>
+            {rateError}
+          </p>
+        )}
       </div>
     );
   }
 
-  if (summary && summary.totalCount >= 5 && summary.averageRating !== null) {
+  if (summary && summary.totalCount > 5 && summary.averageRating !== null) {
     return (
       <div style={{ textAlign: "center", padding: "4px 0" }}>
         <span style={{

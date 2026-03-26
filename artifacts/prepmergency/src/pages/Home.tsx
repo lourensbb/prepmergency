@@ -66,7 +66,6 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
   const [pwaDismissed, setPwaDismissed] = useState(() => {
     try { return localStorage.getItem(PWA_DISMISSED_KEY) === "1"; } catch { return false; }
   });
-  const [showShareSection, setShowShareSection] = useState(false);
   const todaysTip = TEACHER_TIPS[Math.floor(Date.now() / 86400000) % TEACHER_TIPS.length];
 
   useEffect(() => {
@@ -575,25 +574,14 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       </div>
 
       {/* Tell a colleague section */}
-      <div className="pm-anim" style={{ animationDelay: "500ms", width: "100%", maxWidth: "360px", marginTop: "10px" }}>
-        <button
-          onClick={() => setShowShareSection(s => !s)}
-          style={{
-            background: "none", border: "none",
-            color: "hsl(var(--muted-foreground))", fontSize: "11px", fontWeight: 600,
-            cursor: "pointer", padding: "4px",
-            WebkitTapHighlightColor: "transparent",
-            display: "flex", alignItems: "center", gap: "4px",
-            margin: "0 auto",
-          }}
-        >
-          <span>👩‍🏫</span> Tell your colleagues about PrepMergency {showShareSection ? "▲" : "▼"}
-        </button>
-        {showShareSection && (
-          <div style={{ marginTop: "8px" }}>
-            <ShareRow />
-          </div>
-        )}
+      <div className="pm-anim" style={{ animationDelay: "500ms", width: "100%", maxWidth: "360px", marginTop: "14px", textAlign: "center" }}>
+        <p style={{ margin: "0 0 2px", fontSize: "13px", fontWeight: 700, color: "hsl(var(--foreground))" }}>
+          👩‍🏫 Tell your colleagues
+        </p>
+        <p style={{ margin: "0 0 10px", fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
+          Know a teacher who could use this? Pass it on.
+        </p>
+        <ShareRow />
       </div>
 
       {/* App rating widget */}
