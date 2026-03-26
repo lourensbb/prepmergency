@@ -68,7 +68,7 @@ PrepMergency ships **26 live features** across lesson generation, missions, quiz
 
 | # | Feature | Description |
 |---|---------|-------------|
-| 13 | **MCQ Quiz Engine** | 86 multiple-choice questions across 10 subject categories. Adaptive difficulty (easy / medium / hard). |
+| 13 | **MCQ Quiz Engine** | 42 multiple-choice questions across 10 subject categories. Adaptive difficulty (easy / medium / hard). |
 | 14 | **Category Performance Tracking** | After each session, your correct/total per category is saved. Weak areas shown in results. |
 | 15 | **XP System** | Earn XP for correct answers. Shown on results screen to motivate re-play. |
 
@@ -234,20 +234,20 @@ All activities require nothing more than paper and pens.
 | 9 | The Blindfold Symphony |
 | 10 | The Human Protractor |
 
-### MCQ Quiz — 86 Questions across 10 Categories
+### MCQ Quiz — 42 Questions across 10 Categories
 
-| Category | Approx. Questions |
+| Category | Questions |
 |----------|-----------|
-| Science | ~10 |
-| Geography | ~9 |
-| English | ~9 |
-| Life Skills | ~9 |
-| Storytelling | ~8 |
-| Drawing | ~8 |
-| History | ~8 |
-| Logic | ~8 |
-| Debate | ~8 |
-| Maths | ~9 |
+| Science | 6 |
+| Geography | 5 |
+| Drawing | 5 |
+| Life Skills | 5 |
+| Storytelling | 5 |
+| English | 4 |
+| History | 4 |
+| Logic | 4 |
+| Debate | 3 |
+| Maths | 2 |
 
 Difficulties: **Easy · Medium · Hard** (each question tagged). Category performance tracked per user after each session.
 
@@ -415,8 +415,8 @@ Set via `.env` in `artifacts/api-server/` or via Replit Secrets. The server **wi
 | `RESEND_API_KEY` | **Yes** | Transactional email for OTP codes via [Resend](https://resend.com) |
 | `ADMIN_SECRET` | **Yes** | Bearer token protecting admin-only API routes |
 | `KIT_API_KEY` | Optional | Kit.com API key — enables email subscriber sync on user signup |
-| `KIT_API_SECRET` | Optional | Kit.com API secret |
-| `KIT_FORM_ID` | Optional | Kit.com form ID to add subscribers to |
+| `KIT_FORM_ID` | Optional | Kit.com form ID to add new subscribers to |
+| `KIT_PRO_TAG_ID` | Optional | Kit.com tag ID applied when a user upgrades to Pro |
 
 If Kit.com vars are absent, subscriber sync is silently skipped — the app works fully without them.
 
@@ -432,9 +432,9 @@ pnpm --filter @workspace/api-server run ts-node src/scripts/<script-name>.ts
 
 | Script | What it does |
 |--------|-------------|
-| `seed-mcq-questions.ts` | Inserts 86 MCQ questions across 10 categories |
-| `seed-calmer-activities.ts` | Inserts the 10 calmer Life Skills offline activities |
-| `seed-community-lessons.ts` | Seeds 22 community lesson examples |
+| `seed-mcq-questions.ts` | Inserts 42 MCQ questions across 10 subject categories |
+| `seed-calmer-activities.ts` | Inserts the calmer Life Skills offline activities (calm-energy subset) |
+| `seed-wellness-activities.ts` | Inserts wellness-themed lesson activities |
 
 ---
 
