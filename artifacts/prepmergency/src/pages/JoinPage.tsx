@@ -16,11 +16,6 @@ export default function JoinPage() {
     { n: "3", label: "Teach with confidence" },
   ];
 
-  const share = (url: string) => window.open(url, "_blank", "noopener");
-
-  const shareText = encodeURIComponent("Just discovered PrepMergency — emergency lessons in 60 seconds for teachers. Try it free! 🚨");
-  const shareUrl = encodeURIComponent("https://lesson-generator.replit.app/join");
-
   return (
     <div style={{
       minHeight: "100dvh",
@@ -125,41 +120,9 @@ export default function JoinPage() {
         </div>
       </div>
 
-      <div style={{ textAlign: "center", padding: "40px 24px 64px", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.4)", marginBottom: "20px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" }}>
-          Share with a colleague
-        </p>
-        <div style={{ display: "flex", justifyContent: "center", gap: "10px", flexWrap: "wrap", marginBottom: "32px" }}>
-          <button onClick={() => share(`https://api.whatsapp.com/send?text=${shareText}%20${shareUrl}`)} style={{
-            padding: "10px 18px", borderRadius: "12px", border: "1px solid rgba(37,211,102,0.3)",
-            background: "rgba(37,211,102,0.08)", color: "#25D366", fontWeight: 700, fontSize: "13px", cursor: "pointer",
-          }}>WhatsApp</button>
-          <button onClick={() => share(`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`)} style={{
-            padding: "10px 18px", borderRadius: "12px", border: "1px solid rgba(24,119,242,0.3)",
-            background: "rgba(24,119,242,0.08)", color: "#1877F2", fontWeight: 700, fontSize: "13px", cursor: "pointer",
-          }}>Facebook</button>
-          <button onClick={() => share(`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`)} style={{
-            padding: "10px 18px", borderRadius: "12px", border: "1px solid rgba(255,255,255,0.15)",
-            background: "rgba(255,255,255,0.05)", color: "#fff", fontWeight: 700, fontSize: "13px", cursor: "pointer",
-          }}>X / Twitter</button>
-          <button onClick={() => { navigator.clipboard.writeText("https://lesson-generator.replit.app/join"); alert("Link copied!"); }} style={{
-            padding: "10px 18px", borderRadius: "12px", border: "1px solid rgba(240,78,35,0.3)",
-            background: "rgba(240,78,35,0.08)", color: "#F04E23", fontWeight: 700, fontSize: "13px", cursor: "pointer",
-          }}>Copy link</button>
-        </div>
-
-        <a href={appUrl} className="join-btn" style={{
-          display: "inline-block", padding: "16px 40px",
-          borderRadius: "16px", background: "linear-gradient(135deg, #F04E23, #d63e18)",
-          color: "#fff", fontWeight: 800, fontSize: "16px",
-          textDecoration: "none", boxShadow: "0 0 40px rgba(240,78,35,0.35)",
-          opacity: 0.95,
-        }}>
-          Try PrepMergency free ⚡
-        </a>
-
-        <p style={{ marginTop: "24px", fontSize: "11px", color: "rgba(255,255,255,0.25)" }}>
-          © 2026 Lourens Breytenbach. No learner data collected.
+      <div style={{ textAlign: "center", padding: "32px 24px 48px", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+        <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.25)", margin: 0 }}>
+          © 2026 PrepMergency. No learner data collected.
         </p>
       </div>
     </div>
