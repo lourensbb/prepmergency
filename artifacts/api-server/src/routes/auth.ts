@@ -1,7 +1,7 @@
 import { Router, type IRouter, type Request, type Response } from "express";
 import { randomUUID, randomBytes } from "crypto";
 import { db, users } from "@workspace/db";
-import { eq } from "drizzle-orm";
+import { eq, count, sql } from "drizzle-orm";
 import { signToken } from "../lib/jwt";
 import { generateOTP, hashOTP, verifyOTP, otpExpiresAt } from "../lib/otp";
 import { sendOTPEmail, sendWelcomeEmail } from "../lib/email";
@@ -88,7 +88,12 @@ router.post("/register", async (req: Request, res: Response): Promise<void> => {
       .from(users)
       .where(eq(users.referralCode, referredBy))
       .limit(1);
-    if (referrer.length > 0) referrerId = referrer[0].id;
+    if (referrer.length > 0) {
+      referrerId = referrer[0].id;
+      await db.update(users)
+        .set({ bonusCredits: sql`bonus_credits + 5` })
+        .where(eq(users.id, referrerId));
+    }
   }
 
   const id = randomUUID();
@@ -241,6 +246,28 @@ router.post("/seen-benefits", authMiddleware, async (req: Request, res: Response
     .set({ hasSeenBenefits: true })
     .where(eq(users.id, req.user!.sub));
   res.json({ ok: true });
+});
+
+router.get("/referral-stats", authMiddleware, async (req: Request, res: Response): Promise<void> => {
+  const userId = req.user!.sub;
+  const user = await db
+    .select({ referralCode: users.referralCode })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
+
+  if (user.length === 0) { res.status(404).json({ error: "Not found" }); return; }
+
+  const [referralCount] = await db
+    .select({ count: count() })
+    .from(users)
+    .where(eq(users.referredBy, userId));
+
+  const appBase = process.env.APP_URL ?? "https://lesson-generator.replit.app";
+  const referralCode = user[0].referralCode;
+  const referralLink = `${appBase}?ref=${referralCode}`;
+
+  res.json({ referralCode, referralLink, referralCount: referralCount?.count ?? 0 });
 });
 
 router.post("/claim-free-credits", authMiddleware, async (req: Request, res: Response): Promise<void> => {

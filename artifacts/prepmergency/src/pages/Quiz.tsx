@@ -211,6 +211,7 @@ interface QuizProps {
 export default function Quiz({ onSignIn }: QuizProps) {
   const { session, user } = useAuth();
 
+  const [quizTab, setQuizTab] = useState<"quiz" | "sources">("quiz");
   const [screen, setScreen] = useState<Screen>("start");
   const [mode, setMode] = useState<QuizMode>("quick");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
@@ -358,16 +359,60 @@ export default function Quiz({ onSignIn }: QuizProps) {
   };
 
   if (screen === "start") {
-    return <StartScreen
-      mode={mode}
-      setMode={setMode}
-      difficulty={difficulty}
-      setDifficulty={setDifficulty}
-      selectedCategory={selectedCategory}
-      setSelectedCategory={setSelectedCategory}
-      categories={categories}
-      onStart={startQuiz}
-    />;
+    return (
+      <div>
+        {/* Tab bar */}
+        <div style={{
+          display: "flex",
+          borderBottom: "1px solid hsl(var(--border))",
+          background: "hsl(var(--background))",
+          position: "sticky",
+          top: 0,
+          zIndex: 10,
+        }}>
+          {(["quiz", "sources"] as const).map(tab => (
+            <button
+              key={tab}
+              onClick={() => setQuizTab(tab)}
+              style={{
+                flex: 1,
+                padding: "13px 0",
+                border: "none",
+                background: "none",
+                cursor: "pointer",
+                fontSize: "13px",
+                fontWeight: quizTab === tab ? 700 : 500,
+                color: quizTab === tab ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
+                borderBottom: quizTab === tab ? "2px solid hsl(var(--primary))" : "2px solid transparent",
+                WebkitTapHighlightColor: "transparent",
+                transition: "all 0.15s",
+              }}
+            >
+              {tab === "quiz" ? "🌌 Galaxy MCQ" : "📚 My Sources"}
+            </button>
+          ))}
+        </div>
+
+        {quizTab === "quiz" ? (
+          <StartScreen
+            mode={mode}
+            setMode={setMode}
+            difficulty={difficulty}
+            setDifficulty={setDifficulty}
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
+            categories={categories}
+            onStart={startQuiz}
+          />
+        ) : (
+          <SourceManager
+            session={session}
+            onSignIn={onSignIn}
+            isLoggedIn={!!user}
+          />
+        )}
+      </div>
+    );
   }
 
   if (screen === "loading") {
@@ -961,6 +1006,487 @@ function StartScreen({
         <span>🚀</span>
         Start Quiz
       </button>
+    </div>
+  );
+}
+
+/* ─────────── SOURCE MANAGER COMPONENT ─────────── */
+
+interface SourceManagerProps {
+  session: { token: string } | null;
+  onSignIn: () => void;
+  isLoggedIn: boolean;
+}
+
+interface McqSourceItem {
+  id: number;
+  title: string;
+  content: string;
+  category: string;
+  questionCount: number;
+  createdAt: string;
+}
+
+interface McqSourceQuestionItem {
+  id: number;
+  sourceId: number;
+  questionText: string;
+  optionA: string;
+  optionB: string;
+  optionC: string;
+  optionD: string;
+  correctAnswer: string;
+  explanation: string;
+  difficulty: number;
+  status: string;
+}
+
+function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
+  const [sources, setSources] = useState<McqSourceItem[]>([]);
+  const [loadingList, setLoadingList] = useState(true);
+  const [showForm, setShowForm] = useState(false);
+  const [formTitle, setFormTitle] = useState("");
+  const [formContent, setFormContent] = useState("");
+  const [formCategory, setFormCategory] = useState("custom");
+  const [formState, setFormState] = useState<"idle" | "loading" | "error">("idle");
+  const [formError, setFormError] = useState("");
+  const [selectedSource, setSelectedSource] = useState<McqSourceItem | null>(null);
+  const [pendingQuestions, setPendingQuestions] = useState<McqSourceQuestionItem[]>([]);
+  const [pendingLoading, setPendingLoading] = useState(false);
+  const [generating, setGenerating] = useState(false);
+  const [generateMsg, setGenerateMsg] = useState("");
+
+  const apiBase = getApiBase();
+  const authHeader = session?.token ? { Authorization: `Bearer ${session.token}` } : {};
+
+  const loadSources = async () => {
+    if (!session?.token) return;
+    setLoadingList(true);
+    try {
+      const r = await fetch(`${apiBase}/api/mcq/sources`, { headers: authHeader });
+      const d = await r.json();
+      setSources(d.sources ?? []);
+    } catch { setSources([]); }
+    finally { setLoadingList(false); }
+  };
+
+  useEffect(() => { if (isLoggedIn) loadSources(); else setLoadingList(false); }, [isLoggedIn]);
+
+  const loadPendingQuestions = async (source: McqSourceItem) => {
+    setSelectedSource(source);
+    setPendingLoading(true);
+    try {
+      const r = await fetch(`${apiBase}/api/mcq/sources/${source.id}/questions`, { headers: authHeader });
+      const d = await r.json();
+      setPendingQuestions(d.questions ?? []);
+    } catch { setPendingQuestions([]); }
+    finally { setPendingLoading(false); }
+  };
+
+  const handleCreateSource = async () => {
+    if (!formTitle.trim() || !formContent.trim()) {
+      setFormError("Title and content are required.");
+      return;
+    }
+    setFormState("loading");
+    setFormError("");
+    try {
+      const r = await fetch(`${apiBase}/api/mcq/sources`, {
+        method: "POST",
+        headers: { ...authHeader, "Content-Type": "application/json" },
+        body: JSON.stringify({ title: formTitle.trim(), content: formContent.trim(), category: formCategory }),
+      });
+      if (!r.ok) throw new Error("Failed");
+      setFormTitle(""); setFormContent(""); setFormCategory("custom");
+      setShowForm(false);
+      setFormState("idle");
+      await loadSources();
+    } catch {
+      setFormState("error");
+      setFormError("Failed to save source. Please try again.");
+    }
+  };
+
+  const handleGenerateQuestions = async (source: McqSourceItem) => {
+    setGenerating(true);
+    setGenerateMsg("");
+    try {
+      const r = await fetch(`${apiBase}/api/mcq/sources/${source.id}/generate`, {
+        method: "POST",
+        headers: authHeader,
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error ?? "Failed");
+      setGenerateMsg(`✓ Generated ${d.generated ?? 0} questions — review them below.`);
+      await loadPendingQuestions(source);
+    } catch (e: unknown) {
+      setGenerateMsg(`Failed: ${e instanceof Error ? e.message : "Unknown error"}`);
+    } finally { setGenerating(false); }
+  };
+
+  const handleApprove = async (q: McqSourceQuestionItem) => {
+    if (!selectedSource) return;
+    await fetch(`${apiBase}/api/mcq/sources/${selectedSource.id}/questions/${q.id}/approve`, {
+      method: "POST", headers: authHeader,
+    });
+    setPendingQuestions(prev => prev.filter(p => p.id !== q.id));
+  };
+
+  const handleReject = async (q: McqSourceQuestionItem) => {
+    if (!selectedSource) return;
+    await fetch(`${apiBase}/api/mcq/sources/${selectedSource.id}/questions/${q.id}`, {
+      method: "DELETE", headers: authHeader,
+    });
+    setPendingQuestions(prev => prev.filter(p => p.id !== q.id));
+  };
+
+  const handleDeleteSource = async (id: number) => {
+    await fetch(`${apiBase}/api/mcq/sources/${id}`, { method: "DELETE", headers: authHeader });
+    if (selectedSource?.id === id) { setSelectedSource(null); setPendingQuestions([]); }
+    await loadSources();
+  };
+
+  if (!isLoggedIn) {
+    return (
+      <div style={{ padding: "32px 20px", textAlign: "center" }}>
+        <p style={{ fontSize: "32px", marginBottom: "12px" }}>📚</p>
+        <h3 style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 800, margin: "0 0 8px" }}>
+          My Sources
+        </h3>
+        <p style={{ color: "hsl(var(--muted-foreground))", fontSize: "13px", margin: "0 0 20px" }}>
+          Sign in to paste your own text and generate custom quiz questions from it.
+        </p>
+        <button
+          onClick={onSignIn}
+          style={{
+            padding: "12px 24px", borderRadius: "14px", border: "none",
+            background: "hsl(var(--primary))", color: "#fff",
+            fontSize: "14px", fontWeight: 700, cursor: "pointer",
+            WebkitTapHighlightColor: "transparent",
+          }}
+        >
+          Sign in to continue
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ padding: "20px 20px 60px", maxWidth: "480px", margin: "0 auto" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
+        <div>
+          <h3 style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 800, margin: "0 0 2px", letterSpacing: "-0.02em" }}>
+            📚 My Sources
+          </h3>
+          <p style={{ margin: 0, fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
+            Paste your notes — AI generates quiz questions from them.
+          </p>
+        </div>
+        {!showForm && !selectedSource && (
+          <button
+            onClick={() => setShowForm(true)}
+            style={{
+              padding: "8px 14px", borderRadius: "12px", border: "none",
+              background: "hsl(var(--primary))", color: "#fff",
+              fontSize: "12px", fontWeight: 700, cursor: "pointer",
+              WebkitTapHighlightColor: "transparent", flexShrink: 0,
+            }}
+          >
+            + Add Source
+          </button>
+        )}
+      </div>
+
+      {/* Add source form */}
+      {showForm && (
+        <div style={{
+          background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
+          borderRadius: "16px", padding: "16px", marginBottom: "16px",
+        }}>
+          <p style={{ margin: "0 0 12px", fontWeight: 700, fontSize: "14px" }}>New Source</p>
+
+          <div style={{ marginBottom: "10px" }}>
+            <input
+              type="text"
+              placeholder="Source title (e.g. 'Cell Biology Chapter 3')"
+              value={formTitle}
+              onChange={e => setFormTitle(e.target.value)}
+              style={{
+                width: "100%", height: "40px", borderRadius: "10px",
+                border: "1px solid hsl(var(--border))",
+                background: "hsl(var(--background))", color: "hsl(var(--foreground))",
+                padding: "0 12px", fontSize: "13px", outline: "none", boxSizing: "border-box",
+              }}
+            />
+          </div>
+
+          <div style={{ marginBottom: "10px" }}>
+            <textarea
+              placeholder="Paste your text here (minimum 50 characters)…"
+              value={formContent}
+              onChange={e => setFormContent(e.target.value)}
+              rows={6}
+              style={{
+                width: "100%", borderRadius: "10px",
+                border: "1px solid hsl(var(--border))",
+                background: "hsl(var(--background))", color: "hsl(var(--foreground))",
+                padding: "10px 12px", fontSize: "13px", outline: "none",
+                resize: "vertical", boxSizing: "border-box", lineHeight: 1.5,
+              }}
+            />
+            <p style={{ margin: "2px 0 0", fontSize: "10px", color: "hsl(var(--muted-foreground))" }}>
+              {formContent.length}/20000 characters
+            </p>
+          </div>
+
+          <div style={{ marginBottom: "12px" }}>
+            <select
+              value={formCategory}
+              onChange={e => setFormCategory(e.target.value)}
+              style={{
+                width: "100%", height: "38px", borderRadius: "10px",
+                border: "1px solid hsl(var(--border))",
+                background: "hsl(var(--background))", color: "hsl(var(--foreground))",
+                padding: "0 12px", fontSize: "13px", outline: "none",
+              }}
+            >
+              <option value="custom">Custom</option>
+              <option value="Science">Science</option>
+              <option value="History">History</option>
+              <option value="English">English</option>
+              <option value="Geography">Geography</option>
+              <option value="Life Skills">Life Skills</option>
+              <option value="Logic">Logic</option>
+              <option value="Debate">Debate</option>
+              <option value="Storytelling">Storytelling</option>
+            </select>
+          </div>
+
+          {formError && <p style={{ color: "hsl(var(--destructive))", fontSize: "12px", margin: "0 0 10px" }}>{formError}</p>}
+
+          <div style={{ display: "flex", gap: "8px" }}>
+            <button
+              onClick={handleCreateSource}
+              disabled={formState === "loading"}
+              style={{
+                flex: 1, height: "40px", borderRadius: "10px", border: "none",
+                background: "hsl(var(--primary))", color: "#fff",
+                fontSize: "13px", fontWeight: 700, cursor: "pointer",
+                WebkitTapHighlightColor: "transparent",
+              }}
+            >
+              {formState === "loading" ? "Saving…" : "Save Source"}
+            </button>
+            <button
+              onClick={() => { setShowForm(false); setFormError(""); }}
+              style={{
+                padding: "0 14px", height: "40px", borderRadius: "10px",
+                border: "1px solid hsl(var(--border))", background: "none",
+                color: "hsl(var(--muted-foreground))", fontSize: "13px",
+                cursor: "pointer", WebkitTapHighlightColor: "transparent",
+              }}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Question review panel */}
+      {selectedSource && !showForm && (
+        <div style={{ marginBottom: "16px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
+            <button
+              onClick={() => { setSelectedSource(null); setPendingQuestions([]); setGenerateMsg(""); }}
+              style={{
+                background: "none", border: "none",
+                color: "hsl(var(--primary))", fontSize: "13px",
+                cursor: "pointer", fontWeight: 600, padding: "4px 0",
+              }}
+            >
+              ← Back
+            </button>
+            <span style={{ fontSize: "13px", fontWeight: 700, flex: 1 }}>{selectedSource.title}</span>
+          </div>
+
+          <button
+            onClick={() => handleGenerateQuestions(selectedSource)}
+            disabled={generating}
+            style={{
+              width: "100%", height: "44px", borderRadius: "12px", border: "none",
+              background: generating ? "hsl(var(--muted))" : "hsl(var(--primary))",
+              color: "#fff", fontSize: "13px", fontWeight: 700,
+              cursor: generating ? "wait" : "pointer",
+              WebkitTapHighlightColor: "transparent", marginBottom: "8px",
+            }}
+          >
+            {generating ? "Generating…" : "⚡ Generate 5 Questions from this Source"}
+          </button>
+
+          {generateMsg && (
+            <p style={{
+              fontSize: "12px", margin: "0 0 12px",
+              color: generateMsg.startsWith("✓") ? "#22c55e" : "hsl(var(--destructive))",
+              fontWeight: 600,
+            }}>
+              {generateMsg}
+            </p>
+          )}
+
+          {pendingLoading ? (
+            <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", textAlign: "center", padding: "20px" }}>
+              Loading questions…
+            </p>
+          ) : pendingQuestions.length === 0 ? (
+            <div style={{
+              background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
+              borderRadius: "14px", padding: "20px", textAlign: "center",
+            }}>
+              <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: 0 }}>
+                No pending questions. Generate some using the button above.
+              </p>
+            </div>
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <p style={{ margin: "0 0 4px", fontSize: "11px", fontWeight: 700, color: "hsl(var(--muted-foreground))", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                {pendingQuestions.length} pending — approve to add to quiz pool
+              </p>
+              {pendingQuestions.map(q => (
+                <div key={q.id} style={{
+                  background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
+                  borderRadius: "14px", padding: "14px",
+                }}>
+                  <p style={{ margin: "0 0 8px", fontSize: "13px", fontWeight: 600, lineHeight: 1.5 }}>
+                    {q.questionText}
+                  </p>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginBottom: "10px" }}>
+                    {(["A", "B", "C", "D"] as const).map(opt => {
+                      const text = q[`option${opt}` as keyof typeof q] as string;
+                      const correct = q.correctAnswer === opt;
+                      return (
+                        <div key={opt} style={{
+                          display: "flex", alignItems: "center", gap: "6px",
+                          padding: "5px 8px", borderRadius: "8px",
+                          background: correct ? "rgba(34,197,94,0.1)" : "transparent",
+                          border: correct ? "1px solid rgba(34,197,94,0.3)" : "1px solid transparent",
+                        }}>
+                          <span style={{ fontSize: "11px", fontWeight: 700, color: correct ? "#22c55e" : "hsl(var(--muted-foreground))", minWidth: "16px" }}>{opt}</span>
+                          <span style={{ fontSize: "12px", color: correct ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground))" }}>{text}</span>
+                          {correct && <span style={{ fontSize: "11px", color: "#22c55e", marginLeft: "auto" }}>✓</span>}
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <p style={{ margin: "0 0 10px", fontSize: "11px", color: "hsl(var(--muted-foreground))", fontStyle: "italic", lineHeight: 1.4 }}>
+                    💡 {q.explanation}
+                  </p>
+                  <div style={{ display: "flex", gap: "8px" }}>
+                    <button
+                      onClick={() => handleApprove(q)}
+                      style={{
+                        flex: 1, height: "36px", borderRadius: "10px", border: "none",
+                        background: "rgba(34,197,94,0.12)", color: "#22c55e",
+                        fontSize: "12px", fontWeight: 700, cursor: "pointer",
+                        WebkitTapHighlightColor: "transparent",
+                      }}
+                    >
+                      ✓ Approve
+                    </button>
+                    <button
+                      onClick={() => handleReject(q)}
+                      style={{
+                        flex: 1, height: "36px", borderRadius: "10px",
+                        border: "1px solid hsl(var(--border))", background: "none",
+                        color: "hsl(var(--muted-foreground))", fontSize: "12px",
+                        fontWeight: 600, cursor: "pointer",
+                        WebkitTapHighlightColor: "transparent",
+                      }}
+                    >
+                      ✕ Reject
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Sources list */}
+      {!selectedSource && !showForm && (
+        loadingList ? (
+          <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", textAlign: "center", padding: "32px" }}>
+            Loading sources…
+          </p>
+        ) : sources.length === 0 ? (
+          <div style={{
+            background: "hsl(var(--card))", border: "2px dashed hsl(var(--border))",
+            borderRadius: "16px", padding: "32px 20px", textAlign: "center",
+          }}>
+            <p style={{ fontSize: "32px", margin: "0 0 8px" }}>📄</p>
+            <p style={{ fontWeight: 700, fontSize: "14px", margin: "0 0 6px" }}>No sources yet</p>
+            <p style={{ color: "hsl(var(--muted-foreground))", fontSize: "12px", margin: "0 0 16px" }}>
+              Paste any text — lesson notes, textbook excerpts, articles — and AI generates quiz questions from it.
+            </p>
+            <button
+              onClick={() => setShowForm(true)}
+              style={{
+                padding: "10px 20px", borderRadius: "12px", border: "none",
+                background: "hsl(var(--primary))", color: "#fff",
+                fontSize: "13px", fontWeight: 700, cursor: "pointer",
+                WebkitTapHighlightColor: "transparent",
+              }}
+            >
+              + Add your first source
+            </button>
+          </div>
+        ) : (
+          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            {sources.map(src => (
+              <div key={src.id} style={{
+                background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
+                borderRadius: "14px", padding: "14px",
+                display: "flex", alignItems: "flex-start", gap: "12px",
+              }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <p style={{ margin: "0 0 3px", fontWeight: 700, fontSize: "13px" }}>{src.title}</p>
+                  <p style={{ margin: "0 0 6px", fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
+                    {src.category} · {src.content.length.toLocaleString()} chars
+                  </p>
+                  <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
+                    <button
+                      onClick={() => loadPendingQuestions(src)}
+                      style={{
+                        padding: "5px 12px", borderRadius: "8px", border: "none",
+                        background: "hsl(var(--primary)/0.12)", color: "hsl(var(--primary))",
+                        fontSize: "11px", fontWeight: 700, cursor: "pointer",
+                        WebkitTapHighlightColor: "transparent",
+                      }}
+                    >
+                      View &amp; Generate →
+                    </button>
+                    <span style={{ fontSize: "10px", color: "hsl(var(--muted-foreground))" }}>
+                      {src.questionCount} questions generated
+                    </span>
+                  </div>
+                </div>
+                <button
+                  onClick={() => handleDeleteSource(src.id)}
+                  style={{
+                    background: "none", border: "none",
+                    color: "hsl(var(--muted-foreground))", fontSize: "16px",
+                    cursor: "pointer", padding: "2px",
+                    WebkitTapHighlightColor: "transparent", flexShrink: 0, opacity: 0.6,
+                  }}
+                  title="Delete source"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+          </div>
+        )
+      )}
     </div>
   );
 }

@@ -105,8 +105,45 @@ export const mcqCategoryPerformance = pgTable(
   ]
 );
 
+export const mcqSources = pgTable("mcq_sources", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  title: text("title").notNull(),
+  content: text("content").notNull(),
+  category: text("category").notNull().default("custom"),
+  questionCount: integer("question_count").notNull().default(0),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const mcqSourceQuestions = pgTable(
+  "mcq_source_questions",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    sourceId: integer("source_id")
+      .notNull()
+      .references(() => mcqSources.id, { onDelete: "cascade" }),
+    questionText: text("question_text").notNull(),
+    optionA: text("option_a").notNull(),
+    optionB: text("option_b").notNull(),
+    optionC: text("option_c").notNull(),
+    optionD: text("option_d").notNull(),
+    correctAnswer: text("correct_answer").notNull(),
+    explanation: text("explanation").notNull(),
+    difficulty: integer("difficulty").notNull().default(2),
+    category: text("category").notNull().default("custom"),
+    status: text("status").notNull().default("pending"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("mcq_source_questions_source_idx").on(table.sourceId),
+    index("mcq_source_questions_status_idx").on(table.status),
+  ]
+);
+
 export type McqQuestion = typeof mcqQuestions.$inferSelect;
 export type McqTag = typeof mcqTags.$inferSelect;
 export type McqUserStats = typeof mcqUserStats.$inferSelect;
 export type McqAttempt = typeof mcqAttempts.$inferSelect;
 export type McqCategoryPerformance = typeof mcqCategoryPerformance.$inferSelect;
+export type McqSource = typeof mcqSources.$inferSelect;
+export type McqSourceQuestion = typeof mcqSourceQuestions.$inferSelect;
