@@ -68,7 +68,7 @@ PrepMergency ships **26 live features** across lesson generation, missions, quiz
 
 | # | Feature | Description |
 |---|---------|-------------|
-| 13 | **MCQ Quiz Engine** | 42 multiple-choice questions across 10 subject categories. Adaptive difficulty (easy / medium / hard). |
+| 13 | **MCQ Quiz Engine** | 41 multiple-choice questions across 9 subject categories. Adaptive difficulty (easy / medium / hard). |
 | 14 | **Category Performance Tracking** | After each session, your correct/total per category is saved. Weak areas shown in results. |
 | 15 | **XP System** | Earn XP for correct answers. Shown on results screen to motivate re-play. |
 
@@ -154,19 +154,19 @@ All activities require nothing more than paper and pens.
 | # | Title | Category |
 |---|-------|----------|
 | 1 | The Silent Debate | Debate |
-| 2 | Two Truths & a Twist | Storytelling |
+| 2 | Two Truths & a Twist | Debate |
 | 3 | The Newspaper Front Page | Storytelling |
 | 4 | The Last Text Message | Storytelling |
 | 5 | The Desert Island | Logic |
 | 6 | The 5 Whys | Logic |
-| 7 | The Ranking Wars | Debate |
+| 7 | The Ranking Wars | Group Game |
 | 8 | Architecture Challenge | Drawing |
 | 9 | Chain Reaction Apocalypse | Storytelling |
-| 10 | Superhero Academy Pitch Battle | Debate |
+| 10 | Superhero Academy Pitch Battle | Life Skills |
 | 11 | Mystery Crime Scene: Paper Detective | Logic |
 | 12 | Future City Council Debate | Debate |
 | 13 | Emoji Story Telephone | Storytelling |
-| 14 | Invention Factory Shark Tank | Debate |
+| 14 | Invention Factory Shark Tank | Life Skills |
 | 15 | Time Capsule Time Warp | Storytelling |
 | 16 | Human Knot Negotiation | Group Game |
 | 17 | Alien Ambassador First Contact | Debate |
@@ -177,8 +177,8 @@ All activities require nothing more than paper and pens.
 | 22 | Vocabulary Vision Map | Drawing |
 | 23 | Short Poem Builder | Storytelling |
 | 24 | Reflective Day Planner | Life Skills |
-| 25 | Gentle Character Creator | Storytelling |
-| 26 | Word Wonder Journal | Storytelling |
+| 25 | Gentle Character Creator | Drawing |
+| 26 | Word Wonder Journal | Life Skills |
 | 27 | Quiet Future Scene | Drawing |
 | 28 | Simple Gratitude Chain | Life Skills |
 | 29 | Mindful Object Story | Storytelling |
@@ -234,20 +234,19 @@ All activities require nothing more than paper and pens.
 | 9 | The Blindfold Symphony |
 | 10 | The Human Protractor |
 
-### MCQ Quiz — 42 Questions across 10 Categories
+### MCQ Quiz — 41 Questions across 9 Categories
 
 | Category | Questions |
 |----------|-----------|
 | Science | 6 |
+| Storytelling | 5 |
+| Life Skills | 5 |
 | Geography | 5 |
 | Drawing | 5 |
-| Life Skills | 5 |
-| Storytelling | 5 |
-| English | 4 |
-| History | 4 |
 | Logic | 4 |
+| History | 4 |
+| English | 4 |
 | Debate | 3 |
-| Maths | 2 |
 
 Difficulties: **Easy · Medium · Hard** (each question tagged). Category performance tracked per user after each session.
 
