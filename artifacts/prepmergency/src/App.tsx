@@ -22,6 +22,7 @@ import Benefits from "@/pages/Benefits";
 import ProNudge, { shouldShowNudge, SaveNudge, shouldShowSaveNudge } from "@/components/ProNudge";
 import { ExplainerVideo } from "@/pages/ExplainerVideo";
 import JoinPage from "@/pages/JoinPage";
+import { Docs } from "@/pages/Docs";
 
 setAuthTokenGetter(() => getSession()?.token ?? null);
 
@@ -786,8 +787,10 @@ function App() {
   const path = window.location.pathname;
   const isVideoRoute = path.endsWith("/video") || path.endsWith("/video/");
   const isJoinRoute = path.endsWith("/join") || path.endsWith("/join/");
+  const isDocsRoute = path.endsWith("/docs") || path.endsWith("/docs/");
   if (isVideoRoute) return <ExplainerVideo />;
   if (isJoinRoute) return <JoinPage />;
+  if (isDocsRoute) return <Docs />;
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>

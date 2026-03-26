@@ -594,6 +594,25 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         <TestimonialTicker />
       </div>
 
+      {/* User guide link */}
+      <div className="pm-anim" style={{ animationDelay: "560ms", marginTop: "14px", marginBottom: "8px" }}>
+        <button
+          onClick={() => { window.location.href = window.location.pathname.replace(/\/$/, "") + "/docs"; }}
+          style={{
+            background: "none", border: "none", cursor: "pointer",
+            fontSize: "12px", color: "hsl(var(--muted-foreground))",
+            fontWeight: 500, padding: "4px 8px",
+            textDecoration: "underline", textDecorationColor: "hsl(var(--border))",
+            opacity: 0.7, transition: "opacity 0.15s",
+            WebkitTapHighlightColor: "transparent",
+          }}
+          onPointerEnter={e => { e.currentTarget.style.opacity = "1"; }}
+          onPointerLeave={e => { e.currentTarget.style.opacity = "0.7"; }}
+        >
+          📖 User Guide
+        </button>
+      </div>
+
       {/* "Go Pro" button — bottom-left — hidden for Pro users */}
       {onUpgrade && !user?.isPro && (
         <button

@@ -121,9 +121,18 @@ export default function JoinPage() {
       </div>
 
       <div style={{ textAlign: "center", padding: "32px 24px 48px", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.25)", margin: 0 }}>
+        <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.25)", margin: "0 0 10px" }}>
           © 2026 PrepMergency. No learner data collected.
         </p>
+        <a
+          href="/docs"
+          style={{
+            fontSize: "12px", color: "rgba(255,255,255,0.35)", fontWeight: 600,
+            textDecoration: "underline", textDecorationColor: "rgba(255,255,255,0.15)",
+          }}
+        >
+          📖 User Guide
+        </a>
       </div>
     </div>
   );
