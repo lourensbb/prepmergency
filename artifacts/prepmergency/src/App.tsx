@@ -358,7 +358,21 @@ function AppInner() {
           filters: prev?.filters,
         }));
       },
-      onError: () => {
+      onError: (err: unknown) => {
+        const errMsg = err instanceof Error ? err.message : "";
+        const isQuotaErr = errMsg.includes("quota_exceeded") || (err as { status?: number })?.status === 403;
+        if (isQuotaErr) {
+          const user = session?.user;
+          if (user && !user.isPro) {
+            if (user.hasSeenBenefits) {
+              setShowUpgrade(true);
+            } else {
+              setBenefitsIsNewUser(false);
+              setShowBenefits(true);
+            }
+          }
+          return;
+        }
         setActiveLesson((prev) => ({
           lesson: getRandomOfflineLesson(),
           source: prev?.source ?? "browse",
@@ -444,11 +458,10 @@ function AppInner() {
     setShowUpgrade(true);
   };
 
-  const handleContinueFree = (newBonusCredits: number) => {
+  const handleContinueFree = () => {
     refreshUser().then(() => {
       handleBenefitsClosed();
     });
-    void newBonusCredits;
   };
 
   const handleSavedSelect = (lesson: LessonPlan) => {

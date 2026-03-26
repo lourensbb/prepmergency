@@ -14,7 +14,7 @@ interface BenefitsProps {
   token: string;
   isNewUser?: boolean;
   onUpgrade: () => void;
-  onContinueFree: (newBonusCredits: number) => void;
+  onContinueFree: () => void;
 }
 
 export default function Benefits({ token, isNewUser, onUpgrade, onContinueFree }: BenefitsProps) {
@@ -23,13 +23,12 @@ export default function Benefits({ token, isNewUser, onUpgrade, onContinueFree }
   async function handleContinueFree() {
     setClaiming(true);
     try {
-      const result = await claimFreeCredits(token);
-      onContinueFree(result.bonusCredits);
+      await claimFreeCredits(token);
     } catch {
-      onContinueFree(10);
     } finally {
       setClaiming(false);
     }
+    onContinueFree();
   }
 
   return (
