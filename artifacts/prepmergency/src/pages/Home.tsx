@@ -576,10 +576,10 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       {/* Tell a colleague section */}
       <div className="pm-anim" style={{ animationDelay: "500ms", width: "100%", maxWidth: "360px", marginTop: "14px", textAlign: "center" }}>
         <p style={{ margin: "0 0 2px", fontSize: "13px", fontWeight: 700, color: "hsl(var(--foreground))" }}>
-          👩‍🏫 Tell your colleagues
+          👩‍🏫 Know a teacher who'd love this?
         </p>
         <p style={{ margin: "0 0 10px", fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
-          Know a teacher who could use this? Pass it on.
+          Share PrepMergency and help them survive their next crisis.
         </p>
         <ShareRow />
       </div>

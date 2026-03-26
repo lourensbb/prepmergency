@@ -50,7 +50,14 @@ export default function AppRating() {
       }
       try { localStorage.setItem(RATED_KEY, "1"); } catch {}
       setSubmitted(true);
-      setSummary(s => s ? { averageRating: s.averageRating ?? stars, totalCount: s.totalCount + 1 } : null);
+      setSummary(s => {
+        if (!s) return { averageRating: stars, totalCount: 1 };
+        const newCount = s.totalCount + 1;
+        const newAvg = s.averageRating !== null
+          ? ((s.averageRating * s.totalCount) + stars) / newCount
+          : stars;
+        return { averageRating: Math.round(newAvg * 10) / 10, totalCount: newCount };
+      });
     } catch {
       setRateError("Couldn't save your rating. Please try again.");
     }
