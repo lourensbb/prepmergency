@@ -220,13 +220,11 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 - OTPs expire after 10 minutes (`otpExpiresAt`)
 
 ### Required Secrets (Replit Secrets)
-The server **refuses to start** (in any environment) if these are missing:
+The server **refuses to start** if any of these are missing (in all environments):
 - `DATABASE_URL` — PostgreSQL connection string (auto-provisioned by Replit)
 - `SESSION_SECRET` — JWT signing key
-
-The server **refuses to start in production** if these are missing (warnings only in dev):
-- `RESEND_API_KEY` — Email delivery via Resend; falls back to console log in dev
-- `ADMIN_SECRET` — Required to approve comments via `POST /api/admin/comments/:id/approve`
+- `RESEND_API_KEY` — Email delivery via Resend (free plan: 3,000 emails/month)
+- `ADMIN_SECRET` — Protects `POST /api/admin/comments/:id/approve`
 
 ### Optional Secrets (reduced functionality if missing)
 - `KIT_API_KEY` — Kit.com (ConvertKit) API key for email list sync
