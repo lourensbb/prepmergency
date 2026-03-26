@@ -53,7 +53,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
   const lessonsLeft = Math.max(0, FREE_LESSON_LIMIT - usageCount);
   const panicRef = useRef<HTMLButtonElement>(null);
   const [lessonsGenerated, setLessonsGenerated] = useState<number | null>(null);
-  const [salesCount, setSalesCount] = useState<number>(1);
+  const [salesCount, setSalesCount] = useState<number>(0);
   const [teacherCount, setTeacherCount] = useState<number | null>(null);
   const savedEmail = localStorage.getItem(WAITLIST_LS_KEY);
   const [waitlistEmail, setWaitlistEmail] = useState("");
@@ -86,7 +86,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       .then(d => {
         if (d?.lessonsGenerated != null) setLessonsGenerated(d.lessonsGenerated);
         if (d?.waitlistCount != null) setWaitlistCount(d.waitlistCount);
-        if (d?.salesCount != null) setSalesCount(Math.max(1, d.salesCount));
+        if (d?.salesCount != null) setSalesCount(d.salesCount);
         if (d?.teacherCount != null && d.teacherCount > 0) setTeacherCount(d.teacherCount);
       })
       .catch(() => {});
