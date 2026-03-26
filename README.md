@@ -426,12 +426,12 @@ If Kit.com vars are absent, subscriber sync is silently skipped — the app work
 All seed scripts live in `artifacts/api-server/src/scripts/`. Run via:
 
 ```bash
-pnpm --filter @workspace/api-server run ts-node src/scripts/<script-name>.ts
+pnpm tsx artifacts/api-server/src/scripts/<script-name>.ts
 ```
 
 | Script | What it does |
 |--------|-------------|
-| `seed-mcq-questions.ts` | Inserts 42 MCQ questions across 10 subject categories |
+| `seed-mcq-questions.ts` | Inserts 41 MCQ questions across 9 subject categories |
 | `seed-calmer-activities.ts` | Inserts the calmer Life Skills offline activities (calm-energy subset) |
 | `seed-wellness-activities.ts` | Inserts wellness-themed lesson activities |
 
