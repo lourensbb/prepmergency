@@ -252,7 +252,7 @@ Difficulties: **Easy · Medium · Hard** (each question tagged). Category perfor
 
 ### Community Lessons
 
-22 community lessons seeded at launch. Teachers can submit more from the Community tab. Lessons are upvoteable, searchable, and filterable by category and star rating.
+Community lessons submitted by teachers and seeded examples. Teachers can submit more from the Community tab. Lessons are upvoteable, searchable, and filterable by category and star rating.
 
 ### Lesson Filter Options
 
@@ -274,7 +274,7 @@ Difficulties: **Easy · Medium · Hard** (each question tagged). Category perfor
 |------|-------|-----------|------------|
 | **Anonymous** | Free | 5 total | Chaos Mode, Missions, MCQ Quiz, Library browsing |
 | **Free (registered)** | Free | 15 total (5 + 10 signup bonus) | Above + Saved lessons, community submission, OTP login |
-| **Pro** | **R365 / year** (~$20 USD) | **Unlimited** | Everything + Voice Emergency, unlimited AI generation, priority support |
+| **Pro** | **R365 / year** (~$20 USD) | **Unlimited** | Everything + Voice Emergency, unlimited AI generation |
 
 Payment is processed via **PayFast** (South African payment gateway). Bills in ZAR; PayFast handles multi-currency conversion for international users.
 
@@ -387,7 +387,7 @@ pnpm --filter @workspace/api-server run dev
 pnpm --filter @workspace/prepmergency run dev
 ```
 
-On Replit, both services share the same proxied domain — API calls resolve automatically. For local development outside Replit, you will need to set `VITE_API_ORIGIN` or add a `server.proxy` entry in `artifacts/prepmergency/vite.config.ts` pointing `/api` to the API server's port. The API server reads its port from the `PORT` environment variable (set this before starting, e.g. `PORT=4000`).
+On Replit, both services share the same proxied domain — API calls resolve automatically. For local development outside Replit, add a `server.proxy` entry in `artifacts/prepmergency/vite.config.ts` pointing `/api` to the API server's port. The API server reads its port from the `PORT` environment variable (set this before starting, e.g. `PORT=4000`).
 
 ### Typecheck entire monorepo
 
@@ -441,7 +441,7 @@ pnpm tsx artifacts/api-server/src/scripts/<script-name>.ts
 
 PrepMergency is a 3-week buildathon competition project. The codebase is intentionally lean and typed throughout.
 
-- **No TypeScript `any`** — the codebase is fully typed end-to-end
+- **Minimise TypeScript `any`** — prefer strong types; avoid `any` unless there is no alternative
 - **No environment variables stored in code** — use `.env` or Replit Secrets
 - **No learner data** — teacher emails only; no tracking, no ads, no third-party sharing
 - **Mobile-first** — design and test on 390px viewport first; desktop is a bonus
