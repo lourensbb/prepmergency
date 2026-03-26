@@ -16,40 +16,34 @@ const SCENES = [
 export function ExplainerVideo() {
   const [currentScene, setCurrentScene] = useState(0);
   const [needsTap, setNeedsTap] = useState(false);
-  const [started, setStarted] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const animStartedAt = useRef(Date.now());
 
   useEffect(() => {
+    animStartedAt.current = Date.now();
     if (!audioRef.current) return;
     audioRef.current.play()
-      .then(() => {
-        setStarted(true);
-      })
-      .catch(() => {
-        setNeedsTap(true);
-      });
+      .then(() => { setNeedsTap(false); })
+      .catch(() => { setNeedsTap(true); });
   }, []);
 
   const handleTap = () => {
     if (!audioRef.current) return;
+    const elapsed = (Date.now() - animStartedAt.current) / 1000;
+    const dur = audioRef.current.duration;
+    audioRef.current.currentTime = dur > 0 ? Math.min(elapsed, dur - 0.5) : elapsed;
     audioRef.current.play()
-      .then(() => {
-        setStarted(true);
-        setNeedsTap(false);
-      })
-      .catch(() => {
-        // Keep overlay visible so user can try again
-      });
+      .then(() => { setNeedsTap(false); })
+      .catch(() => { /* keep overlay for retry */ });
   };
 
   useEffect(() => {
-    if (!started) return;
     if (currentScene === SCENES.length - 1) return;
     const t = setTimeout(() => {
       setCurrentScene((prev) => prev + 1);
     }, SCENES[currentScene].duration);
     return () => clearTimeout(t);
-  }, [currentScene, started]);
+  }, [currentScene]);
 
   return (
     <div
@@ -68,7 +62,7 @@ export function ExplainerVideo() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           className="absolute inset-0 z-50 flex flex-col items-center justify-center cursor-pointer"
-          style={{ background: "rgba(2,6,23,0.92)", backdropFilter: "blur(12px)" }}
+          style={{ background: "rgba(2,6,23,0.88)", backdropFilter: "blur(16px)" }}
           onClick={handleTap}
         >
           <motion.div
@@ -119,10 +113,10 @@ export function ExplainerVideo() {
       {/* Scene content */}
       <div className="relative z-10 w-full h-full">
         <AnimatePresence mode="wait">
-          {currentScene === 0 && <SceneHook key="hook" started={started} />}
+          {currentScene === 0 && <SceneHook key="hook" />}
           {currentScene === 1 && <SceneIntro key="intro" />}
-          {currentScene === 2 && <SceneGenerate key="generate" started={started} />}
-          {currentScene === 3 && <SceneResults key="results" started={started} />}
+          {currentScene === 2 && <SceneGenerate key="generate" />}
+          {currentScene === 3 && <SceneResults key="results" />}
           {currentScene === 4 && <SceneFeatures key="features" />}
           {currentScene === 5 && <SceneSuccess key="success" />}
           {currentScene === 6 && <SceneOutro key="outro" />}
@@ -146,18 +140,16 @@ export function ExplainerVideo() {
   );
 }
 
-function SceneHook({ started }: { started: boolean }) {
+function SceneHook() {
   const [step, setStep] = useState(0);
-
   useEffect(() => {
-    if (!started) return;
     const ts = [
       setTimeout(() => setStep(1), 2500),
       setTimeout(() => setStep(2), 5000),
       setTimeout(() => setStep(3), 7000),
     ];
     return () => ts.forEach(clearTimeout);
-  }, [started]);
+  }, []);
 
   return (
     <motion.div
@@ -219,11 +211,9 @@ function SceneIntro() {
   );
 }
 
-function SceneGenerate({ started }: { started: boolean }) {
+function SceneGenerate() {
   const [step, setStep] = useState(0);
-
   useEffect(() => {
-    if (!started) return;
     const ts = [
       setTimeout(() => setStep(1), 1500),
       setTimeout(() => setStep(2), 3500),
@@ -231,7 +221,7 @@ function SceneGenerate({ started }: { started: boolean }) {
       setTimeout(() => setStep(4), 7500),
     ];
     return () => ts.forEach(clearTimeout);
-  }, [started]);
+  }, []);
 
   return (
     <motion.div className="absolute inset-0 flex items-center justify-center gap-[8vw] px-[5vw]"
@@ -275,18 +265,16 @@ function SceneGenerate({ started }: { started: boolean }) {
   );
 }
 
-function SceneResults({ started }: { started: boolean }) {
+function SceneResults() {
   const [step, setStep] = useState(0);
-
   useEffect(() => {
-    if (!started) return;
     const ts = [
       setTimeout(() => setStep(1), 500),
       setTimeout(() => setStep(2), 1800),
       setTimeout(() => setStep(3), 3100),
     ];
     return () => ts.forEach(clearTimeout);
-  }, [started]);
+  }, []);
 
   const cards = [
     { tag: "AI Generated", tagColor: "#F04E23", title: "Silent Space Station", desc: "Students draw their own space station modules in silence.", border: "#F04E23", borderWidth: 2 },
