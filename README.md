@@ -1,6 +1,6 @@
 # PrepMergency
 
-A mobile-first Progressive Web App that generates emergency classroom lesson plans using AI. Targets teachers who need an activity ready to teach with minimal lead time.
+A mobile-first Progressive Web App that generates emergency classroom lesson plans using AI. The system consists of a React + Vite frontend (PWA) and an Express API server backed by PostgreSQL.
 
 ---
 
