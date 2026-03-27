@@ -132,7 +132,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
         return;
       }
       const data = await res.json();
-      if (data.reply) setWisdomReply(data.reply);
+      if (typeof data.reply === "string" && data.reply.length > 0) setWisdomReply(data.reply);
       else setWisdomReply("Something went wrong — please try again.");
     } catch {
       setWisdomReply("Could not connect. Please try again.");
