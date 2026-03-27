@@ -572,7 +572,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
               lineHeight: 1.5,
             }}>
               {isOnline
-                ? "We'll generate the perfect activity for your class."
+                ? "Pick one choice per row to generate a lesson for today:"
                 : "Connect to the internet to use AI generation."}
             </p>
           </div>
@@ -686,17 +686,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
             )}
           </button>
 
-          {!canGenerate && isOnline && (
-            <p style={{
-              textAlign: "center",
-              color: "hsl(var(--muted-foreground))",
-              fontSize: "13px",
-              marginTop: "12px",
-              opacity: 0.7,
-            }}>
-              Choose a time and class size to continue
-            </p>
-          )}
+          
         </>
       )}
 
