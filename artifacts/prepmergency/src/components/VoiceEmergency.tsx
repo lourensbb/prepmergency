@@ -437,10 +437,10 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
           onPointerDown={e => { e.currentTarget.style.transform = "scale(0.98)"; e.currentTarget.style.borderColor = "rgba(34,197,94,0.7)"; }}
           onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.borderColor = "rgba(34,197,94,0.35)"; }}
           onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.borderColor = "rgba(34,197,94,0.35)"; }}
-          aria-label="Start voice emergency"
+          aria-label="Speak to get a lesson"
         >
           <span style={{ fontSize: "20px", flexShrink: 0 }}>🎤</span>
-          <span style={{ flex: 1, textAlign: "left", fontSize: "14px", fontWeight: 600, color: "hsl(var(--foreground))" }}>Voice Emergency</span>
+          <span style={{ flex: 1, textAlign: "left", fontSize: "14px", fontWeight: 600, color: "hsl(var(--foreground))" }}>Tell me what you need</span>
           <span style={{ fontSize: "13px", color: "#22c55e", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase" }}>Speak now →</span>
         </button>
       )}
@@ -455,7 +455,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
           <input
             value={textInput}
             onChange={e => setTextInput(e.target.value)}
-            placeholder="Type your emergency"
+            placeholder="Describe your situation…"
             onKeyDown={e => { if (e.key === "Enter") handleTextSubmit(); }}
             style={{
               flex: 1,
@@ -517,7 +517,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
               color: "#22c55e",
               margin: 0,
             }}>
-              Voice Emergency
+              Tell me what you need
             </p>
             <button
               onClick={() => setShowTip((v) => !v)}
