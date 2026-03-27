@@ -53,6 +53,7 @@ export default function MascotSlot({ mood = "idle", size = 120, className }: Mas
 
       {bubble && (
         <div
+          className="cauis-bubble"
           style={{
             position: "absolute",
             top: "-6px",
@@ -94,6 +95,18 @@ export default function MascotSlot({ mood = "idle", size = 120, className }: Mas
         @keyframes bubble-pop {
           from { opacity: 0; transform: scale(0.5) translateY(4px); }
           to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .cauis-bubble::after {
+          content: '';
+          position: absolute;
+          bottom: -6px;
+          left: 8px;
+          width: 0;
+          height: 0;
+          border-left: 5px solid transparent;
+          border-right: 5px solid transparent;
+          border-top: 6px solid hsl(var(--card));
+          filter: drop-shadow(0 1px 0 hsl(var(--primary) / 0.28));
         }
       `}</style>
     </div>
