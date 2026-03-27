@@ -137,7 +137,7 @@ export function SaveNudge({ onUpgrade, onDismiss }: SaveNudgeProps) {
               WebkitTapHighlightColor: "transparent",
             }}
           >
-            ⭐ Get Promoted — 365 ZAR / year
+            ⭐ Get Promoted — from R599 / year
           </button>
           <button
             onClick={onDismiss}
@@ -246,7 +246,7 @@ export default function ProNudge({ lessonCount, onUpgrade, onDismiss }: ProNudge
               WebkitTapHighlightColor: "transparent",
             }}
           >
-            ⭐ Get Promoted — 365 ZAR / year
+            ⭐ Get Promoted — from R599 / year
           </button>
           <button
             onClick={onDismiss}

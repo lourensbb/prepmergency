@@ -325,7 +325,7 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
                   Unlimited lessons, saved history, lesson library, no limits.
                 </p>
                 <p style={{ margin: 0, fontSize: "13px", fontWeight: 700, color: "#fbbf24" }}>
-                  365 ZAR / year — less than R1 a day →
+                  From R599/year or R999 lifetime →
                 </p>
               </div>
             </button>

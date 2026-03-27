@@ -108,18 +108,18 @@ export default function Benefits({ token, isNewUser, onUpgrade, onContinueFree }
           marginBottom: "20px",
         }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: "4px", marginBottom: "4px" }}>
-            <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "16px", fontWeight: 600 }}>~$</span>
+            <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "16px", fontWeight: 600 }}>R</span>
             <span style={{
               fontFamily: "var(--font-display)",
               fontSize: "48px",
               fontWeight: 800,
               letterSpacing: "-0.04em",
               lineHeight: 1,
-            }}>20</span>
+            }}>599</span>
             <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "13px", alignSelf: "center" }}>/ year</span>
           </div>
           <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: "0 0 16px" }}>
-            Billed in ZAR · pay via PayFast multi-currency
+            or R999 one-time lifetime · pay via PayFast
           </p>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -167,7 +167,7 @@ export default function Benefits({ token, isNewUser, onUpgrade, onContinueFree }
             boxShadow: "0 4px 24px rgba(255,60,0,0.3)",
           }}
         >
-          Get Promoted — 365 ZAR / year
+          Get Promoted — from R599 / year
         </button>
 
         <button
@@ -200,7 +200,7 @@ export default function Benefits({ token, isNewUser, onUpgrade, onContinueFree }
           margin: "12px 0 0",
           lineHeight: 1.5,
         }}>
-          *1-year access for the purchasing teacher. No auto-renewal.
+          *Annual plan gives 1-year access. Lifetime plan gives permanent access.
         </p>
       </div>
     </div>

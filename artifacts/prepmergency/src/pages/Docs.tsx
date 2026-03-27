@@ -35,7 +35,7 @@ const FEATURES = [
   { icon: "🧾", title: "Referral System", desc: "Share your referral link with colleagues. When they sign up, both of you earn bonus free lessons." },
   { icon: "🔢", title: "Usage Counter", desc: "The home screen shows a live count of teachers using PrepMergency, total lessons generated, and waitlist members." },
   { icon: "👋", title: "Onboarding Flow", desc: "First-time users see 5 animated onboarding screens explaining key features. Skip anytime or replay from the ? button." },
-  { icon: "💳", title: "Pro Upgrade", desc: "Upgrade to PrepMergency Pro for R365/year (~$20 USD) and get unlimited AI lesson generation. Payment via PayFast." },
+  { icon: "💳", title: "Pro Upgrade", desc: "Upgrade to PrepMergency Pro from R599/year or grab Lifetime Access for R999 (one-time). Unlimited AI lesson generation. Payment via PayFast." },
   { icon: "🛡️", title: "Safe & Private", desc: "No learner data collected. Teacher emails used only for login and updates. No tracking, no ads, no third-party sharing." },
 ];
 
@@ -93,7 +93,7 @@ const FAQS = [
   },
   {
     q: "How much does Pro cost?",
-    a: "PrepMergency Pro costs R365 per year — billed in South African Rand via PayFast. That works out to about $20 USD or roughly R1 per day. Pro gives you unlimited AI lesson generation with no quota messages.",
+    a: "PrepMergency Pro is available as an Annual plan (R599/year, ~$33 USD) or a one-time Lifetime Access (R999, ~$55 USD — limited to 159 slots). Both plans give you unlimited AI lesson generation with no quota messages, billed in South African Rand via PayFast.",
   },
   {
     q: "What if the class finishes the activity early?",
@@ -388,9 +388,9 @@ export function Docs() {
                 </ul>
               </div>
               <div className="docs-pricing-card docs-pricing-card--pro">
-                <div className="docs-pricing-tier">Pro ⭐</div>
-                <div className="docs-pricing-price">R365</div>
-                <div className="docs-pricing-period">per year (~$20 USD · ~£16)</div>
+                <div className="docs-pricing-tier">Pro Annual ⭐</div>
+                <div className="docs-pricing-price">R599</div>
+                <div className="docs-pricing-period">per year (~$33 USD)</div>
                 <ul className="docs-pricing-list">
                   <li>✅ Everything in Free</li>
                   <li>✅ <strong>Unlimited AI lesson generation</strong></li>
@@ -399,7 +399,20 @@ export function Docs() {
                   <li>✅ Priority support</li>
                   <li>✅ Early access to new features</li>
                 </ul>
-                <div className="docs-pricing-note">Billed annually in ZAR via PayFast · South Africa's most trusted payment gateway</div>
+                <div className="docs-pricing-note">Billed annually in ZAR via PayFast</div>
+              </div>
+              <div className="docs-pricing-card docs-pricing-card--pro" style={{ borderColor: "hsl(var(--primary))", position: "relative" }}>
+                <div style={{ position: "absolute", top: "-10px", left: "50%", transform: "translateX(-50%)", background: "hsl(var(--primary))", color: "#fff", borderRadius: "20px", padding: "2px 12px", fontSize: "11px", fontWeight: 800, letterSpacing: "0.06em", whiteSpace: "nowrap" }}>🔥 BEST VALUE</div>
+                <div className="docs-pricing-tier">Lifetime Access ⭐</div>
+                <div className="docs-pricing-price">R999</div>
+                <div className="docs-pricing-period">one-time · ~$55 USD · forever</div>
+                <ul className="docs-pricing-list">
+                  <li>✅ Everything in Pro Annual</li>
+                  <li>✅ <strong>Permanent access — never renews</strong></li>
+                  <li>✅ All future features included</li>
+                  <li>✅ Limited to 159 slots total</li>
+                </ul>
+                <div className="docs-pricing-note">One-time payment via PayFast · Lifetime access guaranteed</div>
               </div>
             </div>
             <div className="docs-callout docs-callout--tip">
