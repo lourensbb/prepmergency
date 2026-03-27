@@ -585,88 +585,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
         </div>
       </div>
 
-      {/* Step progress strip */}
-      <div data-print-hide style={{
-        backgroundColor: "hsl(var(--card))",
-        borderBottom: "1px solid hsl(var(--border))",
-        padding: "8px 16px 6px",
-      }}>
-        {/* 4 tappable stage dots */}
-        <div style={{ display: "flex", alignItems: "center", gap: "0", justifyContent: "space-between" }}>
-          {[0, 1, 2, 3].map((stageIdx) => {
-            const stageNum = stageIdx + 1;
-            const isActive = stepsRevealed === stageIdx;
-            const isFilled = stepsRevealed >= stageIdx;
-            const isReachable = stepsRevealed >= stageIdx;
-            const dotColor = isFilled ? (hasCompleted ? "#22c55e" : "hsl(var(--primary))") : "hsl(var(--border))";
-            return (
-              <button
-                key={stageIdx}
-                onClick={() => isReachable ? scrollToStage(stageNum) : undefined}
-                aria-label={`Go to stage ${stageNum}: ${STAGE_LABELS[stageIdx]}`}
-                disabled={!isReachable}
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  gap: "4px",
-                  background: "none",
-                  border: "none",
-                  cursor: isReachable ? "pointer" : "default",
-                  padding: "4px 4px 2px",
-                  WebkitTapHighlightColor: "transparent",
-                  opacity: isReachable ? 1 : 0.35,
-                }}
-              >
-                <div style={{
-                  width: isActive ? "12px" : "10px",
-                  height: isActive ? "12px" : "10px",
-                  borderRadius: "50%",
-                  backgroundColor: dotColor,
-                  transition: "all 0.3s ease",
-                  boxShadow: isActive && !hasCompleted ? "0 0 0 3px hsl(var(--primary)/0.2)" : isActive && hasCompleted ? "0 0 0 3px rgba(34,197,94,0.2)" : "none",
-                }} />
-                <span style={{
-                  fontSize: "13px",
-                  fontWeight: isActive ? 700 : 500,
-                  color: isFilled ? (hasCompleted ? "#22c55e" : "hsl(var(--primary))") : "hsl(var(--muted-foreground))",
-                  letterSpacing: "0.03em",
-                  whiteSpace: "nowrap",
-                  transition: "color 0.3s",
-                }}>
-                  {stageNum}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        {/* Current stage label + completion badge */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "2px" }}>
-          <span style={{
-            fontSize: "13px",
-            color: hasCompleted ? "#22c55e" : "hsl(var(--muted-foreground))",
-            fontStyle: "italic",
-            transition: "color 0.3s",
-          }}>
-            Step {Math.min(stepsRevealed + 1, 4)} of 4 — {STAGE_LABELS[Math.min(stepsRevealed, 3)]}
-          </span>
-          {hasCompleted && (
-            <span style={{
-              fontSize: "13px", fontWeight: 700,
-              color: "#22c55e",
-              background: "rgba(34,197,94,0.12)",
-              border: "1px solid rgba(34,197,94,0.3)",
-              borderRadius: "20px",
-              padding: "2px 8px",
-              animation: "completeFadeIn 0.4s ease both",
-              whiteSpace: "nowrap",
-            }}>
-              ✓ Lesson explored
-            </span>
-          )}
-        </div>
-      </div>
+      
 
       <div data-lesson-content style={{ flex: 1, padding: "20px 16px 120px", maxWidth: "var(--pm-container-width, 600px)", margin: "0 auto", width: "100%" }}>
 
@@ -1403,6 +1322,59 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           animation: hasCompleted ? "completePulse 0.8s ease" : "none",
         }}
       >
+        {/* Step progress — track + label */}
+        {!hasCompleted && (
+          <div style={{ marginBottom: "6px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "4px", marginBottom: "4px" }}>
+              {[0, 1, 2, 3].map((stageIdx) => {
+                const isActive = stepsRevealed === stageIdx;
+                const isFilled = stepsRevealed > stageIdx;
+                return (
+                  <div key={stageIdx} style={{ display: "flex", alignItems: "center", flex: 1 }}>
+                    <button
+                      onClick={() => stepsRevealed >= stageIdx ? scrollToStage(stageIdx + 1) : undefined}
+                      disabled={stepsRevealed < stageIdx}
+                      aria-label={`Stage ${stageIdx + 1}: ${STAGE_LABELS[stageIdx]}`}
+                      style={{
+                        width: isActive ? "14px" : "10px",
+                        height: isActive ? "14px" : "10px",
+                        flexShrink: 0,
+                        borderRadius: "50%",
+                        border: "none",
+                        backgroundColor: isFilled ? "hsl(var(--primary))" : isActive ? "hsl(var(--primary))" : "hsl(var(--border))",
+                        boxShadow: isActive ? "0 0 0 3px hsl(var(--primary)/0.25)" : "none",
+                        cursor: stepsRevealed >= stageIdx ? "pointer" : "default",
+                        transition: "all 0.3s ease",
+                        padding: 0,
+                        WebkitTapHighlightColor: "transparent",
+                      }}
+                    />
+                    {stageIdx < 3 && (
+                      <div style={{
+                        flex: 1, height: "2px", marginLeft: "4px",
+                        backgroundColor: isFilled ? "hsl(var(--primary))" : "hsl(var(--border))",
+                        transition: "background-color 0.3s ease",
+                      }} />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", fontStyle: "italic" }}>
+                Step {Math.min(stepsRevealed + 1, 4)} of 4 — {STAGE_LABELS[Math.min(stepsRevealed, 3)]}
+              </span>
+            </div>
+          </div>
+        )}
+        {hasCompleted && (
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", marginBottom: "6px" }}>
+            <div style={{ flex: 1, height: "2px", background: "#22c55e", borderRadius: "2px" }} />
+            <span style={{ fontSize: "13px", fontWeight: 700, color: "#22c55e", whiteSpace: "nowrap" }}>✓ All 4 steps complete</span>
+            <div style={{ flex: 1, height: "2px", background: "#22c55e", borderRadius: "2px" }} />
+          </div>
+        )}
+
         {/* Feedback messages */}
         {showGoMessage && (
           <p style={{ textAlign: "center", fontSize: "14px", fontWeight: 800, color: "hsl(var(--primary))", margin: "0 0 8px", fontFamily: "var(--font-display)" }}>
