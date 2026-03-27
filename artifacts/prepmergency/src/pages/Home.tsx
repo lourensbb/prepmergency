@@ -237,151 +237,158 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </div>
       )}
 
-      {/* ═══════════════════════════════════════════════════════ */}
-      {/* ABOVE THE FOLD — hero · panic button · or · browse CTA */}
-      {/* ═══════════════════════════════════════════════════════ */}
-
-      {/* ═══ HERO ═══ */}
-      <div className="pm-anim" style={{
-        animationDelay: "0ms",
-        textAlign: "center",
-        marginTop: "28px",
-        marginBottom: "24px",
+      {/* ════════════════════════════════════════════════════════════════ */}
+      {/* ABOVE THE FOLD — single container forces stats below viewport  */}
+      {/* hero · panic button · or divider · browse CTA — nothing else  */}
+      {/* ════════════════════════════════════════════════════════════════ */}
+      <div style={{
+        minHeight: "calc(100dvh - 56px - env(safe-area-inset-bottom, 0px))",
+        width: "100%", maxWidth: "360px",
+        display: "flex", flexDirection: "column",
+        alignItems: "center", justifyContent: "center",
+        paddingBottom: "20px",
         zIndex: 1,
-        width: "100%",
-        maxWidth: "360px",
       }}>
-        {/* For teachers badge */}
-        <div style={{
-          display: "inline-flex", alignItems: "center", gap: "5px",
-          backgroundColor: "hsl(var(--primary)/0.1)",
-          border: "1px solid hsl(var(--primary)/0.25)",
-          borderRadius: "20px", padding: "4px 12px",
-          marginBottom: "14px",
-        }}>
-          <span style={{ fontSize: "12px" }}>👩‍🏫</span>
-          <span style={{
-            fontSize: "11px", fontWeight: 700,
-            color: "hsl(var(--primary))", letterSpacing: "0.06em",
-            textTransform: "uppercase",
-          }}>
-            For Teachers
-          </span>
-        </div>
 
-        {/* Main headline */}
-        <h1 style={{
-          fontFamily: "var(--font-display)",
-          fontSize: "clamp(18px, 5.5vw, 24px)",
-          fontWeight: 900,
-          lineHeight: 1.2,
-          letterSpacing: "-0.03em",
-          margin: "0 0 12px",
-          color: "hsl(var(--foreground))",
+        {/* ═══ HERO ═══ */}
+        <div className="pm-anim" style={{
+          animationDelay: "0ms",
+          textAlign: "center",
+          marginBottom: "28px",
+          width: "100%",
         }}>
-          Your lesson.<br />
-          <span style={{ color: "hsl(var(--primary))" }}>60 seconds.</span><br />
-          No prep needed.
-        </h1>
-
-        {/* Supporting sentence */}
-        <p style={{
-          fontSize: "clamp(14px, 4vw, 16px)",
-          lineHeight: 1.55,
-          margin: 0,
-          color: "hsl(var(--muted-foreground))",
-          fontWeight: 500,
-        }}>
-          Tap the button — a full lesson plan<br />arrives before your class sits down.
-        </p>
-      </div>
-
-      {/* ═══ PANIC BUTTON ═══ */}
-      <div className="pm-anim" style={{ animationDelay: "120ms", marginBottom: "20px", zIndex: 1 }}>
-        <button
-          ref={panicRef}
-          onClick={onChaosMode}
-          style={{
-            width: "180px", height: "180px",
-            borderRadius: "50%",
-            border: "3px solid hsl(18 100% 68% / 0.6)",
-            background: "linear-gradient(145deg, hsl(22 100% 62%) 0%, hsl(8 100% 48%) 100%)",
-            color: "#fff",
-            cursor: "pointer",
-            display: "flex", flexDirection: "column",
-            alignItems: "center", justifyContent: "center",
-            gap: "6px",
-            animation: "panicGlow 2.4s ease-in-out infinite",
-            WebkitTapHighlightColor: "transparent",
-            transition: "transform 0.1s ease",
-            userSelect: "none",
-            position: "relative",
-          }}
-          onPointerDown={e => { e.currentTarget.style.transform = "scale(0.92)"; }}
-          onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; }}
-          onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
-          aria-label="I need a lesson NOW"
-        >
+          {/* For teachers badge */}
           <div style={{
-            position: "absolute",
-            inset: "8px",
-            borderRadius: "50%",
-            border: "1px solid rgba(255,255,255,0.18)",
-            pointerEvents: "none",
-          }} />
-          <span style={{ fontSize: "38px", lineHeight: 1 }}>⚡</span>
-          <span style={{
+            display: "inline-flex", alignItems: "center", gap: "5px",
+            backgroundColor: "hsl(var(--primary)/0.1)",
+            border: "1px solid hsl(var(--primary)/0.25)",
+            borderRadius: "20px", padding: "4px 12px",
+            marginBottom: "14px",
+          }}>
+            <span style={{ fontSize: "12px" }}>👩‍🏫</span>
+            <span style={{
+              fontSize: "11px", fontWeight: 700,
+              color: "hsl(var(--primary))", letterSpacing: "0.06em",
+              textTransform: "uppercase",
+            }}>
+              For Teachers
+            </span>
+          </div>
+
+          {/* Main headline — 2 lines */}
+          <h1 style={{
             fontFamily: "var(--font-display)",
-            fontSize: "clamp(14px, 4vw, 17px)",
+            fontSize: "clamp(18px, 5.5vw, 24px)",
             fontWeight: 900,
             lineHeight: 1.2,
-            letterSpacing: "-0.01em",
-            textAlign: "center",
-          }}>
-            I need a<br />lesson NOW
-          </span>
-        </button>
-      </div>
-
-      {/* ═══ OR DIVIDER ═══ */}
-      <div className="pm-anim" style={{
-        animationDelay: "200ms",
-        display: "flex", alignItems: "center", gap: "12px",
-        width: "100%", maxWidth: "360px",
-        marginBottom: "12px", zIndex: 1,
-      }}>
-        <div style={{ flex: 1, height: "1px", background: "linear-gradient(to right, transparent, hsl(var(--border)))" }} />
-        <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "11px", fontWeight: 500 }}>or</span>
-        <div style={{ flex: 1, height: "1px", background: "linear-gradient(to left, transparent, hsl(var(--border)))" }} />
-      </div>
-
-      {/* ═══ SECONDARY CTA ═══ */}
-      <div className="pm-anim" style={{ animationDelay: "260ms", width: "100%", maxWidth: "360px", marginBottom: "8px", zIndex: 1 }}>
-        <button
-          onClick={onBrowse}
-          style={{
-            width: "100%", height: "52px",
-            borderRadius: "16px",
-            border: "1px solid hsl(var(--card-border))",
-            background: "linear-gradient(160deg, hsl(var(--card)) 0%, hsl(var(--card-gradient-to)) 100%)",
+            letterSpacing: "-0.03em",
+            margin: "0 0 12px",
             color: "hsl(var(--foreground))",
-            fontSize: "clamp(13px, 4vw, 15px)", fontWeight: 600,
-            cursor: "pointer",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            gap: "8px",
-            transition: "transform 0.12s ease, border-color 0.15s ease",
-            WebkitTapHighlightColor: "transparent",
-            boxShadow: "inset 0 1px 0 hsl(var(--foreground)/0.05)",
-          }}
-          onPointerDown={e => { e.currentTarget.style.transform = "scale(0.98)"; e.currentTarget.style.borderColor = "hsl(var(--primary)/0.4)"; }}
-          onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.borderColor = "hsl(var(--card-border))"; }}
-          onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.borderColor = "hsl(var(--card-border))"; }}
-        >
-          <span style={{ opacity: 0.6 }}>🎯</span>
-          Let me choose my situation
-          <span style={{ color: "hsl(var(--primary))", fontWeight: 700 }}>→</span>
-        </button>
-      </div>
+          }}>
+            Your lesson. <span style={{ color: "hsl(var(--primary))" }}>60 seconds.</span><br />
+            No prep needed.
+          </h1>
+
+          {/* Supporting sentence */}
+          <p style={{
+            fontSize: "clamp(14px, 4vw, 16px)",
+            lineHeight: 1.55,
+            margin: 0,
+            color: "hsl(var(--muted-foreground))",
+            fontWeight: 500,
+          }}>
+            Tap the button — a full lesson plan<br />arrives before your class sits down.
+          </p>
+        </div>
+
+        {/* ═══ PANIC BUTTON ═══ */}
+        <div className="pm-anim" style={{ animationDelay: "120ms", marginBottom: "22px" }}>
+          <button
+            ref={panicRef}
+            onClick={onChaosMode}
+            style={{
+              width: "180px", height: "180px",
+              borderRadius: "50%",
+              border: "3px solid hsl(18 100% 68% / 0.6)",
+              background: "linear-gradient(145deg, hsl(22 100% 62%) 0%, hsl(8 100% 48%) 100%)",
+              color: "#fff",
+              cursor: "pointer",
+              display: "flex", flexDirection: "column",
+              alignItems: "center", justifyContent: "center",
+              gap: "6px",
+              animation: "panicGlow 2.4s ease-in-out infinite",
+              WebkitTapHighlightColor: "transparent",
+              transition: "transform 0.1s ease",
+              userSelect: "none",
+              position: "relative",
+            }}
+            onPointerDown={e => { e.currentTarget.style.transform = "scale(0.92)"; }}
+            onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; }}
+            onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
+            aria-label="I need a lesson NOW"
+          >
+            <div style={{
+              position: "absolute",
+              inset: "8px",
+              borderRadius: "50%",
+              border: "1px solid rgba(255,255,255,0.18)",
+              pointerEvents: "none",
+            }} />
+            <span style={{ fontSize: "38px", lineHeight: 1 }}>⚡</span>
+            <span style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "clamp(14px, 4vw, 17px)",
+              fontWeight: 900,
+              lineHeight: 1.2,
+              letterSpacing: "-0.01em",
+              textAlign: "center",
+            }}>
+              I need a<br />lesson NOW
+            </span>
+          </button>
+        </div>
+
+        {/* ═══ OR DIVIDER ═══ */}
+        <div className="pm-anim" style={{
+          animationDelay: "200ms",
+          display: "flex", alignItems: "center", gap: "12px",
+          width: "100%",
+          marginBottom: "12px",
+        }}>
+          <div style={{ flex: 1, height: "1px", background: "linear-gradient(to right, transparent, hsl(var(--border)))" }} />
+          <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "11px", fontWeight: 500 }}>or</span>
+          <div style={{ flex: 1, height: "1px", background: "linear-gradient(to left, transparent, hsl(var(--border)))" }} />
+        </div>
+
+        {/* ═══ SECONDARY CTA ═══ */}
+        <div className="pm-anim" style={{ animationDelay: "260ms", width: "100%" }}>
+          <button
+            onClick={onBrowse}
+            style={{
+              width: "100%", height: "52px",
+              borderRadius: "16px",
+              border: "1px solid hsl(var(--card-border))",
+              background: "linear-gradient(160deg, hsl(var(--card)) 0%, hsl(var(--card-gradient-to)) 100%)",
+              color: "hsl(var(--foreground))",
+              fontSize: "clamp(13px, 4vw, 15px)", fontWeight: 600,
+              cursor: "pointer",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              gap: "8px",
+              transition: "transform 0.12s ease, border-color 0.15s ease",
+              WebkitTapHighlightColor: "transparent",
+              boxShadow: "inset 0 1px 0 hsl(var(--foreground)/0.05)",
+            }}
+            onPointerDown={e => { e.currentTarget.style.transform = "scale(0.98)"; e.currentTarget.style.borderColor = "hsl(var(--primary)/0.4)"; }}
+            onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.borderColor = "hsl(var(--card-border))"; }}
+            onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.borderColor = "hsl(var(--card-border))"; }}
+          >
+            <span style={{ opacity: 0.6 }}>🎯</span>
+            Let me choose my situation
+            <span style={{ color: "hsl(var(--primary))", fontWeight: 700 }}>→</span>
+          </button>
+        </div>
+
+      </div>{/* end above-fold container */}
 
       {/* ════════════════════════════════════════════════════ */}
       {/* BELOW THE FOLD — scroll to discover                 */}
