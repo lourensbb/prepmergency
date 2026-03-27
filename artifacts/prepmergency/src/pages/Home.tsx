@@ -886,8 +886,8 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           aria-label="Upgrade to PrepMergency Pro"
           style={{
             position: "fixed", bottom: "calc(56px + env(safe-area-inset-bottom, 0px) + 10px)", left: "14px",
-            minHeight: "44px", padding: "0 12px",
-            borderRadius: "22px",
+            minHeight: "48px", padding: "0 12px",
+            borderRadius: "24px",
             border: "1px solid hsl(var(--primary)/0.35)",
             background: "linear-gradient(135deg, hsl(var(--primary)/0.15), hsl(var(--primary)/0.05))",
             color: "hsl(var(--primary))",
@@ -914,8 +914,8 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           aria-label="Watch intro video"
           style={{
             position: "fixed", bottom: "calc(56px + env(safe-area-inset-bottom, 0px) + 10px)", right: "58px",
-            minHeight: "44px", padding: "0 11px",
-            borderRadius: "22px",
+            minHeight: "48px", padding: "0 11px",
+            borderRadius: "24px",
             border: "1px solid hsl(var(--border))",
             background: "hsl(var(--card))",
             color: "hsl(var(--muted-foreground))",
@@ -942,7 +942,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           aria-label="Show onboarding guide"
           style={{
             position: "fixed", bottom: "calc(56px + env(safe-area-inset-bottom, 0px) + 10px)", right: "14px",
-            width: "44px", height: "44px",
+            width: "48px", height: "48px",
             borderRadius: "50%",
             border: "1px solid hsl(var(--border))",
             background: "hsl(var(--card))",

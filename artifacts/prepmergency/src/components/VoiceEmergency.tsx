@@ -170,7 +170,7 @@ function MissionResultCard({ mission, onSelect }: { mission: StandardMission; on
             }}>
               {mission.title}
             </h4>
-            <span style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", flexShrink: 0, transition: "transform 0.15s", transform: expanded ? "rotate(180deg)" : "rotate(0deg)" }}>
+            <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", flexShrink: 0, transition: "transform 0.15s", transform: expanded ? "rotate(180deg)" : "rotate(0deg)" }}>
               ▼
             </span>
           </div>
@@ -191,10 +191,10 @@ function MissionResultCard({ mission, onSelect }: { mission: StandardMission; on
             borderRadius: "8px",
             padding: "3px 10px",
           }}>
-            <span style={{ fontSize: "11px", fontWeight: 800, color: "#22c55e", letterSpacing: "0.04em", textTransform: "uppercase" }}>
+            <span style={{ fontSize: "13px", fontWeight: 800, color: "#22c55e", letterSpacing: "0.04em", textTransform: "uppercase" }}>
               {mission.newWord.word}
             </span>
-            <span style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
+            <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
               — {mission.newWord.definition}
             </span>
           </div>
@@ -203,7 +203,7 @@ function MissionResultCard({ mission, onSelect }: { mission: StandardMission; on
 
       {expanded && (
         <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: "1px solid hsl(var(--border))" }}>
-          <p style={{ fontSize: "11px", fontWeight: 700, color: "#22c55e", margin: "0 0 6px", textTransform: "uppercase", letterSpacing: "0.07em" }}>
+          <p style={{ fontSize: "13px", fontWeight: 700, color: "#22c55e", margin: "0 0 6px", textTransform: "uppercase", letterSpacing: "0.07em" }}>
             Checklist
           </p>
           <ul style={{ listStyle: "none", margin: "0 0 10px", padding: 0, display: "flex", flexDirection: "column", gap: "4px" }}>
@@ -241,7 +241,7 @@ function SessionHistory() {
           background: "none",
           border: "none",
           color: "hsl(var(--muted-foreground))",
-          fontSize: "11px",
+          fontSize: "13px",
           fontWeight: 600,
           cursor: "pointer",
           padding: "4px 0",
@@ -266,13 +266,13 @@ function SessionHistory() {
                 padding: "10px 12px",
               }}
             >
-              <p style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", margin: "0 0 4px" }}>
+              <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: "0 0 4px" }}>
                 {new Date(s.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
               </p>
               <p style={{ fontSize: "13px", fontWeight: 600, color: "hsl(var(--foreground))", margin: "0 0 4px", fontStyle: "italic" }}>
                 "{s.transcript}"
               </p>
-              <p style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", margin: 0 }}>
+              <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: 0 }}>
                 → {s.missions.map((m) => m.title).join(", ")}
               </p>
             </div>
@@ -441,7 +441,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
         >
           <span style={{ fontSize: "20px", flexShrink: 0 }}>🎤</span>
           <span style={{ flex: 1, textAlign: "left", fontSize: "14px", fontWeight: 600, color: "hsl(var(--foreground))" }}>Voice Emergency</span>
-          <span style={{ fontSize: "11px", color: "#22c55e", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase" }}>Speak now →</span>
+          <span style={{ fontSize: "13px", color: "#22c55e", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase" }}>Speak now →</span>
         </button>
       )}
 
@@ -510,7 +510,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
 
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", marginBottom: "6px" }}>
             <p style={{
-              fontSize: "10px",
+              fontSize: "13px",
               fontWeight: 800,
               letterSpacing: "0.1em",
               textTransform: "uppercase",
@@ -528,7 +528,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
                 background: "#ef4444",
                 border: "none",
                 color: "#fff",
-                fontSize: "11px",
+                fontSize: "13px",
                 fontWeight: 800,
                 cursor: "pointer",
                 display: "flex",
@@ -550,7 +550,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
               borderRadius: "10px",
               padding: "8px 12px",
               marginBottom: "12px",
-              fontSize: "12px",
+              fontSize: "13px",
               color: "hsl(var(--muted-foreground))",
               lineHeight: 1.5,
               textAlign: "left",
@@ -616,7 +616,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
           textAlign: "center",
         }}>
           <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, #22c55e, #4ade80)", borderRadius: "20px 20px 0 0" }} />
-          <p style={{ fontSize: "12px", fontWeight: 700, color: "#22c55e", margin: "0 0 12px", letterSpacing: "0.05em", textTransform: "uppercase" }}>
+          <p style={{ fontSize: "13px", fontWeight: 700, color: "#22c55e", margin: "0 0 12px", letterSpacing: "0.05em", textTransform: "uppercase" }}>
             Listening… ({timeLeft}s)
           </p>
           <div style={{ display: "flex", justifyContent: "center", marginBottom: "14px" }}>
@@ -661,7 +661,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
           borderRadius: "20px",
           padding: "20px",
         }}>
-          <p style={{ fontSize: "11px", fontWeight: 700, color: "#22c55e", margin: "0 0 8px", textTransform: "uppercase", letterSpacing: "0.08em" }}>
+          <p style={{ fontSize: "13px", fontWeight: 700, color: "#22c55e", margin: "0 0 8px", textTransform: "uppercase", letterSpacing: "0.08em" }}>
             I heard:
           </p>
           <div style={{
@@ -730,7 +730,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
         }}>
           <div style={{ fontSize: "32px", marginBottom: "12px", animation: "voiceWave 1s ease-in-out infinite" }}>🎯</div>
           <p style={{ fontSize: "14px", fontWeight: 700, color: "#22c55e", margin: "0 0 4px" }}>Finding your missions…</p>
-          <p style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", margin: 0 }}>Matching to your class right now</p>
+          <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: 0 }}>Matching to your class right now</p>
         </div>
       )}
 
@@ -744,7 +744,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
           <div style={{ height: "2px", background: "linear-gradient(90deg, #22c55e, #4ade80)" }} />
           <div style={{ padding: "16px 16px 4px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "4px" }}>
-              <p style={{ fontSize: "11px", fontWeight: 800, color: "#22c55e", margin: 0, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+              <p style={{ fontSize: "13px", fontWeight: 800, color: "#22c55e", margin: 0, textTransform: "uppercase", letterSpacing: "0.08em" }}>
                 3 Missions matched
               </p>
               <button
@@ -753,7 +753,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
                   background: "none",
                   border: "none",
                   color: "hsl(var(--muted-foreground))",
-                  fontSize: "11px",
+                  fontSize: "13px",
                   fontWeight: 600,
                   cursor: "pointer",
                   padding: "2px 6px",
@@ -763,7 +763,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
                 ↩ New emergency
               </button>
             </div>
-            <p style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", margin: "0 0 12px", fontStyle: "italic" }}>
+            <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: "0 0 12px", fontStyle: "italic" }}>
               Based on: "{transcript}"
             </p>
           </div>
@@ -789,11 +789,11 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
         }}>
           <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "10px" }}>
             <span style={{ fontSize: "16px" }}>⌨️</span>
-            <p style={{ fontSize: "11px", fontWeight: 800, color: "hsl(var(--primary))", margin: 0, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+            <p style={{ fontSize: "13px", fontWeight: 800, color: "hsl(var(--primary))", margin: 0, textTransform: "uppercase", letterSpacing: "0.08em" }}>
               Describe your emergency
             </p>
           </div>
-          <p style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", margin: "0 0 12px", lineHeight: 1.4 }}>
+          <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: "0 0 12px", lineHeight: 1.4 }}>
             Type your class situation and get 3 matched missions instantly.
           </p>
           <textarea

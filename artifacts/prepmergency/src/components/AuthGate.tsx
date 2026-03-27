@@ -34,7 +34,7 @@ function InputStyle(hasError?: boolean): React.CSSProperties {
 
 function LabelStyle(): React.CSSProperties {
   return {
-    fontSize: "14px",
+    fontSize: "16px",
     fontWeight: 600,
     color: "hsl(var(--muted-foreground))",
     letterSpacing: "0.06em",

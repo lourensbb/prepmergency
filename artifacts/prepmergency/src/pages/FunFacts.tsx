@@ -132,7 +132,7 @@ export default function FunFacts() {
             }}>
               Fun Facts
             </h1>
-            <p style={{ margin: 0, fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
+            <p style={{ margin: 0, fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
               {total > 0 ? `${total} classroom-ready facts` : "Loading facts..."}
             </p>
           </div>
@@ -159,7 +159,7 @@ export default function FunFacts() {
                   border: active ? `1.5px solid ${col.border}` : "1.5px solid hsl(var(--border))",
                   background: active ? col.bg : "hsl(var(--muted) / 0.4)",
                   color: active ? col.text : "hsl(var(--muted-foreground))",
-                  fontSize: "12px",
+                  fontSize: "13px",
                   fontWeight: active ? 700 : 400,
                   cursor: "pointer",
                   WebkitTapHighlightColor: "transparent",
@@ -204,7 +204,7 @@ export default function FunFacts() {
           </div>
         ) : currentFact && (
           <>
-            <div style={{ width: "100%", textAlign: "center", fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
+            <div style={{ width: "100%", textAlign: "center", fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
               {index + 1} of {total}
             </div>
 
@@ -265,7 +265,7 @@ export default function FunFacts() {
                   borderRadius: "20px",
                   backgroundColor: factCatColor.bg,
                   color: factCatColor.text,
-                  fontSize: "11px",
+                  fontSize: "13px",
                   fontWeight: 700,
                   letterSpacing: "0.05em",
                   textTransform: "uppercase",
@@ -279,7 +279,7 @@ export default function FunFacts() {
                   borderRadius: "20px",
                   backgroundColor: diffColor.bg,
                   color: diffColor.text,
-                  fontSize: "11px",
+                  fontSize: "13px",
                   fontWeight: 700,
                   letterSpacing: "0.05em",
                   textTransform: "capitalize",
@@ -369,7 +369,7 @@ export default function FunFacts() {
 
             <p style={{
               margin: 0,
-              fontSize: "11px",
+              fontSize: "13px",
               color: "hsl(var(--muted-foreground))",
               opacity: 0.6,
               textAlign: "center",

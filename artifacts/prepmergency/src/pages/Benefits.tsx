@@ -118,7 +118,7 @@ export default function Benefits({ token, isNewUser, onUpgrade, onContinueFree }
             }}>20</span>
             <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "13px", alignSelf: "center" }}>/ year</span>
           </div>
-          <p style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", margin: "0 0 16px" }}>
+          <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: "0 0 16px" }}>
             Billed in ZAR · pay via PayFast multi-currency
           </p>
 
@@ -138,7 +138,7 @@ export default function Benefits({ token, isNewUser, onUpgrade, onContinueFree }
                   <p style={{ margin: 0, fontSize: "13px", fontWeight: 600, color: "hsl(var(--foreground))" }}>
                     {f.title}
                   </p>
-                  <p style={{ margin: 0, fontSize: "12px", color: "hsl(var(--muted-foreground))", lineHeight: 1.4 }}>
+                  <p style={{ margin: 0, fontSize: "13px", color: "hsl(var(--muted-foreground))", lineHeight: 1.4 }}>
                     {f.desc}
                   </p>
                 </div>
@@ -193,7 +193,7 @@ export default function Benefits({ token, isNewUser, onUpgrade, onContinueFree }
         </button>
 
         <p style={{
-          fontSize: "10px",
+          fontSize: "13px",
           color: "hsl(var(--muted-foreground))",
           opacity: 0.5,
           textAlign: "center",

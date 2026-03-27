@@ -28,7 +28,7 @@ function getApiBase(): string {
 function StarRating({ count }: { count: number }) {
   const filled = Math.min(5, Math.round(count / 2));
   return (
-    <span style={{ color: "hsl(45 100% 60%)", fontSize: "12px", letterSpacing: "-1px" }}>
+    <span style={{ color: "hsl(45 100% 60%)", fontSize: "13px", letterSpacing: "-1px" }}>
       {"★".repeat(filled)}{"☆".repeat(5 - filled)}
     </span>
   );
@@ -38,7 +38,7 @@ function CategoryBadge({ category }: { category: string }) {
   const style = categoryStyle(category);
   return (
     <span style={{
-      fontSize: "10px",
+      fontSize: "13px",
       fontWeight: 700,
       padding: "2px 8px",
       borderRadius: "8px",
@@ -89,7 +89,7 @@ function LessonFeedCard({
         <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", marginBottom: "6px" }}>
           <CategoryBadge category={lesson.category} />
           {lesson.timeAvailable && (
-            <span style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", fontWeight: 500 }}>
+            <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", fontWeight: 500 }}>
               ⏱ {lesson.timeAvailable} min
             </span>
           )}
@@ -108,7 +108,7 @@ function LessonFeedCard({
         </p>
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
           <StarRating count={lesson.voteCount} />
-          <span style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
+          <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
             {lesson.voteCount} teacher{lesson.voteCount !== 1 ? "s" : ""} used this week
           </span>
         </div>
@@ -140,7 +140,7 @@ function LessonFeedCard({
         }}
       >
         <span style={{ fontSize: "16px", lineHeight: 1 }}>▲</span>
-        <span style={{ fontSize: "11px", fontWeight: 600 }}>{lesson.voteCount}</span>
+        <span style={{ fontSize: "13px", fontWeight: 600 }}>{lesson.voteCount}</span>
       </button>
     </div>
   );
@@ -387,7 +387,7 @@ export default function Community({ onSignIn }: CommunityProps) {
             }}>
               👥 Recommended by colleagues
             </h3>
-            <p style={{ margin: "0 0 12px", fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
+            <p style={{ margin: "0 0 12px", fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
               Community lessons marked as favourites by other teachers
             </p>
             {feed.recommended.length === 0 ? (

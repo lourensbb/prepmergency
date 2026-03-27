@@ -765,7 +765,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                 <p style={{ fontSize: "13px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#6EE7B7", margin: "0 0 4px" }}>
                   Learning outcome
                 </p>
-                <p style={{ fontSize: "15px", lineHeight: 1.5, color: "hsl(var(--foreground))", margin: 0 }}>
+                <p style={{ fontSize: "16px", lineHeight: 1.5, color: "hsl(var(--foreground))", margin: 0 }}>
                   {lesson.learningOutcome}
                 </p>
               </div>
@@ -936,7 +936,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                     {idx + 1}
                   </span>
                   <p style={{
-                    fontSize: "15px",
+                    fontSize: "16px",
                     lineHeight: 1.65,
                     color: "hsl(var(--foreground))",
                     margin: 0,
@@ -964,7 +964,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, #818cf8, #a78bfa)" }} />
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: claudeTips && tipsExpanded ? "12px" : "0" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ fontSize: "15px" }}>✨</span>
+              <span style={{ fontSize: "16px" }}>✨</span>
               <span style={{ fontSize: "13px", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: "#818cf8" }}>
                 Teaching Tips
               </span>
@@ -986,7 +986,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               {claudeTips.map((tip, i) => (
                 <li key={i} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
                   <span style={{ flexShrink: 0, width: "20px", height: "20px", borderRadius: "50%", background: "hsl(252 60% 30% / 0.6)", color: "#c4b5fd", fontSize: "13px", fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>
-                  <p style={{ margin: 0, color: "hsl(var(--foreground)/0.85)", fontSize: "15px", lineHeight: 1.6 }}>{tip}</p>
+                  <p style={{ margin: 0, color: "hsl(var(--foreground)/0.85)", fontSize: "16px", lineHeight: 1.6 }}>{tip}</p>
                 </li>
               ))}
             </ol>
@@ -998,7 +998,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                 width: "100%", minHeight: "48px", borderRadius: "10px", marginTop: "10px",
                 border: "1px solid hsl(252 60% 40% / 0.4)",
                 background: tipLoading ? "hsl(252 60% 20% / 0.5)" : "hsl(252 60% 25% / 0.4)",
-                color: "#c4b5fd", fontSize: "15px", fontWeight: 600,
+                color: "#c4b5fd", fontSize: "16px", fontWeight: 600,
                 cursor: tipLoading ? "default" : "pointer",
                 display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
                 WebkitTapHighlightColor: "transparent", transition: "background 0.15s",
@@ -1028,7 +1028,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               }}>
                 If they finish early
               </p>
-              <p style={{ fontSize: "15px", lineHeight: 1.65, color: "hsl(var(--foreground))", margin: 0 }}>
+              <p style={{ fontSize: "16px", lineHeight: 1.65, color: "hsl(var(--foreground))", margin: 0 }}>
                 {lesson.extension}
               </p>
             </div>
@@ -1055,16 +1055,16 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                       <span style={{
                         flexShrink: 0,
                         width: "44px",
-                        fontSize: "15px",
+                        fontSize: "16px",
                         fontWeight: 700,
                         color: "hsl(var(--primary))",
                       }}>
                         {seg.duration}
                       </span>
-                      <span style={{ fontSize: "15px", color: "hsl(var(--muted-foreground))", fontWeight: 600, flexShrink: 0 }}>
+                      <span style={{ fontSize: "16px", color: "hsl(var(--muted-foreground))", fontWeight: 600, flexShrink: 0 }}>
                         {seg.phase}
                       </span>
-                      <span style={{ fontSize: "15px", color: "hsl(var(--muted-foreground))" }}>
+                      <span style={{ fontSize: "16px", color: "hsl(var(--muted-foreground))" }}>
                         — {seg.activity}
                       </span>
                     </div>
@@ -1348,7 +1348,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                 🌿 Calm Wisdom Companion
               </p>
               <p style={{
-                fontSize: "15px", lineHeight: 1.7,
+                fontSize: "16px", lineHeight: 1.7,
                 color: wisdomLoading ? "hsl(var(--muted-foreground))" : "hsl(var(--foreground))",
                 margin: 0,
                 fontStyle: wisdomLoading ? "italic" : "normal",
@@ -1448,7 +1448,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                     border: "1px solid hsl(var(--border))",
                     backgroundColor: stepsRevealed === 0 ? "transparent" : "hsl(var(--card))",
                     color: stepsRevealed === 0 ? "hsl(var(--muted-foreground)/0.3)" : "hsl(var(--muted-foreground))",
-                    fontSize: "15px", fontWeight: 700,
+                    fontSize: "16px", fontWeight: 700,
                     cursor: stepsRevealed === 0 ? "default" : "pointer",
                     display: "flex", alignItems: "center", justifyContent: "center", gap: "4px",
                     transition: "all 0.15s", WebkitTapHighlightColor: "transparent",
@@ -1467,7 +1467,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                     flex: 1, padding: "14px 16px", minHeight: "54px",
                     borderRadius: "14px", border: "none",
                     background: "linear-gradient(135deg, #22c55e, #16a34a)",
-                    color: "#fff", fontSize: "15px", fontWeight: 800,
+                    color: "#fff", fontSize: "16px", fontWeight: 800,
                     cursor: "pointer", display: "flex", alignItems: "center",
                     justifyContent: "center", gap: "6px",
                     transition: "opacity 0.15s",

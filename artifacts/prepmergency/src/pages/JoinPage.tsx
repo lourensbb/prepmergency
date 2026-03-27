@@ -91,7 +91,7 @@ export default function JoinPage() {
                   width: "28px", height: "28px", borderRadius: "50%",
                   background: "rgba(240,78,35,0.15)", border: "1px solid rgba(240,78,35,0.3)",
                   display: "flex", alignItems: "center", justifyContent: "center",
-                  fontSize: "12px", fontWeight: 800, color: "#F04E23",
+                  fontSize: "13px", fontWeight: 800, color: "#F04E23",
                 }}>{s.n}</div>
                 <span style={{ fontSize: "13px", color: "rgba(255,255,255,0.7)", fontWeight: 600 }}>{s.label}</span>
               </div>
@@ -114,20 +114,20 @@ export default function JoinPage() {
             }}>
               <div style={{ fontSize: "28px", marginBottom: "10px" }}>{f.icon}</div>
               <div style={{ fontSize: "14px", fontWeight: 700, color: "#fff", marginBottom: "6px" }}>{f.title}</div>
-              <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.5)", lineHeight: 1.5 }}>{f.desc}</div>
+              <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.5)", lineHeight: 1.5 }}>{f.desc}</div>
             </div>
           ))}
         </div>
       </div>
 
       <div style={{ textAlign: "center", padding: "32px 24px 48px", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.25)", margin: "0 0 10px" }}>
+        <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.25)", margin: "0 0 10px" }}>
           © 2026 PrepMergency. No learner data collected.
         </p>
         <a
           href={`${appUrl}/docs`}
           style={{
-            fontSize: "12px", color: "rgba(255,255,255,0.35)", fontWeight: 600,
+            fontSize: "13px", color: "rgba(255,255,255,0.35)", fontWeight: 600,
             textDecoration: "underline", textDecorationColor: "rgba(255,255,255,0.15)",
           }}
         >

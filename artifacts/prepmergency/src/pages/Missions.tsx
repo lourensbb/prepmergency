@@ -7,7 +7,7 @@ type Screen = "landing" | "list" | "card" | "number-picker";
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <p style={{
-      fontSize: "10px",
+      fontSize: "13px",
       fontWeight: 800,
       letterSpacing: "0.12em",
       textTransform: "uppercase",
@@ -137,7 +137,7 @@ function StandardMissionCard({
           ← Back to list
         </button>
         <span style={{
-          fontSize: "12px",
+          fontSize: "13px",
           fontWeight: 700,
           color: "hsl(var(--muted-foreground))",
           letterSpacing: "0.04em",
@@ -368,7 +368,7 @@ function DualTechCard({
           ← Back to list
         </button>
         <span style={{
-          fontSize: "12px",
+          fontSize: "13px",
           fontWeight: 700,
           color: "hsl(var(--muted-foreground))",
           letterSpacing: "0.04em",
@@ -759,7 +759,7 @@ export default function Missions() {
         }}>
           <span style={{ fontSize: "14px" }}>🎯</span>
           <span style={{
-            fontSize: "11px",
+            fontSize: "13px",
             fontWeight: 800,
             letterSpacing: "0.1em",
             textTransform: "uppercase",

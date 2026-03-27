@@ -62,7 +62,7 @@ export default function About() {
             Emergency lessons for teachers. 60 seconds. No prep needed.
           </p>
           <p style={{
-            fontSize: "12px", color: "hsl(var(--muted-foreground))",
+            fontSize: "13px", color: "hsl(var(--muted-foreground))",
             margin: 0, opacity: 0.7,
           }}>
             Version 1.0 · {appUrl}
@@ -114,12 +114,12 @@ export default function About() {
               <p style={{ margin: "0 0 2px", fontSize: "16px", fontWeight: 800, color: "hsl(var(--foreground))", fontFamily: "var(--font-display)" }}>
                 Lourens Breytenbach
               </p>
-              <p style={{ margin: "0 0 4px", fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
+              <p style={{ margin: "0 0 4px", fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
                 Developer · South Africa
               </p>
               <a
                 href="mailto:lourens@breytenbach.co.za"
-                style={{ fontSize: "12px", color: "hsl(var(--primary))", textDecoration: "none", fontWeight: 600 }}
+                style={{ fontSize: "13px", color: "hsl(var(--primary))", textDecoration: "none", fontWeight: 600 }}
               >
                 lourens@breytenbach.co.za
               </a>
@@ -180,7 +180,7 @@ export default function About() {
           <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
             {["React", "TypeScript", "Vite", "Node.js", "PostgreSQL", "OpenRouter AI", "Anthropic Claude", "Replit"].map(tech => (
               <span key={tech} style={{
-                fontSize: "11px", fontWeight: 600,
+                fontSize: "13px", fontWeight: 600,
                 color: "hsl(var(--muted-foreground))",
                 background: "hsl(var(--muted) / 0.5)",
                 borderRadius: "20px", padding: "3px 10px",
@@ -201,13 +201,13 @@ export default function About() {
             © {year} Lourens Breytenbach
           </p>
           <p style={{
-            fontSize: "11px", color: "hsl(var(--muted-foreground))",
+            fontSize: "13px", color: "hsl(var(--muted-foreground))",
             margin: "0 0 4px", opacity: 0.7,
           }}>
             All Rights Reserved.
           </p>
           <p style={{
-            fontSize: "11px", color: "hsl(var(--muted-foreground))",
+            fontSize: "13px", color: "hsl(var(--muted-foreground))",
             margin: 0, opacity: 0.6,
           }}>
             PrepMergency is an independent product. Not affiliated with any school, district, or government body.

@@ -49,7 +49,7 @@ function SourceBadge({ source }: { source: "ai" | "community" }) {
   return (
     <span
       style={{
-        fontSize: "10px",
+        fontSize: "13px",
         fontWeight: 700,
         padding: "2px 7px",
         borderRadius: "6px",
@@ -94,7 +94,7 @@ function LessonListItem({
       <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
         <span
           style={{
-            fontSize: "11px",
+            fontSize: "13px",
             fontWeight: 700,
             padding: "3px 8px",
             borderRadius: "6px",
@@ -108,7 +108,7 @@ function LessonListItem({
         {record.timeAvailable && (
           <span
             style={{
-              fontSize: "11px",
+              fontSize: "13px",
               fontWeight: 600,
               padding: "3px 8px",
               borderRadius: "6px",
@@ -175,7 +175,7 @@ function SubmitForm({ onClose, categories }: { onClose: () => void; categories: 
 
   const labelStyle: React.CSSProperties = {
     display: "block",
-    fontSize: "12px",
+    fontSize: "13px",
     fontWeight: 700,
     letterSpacing: "0.08em",
     textTransform: "uppercase",
@@ -462,7 +462,7 @@ export default function Library({ onLessonSelect }: LibraryProps) {
               border: "1px solid hsl(var(--border))",
               backgroundColor: "hsl(211 50% 14%)",
               color: "hsl(var(--muted-foreground))",
-              fontSize: "12px",
+              fontSize: "13px",
               fontWeight: 600,
               cursor: "pointer",
               WebkitTapHighlightColor: "transparent",
@@ -493,7 +493,7 @@ export default function Library({ onLessonSelect }: LibraryProps) {
               border: `1px solid ${sheetsState === "error" ? "hsl(var(--destructive)/0.4)" : sheetsState === "done" ? "#22c55e40" : "hsl(34 100% 50% / 0.4)"}`,
               backgroundColor: sheetsState === "done" ? "hsl(142 70% 14%)" : sheetsState === "error" ? "hsl(var(--destructive)/0.1)" : "hsl(34 100% 12%)",
               color: sheetsState === "done" ? "#22c55e" : sheetsState === "error" ? "hsl(var(--destructive))" : "hsl(34 100% 70%)",
-              fontSize: "12px",
+              fontSize: "13px",
               fontWeight: 600,
               cursor: sheetsState === "loading" ? "default" : "pointer",
               WebkitTapHighlightColor: "transparent",
@@ -566,7 +566,7 @@ export default function Library({ onLessonSelect }: LibraryProps) {
               backgroundColor: selectedSource === src ? "hsl(var(--primary) / 0.12)" : "hsl(var(--card))",
               color: selectedSource === src ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
               cursor: "pointer",
-              fontSize: "12px",
+              fontSize: "13px",
               fontWeight: 600,
               WebkitTapHighlightColor: "transparent",
               transition: "all 0.15s",
@@ -585,7 +585,7 @@ export default function Library({ onLessonSelect }: LibraryProps) {
               backgroundColor: myLessons ? "hsl(var(--primary) / 0.12)" : "hsl(var(--card))",
               color: myLessons ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
               cursor: "pointer",
-              fontSize: "12px",
+              fontSize: "13px",
               fontWeight: 600,
               WebkitTapHighlightColor: "transparent",
               transition: "all 0.15s",
@@ -645,7 +645,7 @@ export default function Library({ onLessonSelect }: LibraryProps) {
       </div>
 
       {lessons.length > 0 && (
-        <p style={{ textAlign: "center", fontSize: "12px", color: "hsl(var(--muted-foreground))", marginTop: "20px" }}>
+        <p style={{ textAlign: "center", fontSize: "13px", color: "hsl(var(--muted-foreground))", marginTop: "20px" }}>
           {data?.total ?? lessons.length} lesson{(data?.total ?? lessons.length) !== 1 ? "s" : ""} in library
         </p>
       )}

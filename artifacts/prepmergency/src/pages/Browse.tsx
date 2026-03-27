@@ -124,7 +124,7 @@ function FilterChip({
       </span>
       {sub && (
         <span style={{
-          fontSize: "11px",
+          fontSize: "13px",
           opacity: selected ? 0.85 : 0.55,
           fontWeight: 500,
           letterSpacing: "0.01em",
@@ -145,7 +145,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
       marginBottom: "10px",
     }}>
       <p style={{
-        fontSize: "11px",
+        fontSize: "13px",
         fontWeight: 700,
         color: "hsl(var(--muted-foreground))",
         letterSpacing: "0.1em",
@@ -248,7 +248,7 @@ function LessonCard({
           </h3>
           <span style={{
             display: "inline-block",
-            fontSize: "11px",
+            fontSize: "13px",
             fontWeight: 700,
             color: "hsl(var(--primary))",
             background: "hsl(var(--primary) / 0.1)",
@@ -271,7 +271,7 @@ function LessonCard({
           <button
             onClick={() => onGenerateRequest({ timeAvailable: "30", classSize: "medium" })}
             style={{
-              fontSize: "12px",
+              fontSize: "13px",
               fontWeight: 700,
               color: "hsl(var(--primary))",
               background: "hsl(var(--primary) / 0.1)",
@@ -464,7 +464,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
                 alignItems: "center",
                 justifyContent: "center",
                 cursor: "pointer",
-                fontSize: "12px",
+                fontSize: "13px",
                 color: "hsl(var(--muted-foreground))",
                 flexShrink: 0,
                 WebkitTapHighlightColor: "transparent",
@@ -480,7 +480,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
             <button
               onClick={() => setSearchCategory(null)}
               style={{
-                fontSize: "11px",
+                fontSize: "13px",
                 fontWeight: 700,
                 padding: "4px 10px",
                 borderRadius: "8px",
@@ -498,7 +498,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
                 key={cat}
                 onClick={() => setSearchCategory(cat === searchCategory ? null : cat)}
                 style={{
-                  fontSize: "11px",
+                  fontSize: "13px",
                   fontWeight: 700,
                   padding: "4px 10px",
                   borderRadius: "8px",
@@ -580,7 +580,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
           ) : (
             <div>
               <p style={{
-                fontSize: "12px",
+                fontSize: "13px",
                 color: "hsl(var(--muted-foreground))",
                 marginBottom: "12px",
                 fontWeight: 600,
@@ -722,7 +722,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
           </div>
 
           <div style={{ marginBottom: "32px" }}>
-            <SectionLabel>Grade level <span style={{ fontWeight: 400, textTransform: "none", fontSize: "10px", opacity: 0.7 }}>(optional)</span></SectionLabel>
+            <SectionLabel>Grade level <span style={{ fontWeight: 400, textTransform: "none", fontSize: "13px", opacity: 0.7 }}>(optional)</span></SectionLabel>
             <div style={{ display: "flex", gap: "8px" }}>
               {GRADE_OPTIONS.map(({ value, label, sub, emoji }) => (
                 <FilterChip

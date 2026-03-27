@@ -84,7 +84,7 @@ export default function ShareRow({ message = DEFAULT_MSG, url = DEFAULT_URL, com
         <button onClick={handleNativeShare} style={{
           padding: "7px 14px", borderRadius: "10px",
           border: "1px solid rgba(240,78,35,0.3)", background: "rgba(240,78,35,0.1)", color: "#F04E23",
-          fontWeight: 700, fontSize: "12px", cursor: "pointer",
+          fontWeight: 700, fontSize: "13px", cursor: "pointer",
           WebkitTapHighlightColor: "transparent",
           display: "flex", alignItems: "center", gap: "5px",
         }}>
@@ -95,7 +95,7 @@ export default function ShareRow({ message = DEFAULT_MSG, url = DEFAULT_URL, com
         <button key={b.label} onClick={() => open(b.href)} style={{
           padding: "7px 14px", borderRadius: "10px",
           border: `1px solid ${b.border}`, background: b.bg, color: b.color,
-          fontWeight: 700, fontSize: "12px", cursor: "pointer",
+          fontWeight: 700, fontSize: "13px", cursor: "pointer",
           WebkitTapHighlightColor: "transparent",
           display: "flex", alignItems: "center", gap: "5px",
         }}>
@@ -105,7 +105,7 @@ export default function ShareRow({ message = DEFAULT_MSG, url = DEFAULT_URL, com
       <button id="pm-copy-btn" onClick={copyLink} style={{
         padding: "7px 14px", borderRadius: "10px",
         border: "1px solid hsl(var(--border))", background: "hsl(var(--card))", color: "hsl(var(--muted-foreground))",
-        fontWeight: 700, fontSize: "12px", cursor: "pointer",
+        fontWeight: 700, fontSize: "13px", cursor: "pointer",
         WebkitTapHighlightColor: "transparent",
       }}>
         Copy link
@@ -118,7 +118,7 @@ function btnStyle(color: string, bg: string, border: string) {
   return {
     padding: "6px 12px", borderRadius: "9px",
     border: `1px solid ${border}`, background: bg, color,
-    fontWeight: 700, fontSize: "11px", cursor: "pointer" as const,
+    fontWeight: 700, fontSize: "13px", cursor: "pointer" as const,
     WebkitTapHighlightColor: "transparent" as unknown as string,
   };
 }

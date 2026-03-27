@@ -46,13 +46,13 @@ export default function TestimonialTicker() {
   return (
     <div style={{ width: "100%", maxWidth: "360px", textAlign: "center", padding: "8px 0" }}>
       <p style={{
-        fontSize: "10px", fontWeight: 700, color: "hsl(var(--primary))",
+        fontSize: "13px", fontWeight: 700, color: "hsl(var(--primary))",
         letterSpacing: "0.1em", textTransform: "uppercase", margin: "0 0 4px",
       }}>
         What teachers are saying
       </p>
       <p style={{
-        fontSize: "12px", fontStyle: "italic",
+        fontSize: "13px", fontStyle: "italic",
         color: "hsl(var(--muted-foreground))",
         margin: 0, lineHeight: 1.5,
         opacity: visible ? 1 : 0,
