@@ -402,7 +402,7 @@ export function Docs() {
                 <div className="docs-pricing-note">Billed annually in ZAR via PayFast</div>
               </div>
               <div className="docs-pricing-card docs-pricing-card--pro" style={{ borderColor: "hsl(var(--primary))", position: "relative" }}>
-                <div style={{ position: "absolute", top: "-10px", left: "50%", transform: "translateX(-50%)", background: "hsl(var(--primary))", color: "#fff", borderRadius: "20px", padding: "2px 12px", fontSize: "11px", fontWeight: 800, letterSpacing: "0.06em", whiteSpace: "nowrap" }}>🔥 BEST VALUE</div>
+                <div style={{ position: "absolute", top: "-10px", left: "50%", transform: "translateX(-50%)", background: "hsl(var(--primary))", color: "#fff", borderRadius: "20px", padding: "2px 12px", fontSize: "13px", fontWeight: 800, letterSpacing: "0.06em", whiteSpace: "nowrap" }}>🔥 BEST VALUE</div>
                 <div className="docs-pricing-tier">Lifetime Access ⭐</div>
                 <div className="docs-pricing-price">R999</div>
                 <div className="docs-pricing-period">one-time · ~$55 USD · forever</div>
@@ -467,6 +467,9 @@ export function Docs() {
           </section>
 
           <footer className="docs-footer">
+            <p style={{ fontSize: "13px", fontStyle: "italic", color: "hsl(var(--muted-foreground))", marginBottom: "10px", lineHeight: 1.5 }}>
+              🛡️ All activities are designed for supervised classroom use only. Teachers remain fully responsible for learner welfare. No learner data is ever collected or stored.
+            </p>
             <p>© 2026 PrepMergency · No learner data collected · Built for teachers who care</p>
             <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
               <a

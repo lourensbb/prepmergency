@@ -147,7 +147,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
         .pf-btn-outline:hover { border-color: hsl(var(--foreground)/0.3); color: hsl(var(--foreground)); }
         .pf-secure-note {
           text-align: center;
-          font-size: 11px;
+          font-size: 13px;
           color: hsl(var(--muted-foreground));
           margin-top: 8px;
           opacity: 0.7;
@@ -261,7 +261,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
             <p style={{ margin: 0, fontSize: "22px", fontWeight: 800, fontFamily: "var(--font-display)", color: "hsl(var(--foreground))" }}>
               R79
             </p>
-            <p style={{ margin: 0, fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>/ month · ~$4.40 USD</p>
+            <p style={{ margin: 0, fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>/ month · ~$4.40 USD</p>
           </div>
         </div>
 
@@ -318,7 +318,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
             <p style={{ margin: 0, fontSize: "22px", fontWeight: 800, fontFamily: "var(--font-display)", color: "hsl(var(--foreground))" }}>
               R599
             </p>
-            <p style={{ margin: 0, fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>/ year · ~$33 USD</p>
+            <p style={{ margin: 0, fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>/ year · ~$33 USD</p>
           </div>
         </div>
 
@@ -383,7 +383,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
           color: "#fff",
           borderRadius: "20px",
           padding: "3px 12px",
-          fontSize: "11px",
+          fontSize: "13px",
           fontWeight: 800,
           letterSpacing: "0.08em",
           textTransform: "uppercase",
@@ -405,7 +405,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
           <p style={{ margin: 0, fontSize: "13px", fontWeight: 700, color: "hsl(var(--primary))" }}>
             🔥 Only <strong style={{ fontSize: "18px" }}>{remaining}</strong> lifetime accesses remaining
           </p>
-          <p style={{ margin: "2px 0 0", fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
+          <p style={{ margin: "2px 0 0", fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
             Once they're gone, Lifetime won't be offered again
           </p>
         </div>
@@ -422,8 +422,8 @@ export default function Upgrade({ onBack }: UpgradeProps) {
               lineHeight: 1,
             }}>999</span>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ color: "#22c55e", fontSize: "12px", fontWeight: 700, textDecoration: "line-through", opacity: 0.8 }}>R1 800/yr</span>
-              <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "12px" }}>one-time · forever</span>
+              <span style={{ color: "#22c55e", fontSize: "13px", fontWeight: 700, textDecoration: "line-through", opacity: 0.8 }}>R1 800/yr</span>
+              <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "13px" }}>one-time · forever</span>
             </div>
           </div>
           <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: 0 }}>
@@ -501,7 +501,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
       </div>
 
       <p style={{
-        fontSize: "12px",
+        fontSize: "13px",
         color: "hsl(var(--muted-foreground))",
         opacity: 0.5,
         textAlign: "center",
