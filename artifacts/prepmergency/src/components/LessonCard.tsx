@@ -112,7 +112,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
   const [wisdomReply, setWisdomReply] = useState<string | null>(null);
   const [wisdomLoading, setWisdomLoading] = useState(false);
 
-  const fetchWisdomReply = async (action: string) => {
+  const fetchWisdomReply = async (action: "Deepen" | "Polish Script" | "Fresh Twist" | "Coach Tip") => {
     if (wisdomLoading) return;
     setWisdomAction(action);
     setWisdomReply(null);
@@ -136,8 +136,9 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
       else setWisdomReply("Something went wrong — please try again.");
     } catch {
       setWisdomReply("Could not connect. Please try again.");
+    } finally {
+      setWisdomLoading(false);
     }
-    setWisdomLoading(false);
   };
 
   const fetchClaudeTips = async () => {
