@@ -426,7 +426,7 @@ export function Docs() {
                 <div className="docs-info-icon">👥</div>
                 <strong>Skool Community</strong>
                 <p>Join the PrepMergency Skool group to share lessons, ask questions, and vote on what gets built next. Free to join.</p>
-                <a href="https://www.skool.com/prepmergency" target="_blank" rel="noopener noreferrer" className="docs-link-btn">Join on Skool →</a>
+                <a href="https://www.skool.com/prepmergency-1067" target="_blank" rel="noopener noreferrer" className="docs-link-btn">Join on Skool →</a>
               </div>
               <div className="docs-info-card">
                 <div className="docs-info-icon">📧</div>
