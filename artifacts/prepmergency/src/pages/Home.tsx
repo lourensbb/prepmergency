@@ -70,6 +70,8 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
   const [pwaDismissed, setPwaDismissed] = useState(() => {
     try { return localStorage.getItem(PWA_DISMISSED_KEY) === "1"; } catch { return false; }
   });
+  const [hasScrolled, setHasScrolled] = useState(false);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const todaysTip = TEACHER_TIPS[Math.floor(Date.now() / 86400000) % TEACHER_TIPS.length];
 
   useEffect(() => {
@@ -79,6 +81,14 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
     };
     window.addEventListener("beforeinstallprompt", handler);
     return () => window.removeEventListener("beforeinstallprompt", handler);
+  }, []);
+
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const onScroll = () => { if (el.scrollTop > 40) setHasScrolled(true); };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -121,15 +131,18 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
   const totalTeachers = teacherCount ?? ((waitlistCount ?? 0) > 0 ? waitlistCount! : null);
 
   return (
-    <div style={{
-      minHeight: "calc(100dvh - 56px)",
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      padding: "0 20px 100px",
-      position: "relative",
-      overflow: "auto",
-    }}>
+    <div
+      ref={scrollContainerRef}
+      style={{
+        minHeight: "calc(100dvh - 56px)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        padding: "0 20px 100px",
+        position: "relative",
+        overflow: "auto",
+      }}
+    >
       <style>{`
         @keyframes pmFadeUp {
           from { opacity: 0; transform: translateY(14px); }
@@ -154,8 +167,8 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         zIndex: 0,
       }} />
 
-      {/* PWA Install Banner */}
-      {installPrompt && !pwaDismissed && (
+      {/* PWA Install Banner — only shown after user scrolls past hero */}
+      {hasScrolled && installPrompt && !pwaDismissed && (
         <div className="pm-anim" style={{
           position: "fixed",
           top: "8px",
@@ -259,9 +272,9 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         {/* Main headline */}
         <h1 style={{
           fontFamily: "var(--font-display)",
-          fontSize: "clamp(22px, 7vw, 34px)",
+          fontSize: "clamp(18px, 5.5vw, 24px)",
           fontWeight: 900,
-          lineHeight: 1.15,
+          lineHeight: 1.2,
           letterSpacing: "-0.03em",
           margin: "0 0 12px",
           color: "hsl(var(--foreground))",
@@ -564,7 +577,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
               <span style={{
                 width: "20px", height: "20px", borderRadius: "50%",
                 backgroundColor: "hsl(var(--primary)/0.2)", color: "hsl(var(--primary))",
-                fontSize: "10px", fontWeight: 700,
+                fontSize: "11px", fontWeight: 700,
                 display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
               }}>
                 {user.name.split(" ").map((w: string) => w[0]).join("").toUpperCase().slice(0, 2)}
@@ -637,7 +650,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           <div style={{ minWidth: 0 }}>
             <p style={{
               margin: "0 0 4px",
-              fontSize: "10px",
+              fontSize: "11px",
               fontWeight: 700,
               color: "hsl(var(--primary))",
               letterSpacing: "0.1em",
@@ -791,7 +804,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
                 {item.label}
               </button>
             ) : (
-              <span key={i} style={{ fontSize: "10px", color: "hsl(var(--muted-foreground))", opacity: 0.4 }}>·</span>
+              <span key={i} style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", opacity: 0.4 }}>·</span>
             )
           )}
         </div>
@@ -800,10 +813,10 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </p>
       </div>
 
-      {/* ═══ FLOATING BUTTONS ═══ */}
+      {/* ═══ FLOATING BUTTONS — deferred until user scrolls past hero ═══ */}
 
       {/* "Go Pro" — bottom-left, hidden for Pro users */}
-      {onUpgrade && !user?.isPro && (
+      {hasScrolled && onUpgrade && !user?.isPro && (
         <button
           onClick={onUpgrade}
           title="PrepMergency Pro — Annual Plan"
@@ -831,7 +844,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       )}
 
       {/* Watch video pill — bottom-right-ish */}
-      {onWatchVideo && (
+      {hasScrolled && onWatchVideo && (
         <button
           onClick={onWatchVideo}
           title="Watch the PrepMergency intro video"
@@ -859,7 +872,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       )}
 
       {/* "?" help button — bottom-right */}
-      {onShowOnboarding && (
+      {hasScrolled && onShowOnboarding && (
         <button
           onClick={onShowOnboarding}
           title="How to use PrepMergency"
