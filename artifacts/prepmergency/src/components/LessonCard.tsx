@@ -410,7 +410,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           flex: 1,
           textAlign: "center",
         }}>
-          {source === "chaos" ? "⚡ Chaos Mode" : source === "saved" ? "📌 Saved" : source === "library" ? "📚 Library" : "✨ AI Generated"}
+          {source === "chaos" ? "⚡ Quick Lesson" : source === "saved" ? "📌 Saved" : source === "library" ? "📚 Library" : "✨ AI Generated"}
         </span>
 
         <div style={{ display: "flex", alignItems: "center", gap: "2px", flexShrink: 0 }}>

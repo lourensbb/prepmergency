@@ -523,11 +523,11 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
                 </span>
               </div>
               <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: "0 0 12px", lineHeight: 1.5 }}>
-                Use Chaos Mode for an instant lesson — no internet needed.
+                Get an instant offline lesson — no internet needed.
               </p>
               <button
                 onClick={onChaosMode}
-                aria-label="Launch Chaos Mode for an instant offline lesson"
+                aria-label="Get an instant offline lesson"
                 style={{
                   width: "100%",
                   padding: "0 20px",
@@ -549,7 +549,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
                 }}
               >
                 <span aria-hidden="true">⚡</span>
-                Chaos Mode — instant lesson
+                Get an instant lesson
               </button>
             </div>
           )}
