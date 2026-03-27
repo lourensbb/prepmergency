@@ -32,7 +32,7 @@ router.get("/fun-facts", async (req, res) => {
 
     return res.json(facts);
   } catch (err) {
-    console.error("[fun-facts] GET error:", err);
+    req.log.error({ err }, "Failed to fetch fun facts");
     return res.status(500).json({ error: "Failed to fetch fun facts" });
   }
 });
