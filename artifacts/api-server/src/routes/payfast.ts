@@ -32,6 +32,14 @@ const PAYFAST_VALID_IPS = SANDBOX_MODE ? PAYFAST_SANDBOX_IPS : PAYFAST_PRODUCTIO
 const LIFETIME_TOTAL_SLOTS = 159;
 
 const PRODUCTS = {
+  monthly: {
+    itemName: "PrepMergency Monthly Subscription",
+    minAmountZAR: 79,
+    recurringAmount: "79.00",
+    frequency: "3",
+    cycles: "0",
+    subscriptionType: "1",
+  },
   annual: {
     itemName: "PrepMergency - One Year Full Access",
     minAmountZAR: 599,
@@ -49,6 +57,12 @@ export const SANDBOX_CONFIG = {
   actionUrl: SANDBOX_MODE
     ? "https://sandbox.payfast.co.za/eng/process"
     : "https://payment.payfast.io/eng/process",
+  monthlyAmount: String(PRODUCTS.monthly.minAmountZAR),
+  monthlyItemName: PRODUCTS.monthly.itemName,
+  monthlyRecurringAmount: PRODUCTS.monthly.recurringAmount,
+  monthlyFrequency: PRODUCTS.monthly.frequency,
+  monthlyCycles: PRODUCTS.monthly.cycles,
+  monthlySubscriptionType: PRODUCTS.monthly.subscriptionType,
   annualAmount: String(PRODUCTS.annual.minAmountZAR),
   annualItemName: PRODUCTS.annual.itemName,
   lifetimeAmount: String(PRODUCTS.lifetime.minAmountZAR),
@@ -139,9 +153,10 @@ router.post("/payfast/notify", async (req: Request, res: Response): Promise<void
     console.info(`PayFast notify [sandbox=${SANDBOX_MODE}] status=${paymentStatus} item="${itemName}" email=${emailAddress ?? "none"}`);
 
     const amountPaid = parseFloat(amountGross ?? "0");
+    const isMonthly = itemName === PRODUCTS.monthly.itemName && amountPaid >= PRODUCTS.monthly.minAmountZAR;
     const isLifetime = itemName === PRODUCTS.lifetime.itemName && amountPaid >= PRODUCTS.lifetime.minAmountZAR;
     const isAnnual = itemName === PRODUCTS.annual.itemName && amountPaid >= PRODUCTS.annual.minAmountZAR;
-    const isKnownProduct = isLifetime || isAnnual;
+    const isKnownProduct = isMonthly || isLifetime || isAnnual;
 
     if (isComplete && !isKnownProduct) {
       console.warn(`PayFast notify — unknown product or underpaid: item="${itemName}" amount=${amountGross}`);
@@ -151,21 +166,27 @@ router.post("/payfast/notify", async (req: Request, res: Response): Promise<void
 
     if (isComplete && isKnownProduct && emailAddress) {
       const matchedUsers = await db
-        .select({ id: users.id })
+        .select({ id: users.id, proExpiresAt: users.proExpiresAt })
         .from(users)
         .where(eq(users.email, emailAddress.toLowerCase().trim()))
         .limit(1);
 
       if (matchedUsers.length > 0) {
         linkedUserId = matchedUsers[0].id;
+        const currentExpiry = matchedUsers[0].proExpiresAt;
 
-        const proExpiresAt = isLifetime
-          ? new Date("2099-12-31T23:59:59Z")
-          : (() => {
-              const d = new Date();
-              d.setFullYear(d.getFullYear() + 1);
-              return d;
-            })();
+        let proExpiresAt: Date;
+
+        if (isLifetime) {
+          proExpiresAt = new Date("2099-12-31T23:59:59Z");
+        } else if (isMonthly) {
+          const base = currentExpiry && currentExpiry > new Date() ? new Date(currentExpiry) : new Date();
+          proExpiresAt = new Date(base);
+          proExpiresAt.setMonth(proExpiresAt.getMonth() + 1);
+        } else {
+          proExpiresAt = new Date();
+          proExpiresAt.setFullYear(proExpiresAt.getFullYear() + 1);
+        }
 
         await db
           .update(users)
@@ -175,7 +196,7 @@ router.post("/payfast/notify", async (req: Request, res: Response): Promise<void
         if (!SANDBOX_MODE) {
           tagKitSubscriberAsPro(emailAddress).catch(() => {});
         }
-        console.info(`PayFast: upgraded user ${linkedUserId} to Pro [lifetime=${isLifetime} expires=${proExpiresAt.toISOString()}] [sandbox=${SANDBOX_MODE}]`);
+        console.info(`PayFast: upgraded user ${linkedUserId} to Pro [monthly=${isMonthly} lifetime=${isLifetime} expires=${proExpiresAt.toISOString()}] [sandbox=${SANDBOX_MODE}]`);
       }
     }
 

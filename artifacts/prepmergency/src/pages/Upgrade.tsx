@@ -10,6 +10,12 @@ interface PayFastConfig {
   sandbox: boolean;
   merchantId: string;
   actionUrl: string;
+  monthlyAmount: string;
+  monthlyItemName: string;
+  monthlyRecurringAmount: string;
+  monthlyFrequency: string;
+  monthlyCycles: string;
+  monthlySubscriptionType: string;
   annualAmount: string;
   annualItemName: string;
   lifetimeAmount: string;
@@ -26,6 +32,12 @@ const DEFAULT_CONFIG: PayFastConfig = {
   sandbox: false,
   merchantId: "10010820",
   actionUrl: "https://payment.payfast.io/eng/process",
+  monthlyAmount: "79.00",
+  monthlyItemName: "PrepMergency Monthly Subscription",
+  monthlyRecurringAmount: "79.00",
+  monthlyFrequency: "3",
+  monthlyCycles: "0",
+  monthlySubscriptionType: "1",
   annualAmount: "599",
   annualItemName: "PrepMergency - One Year Full Access",
   lifetimeAmount: "999",
@@ -91,15 +103,15 @@ export default function Upgrade({ onBack }: UpgradeProps) {
           transition: transform 0.12s;
         }
         .payfast-btn-wrap input[type="image"]:active { transform: scale(0.97); }
-        .annual-btn-wrap { display: flex; justify-content: center; }
-        .annual-btn-wrap input[type="image"] {
+        .secondary-btn-wrap { display: flex; justify-content: center; }
+        .secondary-btn-wrap input[type="image"] {
           width: 100%;
           max-width: 240px;
           border-radius: 10px;
           cursor: pointer;
           transition: transform 0.12s, opacity 0.12s;
         }
-        .annual-btn-wrap input[type="image"]:active { transform: scale(0.97); opacity: 0.85; }
+        .secondary-btn-wrap input[type="image"]:active { transform: scale(0.97); opacity: 0.85; }
       `}</style>
 
       {/* Back button */}
@@ -182,11 +194,127 @@ export default function Upgrade({ onBack }: UpgradeProps) {
           maxWidth: "300px",
           margin: "0 auto",
         }}>
-          One payment. Full access. Every feature. Forever.*
+          Choose the plan that works for you. Cancel monthly anytime.
         </p>
       </div>
 
-      {/* ── LIFETIME HERO CARD ── */}
+      {/* ── 1. MONTHLY SUBSCRIPTION CARD ── */}
+      <div style={{
+        width: "100%",
+        maxWidth: "400px",
+        background: "hsl(var(--card))",
+        border: "1px solid hsl(var(--border))",
+        borderRadius: "18px",
+        padding: "20px 24px",
+        marginBottom: "12px",
+      }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "14px" }}>
+          <div>
+            <p style={{ margin: "0 0 2px", fontSize: "15px", fontWeight: 800, fontFamily: "var(--font-display)", color: "hsl(var(--foreground))" }}>
+              Monthly Plan
+            </p>
+            <p style={{ margin: 0, fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
+              Full Pro access · cancel anytime
+            </p>
+          </div>
+          <div style={{ textAlign: "right" }}>
+            <p style={{ margin: 0, fontSize: "22px", fontWeight: 800, fontFamily: "var(--font-display)", color: "hsl(var(--foreground))" }}>
+              R79
+            </p>
+            <p style={{ margin: 0, fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>/ month · ~$4.40 USD</p>
+          </div>
+        </div>
+
+        {!loading ? (
+          <form
+            name="PayFastMonthlyForm"
+            action={config.actionUrl}
+            method="post"
+            className="secondary-btn-wrap"
+          >
+            <input required type="hidden" name="cmd" value="_paynow" />
+            <input required type="hidden" name="receiver" value={config.merchantId} />
+            <input type="hidden" name="return_url" value={RETURN_URL} />
+            <input type="hidden" name="cancel_url" value={CANCEL_URL} />
+            <input type="hidden" name="notify_url" value={NOTIFY_URL} />
+            <input required type="hidden" name="amount" value={config.monthlyAmount} />
+            <input required type="hidden" name="item_name" value={config.monthlyItemName} />
+            <input type="hidden" name="item_description" value="PrepMergency Pro monthly subscription — unlimited AI lesson generation. Auto-renews monthly." />
+            <input required type="hidden" name="subscription_type" value={config.monthlySubscriptionType} />
+            <input type="hidden" name="recurring_amount" value={config.monthlyRecurringAmount} />
+            <input required type="hidden" name="cycles" value={config.monthlyCycles} />
+            <input required type="hidden" name="frequency" value={config.monthlyFrequency} />
+            <input
+              type="image"
+              src="https://my.payfast.io/images/buttons/Subscribe/Light-Large-Subscribe.png"
+              alt="Subscribe Monthly"
+              title="Subscribe with Payfast"
+            />
+          </form>
+        ) : (
+          <div style={{ textAlign: "center", padding: "12px", color: "hsl(var(--muted-foreground))", fontSize: "13px" }}>
+            Loading payment…
+          </div>
+        )}
+      </div>
+
+      {/* ── 2. ANNUAL CARD ── */}
+      <div style={{
+        width: "100%",
+        maxWidth: "400px",
+        background: "hsl(var(--card))",
+        border: "1px solid hsl(var(--border))",
+        borderRadius: "18px",
+        padding: "20px 24px",
+        marginBottom: "12px",
+      }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "14px" }}>
+          <div>
+            <p style={{ margin: "0 0 2px", fontSize: "15px", fontWeight: 800, fontFamily: "var(--font-display)", color: "hsl(var(--foreground))" }}>
+              Annual Plan
+            </p>
+            <p style={{ margin: 0, fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
+              Same Pro features · save vs monthly
+            </p>
+          </div>
+          <div style={{ textAlign: "right" }}>
+            <p style={{ margin: 0, fontSize: "22px", fontWeight: 800, fontFamily: "var(--font-display)", color: "hsl(var(--foreground))" }}>
+              R599
+            </p>
+            <p style={{ margin: 0, fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>/ year · ~$33 USD</p>
+          </div>
+        </div>
+
+        {!loading ? (
+          <form
+            name="PayFastAnnualForm"
+            action={config.actionUrl}
+            method="post"
+            className="secondary-btn-wrap"
+          >
+            <input required type="hidden" name="cmd" value="_paynow" />
+            <input required type="hidden" name="receiver" value={config.merchantId} />
+            <input type="hidden" name="return_url" value={RETURN_URL} />
+            <input type="hidden" name="cancel_url" value={CANCEL_URL} />
+            <input type="hidden" name="notify_url" value={NOTIFY_URL} />
+            <input required type="hidden" name="amount" value={config.annualAmount} />
+            <input required type="hidden" name="item_name" value={config.annualItemName} />
+            <input type="hidden" name="item_description" value="Full access to PrepMergency Pro for one year — unlimited AI lesson generation and all Pro features." />
+            <input
+              type="image"
+              src="https://my.payfast.io/images/buttons/BuyNow/Light-Large-BuyNow.png"
+              alt="Buy Now — Annual"
+              title="Buy Annual with Payfast"
+            />
+          </form>
+        ) : (
+          <div style={{ textAlign: "center", padding: "12px", color: "hsl(var(--muted-foreground))", fontSize: "13px" }}>
+            Loading payment…
+          </div>
+        )}
+      </div>
+
+      {/* ── 3. LIFETIME HERO CARD ── */}
       <div style={{
         width: "100%",
         maxWidth: "400px",
@@ -194,7 +322,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
         border: "2px solid hsl(var(--primary)/0.5)",
         borderRadius: "22px",
         padding: "24px",
-        marginBottom: "16px",
+        marginBottom: "20px",
         position: "relative",
         overflow: "hidden",
       }}>
@@ -255,7 +383,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
               letterSpacing: "-0.04em",
               lineHeight: 1,
             }}>999</span>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0px" }}>
+            <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ color: "#22c55e", fontSize: "12px", fontWeight: 700, textDecoration: "line-through", opacity: 0.8 }}>R1 800/yr</span>
               <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "12px" }}>one-time · forever</span>
             </div>
@@ -312,62 +440,6 @@ export default function Upgrade({ onBack }: UpgradeProps) {
         )}
       </div>
 
-      {/* ── ANNUAL SECONDARY CARD ── */}
-      <div style={{
-        width: "100%",
-        maxWidth: "400px",
-        background: "hsl(var(--card))",
-        border: "1px solid hsl(var(--border))",
-        borderRadius: "18px",
-        padding: "20px 24px",
-        marginBottom: "20px",
-      }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "14px" }}>
-          <div>
-            <p style={{ margin: "0 0 2px", fontSize: "15px", fontWeight: 800, fontFamily: "var(--font-display)", color: "hsl(var(--foreground))" }}>
-              Annual Plan
-            </p>
-            <p style={{ margin: 0, fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
-              Same Pro features · renews each year
-            </p>
-          </div>
-          <div style={{ textAlign: "right" }}>
-            <p style={{ margin: 0, fontSize: "22px", fontWeight: 800, fontFamily: "var(--font-display)", color: "hsl(var(--foreground))" }}>
-              R599
-            </p>
-            <p style={{ margin: 0, fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>/ year · ~$33 USD</p>
-          </div>
-        </div>
-
-        {!loading ? (
-          <form
-            name="PayFastAnnualForm"
-            action={config.actionUrl}
-            method="post"
-            className="annual-btn-wrap"
-          >
-            <input required type="hidden" name="cmd" value="_paynow" />
-            <input required type="hidden" name="receiver" value={config.merchantId} />
-            <input type="hidden" name="return_url" value={RETURN_URL} />
-            <input type="hidden" name="cancel_url" value={CANCEL_URL} />
-            <input type="hidden" name="notify_url" value={NOTIFY_URL} />
-            <input required type="hidden" name="amount" value={config.annualAmount} />
-            <input required type="hidden" name="item_name" value={config.annualItemName} />
-            <input type="hidden" name="item_description" value="Full access to PrepMergency Pro for one year — unlimited AI lesson generation and all Pro features." />
-            <input
-              type="image"
-              src="https://my.payfast.io/images/buttons/BuyNow/Light-Large-BuyNow.png"
-              alt="Buy Now — Annual"
-              title="Buy Annual with Payfast"
-            />
-          </form>
-        ) : (
-          <div style={{ textAlign: "center", padding: "12px", color: "hsl(var(--muted-foreground))", fontSize: "13px" }}>
-            Loading payment…
-          </div>
-        )}
-      </div>
-
       {/* Trust signals */}
       <div style={{
         display: "flex",
@@ -399,7 +471,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
         lineHeight: 1.5,
         margin: 0,
       }}>
-        *Lifetime access for the purchasing teacher. Annual plan grants 1 year of Pro access.
+        Monthly plan auto-renews each month. Annual plan grants 1-year access. Lifetime plan is permanent.
         All transactions processed securely by PayFast.
         {config.sandbox && " [SANDBOX — test mode active]"}
       </p>
