@@ -560,74 +560,158 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </div>
       )}
 
-      {/* ═══ QUOTA / AUTH PILL ═══ */}
+      {/* ═══ QUOTA / AUTH CARD ═══ */}
       <div className="pm-anim" style={{ animationDelay: "480ms", width: "100%", maxWidth: "var(--pm-container-width)", marginBottom: "20px", zIndex: 1 }}>
-        {!isLoggedIn ? (
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
+        {!isLoggedIn ? (() => {
+          const used = usageCount;
+          const total = FREE_LESSON_LIMIT;
+          const left = lessonsLeft;
+          const pct = Math.round((used / total) * 100);
+          const isLow = left <= 2 && left > 0;
+          const isEmpty = left === 0;
+          const borderColor = isEmpty ? "#ef4444" : isLow ? "#f59e0b" : "hsl(var(--border))";
+          const accent = isEmpty ? "#ef4444" : isLow ? "#f59e0b" : "hsl(var(--primary))";
+          const barFill = isEmpty ? "#ef4444" : isLow ? "#f59e0b" : "hsl(var(--primary))";
+          return (
             <div style={{
-              display: "inline-flex", alignItems: "center", gap: "6px",
-              backgroundColor: "hsl(var(--card))",
-              border: "1px solid hsl(var(--border))",
-              borderRadius: "24px", padding: "5px 14px",
+              background: "hsl(var(--card))",
+              border: `1.5px solid ${borderColor}`,
+              borderRadius: "16px",
+              padding: "16px",
             }}>
-              <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
-                {lessonsLeft === FREE_LESSON_LIMIT
-                  ? `✨ ${FREE_LESSON_LIMIT} free AI lessons — sign up anytime`
-                  : `${lessonsLeft} free AI lesson${lessonsLeft === 1 ? "" : "s"} remaining`}
-              </span>
-            </div>
-            <button
-              onClick={onSignIn}
-              style={{
-                background: "none", border: "none",
-                color: "hsl(var(--primary))", fontSize: "13px", fontWeight: 600,
-                cursor: "pointer", padding: "2px 8px",
-                WebkitTapHighlightColor: "transparent", opacity: 0.85,
-              }}
-            >
-              Sign in / Create account
-            </button>
-          </div>
-        ) : user ? (
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
-            <div style={{
-              display: "inline-flex", alignItems: "center", gap: "7px",
-              backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
-              borderRadius: "24px", padding: "5px 14px",
-            }}>
-              <span style={{
-                width: "20px", height: "20px", borderRadius: "50%",
-                backgroundColor: "hsl(var(--primary)/0.2)", color: "hsl(var(--primary))",
-                fontSize: "13px", fontWeight: 700,
-                display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
+              {/* Usage header */}
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" }}>
+                <span style={{ fontSize: "14px", fontWeight: 700, color: accent }}>
+                  {isEmpty ? "🔴 All free lessons used" : isLow ? `⚠️ ${left} free lesson${left === 1 ? "" : "s"} left` : `✨ ${left} of ${total} free lessons remaining`}
+                </span>
+                <span style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
+                  {used}/{total} used
+                </span>
+              </div>
+              {/* Progress bar */}
+              <div style={{
+                height: "6px", borderRadius: "4px",
+                backgroundColor: "hsl(var(--muted))",
+                marginBottom: "14px", overflow: "hidden",
               }}>
-                {user.name.split(" ").map((w: string) => w[0]).join("").toUpperCase().slice(0, 2)}
-              </span>
-              <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
-                {user.name}
-              </span>
-              {user.isPro && (
+                <div style={{
+                  height: "100%", borderRadius: "4px",
+                  width: `${Math.max(pct, used > 0 ? 8 : 0)}%`,
+                  backgroundColor: barFill,
+                  transition: "width 0.4s ease",
+                }} />
+              </div>
+              {/* Primary CTA */}
+              <button
+                onClick={onSignIn}
+                style={{
+                  width: "100%", minHeight: "50px",
+                  borderRadius: "12px", border: "none",
+                  background: `linear-gradient(135deg, ${accent}, ${isEmpty ? "#b91c1c" : isLow ? "#d97706" : "hsl(var(--primary)/0.8)"})`,
+                  color: "#fff",
+                  fontSize: "15px", fontWeight: 800,
+                  cursor: "pointer",
+                  display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
+                  WebkitTapHighlightColor: "transparent",
+                  boxShadow: `0 4px 14px ${accent}40`,
+                  letterSpacing: "0.01em",
+                  marginBottom: "10px",
+                }}
+              >
+                {isEmpty
+                  ? "Create free account — keep going →"
+                  : used === 0
+                  ? "Create free account — get 10 bonus lessons →"
+                  : "Sign up free — save your lessons →"}
+              </button>
+              {/* Secondary link */}
+              <p style={{ textAlign: "center", margin: 0 }}>
+                <button
+                  onClick={onSignIn}
+                  style={{
+                    background: "none", border: "none",
+                    color: "hsl(var(--muted-foreground))", fontSize: "13px",
+                    cursor: "pointer", textDecoration: "underline",
+                    WebkitTapHighlightColor: "transparent",
+                  }}
+                >
+                  Already have an account? Sign in
+                </button>
+              </p>
+              {/* Membership note */}
+              <p style={{ textAlign: "center", margin: "8px 0 0", fontSize: "12px", color: "hsl(var(--muted-foreground))", opacity: 0.7 }}>
+                Free account · 10 bonus lessons · upgrade anytime from R79/month
+              </p>
+            </div>
+          );
+        })() : user ? (
+          <div style={{
+            background: "hsl(var(--card))",
+            border: "1px solid hsl(var(--border))",
+            borderRadius: "14px",
+            padding: "12px 16px",
+          }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <span style={{
+                  width: "28px", height: "28px", borderRadius: "50%",
+                  backgroundColor: "hsl(var(--primary)/0.2)", color: "hsl(var(--primary))",
+                  fontSize: "12px", fontWeight: 700,
+                  display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
+                }}>
+                  {user.name.split(" ").map((w: string) => w[0]).join("").toUpperCase().slice(0, 2)}
+                </span>
+                <span style={{ fontSize: "14px", fontWeight: 600, color: "hsl(var(--foreground))" }}>
+                  {user.name}
+                </span>
+              </div>
+              {user.isPro ? (
                 <span style={{
                   fontSize: "13px", fontWeight: 700, color: "#f59e0b",
                   background: "rgba(245,158,11,0.12)", borderRadius: "8px",
-                  padding: "2px 8px", letterSpacing: "0.04em",
+                  padding: "3px 10px",
                 }}>
                   ⭐ PRO
                 </span>
+              ) : (
+                <button
+                  onClick={onUpgrade}
+                  style={{
+                    background: "hsl(var(--primary))", border: "none",
+                    color: "#fff", fontSize: "13px", fontWeight: 700,
+                    borderRadius: "8px", padding: "4px 12px", minHeight: "32px",
+                    cursor: "pointer", WebkitTapHighlightColor: "transparent",
+                  }}
+                >
+                  Upgrade
+                </button>
               )}
             </div>
-            {!user.isPro && (
-              <div style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", opacity: 0.8 }}>
-                {(() => {
-                  const total = 5 + (user.bonusCredits ?? 0);
-                  const used = user.freeUsageCount ?? 0;
-                  const left = Math.max(0, total - used);
-                  return left > 0
-                    ? `${used} of ${total} free lessons used · ${left} left`
-                    : `All ${total} free lessons used — go Pro for more`;
-                })()}
-              </div>
-            )}
+            {!user.isPro && (() => {
+              const total = 5 + (user.bonusCredits ?? 0);
+              const used = user.freeUsageCount ?? 0;
+              const left = Math.max(0, total - used);
+              const pct = Math.round((used / total) * 100);
+              const isLow = left <= 2 && left > 0;
+              const isEmpty = left === 0;
+              return (
+                <div style={{ marginTop: "10px" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "5px" }}>
+                    <span style={{ fontSize: "12px", color: isEmpty ? "#ef4444" : isLow ? "#f59e0b" : "hsl(var(--muted-foreground))" }}>
+                      {isEmpty ? "All lessons used — upgrade for more" : `${left} free lesson${left === 1 ? "" : "s"} left`}
+                    </span>
+                    <span style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>{used}/{total}</span>
+                  </div>
+                  <div style={{ height: "5px", borderRadius: "3px", backgroundColor: "hsl(var(--muted))", overflow: "hidden" }}>
+                    <div style={{
+                      height: "100%", borderRadius: "3px",
+                      width: `${Math.max(pct, used > 0 ? 8 : 0)}%`,
+                      backgroundColor: isEmpty ? "#ef4444" : isLow ? "#f59e0b" : "hsl(var(--primary))",
+                    }} />
+                  </div>
+                </div>
+              );
+            })()}
           </div>
         ) : null}
       </div>
