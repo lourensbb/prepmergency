@@ -319,7 +319,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </div>
 
         {/* ═══ PANIC BUTTON ═══ */}
-        <div className="pm-anim" style={{ animationDelay: "120ms", marginBottom: "22px", width: "100%", maxWidth: "var(--pm-container-width)" }}>
+        <div className="pm-anim" style={{ animationDelay: "120ms", marginBottom: "28px", width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: "14px" }}>
           <button
             ref={panicRef}
             onClick={() => {
@@ -330,50 +330,74 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             }}
             disabled={rescueMode !== "idle"}
             style={{
-              width: "100%",
-              height: "72px",
-              borderRadius: "20px",
+              width: "172px",
+              height: "172px",
+              borderRadius: "50%",
               border: rescueMode === "green" || rescueMode === "overlay"
-                ? "2px solid rgba(34,197,94,0.5)"
+                ? "3px solid rgba(34,197,94,0.5)"
                 : rescueMode === "amber"
-                  ? "2px solid rgba(251,191,36,0.5)"
-                  : "2px solid hsl(18 100% 62% / 0.4)",
+                  ? "3px solid rgba(251,191,36,0.5)"
+                  : "3px solid hsl(18 100% 62% / 0.5)",
               background: rescueMode === "green" || rescueMode === "overlay"
-                ? "linear-gradient(135deg, #22c55e 0%, #16a34a 100%)"
+                ? "linear-gradient(145deg, #22c55e 0%, #15803d 100%)"
                 : rescueMode === "amber"
-                  ? "linear-gradient(135deg, hsl(38 100% 58%) 0%, hsl(28 100% 50%) 100%)"
-                  : "linear-gradient(135deg, hsl(22 100% 60%) 0%, hsl(8 100% 46%) 100%)",
+                  ? "linear-gradient(145deg, hsl(38 100% 60%) 0%, hsl(28 100% 48%) 100%)"
+                  : "linear-gradient(145deg, hsl(16 100% 62%) 0%, hsl(4 100% 44%) 100%)",
               color: "#fff",
               cursor: rescueMode !== "idle" ? "default" : "pointer",
               display: "flex",
-              alignItems: "center", justifyContent: "center",
-              gap: "10px",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "6px",
               animation: rescueMode === "green" || rescueMode === "overlay"
                 ? "rescueGlow 2.4s ease-in-out infinite"
                 : "panicGlow 2.4s ease-in-out infinite",
               WebkitTapHighlightColor: "transparent",
-              transition: "background 0.6s ease, border-color 0.6s ease, transform 0.1s ease",
+              transition: "background 0.6s ease, border-color 0.6s ease, transform 0.15s ease",
               userSelect: "none",
-              boxShadow: "0 4px 20px hsl(var(--primary) / 0.35)",
+              flexShrink: 0,
             }}
-            onPointerDown={e => { if (rescueMode === "idle") e.currentTarget.style.transform = "scale(0.97)"; }}
+            onPointerDown={e => { if (rescueMode === "idle") e.currentTarget.style.transform = "scale(0.94)"; }}
             onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; }}
             onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
             aria-label={rescueMode !== "idle" ? "On the way…" : "I need a lesson NOW"}
           >
-            <span style={{ fontSize: "24px", lineHeight: 1, transition: "transform 0.4s ease", transform: rescueMode !== "idle" ? "scale(1.1)" : "scale(1)" }}>
+            <span style={{
+              fontSize: "52px",
+              lineHeight: 1,
+              transition: "transform 0.4s ease",
+              transform: rescueMode !== "idle" ? "scale(1.12)" : "scale(1)",
+              display: "block",
+            }}>
               {rescueMode !== "idle" ? "🚑" : "🚨"}
             </span>
             <span style={{
               fontFamily: "var(--font-display)",
-              fontSize: "clamp(17px, 4.5vw, 20px)",
+              fontSize: "13px",
               fontWeight: 900,
-              letterSpacing: "-0.01em",
+              letterSpacing: "0.02em",
+              textTransform: "uppercase",
+              textAlign: "center",
+              lineHeight: 1.2,
+              maxWidth: "110px",
               transition: "opacity 0.3s ease",
             }}>
-              {rescueMode !== "idle" ? "On the way…" : "I need a lesson NOW"}
+              {rescueMode !== "idle" ? "On the way…" : "Lesson NOW"}
             </span>
           </button>
+
+          {/* Label below the button */}
+          <p style={{
+            margin: 0,
+            fontSize: "13px",
+            fontWeight: 600,
+            color: "hsl(var(--muted-foreground))",
+            textAlign: "center",
+            letterSpacing: "0.02em",
+          }}>
+            {rescueMode !== "idle" ? "Getting your lesson ready…" : "Tap for an instant lesson — no prep needed"}
+          </p>
         </div>
 
         {/* Rescue overlay — sits outside the above-fold container so it covers everything */}
