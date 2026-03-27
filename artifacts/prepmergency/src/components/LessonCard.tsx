@@ -444,7 +444,10 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             </span>
           </button>
           <button
-            onClick={() => setGuideMode(g => !g)}
+            onClick={() => setGuideMode(g => {
+              if (!g) setStepsRevealed(0);
+              return !g;
+            })}
             aria-label={guideMode ? "Switch to normal mode" : "Switch to Guide Me mode"}
             aria-pressed={guideMode}
             title={guideMode ? "Guide Me mode ON — tap to switch" : "Guide Me mode — manual step-through"}
@@ -1094,9 +1097,14 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           </div>
         )}
 
+        {/* Stage 4 guaranteed scroll anchor — always present when step 3 is revealed */}
+        {stepsRevealed >= 3 && (
+          <div data-stage="4" style={{ height: 0, overflow: "hidden" }} aria-hidden="true" />
+        )}
+
         {/* Step 3: differentiation, closing, wisdom, share */}
         {stepsRevealed >= 3 && hasDiff && (
-          <div data-stage="4" style={{
+          <div style={{
             borderTop: "1px solid hsl(var(--border))",
             paddingTop: "20px",
             marginBottom: "20px",
