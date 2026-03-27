@@ -39,7 +39,9 @@ export const SANDBOX_CONFIG = {
     ? "https://sandbox.payfast.co.za/eng/process"
     : "https://payment.payfast.io/eng/process",
   annualAmount: "599",
+  annualItemName: "PrepMergency - One Year Full Access",
   lifetimeAmount: "999",
+  lifetimeItemName: "PrepMergency - Lifetime Access",
   amount: "599",
 };
 
@@ -126,33 +128,26 @@ router.post("/payfast/notify", async (req: Request, res: Response): Promise<void
     console.info(`PayFast notify [sandbox=${SANDBOX_MODE}] status=${paymentStatus} item="${itemName}" email=${emailAddress ?? "none"}`);
 
     const isLifetime = itemName.toLowerCase().includes("lifetime");
-    const isMonthly = itemName.toLowerCase().includes("monthly");
 
     let linkedUserId: string | null = null;
 
     if (isComplete && emailAddress) {
       const matchedUsers = await db
-        .select({ id: users.id, proExpiresAt: users.proExpiresAt })
+        .select({ id: users.id })
         .from(users)
         .where(eq(users.email, emailAddress.toLowerCase().trim()))
         .limit(1);
 
       if (matchedUsers.length > 0) {
         linkedUserId = matchedUsers[0].id;
-        const currentExpiry = matchedUsers[0].proExpiresAt;
 
-        let proExpiresAt: Date;
-
-        if (isLifetime) {
-          proExpiresAt = new Date("2099-12-31T23:59:59Z");
-        } else if (isMonthly) {
-          const base = currentExpiry && currentExpiry > new Date() ? new Date(currentExpiry) : new Date();
-          proExpiresAt = new Date(base);
-          proExpiresAt.setMonth(proExpiresAt.getMonth() + 1);
-        } else {
-          proExpiresAt = new Date();
-          proExpiresAt.setFullYear(proExpiresAt.getFullYear() + 1);
-        }
+        const proExpiresAt = isLifetime
+          ? new Date("2099-12-31T23:59:59Z")
+          : (() => {
+              const d = new Date();
+              d.setFullYear(d.getFullYear() + 1);
+              return d;
+            })();
 
         await db
           .update(users)
@@ -162,7 +157,7 @@ router.post("/payfast/notify", async (req: Request, res: Response): Promise<void
         if (!SANDBOX_MODE) {
           tagKitSubscriberAsPro(emailAddress).catch(() => {});
         }
-        console.info(`PayFast: upgraded user ${linkedUserId} to Pro [lifetime=${isLifetime} monthly=${isMonthly} expires=${proExpiresAt.toISOString()}] [sandbox=${SANDBOX_MODE}]`);
+        console.info(`PayFast: upgraded user ${linkedUserId} to Pro [lifetime=${isLifetime} expires=${proExpiresAt.toISOString()}] [sandbox=${SANDBOX_MODE}]`);
       }
     }
 

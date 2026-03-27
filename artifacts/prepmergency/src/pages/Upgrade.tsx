@@ -11,7 +11,9 @@ interface PayFastConfig {
   merchantId: string;
   actionUrl: string;
   annualAmount: string;
+  annualItemName: string;
   lifetimeAmount: string;
+  lifetimeItemName: string;
 }
 
 interface LifetimeSlots {
@@ -25,7 +27,9 @@ const DEFAULT_CONFIG: PayFastConfig = {
   merchantId: "10010820",
   actionUrl: "https://payment.payfast.io/eng/process",
   annualAmount: "599",
+  annualItemName: "PrepMergency - One Year Full Access",
   lifetimeAmount: "999",
+  lifetimeItemName: "PrepMergency - Lifetime Access",
 };
 
 const FEATURES = [
@@ -292,7 +296,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
             <input type="hidden" name="cancel_url" value={CANCEL_URL} />
             <input type="hidden" name="notify_url" value={NOTIFY_URL} />
             <input required type="hidden" name="amount" value={config.lifetimeAmount} />
-            <input required type="hidden" name="item_name" value="PrepMergency - Lifetime Access" />
+            <input required type="hidden" name="item_name" value={config.lifetimeItemName} />
             <input type="hidden" name="item_description" value="Permanent lifetime access to PrepMergency Pro — all features, all future updates, forever." />
             <input
               type="image"
@@ -348,7 +352,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
             <input type="hidden" name="cancel_url" value={CANCEL_URL} />
             <input type="hidden" name="notify_url" value={NOTIFY_URL} />
             <input required type="hidden" name="amount" value={config.annualAmount} />
-            <input required type="hidden" name="item_name" value="PrepMergency - One Year Full Access" />
+            <input required type="hidden" name="item_name" value={config.annualItemName} />
             <input type="hidden" name="item_description" value="Full access to PrepMergency Pro for one year — unlimited AI lesson generation and all Pro features." />
             <input
               type="image"
