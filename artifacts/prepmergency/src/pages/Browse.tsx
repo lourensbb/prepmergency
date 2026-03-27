@@ -419,103 +419,6 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
   return (
     <div style={{ padding: "24px 20px 32px", maxWidth: "480px", margin: "0 auto" }}>
 
-      <div style={{ marginBottom: "20px", position: "relative" }}>
-        <div style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "10px",
-          background: "hsl(var(--card))",
-          border: "1.5px solid hsl(var(--border))",
-          borderRadius: "16px",
-          padding: "0 16px",
-          height: "52px",
-          transition: "border-color 0.15s",
-        }}>
-          <span style={{ fontSize: "18px", opacity: 0.5, flexShrink: 0 }}>🔍</span>
-          <input
-            ref={searchInputRef}
-            type="search"
-            placeholder="Search lessons…"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            aria-label="Search lessons"
-            style={{
-              flex: 1,
-              background: "transparent",
-              border: "none",
-              outline: "none",
-              color: "hsl(var(--foreground))",
-              fontSize: "15px",
-              fontFamily: "var(--font-sans)",
-              caretColor: "hsl(var(--primary))",
-            }}
-          />
-          {searchQuery && (
-            <button
-              onClick={clearSearch}
-              aria-label="Clear search"
-              style={{
-                background: "hsl(var(--muted))",
-                border: "none",
-                borderRadius: "50%",
-                width: "24px",
-                height: "24px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "pointer",
-                fontSize: "13px",
-                color: "hsl(var(--muted-foreground))",
-                flexShrink: 0,
-                WebkitTapHighlightColor: "transparent",
-              }}
-            >
-              ✕
-            </button>
-          )}
-        </div>
-
-        {isSearchMode && (
-          <div style={{ display: "flex", gap: "6px", marginTop: "10px", flexWrap: "wrap" }}>
-            <button
-              onClick={() => setSearchCategory(null)}
-              style={{
-                fontSize: "13px",
-                fontWeight: 700,
-                padding: "4px 10px",
-                borderRadius: "8px",
-                border: "1px solid " + (searchCategory === null ? "hsl(var(--primary))" : "hsl(var(--border))"),
-                background: searchCategory === null ? "hsl(var(--primary) / 0.15)" : "transparent",
-                color: searchCategory === null ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
-                cursor: "pointer",
-                WebkitTapHighlightColor: "transparent",
-              }}
-            >
-              All
-            </button>
-            {CATEGORY_OPTIONS.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSearchCategory(cat === searchCategory ? null : cat)}
-                style={{
-                  fontSize: "13px",
-                  fontWeight: 700,
-                  padding: "4px 10px",
-                  borderRadius: "8px",
-                  border: "1px solid " + (searchCategory === cat ? "hsl(var(--primary))" : "hsl(var(--border))"),
-                  background: searchCategory === cat ? "hsl(var(--primary) / 0.15)" : "transparent",
-                  color: searchCategory === cat ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
-                  cursor: "pointer",
-                  WebkitTapHighlightColor: "transparent",
-                }}
-              >
-                {CATEGORY_EMOJI[cat]} {cat}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
       {isSearchMode ? (
         <div>
           {isSearching ? (
@@ -796,6 +699,83 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
           )}
         </>
       )}
+
+      {/* ═══ SEARCH — at the bottom for when there's time to browse ═══ */}
+      <div style={{ marginTop: "28px" }}>
+        <p style={{
+          fontSize: "13px", fontWeight: 600, color: "hsl(var(--muted-foreground))",
+          letterSpacing: "0.05em", textTransform: "uppercase", margin: "0 0 8px",
+        }}>
+          Or browse the lesson library
+        </p>
+        <div style={{
+          display: "flex", alignItems: "center", gap: "10px",
+          background: "hsl(var(--card))", border: "1.5px solid hsl(var(--border))",
+          borderRadius: "16px", padding: "0 16px", height: "52px",
+          transition: "border-color 0.15s",
+        }}>
+          <span style={{ fontSize: "18px", opacity: 0.5, flexShrink: 0 }}>🔍</span>
+          <input
+            ref={searchInputRef}
+            type="search"
+            placeholder="Search lessons…"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label="Search lessons"
+            style={{
+              flex: 1, background: "transparent", border: "none", outline: "none",
+              color: "hsl(var(--foreground))", fontSize: "15px",
+              fontFamily: "var(--font-sans)", caretColor: "hsl(var(--primary))",
+            }}
+          />
+          {searchQuery && (
+            <button
+              onClick={clearSearch}
+              aria-label="Clear search"
+              style={{
+                background: "hsl(var(--muted))", border: "none", borderRadius: "50%",
+                width: "24px", height: "24px", display: "flex", alignItems: "center",
+                justifyContent: "center", cursor: "pointer", fontSize: "13px",
+                color: "hsl(var(--muted-foreground))", flexShrink: 0,
+                WebkitTapHighlightColor: "transparent",
+              }}
+            >
+              ✕
+            </button>
+          )}
+        </div>
+        {isSearchMode && (
+          <div style={{ display: "flex", gap: "6px", marginTop: "10px", flexWrap: "wrap" }}>
+            <button
+              onClick={() => setSearchCategory(null)}
+              style={{
+                fontSize: "13px", fontWeight: 700, padding: "4px 10px", borderRadius: "8px",
+                border: "1px solid " + (searchCategory === null ? "hsl(var(--primary))" : "hsl(var(--border))"),
+                background: searchCategory === null ? "hsl(var(--primary) / 0.15)" : "transparent",
+                color: searchCategory === null ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
+                cursor: "pointer", WebkitTapHighlightColor: "transparent",
+              }}
+            >
+              All
+            </button>
+            {CATEGORY_OPTIONS.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSearchCategory(cat === searchCategory ? null : cat)}
+                style={{
+                  fontSize: "13px", fontWeight: 700, padding: "4px 10px", borderRadius: "8px",
+                  border: "1px solid " + (searchCategory === cat ? "hsl(var(--primary))" : "hsl(var(--border))"),
+                  background: searchCategory === cat ? "hsl(var(--primary) / 0.15)" : "transparent",
+                  color: searchCategory === cat ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
+                  cursor: "pointer", WebkitTapHighlightColor: "transparent",
+                }}
+              >
+                {CATEGORY_EMOJI[cat]} {cat}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
