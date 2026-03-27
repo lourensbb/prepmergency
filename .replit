@@ -54,3 +54,6 @@ channel = "stable-25_05"
 
 [userenv.shared]
 SKOOL_COMMUNITY_URL = "https://www.skool.com/prepmergency-1067"
+
+[userenv.development]
+PAYFAST_SANDBOX = "true"

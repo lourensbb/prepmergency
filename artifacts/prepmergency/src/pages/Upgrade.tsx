@@ -1,8 +1,24 @@
+import { useState, useEffect } from "react";
+
 const FALLBACK_ORIGIN = "https://lesson-generator.replit.app";
 const APP_ORIGIN = typeof window !== "undefined" ? window.location.origin : FALLBACK_ORIGIN;
 const RETURN_URL = `${APP_ORIGIN}/payment-success.html`;
 const CANCEL_URL = `${APP_ORIGIN}/payment-cancel.html`;
 const NOTIFY_URL = `${APP_ORIGIN}/api/payfast/notify`;
+
+interface PayFastConfig {
+  sandbox: boolean;
+  merchantId: string;
+  actionUrl: string;
+  amount: string;
+}
+
+const DEFAULT_CONFIG: PayFastConfig = {
+  sandbox: false,
+  merchantId: "10010820",
+  actionUrl: "https://payment.payfast.io/eng/process",
+  amount: "365",
+};
 
 const FEATURES = [
   { icon: "⚡", label: "Unlimited AI lesson generation" },
@@ -18,6 +34,17 @@ interface UpgradeProps {
 }
 
 export default function Upgrade({ onBack }: UpgradeProps) {
+  const [config, setConfig] = useState<PayFastConfig>(DEFAULT_CONFIG);
+  const [configLoading, setConfigLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/payfast/config")
+      .then(r => r.json())
+      .then((data: PayFastConfig) => setConfig(data))
+      .catch(() => {})
+      .finally(() => setConfigLoading(false));
+  }, []);
+
   return (
     <div style={{
       minHeight: "calc(100dvh - 65px)",
@@ -65,6 +92,27 @@ export default function Upgrade({ onBack }: UpgradeProps) {
       >
         ← Back
       </button>
+
+      {/* Sandbox mode banner */}
+      {config.sandbox && (
+        <div style={{
+          width: "100%",
+          maxWidth: "360px",
+          background: "hsl(45 100% 40% / 0.15)",
+          border: "2px dashed hsl(45 100% 50%)",
+          borderRadius: "12px",
+          padding: "10px 16px",
+          marginBottom: "16px",
+          textAlign: "center",
+        }}>
+          <span style={{ fontSize: "14px", fontWeight: 700, color: "hsl(45 100% 60%)" }}>
+            🧪 SANDBOX TEST MODE — no real money charged
+          </span>
+          <p style={{ fontSize: "13px", color: "hsl(45 100% 50%)", margin: "4px 0 0", opacity: 0.85 }}>
+            Use PayFast test card: 4000 0000 0000 0002 · Any future date · CVV 123
+          </p>
+        </div>
+      )}
 
       {/* Header */}
       <div style={{ textAlign: "center", marginBottom: "24px" }}>
@@ -165,27 +213,34 @@ export default function Upgrade({ onBack }: UpgradeProps) {
         </div>
 
         {/* PayFast Buy Now form */}
-        <form
-          name="PayFastPayNowForm"
-          action="https://payment.payfast.io/eng/process"
-          method="post"
-          className="payfast-btn-wrap"
-        >
-          <input required type="hidden" name="cmd" value="_paynow" />
-          <input required type="hidden" name="receiver" value="10010820" />
-          <input type="hidden" name="return_url" value={RETURN_URL} />
-          <input type="hidden" name="cancel_url" value={CANCEL_URL} />
-          <input type="hidden" name="notify_url" value={NOTIFY_URL} />
-          <input required type="hidden" name="amount" value="365" />
-          <input required type="hidden" name="item_name" value="PrepMergency - One Year Full Access" />
-          <input type="hidden" name="item_description" value="This purchase allows you to gain full access to the service for one whole year." />
-          <input
-            type="image"
-            src="https://my.payfast.io/images/buttons/BuyNow/Dark-Large-BuyNow.png"
-            alt="Buy Now"
-            title="Buy Now with Payfast"
-          />
-        </form>
+        {!configLoading && (
+          <form
+            name="PayFastPayNowForm"
+            action={config.actionUrl}
+            method="post"
+            className="payfast-btn-wrap"
+          >
+            <input required type="hidden" name="cmd" value="_paynow" />
+            <input required type="hidden" name="receiver" value={config.merchantId} />
+            <input type="hidden" name="return_url" value={RETURN_URL} />
+            <input type="hidden" name="cancel_url" value={CANCEL_URL} />
+            <input type="hidden" name="notify_url" value={NOTIFY_URL} />
+            <input required type="hidden" name="amount" value={config.amount} />
+            <input required type="hidden" name="item_name" value="PrepMergency - One Year Full Access" />
+            <input type="hidden" name="item_description" value="This purchase allows you to gain full access to the service for one whole year." />
+            <input
+              type="image"
+              src="https://my.payfast.io/images/buttons/BuyNow/Dark-Large-BuyNow.png"
+              alt="Buy Now"
+              title="Buy Now with Payfast"
+            />
+          </form>
+        )}
+        {configLoading && (
+          <div style={{ textAlign: "center", padding: "16px", color: "hsl(var(--muted-foreground))", fontSize: "13px" }}>
+            Loading payment…
+          </div>
+        )}
       </div>
 
       {/* Trust signals */}
@@ -220,6 +275,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
       }}>
         *1-year access for the purchasing teacher. No auto-renewal.
         All transactions processed securely by PayFast.
+        {config.sandbox && " [SANDBOX — test mode active]"}
       </p>
     </div>
   );

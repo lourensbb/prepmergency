@@ -6,7 +6,9 @@ import { tagKitSubscriberAsPro } from "../lib/kitcom";
 
 const router: IRouter = Router();
 
-const PAYFAST_VALID_IPS = [
+const SANDBOX_MODE = process.env.PAYFAST_SANDBOX === "true";
+
+const PAYFAST_PRODUCTION_IPS = [
   "197.97.145.144",
   "197.97.145.145",
   "197.97.145.146",
@@ -16,6 +18,26 @@ const PAYFAST_VALID_IPS = [
   "196.33.227.226",
   "196.33.227.227",
 ];
+
+const PAYFAST_SANDBOX_IPS = [
+  "196.33.227.240",
+  "196.33.227.241",
+  "196.33.227.242",
+  "196.33.227.243",
+  "197.97.145.0",
+];
+
+const PAYFAST_VALID_IPS = SANDBOX_MODE ? PAYFAST_SANDBOX_IPS : PAYFAST_PRODUCTION_IPS;
+
+export const SANDBOX_CONFIG = {
+  sandbox: SANDBOX_MODE,
+  merchantId: SANDBOX_MODE ? "10004002" : (process.env.PAYFAST_MERCHANT_ID ?? "10010820"),
+  merchantKey: SANDBOX_MODE ? "46f0cd694581a" : (process.env.PAYFAST_MERCHANT_KEY ?? ""),
+  actionUrl: SANDBOX_MODE
+    ? "https://sandbox.payfast.co.za/eng/process"
+    : "https://payment.payfast.io/eng/process",
+  amount: "365",
+};
 
 function verifyPayFastSignature(body: Record<string, string>): boolean {
   const { signature, ...rest } = body;
@@ -27,12 +49,18 @@ function verifyPayFastSignature(body: Record<string, string>): boolean {
     .map(k => `${k}=${encodeURIComponent(rest[k]).replace(/%20/g, "+")}`)
     .join("&");
 
-  const passphrase = process.env.PAYFAST_PASSPHRASE;
-  const payload = passphrase ? `${sorted}&passphrase=${encodeURIComponent(passphrase).replace(/%20/g, "+")}` : sorted;
+  const passphrase = SANDBOX_MODE ? "" : (process.env.PAYFAST_PASSPHRASE ?? "");
+  const payload = passphrase
+    ? `${sorted}&passphrase=${encodeURIComponent(passphrase).replace(/%20/g, "+")}`
+    : sorted;
 
   const expected = createHash("md5").update(payload).digest("hex");
   return expected === signature;
 }
+
+router.get("/payfast/config", (_req: Request, res: Response): void => {
+  res.json(SANDBOX_CONFIG);
+});
 
 router.post("/payfast/notify", async (req: Request, res: Response): Promise<void> => {
   try {
@@ -42,14 +70,18 @@ router.post("/payfast/notify", async (req: Request, res: Response): Promise<void
     const signatureValid = verifyPayFastSignature(body);
 
     if (!signatureValid) {
-      console.warn(`PayFast notify rejected — invalid signature from IP: ${sourceIp}`);
+      console.warn(`PayFast notify rejected — invalid signature from IP: ${sourceIp} [sandbox=${SANDBOX_MODE}]`);
       res.status(400).send("invalid");
       return;
     }
 
     const isKnownIp = PAYFAST_VALID_IPS.includes(sourceIp);
     if (!isKnownIp) {
-      console.warn(`PayFast notify warning — valid signature but unexpected IP: ${sourceIp}`);
+      if (SANDBOX_MODE) {
+        console.info(`PayFast sandbox notify — unknown IP ${sourceIp} (expected in sandbox, continuing)`);
+      } else {
+        console.warn(`PayFast notify warning — valid signature but unexpected IP: ${sourceIp}`);
+      }
     }
 
     const pfPaymentId = body["pf_payment_id"] ?? `unknown_${Date.now()}`;
@@ -60,6 +92,8 @@ router.post("/payfast/notify", async (req: Request, res: Response): Promise<void
     const buyerFirstName = body["name_first"];
     const buyerLastName = body["name_last"];
     const isComplete = paymentStatus === "COMPLETE";
+
+    console.info(`PayFast notify [sandbox=${SANDBOX_MODE}] status=${paymentStatus} email=${emailAddress ?? "none"}`);
 
     let linkedUserId: string | null = null;
 
@@ -80,7 +114,10 @@ router.post("/payfast/notify", async (req: Request, res: Response): Promise<void
           .set({ isPro: true, proExpiresAt })
           .where(eq(users.id, linkedUserId));
 
-        tagKitSubscriberAsPro(emailAddress).catch(() => {});
+        if (!SANDBOX_MODE) {
+          tagKitSubscriberAsPro(emailAddress).catch(() => {});
+        }
+        console.info(`PayFast: upgraded user ${linkedUserId} to Pro [sandbox=${SANDBOX_MODE}]`);
       }
     }
 

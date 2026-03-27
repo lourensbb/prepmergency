@@ -14,12 +14,12 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://www.payfast.co.za"],
+      scriptSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://www.payfast.co.za", "https://sandbox.payfast.co.za"],
       styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
       fontSrc: ["'self'", "https://fonts.gstatic.com"],
       imgSrc: ["'self'", "data:", "https:"],
-      connectSrc: ["'self'", "https://api.convertkit.com", "https://www.payfast.co.za", "https://*.replit.app", "https://*.replit.dev"],
-      frameSrc: ["https://www.payfast.co.za"],
+      connectSrc: ["'self'", "https://api.convertkit.com", "https://www.payfast.co.za", "https://sandbox.payfast.co.za", "https://*.replit.app", "https://*.replit.dev"],
+      frameSrc: ["https://www.payfast.co.za", "https://sandbox.payfast.co.za"],
     },
   },
   crossOriginEmbedderPolicy: false,
