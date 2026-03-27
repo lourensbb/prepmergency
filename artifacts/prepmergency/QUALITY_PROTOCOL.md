@@ -210,7 +210,7 @@ The following is derived from explicit references in the planning archive plus i
 | C01 | Offline library activities | 30 | Count rows in `offline-library.ts` or Library tab | Exactly 30 unique activities | |
 | C02 | Standard Missions | 26 | Count in Missions tab | Exactly 26 missions listed | |
 | C03 | Dual-Tech Missions | 10 | Count in Missions tab | Exactly 10 dual-tech missions | |
-| C04 | MCQ questions | ≥322 (scratchpad) / 86 (replit.md) / 41 (README) | `SELECT COUNT(*) FROM mcq_questions` | Count matches whichever figure is current; README and replit.md updated to match | |
+| C04 | MCQ questions | ≥322 (scratchpad) / 41 (README) | `SELECT COUNT(*) FROM mcq_questions` | Count matches whichever figure is current; README updated to match | |
 | C05 | Fun Facts | ≥313 | Count in DB or fact sets | ≥313 facts across ≥5 sets | |
 | C06 | Community seed lessons | ≥12 calmer + wellness activities | Library → filter community | ≥12 community lessons visible | |
 | C07 | Quiz categories | 9 | Check quiz category filter | 9 distinct categories available | |
@@ -243,7 +243,7 @@ All items in this section must be PASS before any buildathon submission.
 
 The following are honest gaps or risks identified during the audit — these are not passing items and each requires investigation before submission:
 
-1. **MCQ count three-way discrepancy**: The session scratchpad references 322 questions; `replit.md` states 86 across 10 categories; the README and seed script say 41 across 9 categories. Run `SELECT COUNT(*) FROM mcq_questions` on the live database, then update README, replit.md, and the Content Inventory table (C04/C07) to match the actual figure.
+1. **MCQ count discrepancy**: The session scratchpad references 322 questions; the README and the task plan say 41. One of these is wrong. Verify the live DB count and correct the README immediately.
 
 2. **Lighthouse scores not verified**: The PWA target of ≥90 was planned but has not been audited against the deployed URL. Run a real Lighthouse audit on the production URL, not localhost.
 
@@ -256,8 +256,6 @@ The following are honest gaps or risks identified during the audit — these are
 6. **Voice Emergency on iOS Safari**: Web Speech API is unavailable in iOS Safari. The text fallback must be tested and confirmed clearly labelled on a real iPhone.
 
 7. **Referral flow untested end-to-end**: The referral system was built but a full referrer → referee → credit grant cycle has not been manually verified.
-
-8. **README feature count vs actual shipped features**: README claims 26 features; the actual app ships 35+ (Fun Facts, Calm Wisdom Companion, Teaching Tips, Break Room, Rescue animation, Lesson replay/Guide Me, Referral system, Flag button, /docs manual are all unlisted). Update README Feature Overview to reflect the real feature count before submission.
 
 ---
 
