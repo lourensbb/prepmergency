@@ -975,11 +975,18 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               background: "linear-gradient(145deg, rgba(163,230,53,0.06) 0%, rgba(163,230,53,0.03) 100%)",
               border: "1px solid rgba(163,230,53,0.2)",
               borderRadius: "14px",
-              padding: "14px 16px",
+              padding: "12px 16px 14px",
               position: "relative",
               overflow: "hidden",
             }}>
               <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "1.5px", background: "linear-gradient(90deg, rgba(163,230,53,0.6), rgba(163,230,53,0.1))" }} />
+              <p style={{
+                fontSize: "9px", fontWeight: 800, letterSpacing: "0.1em",
+                textTransform: "uppercase", color: "#a3e635",
+                margin: "0 0 8px", opacity: 0.8,
+              }}>
+                🌿 Calm Wisdom Companion
+              </p>
               <p style={{
                 fontSize: "13px", lineHeight: 1.7,
                 color: wisdomLoading ? "hsl(var(--muted-foreground))" : "hsl(var(--foreground))",
