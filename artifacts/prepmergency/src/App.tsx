@@ -24,6 +24,7 @@ import { ExplainerVideo } from "@/pages/ExplainerVideo";
 import JoinPage from "@/pages/JoinPage";
 import { Docs } from "@/pages/Docs";
 import { Script } from "@/pages/Script";
+import FunFacts from "@/pages/FunFacts";
 
 setAuthTokenGetter(() => getSession()?.token ?? null);
 
@@ -33,7 +34,7 @@ const queryClient = new QueryClient({
   },
 });
 
-type Tab = "home" | "browse" | "saved" | "library" | "community" | "quiz" | "missions";
+type Tab = "home" | "browse" | "saved" | "library" | "community" | "quiz" | "missions" | "facts";
 type LessonSource = "chaos" | "browse" | "saved" | "library";
 
 interface ActiveLesson {
@@ -266,6 +267,16 @@ function QuizIcon() {
 
 function MissionsIcon() {
   return <span style={{ fontSize: "20px", lineHeight: 1 }}>🎯</span>;
+}
+
+function FactsIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 18h6" />
+      <path d="M10 22h4" />
+      <path d="M12 2a7 7 0 0 1 7 7c0 2.5-1.3 4.6-3 6l-1 3H9l-1-3C6.3 13.6 5 11.5 5 9a7 7 0 0 1 7-7z" />
+    </svg>
+  );
 }
 
 function useFadeKey(value: string) {
@@ -516,6 +527,7 @@ function AppInner() {
     { id: "community", label: "Community", Icon: CommunityIcon },
     { id: "quiz", label: "Quiz", Icon: QuizIcon },
     { id: "missions", label: "Missions", Icon: MissionsIcon },
+    { id: "facts", label: "Facts", Icon: FactsIcon },
   ];
 
   const initials = user
@@ -634,6 +646,7 @@ function AppInner() {
               <Quiz onSignIn={() => setShowAuthGate(true)} />
             )}
             {tab === "missions" && <Missions />}
+            {tab === "facts" && <FunFacts />}
           </div>
         )}
       </div>
