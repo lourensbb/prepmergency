@@ -6,6 +6,7 @@ import TestimonialTicker from "@/components/TestimonialTicker";
 import ShareRow from "@/components/ShareRow";
 import AppRating from "@/components/AppRating";
 import ReferralCard from "@/components/ReferralCard";
+import RescueOverlay from "@/components/RescueOverlay";
 import type { StandardMission } from "@/lib/missions-library";
 
 const API_BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -71,6 +72,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
     try { return localStorage.getItem(PWA_DISMISSED_KEY) === "1"; } catch { return false; }
   });
   const [hasScrolled, setHasScrolled] = useState(false);
+  const [rescueMode, setRescueMode] = useState<"idle" | "activating" | "overlay">("idle");
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const todaysTip = TEACHER_TIPS[Math.floor(Date.now() / 86400000) % TEACHER_TIPS.length];
 
@@ -151,6 +153,10 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         @keyframes panicGlow {
           0%, 100% { box-shadow: 0 0 0 0 rgba(255,60,0,0.55), 0 0 0 0 rgba(255,60,0,0.25), 0 8px 40px rgba(255,60,0,0.3); }
           50% { box-shadow: 0 0 0 14px rgba(255,60,0,0), 0 0 0 28px rgba(255,60,0,0), 0 8px 40px rgba(255,60,0,0.3); }
+        }
+        @keyframes rescueGlow {
+          0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.55), 0 0 0 0 rgba(34,197,94,0.25), 0 8px 40px rgba(34,197,94,0.4); }
+          50% { box-shadow: 0 0 0 14px rgba(34,197,94,0), 0 0 0 28px rgba(34,197,94,0), 0 8px 40px rgba(34,197,94,0.4); }
         }
         .pm-anim { opacity: 0; animation: pmFadeUp 0.45s ease forwards; }
       `}</style>
@@ -305,27 +311,38 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         <div className="pm-anim" style={{ animationDelay: "120ms", marginBottom: "22px" }}>
           <button
             ref={panicRef}
-            onClick={onChaosMode}
+            onClick={() => {
+              if (rescueMode !== "idle") return;
+              setRescueMode("activating");
+              setTimeout(() => setRescueMode("overlay"), 300);
+            }}
+            disabled={rescueMode !== "idle"}
             style={{
               width: "180px", height: "180px",
               borderRadius: "50%",
-              border: "3px solid hsl(18 100% 68% / 0.6)",
-              background: "linear-gradient(145deg, hsl(22 100% 62%) 0%, hsl(8 100% 48%) 100%)",
+              border: rescueMode !== "idle"
+                ? "3px solid rgba(34,197,94,0.6)"
+                : "3px solid hsl(18 100% 68% / 0.6)",
+              background: rescueMode !== "idle"
+                ? "linear-gradient(145deg, #22c55e 0%, #16a34a 100%)"
+                : "linear-gradient(145deg, hsl(22 100% 62%) 0%, hsl(8 100% 48%) 100%)",
               color: "#fff",
-              cursor: "pointer",
+              cursor: rescueMode !== "idle" ? "default" : "pointer",
               display: "flex", flexDirection: "column",
               alignItems: "center", justifyContent: "center",
               gap: "6px",
-              animation: "panicGlow 2.4s ease-in-out infinite",
+              animation: rescueMode !== "idle"
+                ? "rescueGlow 2.4s ease-in-out infinite"
+                : "panicGlow 2.4s ease-in-out infinite",
               WebkitTapHighlightColor: "transparent",
-              transition: "transform 0.1s ease",
+              transition: "background 1.2s ease, border-color 1.2s ease, transform 0.1s ease",
               userSelect: "none",
               position: "relative",
             }}
-            onPointerDown={e => { e.currentTarget.style.transform = "scale(0.92)"; }}
+            onPointerDown={e => { if (rescueMode === "idle") e.currentTarget.style.transform = "scale(0.92)"; }}
             onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; }}
             onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
-            aria-label="I need a lesson NOW"
+            aria-label={rescueMode !== "idle" ? "On the way…" : "I need a lesson NOW"}
           >
             <div style={{
               position: "absolute",
@@ -334,7 +351,13 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
               border: "1px solid rgba(255,255,255,0.18)",
               pointerEvents: "none",
             }} />
-            <span style={{ fontSize: "38px", lineHeight: 1 }}>⚡</span>
+            <span style={{
+              fontSize: "38px", lineHeight: 1,
+              transition: "transform 0.3s ease",
+              transform: rescueMode !== "idle" ? "scale(1.15)" : "scale(1)",
+            }}>
+              {rescueMode !== "idle" ? "🚑" : "⚡"}
+            </span>
             <span style={{
               fontFamily: "var(--font-display)",
               fontSize: "clamp(14px, 4vw, 17px)",
@@ -342,11 +365,21 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
               lineHeight: 1.2,
               letterSpacing: "-0.01em",
               textAlign: "center",
+              transition: "opacity 0.3s ease",
             }}>
-              I need a<br />lesson NOW
+              {rescueMode !== "idle" ? <>🚑 On the<br />way…</> : <>I need a<br />lesson NOW</>}
             </span>
           </button>
         </div>
+
+        {/* Rescue overlay — sits outside the above-fold container so it covers everything */}
+        <RescueOverlay
+          visible={rescueMode === "overlay"}
+          onDone={() => {
+            setRescueMode("idle");
+            onChaosMode();
+          }}
+        />
 
         {/* ═══ OR DIVIDER ═══ */}
         <div className="pm-anim" style={{
@@ -414,7 +447,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--primary))", letterSpacing: "0.02em" }}>
               {lessonsGenerated > 0
                 ? `${lessonsGenerated.toLocaleString()} lessons generated`
-                : "Be one of the first teachers to try it"}
+                : "✨ Free for teachers — no account needed"}
             </span>
           </div>
         )}
@@ -680,62 +713,80 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       {/* ═══ WAITLIST (non-logged in) ═══ */}
       {!isLoggedIn && (
         <div className="pm-anim" style={{ animationDelay: "560ms", width: "100%", maxWidth: "360px", marginBottom: "16px", zIndex: 1 }}>
-          {waitlistState === "done" ? (
-            <div style={{
-              fontSize: "13px", color: "#22c55e", fontWeight: 600,
-              display: "flex", alignItems: "center", justifyContent: "center", gap: "5px",
-            }}>
-              ✓ You're on the list!
-              {waitlistCount != null && waitlistCount > 1 && (
-                <span style={{ color: "hsl(var(--muted-foreground))", fontWeight: 400 }}>
-                  {waitlistCount.toLocaleString()} teachers signed up.
-                </span>
-              )}
-            </div>
-          ) : (
-            <div style={{ display: "flex", gap: "6px", width: "100%" }}>
-              <input
-                type="email"
-                placeholder="Get updates — your@email.com"
-                value={waitlistEmail}
-                onChange={e => { setWaitlistState("idle"); setWaitlistEmail(e.target.value); }}
-                onKeyDown={e => { if (e.key === "Enter") handleWaitlistSubmit(); }}
-                style={{
-                  flex: 1, height: "42px",
-                  borderRadius: "10px",
-                  border: "1px solid hsl(var(--border))",
-                  background: "hsl(var(--card))",
-                  color: "hsl(var(--foreground))",
-                  padding: "0 12px",
-                  fontSize: "13px",
-                  outline: "none",
-                  WebkitTapHighlightColor: "transparent",
-                }}
-              />
-              <button
-                onClick={handleWaitlistSubmit}
-                disabled={waitlistState === "loading" || !waitlistEmail.trim()}
-                style={{
-                  height: "42px", padding: "0 16px",
-                  borderRadius: "10px", border: "none",
-                  background: waitlistEmail.trim() ? "hsl(var(--primary))" : "hsl(var(--muted))",
-                  color: "#fff",
-                  fontSize: "13px", fontWeight: 700,
-                  cursor: waitlistEmail.trim() ? "pointer" : "default",
-                  WebkitTapHighlightColor: "transparent",
-                  transition: "background 0.15s",
-                  flexShrink: 0,
-                }}
-              >
-                {waitlistState === "loading" ? "…" : "Join"}
-              </button>
-            </div>
-          )}
-          {waitlistState === "error" && (
-            <p style={{ fontSize: "12px", color: "hsl(var(--destructive))", margin: "4px 0 0", textAlign: "center" }}>
-              Something went wrong — try again.
-            </p>
-          )}
+          <div style={{
+            background: "linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--card-gradient-to)) 100%)",
+            border: "1px solid hsl(var(--primary)/0.25)",
+            borderRadius: "16px",
+            padding: "16px",
+          }}>
+            {waitlistState === "done" ? (
+              <div style={{ textAlign: "center", padding: "8px 0" }}>
+                <p style={{ fontSize: "18px", margin: "0 0 6px" }}>✅</p>
+                <p style={{ fontSize: "14px", color: "#22c55e", fontWeight: 700, margin: "0 0 4px" }}>
+                  Spot secured!
+                </p>
+                <p style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", margin: 0 }}>
+                  We'll keep you posted.
+                  {waitlistCount != null && waitlistCount > 1 && ` You're among ${waitlistCount.toLocaleString()} teachers.`}
+                </p>
+              </div>
+            ) : (
+              <>
+                <p style={{ margin: "0 0 4px", fontSize: "14px", fontWeight: 800, color: "hsl(var(--foreground))" }}>
+                  🔥 Early access — secure your spot
+                </p>
+                <p style={{ margin: "0 0 12px", fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
+                  {totalTeachers != null && totalTeachers > 0
+                    ? `Join ${totalTeachers.toLocaleString()} teachers already using PrepMergency free.`
+                    : "Join teachers who are already using PrepMergency free."}
+                </p>
+                <div style={{ display: "flex", gap: "6px", width: "100%" }}>
+                  <input
+                    type="email"
+                    placeholder="Your email address"
+                    value={waitlistEmail}
+                    onChange={e => { setWaitlistState("idle"); setWaitlistEmail(e.target.value); }}
+                    onKeyDown={e => { if (e.key === "Enter") handleWaitlistSubmit(); }}
+                    style={{
+                      flex: 1, height: "42px",
+                      borderRadius: "10px",
+                      border: "1px solid hsl(var(--border))",
+                      background: "hsl(var(--background))",
+                      color: "hsl(var(--foreground))",
+                      padding: "0 12px",
+                      fontSize: "13px",
+                      outline: "none",
+                      WebkitTapHighlightColor: "transparent",
+                    }}
+                  />
+                  <button
+                    onClick={handleWaitlistSubmit}
+                    disabled={waitlistState === "loading" || !waitlistEmail.trim()}
+                    style={{
+                      height: "42px", padding: "0 14px",
+                      borderRadius: "10px", border: "none",
+                      background: waitlistEmail.trim() && waitlistState !== "loading"
+                        ? "hsl(var(--primary))" : "hsl(var(--muted))",
+                      color: "#fff",
+                      fontSize: "12px", fontWeight: 700,
+                      cursor: waitlistEmail.trim() ? "pointer" : "default",
+                      WebkitTapHighlightColor: "transparent",
+                      transition: "background 0.15s",
+                      flexShrink: 0,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {waitlistState === "loading" ? "…" : "Claim my spot →"}
+                  </button>
+                </div>
+              </>
+            )}
+            {waitlistState === "error" && (
+              <p style={{ fontSize: "12px", color: "hsl(var(--destructive))", margin: "6px 0 0", textAlign: "center" }}>
+                Something went wrong — try again.
+              </p>
+            )}
+          </div>
         </div>
       )}
 
