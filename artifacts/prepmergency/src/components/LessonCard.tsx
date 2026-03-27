@@ -41,11 +41,28 @@ function useLargeText() {
   return [largeText, setLargeText] as const;
 }
 
+function isLessonFlagged(lesson: LessonPlan): boolean {
+  try {
+    const existing = JSON.parse(localStorage.getItem(FLAGGED_KEY) ?? "[]");
+    return existing.some((f: { title: string }) => f.title === lesson.title);
+  } catch { return false; }
+}
+
 function flagLesson(lesson: LessonPlan) {
   try {
     const existing = JSON.parse(localStorage.getItem(FLAGGED_KEY) ?? "[]");
-    existing.push({ title: lesson.title, flaggedAt: new Date().toISOString() });
-    localStorage.setItem(FLAGGED_KEY, JSON.stringify(existing));
+    if (!existing.some((f: { title: string }) => f.title === lesson.title)) {
+      existing.push({ title: lesson.title, flaggedAt: new Date().toISOString() });
+      localStorage.setItem(FLAGGED_KEY, JSON.stringify(existing));
+    }
+  } catch { /* ignore */ }
+}
+
+function unflagLesson(lesson: LessonPlan) {
+  try {
+    const existing = JSON.parse(localStorage.getItem(FLAGGED_KEY) ?? "[]");
+    const updated = existing.filter((f: { title: string }) => f.title !== lesson.title);
+    localStorage.setItem(FLAGGED_KEY, JSON.stringify(updated));
   } catch { /* ignore */ }
 }
 
@@ -95,7 +112,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
   const [saved, setSaved] = useState(false);
   const [diffTab, setDiffTab] = useState<DiffTab>("standard");
   const [largeText, setLargeText] = useLargeText();
-  const [flagState, setFlagState] = useState<"idle" | "flagged">("idle");
+  const [flagState, setFlagState] = useState<"idle" | "flagged">(() => isLessonFlagged(lesson) ? "flagged" : "idle");
   const [diffOpen, setDiffOpen] = useState(false);
   const [logSheetOpen, setLogSheetOpen] = useState(false);
   const [loggedSuccess, setLoggedSuccess] = useState(false);
@@ -166,7 +183,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
 
   useEffect(() => {
     setSaved(isSavedLesson(lesson));
-    setFlagState("idle");
+    setFlagState(isLessonFlagged(lesson) ? "flagged" : "idle");
     setDiffOpen(false);
     setDiffTab("standard");
     setLoggedSuccess(false);
@@ -187,9 +204,13 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
   }, [lesson]);
 
   const handleFlag = () => {
-    flagLesson(lesson);
-    setFlagState("flagged");
-    setTimeout(() => setFlagState("idle"), 2500);
+    if (flagState === "flagged") {
+      unflagLesson(lesson);
+      setFlagState("idle");
+    } else {
+      flagLesson(lesson);
+      setFlagState("flagged");
+    }
   };
 
   const handlePrint = () => {
@@ -1070,10 +1091,10 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           <p style={{
             textAlign: "center",
             fontSize: "13px",
-            color: "hsl(var(--muted-foreground))",
+            color: "#F87171",
             margin: "0 0 8px",
           }}>
-            🚩 Flagged — thank you for helping improve the library.
+            🚩 Flagged — tap again to remove the flag.
           </p>
         )}
         {loggedSuccess && (
@@ -1090,20 +1111,20 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
         <div style={{ display: "flex", gap: "8px" }}>
           <button
             onClick={handleFlag}
-            aria-label="Flag this lesson as inappropriate"
-            disabled={flagState === "flagged"}
-            title="Flag this lesson"
+            aria-label={flagState === "flagged" ? "Remove flag from this lesson" : "Flag this lesson as inappropriate"}
+            aria-pressed={flagState === "flagged"}
+            title={flagState === "flagged" ? "Tap to unflag" : "Flag this lesson"}
             style={{
               flexShrink: 0,
               padding: "12px",
               minWidth: "48px",
               minHeight: "48px",
               borderRadius: "12px",
-              border: "1px solid hsl(var(--border))",
+              border: `1px solid ${flagState === "flagged" ? "rgba(239,68,68,0.35)" : "hsl(var(--border))"}`,
               backgroundColor: flagState === "flagged" ? "rgba(239,68,68,0.1)" : "hsl(var(--card))",
               color: flagState === "flagged" ? "#F87171" : "hsl(var(--muted-foreground))",
               fontSize: "16px",
-              cursor: flagState === "flagged" ? "default" : "pointer",
+              cursor: "pointer",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
