@@ -747,53 +747,59 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           {lesson.title}
         </h1>
 
-        {(lesson.learningOutcome || lesson.wordOfTheDay) && (
+        {lesson.learningOutcome && (
           <div style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "8px",
-            marginBottom: "24px",
+            background: "linear-gradient(135deg, rgba(16,185,129,0.12) 0%, rgba(16,185,129,0.05) 100%)",
+            border: "1.5px solid rgba(16,185,129,0.3)",
+            borderRadius: "18px",
+            padding: "20px 22px 22px",
+            marginBottom: "20px",
+            textAlign: "center",
           }}>
-            {lesson.learningOutcome && (
-              <div style={{
-                flex: "1 1 200px",
-                backgroundColor: "rgba(16,185,129,0.08)",
-                border: "1px solid rgba(16,185,129,0.2)",
-                borderRadius: "10px",
-                padding: "10px 14px",
-              }}>
-                <p style={{ fontSize: "13px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#6EE7B7", margin: "0 0 4px" }}>
-                  Learning outcome
-                </p>
-                <p style={{ fontSize: "16px", lineHeight: 1.5, color: "hsl(var(--foreground))", margin: 0 }}>
-                  {lesson.learningOutcome}
-                </p>
-              </div>
-            )}
-            {lesson.wordOfTheDay && (
-              <div style={{
-                flex: "0 0 auto",
-                backgroundColor: "rgba(245,158,11,0.1)",
-                border: "1px solid rgba(245,158,11,0.2)",
-                borderRadius: "10px",
-                padding: "10px 14px",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                minWidth: "100px",
-              }}>
-                <p style={{ fontSize: "13px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#FCD34D", margin: "0 0 4px", whiteSpace: "nowrap" }}>
-                  Word of the day
-                </p>
-                <p style={{ fontSize: "16px", fontWeight: 800, color: "hsl(var(--foreground))", margin: "0 0 4px", textAlign: "center" }}>
-                  {lesson.wordOfTheDay}
-                </p>
-                <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: 0, textAlign: "center", lineHeight: 1.4 }}>
-                  Use it in a sentence today.
-                </p>
-              </div>
-            )}
+            <p style={{
+              fontSize: "13px", fontWeight: 700, letterSpacing: "0.1em",
+              textTransform: "uppercase", color: "#6EE7B7",
+              margin: "0 0 10px",
+            }}>
+              🎯 Here is what we will learn today
+            </p>
+            <p style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "clamp(20px, 5vw, 28px)",
+              fontWeight: 800,
+              lineHeight: 1.35,
+              color: "hsl(var(--foreground))",
+              margin: 0,
+              letterSpacing: "-0.02em",
+            }}>
+              {lesson.learningOutcome}
+            </p>
+          </div>
+        )}
+
+        {lesson.wordOfTheDay && (
+          <div style={{
+            backgroundColor: "rgba(245,158,11,0.1)",
+            border: "1px solid rgba(245,158,11,0.2)",
+            borderRadius: "14px",
+            padding: "14px 18px",
+            marginBottom: "20px",
+            display: "flex",
+            alignItems: "center",
+            gap: "14px",
+          }}>
+            <span style={{ fontSize: "24px", flexShrink: 0 }}>📝</span>
+            <div>
+              <p style={{ fontSize: "13px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "#FCD34D", margin: "0 0 2px" }}>
+                Today's word to use
+              </p>
+              <p style={{ fontSize: "18px", fontWeight: 800, color: "hsl(var(--foreground))", margin: "0 0 2px" }}>
+                {lesson.wordOfTheDay}
+              </p>
+              <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: 0 }}>
+                Can you use it in a sentence today?
+              </p>
+            </div>
           </div>
         )}
 
@@ -809,12 +815,12 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           <p style={{
             fontSize: "13px",
             fontWeight: 700,
-            letterSpacing: "0.1em",
+            letterSpacing: "0.08em",
             textTransform: "uppercase",
             color: "hsl(var(--primary))",
             margin: "0 0 12px",
           }}>
-            Say this walking in
+            🎙️ Your opening script — say this as you walk in:
           </p>
           <p style={{
             fontSize: "16px",
@@ -839,7 +845,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           <span style={{ fontSize: "18px", flexShrink: 0 }}>💡</span>
           <div>
             <p style={{ fontSize: "13px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#FCD34D", margin: "0 0 6px" }}>
-              Classroom tip
+              Teacher tip — this will help you:
             </p>
             <p style={{ fontSize: "16px", lineHeight: 1.6, color: "hsl(var(--foreground))", margin: 0 }}>
               {lesson.authorityTip}
@@ -850,8 +856,8 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
         {/* ── Variant Explorer — always visible, no step required ── */}
         {hasDiff && (
           <div style={{ marginBottom: "24px" }}>
-            <p style={{ fontSize: "13px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "hsl(var(--muted-foreground))", margin: "0 0 8px" }}>
-              Lesson variant
+            <p style={{ fontSize: "13px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "hsl(var(--muted-foreground))", margin: "0 0 8px" }}>
+              ✨ Try one of these for variety in today's lesson:
             </p>
             <div style={{ display: "flex", gap: "6px", marginBottom: "10px" }}>
               {VARIANT_PILLS.map(pill => {
@@ -1129,12 +1135,12 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               <p style={{
                 fontSize: "13px",
                 fontWeight: 700,
-                letterSpacing: "0.08em",
+                letterSpacing: "0.06em",
                 textTransform: "uppercase",
                 color: "hsl(var(--muted-foreground))",
                 margin: 0,
               }}>
-                Differentiation
+                🧩 Adapt this lesson for different learners
               </p>
               <span style={{
                 fontSize: "13px",
