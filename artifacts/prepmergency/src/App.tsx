@@ -330,13 +330,19 @@ function AppInner() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const shareId = params.get("share");
+    const autoprint = params.get("autoprint") === "1";
     if (shareId) {
       const id = parseInt(shareId);
       if (!isNaN(id)) {
         fetch(`${getApiBase()}/api/lessons/${id}`)
           .then(r => r.ok ? r.json() : null)
           .then(data => {
-            if (data) setActiveLesson({ lesson: data, source: "library" });
+            if (data) {
+              setActiveLesson({ lesson: data, source: "library" });
+              if (autoprint) {
+                setTimeout(() => window.print(), 1800);
+              }
+            }
           })
           .catch(() => {});
       }

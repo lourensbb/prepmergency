@@ -34,7 +34,13 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
   };
 
   const handlePrint = () => {
-    window.print();
+    const lessonId = lesson.lessonId;
+    if (lessonId) {
+      const url = `${window.location.origin}${API_BASE}?share=${lessonId}&autoprint=1`;
+      window.open(url, "_blank");
+    } else {
+      window.print();
+    }
     setPrintMsg(true);
     setTimeout(() => setPrintMsg(false), 4000);
   };
