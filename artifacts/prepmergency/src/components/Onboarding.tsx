@@ -144,7 +144,7 @@ export default function Onboarding({ onDone }: OnboardingProps) {
           alignItems: "center",
           justifyContent: "center",
           width: "100%",
-          maxWidth: "340px",
+          maxWidth: "380px",
           textAlign: "center",
           opacity: exiting ? 0 : 1,
           transform: slideTransform,
@@ -183,10 +183,10 @@ export default function Onboarding({ onDone }: OnboardingProps) {
 
         <p style={{
           color: "hsl(var(--muted-foreground))",
-          fontSize: "15px",
+          fontSize: "17px",
           lineHeight: 1.65,
           margin: 0,
-          maxWidth: "280px",
+          maxWidth: "320px",
         }}>
           {slide.body}
         </p>
@@ -271,7 +271,7 @@ export default function Onboarding({ onDone }: OnboardingProps) {
       {/* Step counter */}
       <p style={{
         marginTop: "14px",
-        fontSize: "11px",
+        fontSize: "13px",
         color: "hsl(var(--muted-foreground))",
         opacity: 0.5,
         letterSpacing: "0.06em",

@@ -49,6 +49,17 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* ── Responsive container widths ─────────────────────────── */
+:root {
+  --pm-container-width: 420px;
+}
+@media (min-width: 768px) {
+  :root { --pm-container-width: 560px; }
+}
+@media (min-width: 1024px) {
+  :root { --pm-container-width: 680px; }
+}
+
 :root {
   --button-outline: rgba(0,0,0, .10);
   --badge-outline: rgba(0,0,0, .05);
@@ -364,7 +375,7 @@ a:focus-visible {
 }
 
 .docs-toc-heading {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -410,7 +421,7 @@ a:focus-visible {
   line-height: 1.2;
 }
 .docs-h2 {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 800;
   color: hsl(var(--foreground));
   margin: 0 0 14px;
@@ -418,19 +429,19 @@ a:focus-visible {
   border-top: 2px solid hsl(var(--primary)/0.25);
 }
 .docs-h3 {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   color: hsl(var(--foreground));
   margin: 28px 0 10px;
 }
 .docs-lead {
-  font-size: 16px;
+  font-size: 17px;
   color: hsl(var(--muted-foreground));
   line-height: 1.7;
   margin: 0 0 20px;
 }
 .docs-body-text {
-  font-size: 14px;
+  font-size: 16px;
   color: hsl(var(--muted-foreground));
   line-height: 1.7;
   margin: 0 0 16px;
@@ -439,7 +450,7 @@ a:focus-visible {
 .docs-callout {
   border-radius: 12px;
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
   margin: 16px 0;
 }
@@ -465,13 +476,13 @@ a:focus-visible {
   border: 1px solid hsl(var(--card-border));
   border-radius: 14px;
   padding: 18px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: hsl(var(--muted-foreground));
   line-height: 1.5;
 }
 .docs-info-card strong {
   display: block;
-  font-size: 14px;
+  font-size: 16px;
   color: hsl(var(--foreground));
   margin-bottom: 6px;
 }
@@ -521,7 +532,7 @@ a:focus-visible {
   gap: 6px;
 }
 .docs-step-desc {
-  font-size: 13px;
+  font-size: 15px;
   color: hsl(var(--muted-foreground));
   line-height: 1.6;
   margin: 0;
@@ -550,7 +561,7 @@ a:focus-visible {
   margin-bottom: 6px;
 }
 .docs-feature-desc {
-  font-size: 12px;
+  font-size: 14px;
   color: hsl(var(--muted-foreground));
   line-height: 1.55;
   margin: 0;
@@ -568,7 +579,7 @@ a:focus-visible {
   border: 1px solid hsl(var(--border));
   border-radius: 20px;
   padding: 4px 12px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   color: hsl(var(--foreground));
 }
@@ -639,7 +650,7 @@ a:focus-visible {
   list-style: none;
   padding: 0;
   margin: 0 0 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: hsl(var(--muted-foreground));
   display: flex;
   flex-direction: column;
@@ -647,7 +658,7 @@ a:focus-visible {
 }
 .docs-pricing-list li { line-height: 1.4; }
 .docs-pricing-note {
-  font-size: 11px;
+  font-size: 13px;
   color: hsl(var(--muted-foreground));
   border-top: 1px solid hsl(var(--border));
   padding-top: 12px;
@@ -679,10 +690,10 @@ a:focus-visible {
   cursor: pointer;
   text-align: left;
 }
-.docs-faq-chevron { font-size: 11px; color: hsl(var(--primary)); flex-shrink: 0; }
+.docs-faq-chevron { font-size: 13px; color: hsl(var(--primary)); flex-shrink: 0; }
 .docs-faq-answer {
   padding: 0 18px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: hsl(var(--muted-foreground));
   line-height: 1.65;
   margin: 0;
@@ -724,7 +735,7 @@ a:focus-visible {
 .docs-jump-item {
   display: block;
   padding: 11px 16px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   color: hsl(var(--foreground));
   text-decoration: none;
@@ -760,7 +771,7 @@ a:focus-visible {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: hsl(var(--muted-foreground));
 }
 .docs-footer-link {
@@ -768,7 +779,7 @@ a:focus-visible {
   border: 1px solid hsl(var(--border));
   border-radius: 16px;
   padding: 5px 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: hsl(var(--muted-foreground));
   cursor: pointer;
@@ -778,7 +789,7 @@ a:focus-visible {
 .docs-link-btn {
   display: inline-block;
   margin-top: 10px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: hsl(var(--primary));
   text-decoration: underline;
@@ -812,7 +823,7 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -926,7 +937,7 @@ a:focus-visible {
 }
 
 .script-scene-time {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: hsl(var(--primary));
   letter-spacing: 0.05em;
@@ -941,7 +952,7 @@ a:focus-visible {
   gap: 5px;
   padding: 7px 12px;
   border-radius: 10px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   background: hsl(var(--primary) / 0.1);
@@ -1001,7 +1012,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -1012,7 +1023,7 @@ a:focus-visible {
 .script-field-icon { font-size: 13px; }
 
 .script-field-value {
-  font-size: 13px;
+  font-size: 15px;
   color: hsl(var(--foreground));
   line-height: 1.6;
   margin: 0;

@@ -34,7 +34,7 @@ function InputStyle(hasError?: boolean): React.CSSProperties {
 
 function LabelStyle(): React.CSSProperties {
   return {
-    fontSize: "13px",
+    fontSize: "14px",
     fontWeight: 600,
     color: "hsl(var(--muted-foreground))",
     letterSpacing: "0.06em",
@@ -220,7 +220,7 @@ export default function AuthGate({ onSuccess, onDismiss, trigger = "quota" }: Au
               ? "Join free — 10 lessons on us"
               : "Welcome back"}
           </h1>
-          <p style={{ fontSize: "15px", color: "hsl(var(--muted-foreground))", margin: 0, lineHeight: 1.5 }}>
+          <p style={{ fontSize: "16px", color: "hsl(var(--muted-foreground))", margin: 0, lineHeight: 1.5 }}>
             {step === "otp"
               ? `We sent a 6-digit code to ${email}. Enter it below.`
               : mode === "register"
@@ -368,21 +368,21 @@ export default function AuthGate({ onSuccess, onDismiss, trigger = "quota" }: Au
 
         <div style={{ marginTop: "32px", textAlign: "center" }}>
           {mode === "register" ? (
-            <p style={{ fontSize: "14px", color: "hsl(var(--muted-foreground))" }}>
+            <p style={{ fontSize: "15px", color: "hsl(var(--muted-foreground))" }}>
               Already have an account?{" "}
               <button
                 onClick={() => { setMode("login"); setStep("info"); setError(""); }}
-                style={{ background: "none", border: "none", color: "hsl(var(--primary))", fontWeight: 600, cursor: "pointer", padding: 0, fontSize: "14px" }}
+                style={{ background: "none", border: "none", color: "hsl(var(--primary))", fontWeight: 600, cursor: "pointer", padding: 0, fontSize: "15px" }}
               >
                 Sign in
               </button>
             </p>
           ) : (
-            <p style={{ fontSize: "14px", color: "hsl(var(--muted-foreground))" }}>
+            <p style={{ fontSize: "15px", color: "hsl(var(--muted-foreground))" }}>
               New here?{" "}
               <button
                 onClick={() => { setMode("register"); setStep("info"); setError(""); }}
-                style={{ background: "none", border: "none", color: "hsl(var(--primary))", fontWeight: 600, cursor: "pointer", padding: 0, fontSize: "14px" }}
+                style={{ background: "none", border: "none", color: "hsl(var(--primary))", fontWeight: 600, cursor: "pointer", padding: 0, fontSize: "15px" }}
               >
                 Create free account
               </button>
