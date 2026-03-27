@@ -127,7 +127,7 @@ function LessonFeedCard({
           justifyContent: "center",
           gap: "2px",
           width: "44px",
-          minHeight: "44px",
+          minHeight: "48px",
           borderRadius: "12px",
           border: hasVoted ? "1px solid hsl(var(--primary) / 0.5)" : "1px solid hsl(var(--border))",
           backgroundColor: hasVoted ? "hsl(var(--primary) / 0.12)" : "hsl(var(--card))",

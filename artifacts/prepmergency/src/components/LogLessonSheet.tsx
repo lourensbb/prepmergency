@@ -143,7 +143,7 @@ export default function LogLessonSheet({ lesson, onClose, onSuccess }: LogLesson
               fontSize: "18px",
               padding: "8px",
               minWidth: "44px",
-              minHeight: "44px",
+              minHeight: "48px",
               borderRadius: "8px",
               display: "flex",
               alignItems: "center",

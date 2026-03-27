@@ -95,7 +95,7 @@ export default function Legal() {
           }}>
             Legal & Disclaimer
           </h1>
-          <p style={{ margin: 0, fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
+          <p style={{ margin: 0, fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
             Last updated: March 2026
           </p>
         </div>
@@ -150,7 +150,7 @@ export default function Legal() {
           borderTop: "1px solid hsl(var(--border))",
           textAlign: "center",
         }}>
-          <p style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", margin: "0 0 8px" }}>
+          <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: "0 0 8px" }}>
             Questions about this disclaimer?
           </p>
           <a
@@ -163,7 +163,7 @@ export default function Legal() {
           >
             lourens@breytenbach.co.za
           </a>
-          <p style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", margin: "16px 0 0", opacity: 0.6 }}>
+          <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: "16px 0 0", opacity: 0.6 }}>
             © 2026 Lourens Breytenbach. All Rights Reserved.
           </p>
         </div>
