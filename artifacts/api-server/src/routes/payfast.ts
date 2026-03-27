@@ -57,7 +57,7 @@ export const SANDBOX_CONFIG = {
   actionUrl: SANDBOX_MODE
     ? "https://sandbox.payfast.co.za/eng/process"
     : "https://payment.payfast.io/eng/process",
-  monthlyAmount: String(PRODUCTS.monthly.minAmountZAR),
+  monthlyAmount: PRODUCTS.monthly.recurringAmount,
   monthlyItemName: PRODUCTS.monthly.itemName,
   monthlyRecurringAmount: PRODUCTS.monthly.recurringAmount,
   monthlyFrequency: PRODUCTS.monthly.frequency,
@@ -153,9 +153,10 @@ router.post("/payfast/notify", async (req: Request, res: Response): Promise<void
     console.info(`PayFast notify [sandbox=${SANDBOX_MODE}] status=${paymentStatus} item="${itemName}" email=${emailAddress ?? "none"}`);
 
     const amountPaid = parseFloat(amountGross ?? "0");
-    const isMonthly = itemName === PRODUCTS.monthly.itemName && amountPaid >= PRODUCTS.monthly.minAmountZAR;
-    const isLifetime = itemName === PRODUCTS.lifetime.itemName && amountPaid >= PRODUCTS.lifetime.minAmountZAR;
-    const isAnnual = itemName === PRODUCTS.annual.itemName && amountPaid >= PRODUCTS.annual.minAmountZAR;
+    const itemLower = itemName.toLowerCase();
+    const isMonthly = itemLower.includes("monthly subscription") && amountPaid >= PRODUCTS.monthly.minAmountZAR;
+    const isLifetime = itemLower.includes("lifetime") && amountPaid >= PRODUCTS.lifetime.minAmountZAR;
+    const isAnnual = itemLower.includes("one year") && amountPaid >= PRODUCTS.annual.minAmountZAR;
     const isKnownProduct = isMonthly || isLifetime || isAnnual;
 
     if (isComplete && !isKnownProduct) {
