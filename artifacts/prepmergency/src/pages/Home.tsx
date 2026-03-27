@@ -319,7 +319,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </div>
 
         {/* ═══ PANIC BUTTON ═══ */}
-        <div className="pm-anim" style={{ animationDelay: "120ms", marginBottom: "28px", width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: "14px" }}>
+        <div className="pm-anim" style={{ animationDelay: "120ms", marginBottom: "28px", width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
           <button
             ref={panicRef}
             onClick={() => {
@@ -387,17 +387,6 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             </span>
           </button>
 
-          {/* Label below the button */}
-          <p style={{
-            margin: 0,
-            fontSize: "13px",
-            fontWeight: 600,
-            color: "hsl(var(--muted-foreground))",
-            textAlign: "center",
-            letterSpacing: "0.02em",
-          }}>
-            {rescueMode !== "idle" ? "Getting your lesson ready…" : "Tap for an instant lesson — no prep needed"}
-          </p>
         </div>
 
         {/* Rescue overlay — sits outside the above-fold container so it covers everything */}
