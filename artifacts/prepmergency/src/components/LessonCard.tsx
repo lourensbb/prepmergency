@@ -1390,7 +1390,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           bottom: 0,
           left: 0,
           right: 0,
-          padding: "10px 12px 22px",
+          padding: "8px 12px calc(8px + env(safe-area-inset-bottom, 0px))",
           backgroundColor: "hsl(var(--card))",
           borderTop: "1px solid hsl(var(--border))",
           backdropFilter: "blur(12px)",
@@ -1489,8 +1489,8 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                 aria-label={flagState === "flagged" ? "Remove flag" : "Flag lesson"}
                 aria-pressed={flagState === "flagged"}
                 style={{
-                  flexShrink: 0, padding: "12px", minWidth: "48px", minHeight: "54px",
-                  borderRadius: "14px",
+                  flexShrink: 0, padding: "10px", minWidth: "44px", minHeight: "44px",
+                  borderRadius: "12px",
                   border: `1px solid ${flagState === "flagged" ? "rgba(239,68,68,0.35)" : "hsl(var(--border))"}`,
                   backgroundColor: flagState === "flagged" ? "rgba(239,68,68,0.1)" : "hsl(var(--card))",
                   color: flagState === "flagged" ? "#F87171" : "hsl(var(--muted-foreground))",
@@ -1503,8 +1503,8 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                 onClick={toggleSave}
                 aria-label={saved ? "Remove from saved" : "Save lesson"}
                 style={{
-                  flexShrink: 0, padding: "12px", minWidth: "48px", minHeight: "54px",
-                  borderRadius: "14px",
+                  flexShrink: 0, padding: "10px", minWidth: "44px", minHeight: "44px",
+                  borderRadius: "12px",
                   border: `1px solid ${saved ? "#2ECC71" : "hsl(var(--border))"}`,
                   backgroundColor: saved ? "rgba(46,204,113,0.12)" : "hsl(var(--card))",
                   color: saved ? "#2ECC71" : "hsl(var(--muted-foreground))",
@@ -1519,8 +1519,8 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                 onClick={() => setStepsRevealed(s => Math.min(TOTAL_STEPS, s + 1))}
                 aria-label={revealLabels[stepsRevealed] || "Reveal next step"}
                 style={{
-                  flex: 1, padding: "14px 12px", minHeight: "54px",
-                  borderRadius: "14px", border: "none",
+                  flex: 1, padding: "10px 12px", minHeight: "44px",
+                  borderRadius: "12px", border: "none",
                   background: "hsl(var(--primary))",
                   color: "#fff", fontSize: "14px", fontWeight: 700,
                   cursor: "pointer", display: "flex", alignItems: "center",
