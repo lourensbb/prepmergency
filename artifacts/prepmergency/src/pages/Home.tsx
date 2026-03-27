@@ -451,7 +451,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             <span style={{ fontSize: "13px", fontWeight: 700, color: "hsl(var(--primary))", letterSpacing: "0.02em" }}>
               {lessonsGenerated > 0
                 ? `${lessonsGenerated.toLocaleString()} lessons generated`
-                : "✨ Free for teachers — no account needed"}
+                : "Free to use now — sign up anytime to save your lessons"}
             </span>
           </div>
         )}
@@ -572,7 +572,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             }}>
               <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
                 {lessonsLeft === FREE_LESSON_LIMIT
-                  ? `✨ ${FREE_LESSON_LIMIT} free AI lessons — no account needed`
+                  ? `✨ ${FREE_LESSON_LIMIT} free AI lessons — sign up anytime`
                   : `${lessonsLeft} free AI lesson${lessonsLeft === 1 ? "" : "s"} remaining`}
               </span>
             </div>
@@ -704,22 +704,22 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
               <div style={{ textAlign: "center", padding: "8px 0" }}>
                 <p style={{ fontSize: "18px", margin: "0 0 6px" }}>✅</p>
                 <p style={{ fontSize: "14px", color: "#22c55e", fontWeight: 700, margin: "0 0 4px" }}>
-                  Spot secured!
+                  You're subscribed!
                 </p>
                 <p style={{ fontSize: "14px", color: "hsl(var(--muted-foreground))", margin: 0 }}>
-                  We'll keep you posted.
+                  We'll send new lesson packs and tips straight to you.
                   {waitlistCount != null && waitlistCount > 1 && ` You're among ${waitlistCount.toLocaleString()} teachers.`}
                 </p>
               </div>
             ) : (
               <>
                 <p style={{ margin: "0 0 4px", fontSize: "14px", fontWeight: 800, color: "hsl(var(--foreground))" }}>
-                  🔥 Early access — secure your spot
+                  📬 Get new lesson packs in your inbox
                 </p>
                 <p style={{ margin: "0 0 12px", fontSize: "14px", color: "hsl(var(--muted-foreground))" }}>
                   {totalTeachers != null && totalTeachers > 0
-                    ? `Join ${totalTeachers.toLocaleString()} teachers already using PrepMergency free.`
-                    : "Join teachers who are already using PrepMergency free."}
+                    ? `${totalTeachers.toLocaleString()} teachers are already using PrepMergency free. Stay in the loop.`
+                    : "Drop your email and we'll let you know when new lesson packs drop."}
                 </p>
                 <div style={{ display: "flex", gap: "6px", width: "100%" }}>
                   <input
@@ -757,7 +757,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
                       whiteSpace: "nowrap",
                     }}
                   >
-                    {waitlistState === "loading" ? "…" : "Claim my spot →"}
+                    {waitlistState === "loading" ? "…" : "Keep me posted →"}
                   </button>
                 </div>
               </>
