@@ -861,7 +861,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           title="PrepMergency Pro — Annual Plan"
           aria-label="Upgrade to PrepMergency Pro"
           style={{
-            position: "fixed", bottom: "calc(56px + env(safe-area-inset-bottom, 0px) + 10px)", left: "14px",
+            position: "fixed", bottom: "calc(env(safe-area-inset-bottom, 0px) + 14px)", left: "14px",
             minHeight: "48px", padding: "0 12px",
             borderRadius: "24px",
             border: "1px solid hsl(var(--primary)/0.35)",
@@ -889,7 +889,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           title="Watch the PrepMergency intro video"
           aria-label="Watch intro video"
           style={{
-            position: "fixed", bottom: "calc(56px + env(safe-area-inset-bottom, 0px) + 10px)", right: "58px",
+            position: "fixed", bottom: "calc(env(safe-area-inset-bottom, 0px) + 14px)", right: "58px",
             minHeight: "48px", padding: "0 11px",
             borderRadius: "24px",
             border: "1px solid hsl(var(--border))",
@@ -917,7 +917,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           title="How to use PrepMergency"
           aria-label="Show onboarding guide"
           style={{
-            position: "fixed", bottom: "calc(56px + env(safe-area-inset-bottom, 0px) + 10px)", right: "14px",
+            position: "fixed", bottom: "calc(env(safe-area-inset-bottom, 0px) + 14px)", right: "14px",
             width: "48px", height: "48px",
             borderRadius: "50%",
             border: "1px solid hsl(var(--border))",

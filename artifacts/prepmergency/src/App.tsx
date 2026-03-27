@@ -565,65 +565,93 @@ function AppInner() {
       {showOnboarding && (
         <Onboarding onDone={() => setShowOnboarding(false)} />
       )}
-      <button
-        onClick={toggleTheme}
-        title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-        aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+
+      <nav
+        data-print-hide
+        role="navigation"
+        aria-label="Main navigation"
         style={{
-          position: "absolute",
-          top: "12px",
-          right: initials ? "60px" : "16px",
-          zIndex: 10,
-          width: "36px",
-          height: "36px",
-          borderRadius: "50%",
-          backgroundColor: "hsl(var(--card))",
-          border: "1.5px solid hsl(var(--card-border))",
-          color: "hsl(var(--foreground))",
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: "18px",
-          cursor: "pointer",
-          WebkitTapHighlightColor: "transparent",
+          alignItems: "stretch",
+          borderBottom: "1px solid hsl(var(--border))",
+          backgroundColor: "hsl(var(--card))",
           flexShrink: 0,
-          padding: 0,
-          lineHeight: 1,
+          paddingTop: "env(safe-area-inset-top, 0px)",
         }}
       >
-        {darkMode ? "☀️" : "🌙"}
-      </button>
+        {tabs.map(({ id, label, Icon }) => {
+          const active = tab === id;
+          return (
+            <button
+              key={id}
+              onClick={() => setTab(id)}
+              aria-label={label}
+              aria-current={active ? "page" : undefined}
+              style={{
+                flex: 1,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "3px",
+                padding: "10px 0 12px",
+                minHeight: "56px",
+                border: "none",
+                background: "none",
+                cursor: "pointer",
+                color: active ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
+                transition: "color 0.15s",
+                WebkitTapHighlightColor: "transparent",
+              }}
+            >
+              <Icon />
+              <span style={{ fontSize: "13px", fontWeight: active ? 700 : 400, letterSpacing: "0.02em" }}>{label}</span>
+            </button>
+          );
+        })}
 
-      {initials && (
-        <div
-          title={`${user!.name} — tap to sign out`}
-          onClick={logout}
-          style={{
-            position: "absolute",
-            top: "12px",
-            right: "16px",
-            zIndex: 10,
-            width: "36px",
-            height: "36px",
-            borderRadius: "50%",
-            backgroundColor: "hsl(var(--primary))",
-            color: "#fff",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: "13px",
-            fontWeight: 700,
-            cursor: "pointer",
-            letterSpacing: "0.05em",
-            WebkitTapHighlightColor: "transparent",
-            flexShrink: 0,
-          }}
-          role="button"
-          aria-label={`Signed in as ${user!.name}. Tap to sign out.`}
-        >
-          {initials}
+        {/* Theme toggle + avatar tucked into nav right end */}
+        <div style={{ display: "flex", alignItems: "center", gap: "2px", paddingRight: "8px", flexShrink: 0 }}>
+          <button
+            onClick={toggleTheme}
+            title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+            style={{
+              width: "36px", height: "36px",
+              borderRadius: "50%",
+              backgroundColor: "transparent",
+              border: "none",
+              color: "hsl(var(--muted-foreground))",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              fontSize: "18px", cursor: "pointer",
+              WebkitTapHighlightColor: "transparent",
+              padding: 0, lineHeight: 1,
+            }}
+          >
+            {darkMode ? "☀️" : "🌙"}
+          </button>
+          {initials && (
+            <div
+              title={`${user!.name} — tap to sign out`}
+              onClick={logout}
+              style={{
+                width: "32px", height: "32px",
+                borderRadius: "50%",
+                backgroundColor: "hsl(var(--primary))",
+                color: "#fff",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                fontSize: "12px", fontWeight: 700,
+                cursor: "pointer", letterSpacing: "0.05em",
+                WebkitTapHighlightColor: "transparent", flexShrink: 0,
+              }}
+              role="button"
+              aria-label={`Signed in as ${user!.name}. Tap to sign out.`}
+            >
+              {initials}
+            </div>
+          )}
         </div>
-      )}
+      </nav>
 
       <div style={{ flex: 1, overflowY: "auto", position: "relative" }}>
         {isGenerating ? (
@@ -677,50 +705,6 @@ function AppInner() {
           </div>
         )}
       </div>
-
-      <nav
-        data-print-hide
-        role="navigation"
-        aria-label="Main navigation"
-        style={{
-          display: "flex",
-          borderTop: "1px solid hsl(var(--border))",
-          backgroundColor: "hsl(var(--card))",
-          flexShrink: 0,
-          paddingBottom: "env(safe-area-inset-bottom, 0px)",
-        }}
-      >
-        {tabs.map(({ id, label, Icon }) => {
-          const active = tab === id;
-          return (
-            <button
-              key={id}
-              onClick={() => setTab(id)}
-              aria-label={label}
-              aria-current={active ? "page" : undefined}
-              style={{
-                flex: 1,
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "3px",
-                padding: "10px 0 12px",
-                minHeight: "56px",
-                border: "none",
-                background: "none",
-                cursor: "pointer",
-                color: active ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
-                transition: "color 0.15s",
-                WebkitTapHighlightColor: "transparent",
-              }}
-            >
-              <Icon />
-              <span style={{ fontSize: "13px", fontWeight: active ? 700 : 400, letterSpacing: "0.02em" }}>{label}</span>
-            </button>
-          );
-        })}
-      </nav>
 
       {activeLesson && (
         <div
