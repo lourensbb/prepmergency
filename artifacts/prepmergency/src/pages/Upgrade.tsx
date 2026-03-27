@@ -102,24 +102,56 @@ export default function Upgrade({ onBack }: UpgradeProps) {
           50% { opacity: 0.7; }
         }
         .payfast-btn-wrap { display: flex; justify-content: center; }
-        .payfast-btn-wrap input[type="image"] {
-          width: 100%;
-          max-width: 280px;
-          border-radius: 12px;
-          cursor: pointer;
-          animation: upgradeGlow 2.4s ease-in-out infinite;
-          transition: transform 0.12s;
-        }
-        .payfast-btn-wrap input[type="image"]:active { transform: scale(0.97); }
         .secondary-btn-wrap { display: flex; justify-content: center; }
-        .secondary-btn-wrap input[type="image"] {
+        .pf-btn {
           width: 100%;
-          max-width: 240px;
-          border-radius: 10px;
+          border: none;
+          border-radius: 14px;
+          font-family: var(--font-display);
+          font-weight: 800;
+          font-size: 16px;
+          letter-spacing: 0.01em;
           cursor: pointer;
-          transition: transform 0.12s, opacity 0.12s;
+          transition: transform 0.12s, opacity 0.12s, box-shadow 0.12s;
+          -webkit-tap-highlight-color: transparent;
+          min-height: 52px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
         }
-        .secondary-btn-wrap input[type="image"]:active { transform: scale(0.97); opacity: 0.85; }
+        .pf-btn:active { transform: scale(0.97); opacity: 0.9; }
+        .pf-btn-primary {
+          background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(22 100% 52%) 100%);
+          color: #fff;
+          box-shadow: 0 4px 20px hsl(var(--primary)/0.45);
+          animation: upgradeGlow 2.4s ease-in-out infinite;
+          font-size: 17px;
+          min-height: 56px;
+          border-radius: 16px;
+        }
+        .pf-btn-secondary {
+          background: hsl(var(--muted));
+          color: hsl(var(--foreground));
+          border: 1px solid hsl(var(--border));
+        }
+        .pf-btn-secondary:hover { background: hsl(var(--muted)/0.8); }
+        .pf-btn-outline {
+          background: transparent;
+          color: hsl(var(--muted-foreground));
+          border: 1px solid hsl(var(--border));
+          font-size: 14px;
+          min-height: 44px;
+          border-radius: 12px;
+        }
+        .pf-btn-outline:hover { border-color: hsl(var(--foreground)/0.3); color: hsl(var(--foreground)); }
+        .pf-secure-note {
+          text-align: center;
+          font-size: 11px;
+          color: hsl(var(--muted-foreground));
+          margin-top: 8px;
+          opacity: 0.7;
+        }
       `}</style>
 
       {/* Back button */}
@@ -252,12 +284,9 @@ export default function Upgrade({ onBack }: UpgradeProps) {
             <input type="hidden" name="recurring_amount" value={config.monthlyRecurringAmount} />
             <input required type="hidden" name="cycles" value={config.monthlyCycles} />
             <input required type="hidden" name="frequency" value={config.monthlyFrequency} />
-            <input
-              type="image"
-              src="https://my.payfast.io/images/buttons/Subscribe/Light-Large-Subscribe.png"
-              alt="Subscribe Monthly"
-              title="Subscribe with Payfast"
-            />
+            <button type="submit" className="pf-btn pf-btn-outline">
+              Subscribe Monthly · R79
+            </button>
           </form>
         ) : (
           <div style={{ textAlign: "center", padding: "12px", color: "hsl(var(--muted-foreground))", fontSize: "13px" }}>
@@ -312,12 +341,9 @@ export default function Upgrade({ onBack }: UpgradeProps) {
             <input type="hidden" name="recurring_amount" value={config.annualRecurringAmount} />
             <input required type="hidden" name="cycles" value={config.annualCycles} />
             <input required type="hidden" name="frequency" value={config.annualFrequency} />
-            <input
-              type="image"
-              src="https://my.payfast.io/images/buttons/Subscribe/Primary-Large-Subscribe.png"
-              alt="Subscribe — Annual"
-              title="Subscribe Annually with Payfast"
-            />
+            <button type="submit" className="pf-btn pf-btn-secondary">
+              Subscribe Annually · R599
+            </button>
           </form>
         ) : (
           <div style={{ textAlign: "center", padding: "12px", color: "hsl(var(--muted-foreground))", fontSize: "13px" }}>
@@ -424,27 +450,27 @@ export default function Upgrade({ onBack }: UpgradeProps) {
 
         {/* PayFast Lifetime Buy Now form */}
         {!loading ? (
-          <form
-            name="PayFastLifetimeForm"
-            action={config.actionUrl}
-            method="post"
-            className="payfast-btn-wrap"
-          >
-            <input required type="hidden" name="cmd" value="_paynow" />
-            <input required type="hidden" name="receiver" value={config.merchantId} />
-            <input type="hidden" name="return_url" value={RETURN_URL} />
-            <input type="hidden" name="cancel_url" value={CANCEL_URL} />
-            <input type="hidden" name="notify_url" value={NOTIFY_URL} />
-            <input required type="hidden" name="amount" value={config.lifetimeAmount} />
-            <input required type="hidden" name="item_name" value={config.lifetimeItemName} />
-            <input type="hidden" name="item_description" value="Permanent lifetime access to PrepMergency Pro — all features, all future updates, forever." />
-            <input
-              type="image"
-              src="https://my.payfast.io/images/buttons/BuyNow/Primary-Large-BuyNow.png"
-              alt="Buy Now — Lifetime Access"
-              title="Buy Now with Payfast"
-            />
-          </form>
+          <>
+            <form
+              name="PayFastLifetimeForm"
+              action={config.actionUrl}
+              method="post"
+              className="payfast-btn-wrap"
+            >
+              <input required type="hidden" name="cmd" value="_paynow" />
+              <input required type="hidden" name="receiver" value={config.merchantId} />
+              <input type="hidden" name="return_url" value={RETURN_URL} />
+              <input type="hidden" name="cancel_url" value={CANCEL_URL} />
+              <input type="hidden" name="notify_url" value={NOTIFY_URL} />
+              <input required type="hidden" name="amount" value={config.lifetimeAmount} />
+              <input required type="hidden" name="item_name" value={config.lifetimeItemName} />
+              <input type="hidden" name="item_description" value="Permanent lifetime access to PrepMergency Pro — all features, all future updates, forever." />
+              <button type="submit" className="pf-btn pf-btn-primary">
+                🔓 Get Lifetime Access · R999
+              </button>
+            </form>
+            <p className="pf-secure-note">🔒 Secured by PayFast · One-time payment · No recurring charges</p>
+          </>
         ) : (
           <div style={{ textAlign: "center", padding: "16px", color: "hsl(var(--muted-foreground))", fontSize: "13px" }}>
             Loading payment…
