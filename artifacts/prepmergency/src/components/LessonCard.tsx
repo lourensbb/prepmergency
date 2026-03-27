@@ -108,6 +108,29 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
   const [claudeTips, setClaudeTips] = useState<string[] | null>(cachedTips);
   const [tipsExpanded, setTipsExpanded] = useState(!!cachedTips);
   const [tipLoading, setTipLoading] = useState(false);
+  const [wisdomAction, setWisdomAction] = useState<string | null>(null);
+  const [wisdomReply, setWisdomReply] = useState<string | null>(null);
+  const [wisdomLoading, setWisdomLoading] = useState(false);
+
+  const fetchWisdomReply = async (action: string) => {
+    if (wisdomLoading) return;
+    setWisdomAction(action);
+    setWisdomReply(null);
+    setWisdomLoading(true);
+    try {
+      const res = await fetch(`${getApiBase()}/api/voice`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ activity: lesson, action }),
+      });
+      const data = await res.json();
+      if (data.reply) setWisdomReply(data.reply);
+      else setWisdomReply("Something went wrong — please try again.");
+    } catch {
+      setWisdomReply("Could not connect. Please try again.");
+    }
+    setWisdomLoading(false);
+  };
 
   const fetchClaudeTips = async () => {
     if (tipLoading || claudeTips) { setTipsExpanded(true); return; }
@@ -145,6 +168,9 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
     setClaudeTips(parsedCached);
     setTipsExpanded(!!parsedCached);
     setTipLoading(false);
+    setWisdomAction(null);
+    setWisdomReply(null);
+    setWisdomLoading(false);
     const slug = lessonSlug(lesson);
     fetchLessonRating(slug)
       .then(setRating)
@@ -892,6 +918,79 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             </div>
           </div>
         )}
+
+        {/* Calm Wisdom Companion */}
+        <div data-print-hide style={{ marginBottom: "20px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "10px" }}>
+            <span style={{ fontSize: "14px" }}>🌿</span>
+            <span style={{
+              fontSize: "10px", fontWeight: 800, letterSpacing: "0.1em",
+              textTransform: "uppercase", color: "hsl(var(--muted-foreground))",
+            }}>
+              Calm Wisdom Companion
+            </span>
+            <span style={{
+              fontSize: "9px", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase",
+              color: "#a3e635", background: "rgba(163,230,53,0.1)",
+              padding: "2px 6px", borderRadius: "6px",
+            }}>
+              Grok
+            </span>
+          </div>
+          <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+            {(["🌱 Deepen", "Polish Script", "Fresh Twist", "Coach Tip"] as const).map((label) => {
+              const action = label.replace("🌱 ", "") as "Deepen" | "Polish Script" | "Fresh Twist" | "Coach Tip";
+              const isActive = wisdomAction === action;
+              const isLoading = isActive && wisdomLoading;
+              return (
+                <button
+                  key={action}
+                  onClick={() => fetchWisdomReply(action)}
+                  disabled={wisdomLoading}
+                  aria-label={`${action}: get Calm Wisdom Companion advice`}
+                  aria-pressed={isActive && !wisdomLoading}
+                  style={{
+                    padding: "7px 12px",
+                    borderRadius: "20px",
+                    border: `1px solid ${isActive ? "rgba(163,230,53,0.45)" : "hsl(var(--border))"}`,
+                    backgroundColor: isActive ? "rgba(163,230,53,0.1)" : "transparent",
+                    color: isActive ? "#a3e635" : "hsl(var(--muted-foreground))",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    cursor: wisdomLoading ? "not-allowed" : "pointer",
+                    transition: "all 0.15s",
+                    WebkitTapHighlightColor: "transparent",
+                    opacity: wisdomLoading && !isActive ? 0.5 : 1,
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {isLoading ? "…" : label}
+                </button>
+              );
+            })}
+          </div>
+          {(wisdomReply || (wisdomLoading && wisdomAction)) && (
+            <div style={{
+              marginTop: "12px",
+              background: "linear-gradient(145deg, rgba(163,230,53,0.06) 0%, rgba(163,230,53,0.03) 100%)",
+              border: "1px solid rgba(163,230,53,0.2)",
+              borderRadius: "14px",
+              padding: "14px 16px",
+              position: "relative",
+              overflow: "hidden",
+            }}>
+              <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "1.5px", background: "linear-gradient(90deg, rgba(163,230,53,0.6), rgba(163,230,53,0.1))" }} />
+              <p style={{
+                fontSize: "13px", lineHeight: 1.7,
+                color: wisdomLoading ? "hsl(var(--muted-foreground))" : "hsl(var(--foreground))",
+                margin: 0,
+                fontStyle: wisdomLoading ? "italic" : "normal",
+              }}>
+                {wisdomLoading ? "Finding the right words for you…" : wisdomReply}
+              </p>
+            </div>
+          )}
+        </div>
 
         {/* Share this lesson */}
         <div data-print-hide style={{

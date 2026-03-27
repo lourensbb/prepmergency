@@ -15,6 +15,7 @@ import exportRouter from "./export";
 import shareRouter from "./share";
 import reviewsRouter from "./reviews";
 import funFactsRouter from "./fun-facts";
+import voiceRouter from "./voice";
 
 const router: IRouter = Router();
 
@@ -34,5 +35,6 @@ router.use(payfastRouter);
 router.use(exportRouter);
 router.use(reviewsRouter);
 router.use(funFactsRouter);
+router.use(voiceRouter);
 
 export default router;
