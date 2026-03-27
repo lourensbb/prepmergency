@@ -525,9 +525,6 @@ function AppInner() {
     { id: "library", label: "Library", Icon: LibraryIcon },
     { id: "saved", label: "Saved", Icon: SavedIcon },
     { id: "community", label: "Community", Icon: CommunityIcon },
-    { id: "quiz", label: "Quiz", Icon: QuizIcon },
-    { id: "missions", label: "Missions", Icon: MissionsIcon },
-    { id: "facts", label: "Facts", Icon: FactsIcon },
   ];
 
   const initials = user
@@ -625,6 +622,9 @@ function AppInner() {
                 onShowOnboarding={() => setShowOnboarding(true)}
                 onUpgrade={() => setShowUpgrade(true)}
                 onWatchVideo={() => { window.location.href = window.location.pathname.replace(/\/$/, "") + "/video"; }}
+                onQuiz={() => setTab("quiz")}
+                onMissions={() => setTab("missions")}
+                onFacts={() => setTab("facts")}
               />
             )}
             {tab === "browse" && (
@@ -660,6 +660,7 @@ function AppInner() {
           borderTop: "1px solid hsl(var(--border))",
           backgroundColor: "hsl(var(--card))",
           flexShrink: 0,
+          paddingBottom: "env(safe-area-inset-bottom, 0px)",
         }}
       >
         {tabs.map(({ id, label, Icon }) => {
@@ -676,8 +677,8 @@ function AppInner() {
                 flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: "4px",
-                padding: "10px 0 14px",
+                gap: "3px",
+                padding: "10px 0 12px",
                 minHeight: "56px",
                 border: "none",
                 background: "none",
@@ -688,41 +689,11 @@ function AppInner() {
               }}
             >
               <Icon />
-              <span style={{ fontSize: "11px", fontWeight: active ? 600 : 400, letterSpacing: "0.02em" }}>{label}</span>
+              <span style={{ fontSize: "10px", fontWeight: active ? 700 : 400, letterSpacing: "0.02em" }}>{label}</span>
             </button>
           );
         })}
       </nav>
-      <div
-        data-print-hide
-        role="contentinfo"
-        style={{
-          textAlign: "center",
-          padding: "6px 16px 8px",
-          backgroundColor: "hsl(var(--card))",
-          borderTop: "1px solid hsl(var(--border) / 0.5)",
-          flexShrink: 0,
-        }}
-      >
-        <p style={{
-          fontSize: "10px",
-          lineHeight: 1.5,
-          color: "hsl(var(--muted-foreground))",
-          margin: 0,
-          opacity: 0.75,
-        }}>
-          All activities are designed for supervised classroom use only. Teachers remain fully responsible for learner welfare. No learner data is ever collected or stored.
-        </p>
-        <p style={{
-          fontSize: "11px",
-          lineHeight: 1.5,
-          color: "hsl(var(--muted-foreground))",
-          margin: "6px 0 0",
-          opacity: 0.75,
-        }}>
-          © 2026 Lourens Breytenbach. All Rights Reserved.
-        </p>
-      </div>
 
       {activeLesson && (
         <div

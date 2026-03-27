@@ -20,6 +20,9 @@ interface HomeProps {
   onShowOnboarding?: () => void;
   onUpgrade?: () => void;
   onWatchVideo?: () => void;
+  onQuiz?: () => void;
+  onMissions?: () => void;
+  onFacts?: () => void;
 }
 
 const HOW_IT_WORKS = [
@@ -49,7 +52,7 @@ const TEACHER_TIPS = [
 
 const PWA_DISMISSED_KEY = "prepmergency_pwa_dismissed";
 
-export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVoiceMission, onShowOnboarding, onUpgrade, onWatchVideo }: HomeProps) {
+export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVoiceMission, onShowOnboarding, onUpgrade, onWatchVideo, onQuiz, onMissions, onFacts }: HomeProps) {
   const { user } = useAuth();
   const usageCount = getAnonymousUsage();
   const lessonsLeft = Math.max(0, FREE_LESSON_LIMIT - usageCount);
@@ -399,6 +402,71 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </button>
       </div>
 
+      {/* ═══ FEATURE TILES — Quiz / Missions / Facts ═══ */}
+      {(onQuiz || onMissions || onFacts) && (
+        <div className="pm-anim" style={{ animationDelay: "360ms", width: "100%", maxWidth: "360px", marginBottom: "12px", zIndex: 1 }}>
+          <p style={{ margin: "0 0 7px", fontSize: "10px", fontWeight: 700, color: "hsl(var(--muted-foreground))", letterSpacing: "0.08em", textTransform: "uppercase", textAlign: "center" }}>
+            More ways to learn
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px" }}>
+            {onQuiz && (
+              <button onClick={onQuiz} style={{
+                display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+                gap: "5px", padding: "12px 6px",
+                borderRadius: "14px", border: "1px solid hsl(var(--border))",
+                background: "hsl(var(--card))", cursor: "pointer",
+                WebkitTapHighlightColor: "transparent",
+                transition: "transform 0.12s",
+              }}
+                onPointerDown={e => { e.currentTarget.style.transform = "scale(0.96)"; }}
+                onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; }}
+                onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
+              >
+                <span style={{ fontSize: "22px", lineHeight: 1 }}>🧠</span>
+                <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--foreground))" }}>Quiz</span>
+                <span style={{ fontSize: "9px", color: "hsl(var(--muted-foreground))", lineHeight: 1.3, textAlign: "center" }}>Test your knowledge</span>
+              </button>
+            )}
+            {onMissions && (
+              <button onClick={onMissions} style={{
+                display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+                gap: "5px", padding: "12px 6px",
+                borderRadius: "14px", border: "1px solid hsl(var(--border))",
+                background: "hsl(var(--card))", cursor: "pointer",
+                WebkitTapHighlightColor: "transparent",
+                transition: "transform 0.12s",
+              }}
+                onPointerDown={e => { e.currentTarget.style.transform = "scale(0.96)"; }}
+                onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; }}
+                onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
+              >
+                <span style={{ fontSize: "22px", lineHeight: 1 }}>🎯</span>
+                <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--foreground))" }}>Missions</span>
+                <span style={{ fontSize: "9px", color: "hsl(var(--muted-foreground))", lineHeight: 1.3, textAlign: "center" }}>Daily teacher goals</span>
+              </button>
+            )}
+            {onFacts && (
+              <button onClick={onFacts} style={{
+                display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+                gap: "5px", padding: "12px 6px",
+                borderRadius: "14px", border: "1px solid hsl(var(--border))",
+                background: "hsl(var(--card))", cursor: "pointer",
+                WebkitTapHighlightColor: "transparent",
+                transition: "transform 0.12s",
+              }}
+                onPointerDown={e => { e.currentTarget.style.transform = "scale(0.96)"; }}
+                onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; }}
+                onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
+              >
+                <span style={{ fontSize: "22px", lineHeight: 1 }}>💡</span>
+                <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--foreground))" }}>Fun Facts</span>
+                <span style={{ fontSize: "9px", color: "hsl(var(--muted-foreground))", lineHeight: 1.3, textAlign: "center" }}>Spark curiosity</span>
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* ═══ QUOTA / AUTH PILL ═══ */}
       <div className="pm-anim" style={{ animationDelay: "400ms", width: "100%", maxWidth: "360px", marginBottom: "6px", zIndex: 1 }}>
         {!isLoggedIn ? (
@@ -621,7 +689,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       </div>
 
       {/* User guide link */}
-      <div className="pm-anim" style={{ animationDelay: "600ms", marginBottom: "8px", zIndex: 1 }}>
+      <div className="pm-anim" style={{ animationDelay: "600ms", marginBottom: "4px", zIndex: 1 }}>
         <button
           onClick={() => { window.location.href = window.location.pathname.replace(/\/$/, "") + "/docs"; }}
           style={{
@@ -639,6 +707,16 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </button>
       </div>
 
+      {/* Disclaimer + copyright — scrollable footer */}
+      <div className="pm-anim" style={{ animationDelay: "620ms", width: "100%", maxWidth: "360px", marginBottom: "16px", textAlign: "center", zIndex: 1 }}>
+        <p style={{ fontSize: "10px", lineHeight: 1.5, color: "hsl(var(--muted-foreground))", margin: "0 0 4px", opacity: 0.6 }}>
+          All activities are designed for supervised classroom use only. Teachers remain fully responsible for learner welfare. No learner data is ever collected or stored.
+        </p>
+        <p style={{ fontSize: "10px", lineHeight: 1.5, color: "hsl(var(--muted-foreground))", margin: 0, opacity: 0.5 }}>
+          © 2026 Lourens Breytenbach. All Rights Reserved.
+        </p>
+      </div>
+
       {/* "Go Pro" button — bottom-left — hidden for Pro users */}
       {onUpgrade && !user?.isPro && (
         <button
@@ -646,7 +724,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           title="PrepMergency Pro — Annual Plan"
           aria-label="Upgrade to PrepMergency Pro"
           style={{
-            position: "fixed", bottom: "80px", left: "14px",
+            position: "fixed", bottom: "calc(56px + env(safe-area-inset-bottom, 0px) + 10px)", left: "14px",
             height: "34px", padding: "0 12px",
             borderRadius: "17px",
             border: "1px solid hsl(var(--primary)/0.35)",
@@ -674,7 +752,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           title="Watch the PrepMergency intro video"
           aria-label="Watch intro video"
           style={{
-            position: "fixed", bottom: "80px", right: "58px",
+            position: "fixed", bottom: "calc(56px + env(safe-area-inset-bottom, 0px) + 10px)", right: "58px",
             height: "34px", padding: "0 11px",
             borderRadius: "17px",
             border: "1px solid hsl(var(--border))",
@@ -702,7 +780,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           title="How to use PrepMergency"
           aria-label="Show onboarding guide"
           style={{
-            position: "fixed", bottom: "80px", right: "14px",
+            position: "fixed", bottom: "calc(56px + env(safe-area-inset-bottom, 0px) + 10px)", right: "14px",
             width: "34px", height: "34px",
             borderRadius: "50%",
             border: "1px solid hsl(var(--border))",
