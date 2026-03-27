@@ -80,7 +80,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
         }
       `}</style>
 
-      {/* ══════ STAGE 1 — Title + Script + Authority Tip (instant) ══════ */}
+      {/* ══════ STAGE 1 — Title + Tags + Script + Authority Tip (instant) ══════ */}
       <div style={{ animation: "ldFadeUp 0.45s ease both" }}>
         {/* Title */}
         <div className="text-center pb-2">
@@ -88,6 +88,31 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
           <h2 className="text-3xl md:text-4xl font-display font-black text-foreground leading-tight">
             {plan.title}
           </h2>
+          {/* Subject / materials tags */}
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px", marginTop: "10px" }}>
+            <span style={{
+              display: "inline-flex", alignItems: "center", gap: "4px",
+              fontSize: "11px", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase",
+              color: "hsl(var(--primary))",
+              background: "hsl(var(--primary)/0.1)",
+              border: "1px solid hsl(var(--primary)/0.25)",
+              borderRadius: "20px", padding: "3px 10px",
+            }}>
+              📚 {plan.category}
+            </span>
+            {plan.materialsNeeded && (
+              <span style={{
+                display: "inline-flex", alignItems: "center", gap: "4px",
+                fontSize: "11px", fontWeight: 600, letterSpacing: "0.03em",
+                color: "hsl(var(--muted-foreground))",
+                background: "hsl(var(--card))",
+                border: "1px solid hsl(var(--border))",
+                borderRadius: "20px", padding: "3px 10px",
+              }}>
+                🖊️ {plan.materialsNeeded}
+              </span>
+            )}
+          </div>
         </div>
       </div>
 
@@ -116,6 +141,14 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
           </div>
         </div>
       </div>
+
+      {/* Stage 1 → 2 separator */}
+      <div style={{
+        ...stageStyle(stageVisible >= 2),
+        height: "1px",
+        background: "linear-gradient(to right, transparent, hsl(var(--border)), transparent)",
+        margin: "4px 0",
+      }} />
 
       {/* ══════ STAGE 2 — Teacher Instructions (+600ms) ══════ */}
       <div style={stageStyle(stageVisible >= 2)}>

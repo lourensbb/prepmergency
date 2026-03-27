@@ -72,7 +72,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
     try { return localStorage.getItem(PWA_DISMISSED_KEY) === "1"; } catch { return false; }
   });
   const [hasScrolled, setHasScrolled] = useState(false);
-  const [rescueMode, setRescueMode] = useState<"idle" | "activating" | "overlay">("idle");
+  const [rescueMode, setRescueMode] = useState<"idle" | "amber" | "green" | "overlay">("idle");
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const todaysTip = TEACHER_TIPS[Math.floor(Date.now() / 86400000) % TEACHER_TIPS.length];
 
@@ -313,29 +313,34 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             ref={panicRef}
             onClick={() => {
               if (rescueMode !== "idle") return;
-              setRescueMode("activating");
-              setTimeout(() => setRescueMode("overlay"), 300);
+              setRescueMode("amber");
+              setTimeout(() => setRescueMode("green"), 600);
+              setTimeout(() => setRescueMode("overlay"), 1200);
             }}
             disabled={rescueMode !== "idle"}
             style={{
               width: "180px", height: "180px",
               borderRadius: "50%",
-              border: rescueMode !== "idle"
+              border: rescueMode === "green" || rescueMode === "overlay"
                 ? "3px solid rgba(34,197,94,0.6)"
-                : "3px solid hsl(18 100% 68% / 0.6)",
-              background: rescueMode !== "idle"
+                : rescueMode === "amber"
+                  ? "3px solid rgba(251,191,36,0.6)"
+                  : "3px solid hsl(18 100% 68% / 0.6)",
+              background: rescueMode === "green" || rescueMode === "overlay"
                 ? "linear-gradient(145deg, #22c55e 0%, #16a34a 100%)"
-                : "linear-gradient(145deg, hsl(22 100% 62%) 0%, hsl(8 100% 48%) 100%)",
+                : rescueMode === "amber"
+                  ? "linear-gradient(145deg, hsl(38 100% 60%) 0%, hsl(28 100% 52%) 100%)"
+                  : "linear-gradient(145deg, hsl(22 100% 62%) 0%, hsl(8 100% 48%) 100%)",
               color: "#fff",
               cursor: rescueMode !== "idle" ? "default" : "pointer",
               display: "flex", flexDirection: "column",
               alignItems: "center", justifyContent: "center",
               gap: "6px",
-              animation: rescueMode !== "idle"
+              animation: rescueMode === "green" || rescueMode === "overlay"
                 ? "rescueGlow 2.4s ease-in-out infinite"
                 : "panicGlow 2.4s ease-in-out infinite",
               WebkitTapHighlightColor: "transparent",
-              transition: "background 1.2s ease, border-color 1.2s ease, transform 0.1s ease",
+              transition: "background 0.6s ease, border-color 0.6s ease, transform 0.1s ease",
               userSelect: "none",
               position: "relative",
             }}
@@ -353,8 +358,8 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             }} />
             <span style={{
               fontSize: "38px", lineHeight: 1,
-              transition: "transform 0.3s ease",
-              transform: rescueMode !== "idle" ? "scale(1.15)" : "scale(1)",
+              transition: "transform 0.4s ease",
+              transform: rescueMode !== "idle" ? "scale(1.1)" : "scale(1)",
             }}>
               {rescueMode !== "idle" ? "🚑" : "⚡"}
             </span>
@@ -367,7 +372,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
               textAlign: "center",
               transition: "opacity 0.3s ease",
             }}>
-              {rescueMode !== "idle" ? <>🚑 On the<br />way…</> : <>I need a<br />lesson NOW</>}
+              {rescueMode !== "idle" ? <>On the<br />way…</> : <>I need a<br />lesson NOW</>}
             </span>
           </button>
         </div>

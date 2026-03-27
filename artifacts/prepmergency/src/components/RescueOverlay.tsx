@@ -8,10 +8,9 @@ interface RescueOverlayProps {
 const PHRASES = [
   "Hang in there, Sir / Ma'am.",
   "Relief is on the way.",
-  "Your class is about to be saved.",
 ];
 
-const DURATION_MS = 2600;
+const DURATION_MS = 2500;
 
 export default function RescueOverlay({ visible, onDone }: RescueOverlayProps) {
   const [phraseIndex, setPhraseIndex] = useState(0);
@@ -58,7 +57,7 @@ export default function RescueOverlay({ visible, onDone }: RescueOverlayProps) {
     };
     rafRef.current = requestAnimationFrame(tick);
 
-    const PHRASE_INTERVAL = 900;
+    const PHRASE_HOLD_MS = 1100;
     let idx = 0;
     phraseCycleRef.current = setInterval(() => {
       setPhraseVisible(false);
@@ -67,15 +66,15 @@ export default function RescueOverlay({ visible, onDone }: RescueOverlayProps) {
         setPhraseIndex(idx);
         setPhraseVisible(true);
       }, 250);
-    }, PHRASE_INTERVAL + 250);
+    }, PHRASE_HOLD_MS + 250);
 
     doneTimerRef.current = setTimeout(() => {
       if (!doneRef.current) {
         doneRef.current = true;
         setOverlayVisible(false);
-        setTimeout(onDone, 320);
+        setTimeout(onDone, 300);
       }
-    }, DURATION_MS + 80);
+    }, DURATION_MS);
 
     return () => {
       clearTimeout(showTimer);
