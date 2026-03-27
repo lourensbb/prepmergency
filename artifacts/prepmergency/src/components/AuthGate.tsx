@@ -217,14 +217,14 @@ export default function AuthGate({ onSuccess, onDismiss, trigger = "quota" }: Au
             {step === "otp"
               ? "Check your email"
               : mode === "register"
-              ? "Get unlimited lessons — it's free"
+              ? "Join free — 10 lessons on us"
               : "Welcome back"}
           </h1>
           <p style={{ fontSize: "15px", color: "hsl(var(--muted-foreground))", margin: 0, lineHeight: 1.5 }}>
             {step === "otp"
               ? `We sent a 6-digit code to ${email}. Enter it below.`
               : mode === "register"
-              ? "No credit card, no password. Just great lessons when you need them."
+              ? "No credit card needed. Sign up and get 10 free lessons — no prep required."
               : "Enter your email and we'll send you a login code."}
           </p>
         </div>
