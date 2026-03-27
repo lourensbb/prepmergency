@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "hx5VPFrdhMllj66Y5LQku"
+uri = "file://attached_assets/caius-dent-lovable-brief.md"
+type = "text"
+title = "Caius Dent — Lovable Character Brief"
