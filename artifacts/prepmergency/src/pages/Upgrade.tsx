@@ -18,6 +18,10 @@ interface PayFastConfig {
   monthlySubscriptionType: string;
   annualAmount: string;
   annualItemName: string;
+  annualRecurringAmount: string;
+  annualFrequency: string;
+  annualCycles: string;
+  annualSubscriptionType: string;
   lifetimeAmount: string;
   lifetimeItemName: string;
 }
@@ -38,8 +42,12 @@ const DEFAULT_CONFIG: PayFastConfig = {
   monthlyFrequency: "3",
   monthlyCycles: "0",
   monthlySubscriptionType: "1",
-  annualAmount: "599",
+  annualAmount: "599.00",
   annualItemName: "PrepMergency - One Year Full Access",
+  annualRecurringAmount: "599.00",
+  annualFrequency: "6",
+  annualCycles: "0",
+  annualSubscriptionType: "1",
   lifetimeAmount: "999",
   lifetimeItemName: "PrepMergency - Lifetime Access",
 };
@@ -274,7 +282,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
               Annual Plan
             </p>
             <p style={{ margin: 0, fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
-              Same Pro features · save vs monthly
+              Same Pro features · auto-renews annually
             </p>
           </div>
           <div style={{ textAlign: "right" }}>
@@ -300,11 +308,15 @@ export default function Upgrade({ onBack }: UpgradeProps) {
             <input required type="hidden" name="amount" value={config.annualAmount} />
             <input required type="hidden" name="item_name" value={config.annualItemName} />
             <input type="hidden" name="item_description" value="Full access to PrepMergency Pro for one year — unlimited AI lesson generation and all Pro features." />
+            <input required type="hidden" name="subscription_type" value={config.annualSubscriptionType} />
+            <input type="hidden" name="recurring_amount" value={config.annualRecurringAmount} />
+            <input required type="hidden" name="cycles" value={config.annualCycles} />
+            <input required type="hidden" name="frequency" value={config.annualFrequency} />
             <input
               type="image"
-              src="https://my.payfast.io/images/buttons/BuyNow/Light-Large-BuyNow.png"
-              alt="Buy Now — Annual"
-              title="Buy Annual with Payfast"
+              src="https://my.payfast.io/images/buttons/Subscribe/Primary-Large-Subscribe.png"
+              alt="Subscribe — Annual"
+              title="Subscribe Annually with Payfast"
             />
           </form>
         ) : (

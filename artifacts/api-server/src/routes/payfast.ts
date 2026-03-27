@@ -43,6 +43,10 @@ const PRODUCTS = {
   annual: {
     itemName: "PrepMergency - One Year Full Access",
     minAmountZAR: 599,
+    recurringAmount: "599.00",
+    frequency: "6",
+    cycles: "0",
+    subscriptionType: "1",
   },
   lifetime: {
     itemName: "PrepMergency - Lifetime Access",
@@ -63,8 +67,12 @@ export const SANDBOX_CONFIG = {
   monthlyFrequency: PRODUCTS.monthly.frequency,
   monthlyCycles: PRODUCTS.monthly.cycles,
   monthlySubscriptionType: PRODUCTS.monthly.subscriptionType,
-  annualAmount: String(PRODUCTS.annual.minAmountZAR),
+  annualAmount: PRODUCTS.annual.recurringAmount,
   annualItemName: PRODUCTS.annual.itemName,
+  annualRecurringAmount: PRODUCTS.annual.recurringAmount,
+  annualFrequency: PRODUCTS.annual.frequency,
+  annualCycles: PRODUCTS.annual.cycles,
+  annualSubscriptionType: PRODUCTS.annual.subscriptionType,
   lifetimeAmount: String(PRODUCTS.lifetime.minAmountZAR),
   lifetimeItemName: PRODUCTS.lifetime.itemName,
   amount: String(PRODUCTS.annual.minAmountZAR),
@@ -185,7 +193,8 @@ router.post("/payfast/notify", async (req: Request, res: Response): Promise<void
           proExpiresAt = new Date(base);
           proExpiresAt.setMonth(proExpiresAt.getMonth() + 1);
         } else {
-          proExpiresAt = new Date();
+          const base = currentExpiry && currentExpiry > new Date() ? new Date(currentExpiry) : new Date();
+          proExpiresAt = new Date(base);
           proExpiresAt.setFullYear(proExpiresAt.getFullYear() + 1);
         }
 
