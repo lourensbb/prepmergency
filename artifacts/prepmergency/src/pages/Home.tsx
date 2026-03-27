@@ -277,46 +277,20 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             position: "relative",
             overflow: "hidden",
           }}>
-            {/*
-              HERO ART ZONE: Two slots are ready below.
-              - MascotSlot: character mascot (left). Replace with <img src="/mascot.png"> when art is ready.
-              - HeroImageSlot: illustration or brand image (right). Replace the dashed box with <img src="/hero.png">.
-            */}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "16px", marginBottom: "4px" }}>
-              {/* Mascot slot */}
-              <MascotSlot mood="idle" size={90} />
-
-              {/* Hero illustration slot — rendered placeholder, swap for your own <img> */}
-              <div
-                aria-label="Hero image slot"
-                style={{
-                  width: "80px", height: "80px", borderRadius: "16px",
-                  border: "2px dashed hsl(var(--primary)/0.3)",
-                  display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-                  gap: "4px", color: "hsl(var(--primary)/0.5)",
-                  background: "hsl(var(--primary)/0.04)",
-                  flexShrink: 0,
-                }}
-              >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 2" />
-                  <circle cx="9" cy="9" r="2" stroke="currentColor" strokeWidth="1.5" />
-                  <path d="M3 16 L8 11 L13 15 L16 12 L21 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <span style={{ fontSize: "9px", fontWeight: 700, letterSpacing: "0.04em", textAlign: "center", lineHeight: 1.2 }}>your art here</span>
-              </div>
+            {/* Caius Dent — mascot hero portrait */}
+            <div style={{ marginBottom: "8px" }}>
+              <MascotSlot mood="idle" size={110} />
             </div>
 
             {/* Greeting line */}
             <p style={{
-              margin: "8px 0 4px",
-              fontSize: "13px",
-              fontWeight: 700,
-              color: "hsl(var(--primary))",
-              letterSpacing: "0.05em",
-              textTransform: "uppercase",
+              margin: "0 0 4px",
+              fontSize: "14px",
+              fontWeight: 600,
+              color: "hsl(var(--muted-foreground))",
+              letterSpacing: "0.01em",
             }}>
-              Emergency lesson generator for teachers
+              Hi, I'm Caius. Let's get you sorted.
             </p>
 
             {/* Main headline */}
