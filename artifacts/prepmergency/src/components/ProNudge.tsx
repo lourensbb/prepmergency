@@ -98,7 +98,7 @@ export function SaveNudge({ onUpgrade, onDismiss }: SaveNudgeProps) {
               color: "hsl(var(--muted-foreground))",
               lineHeight: 1.5,
             }}>
-              Go Pro to unlock unlimited saves, lesson history, and your personal lesson library — synced across devices.
+              Get Promoted to unlock unlimited saves, lesson history, and your personal lesson library — synced across devices.
             </p>
           </div>
           <button
@@ -137,7 +137,7 @@ export function SaveNudge({ onUpgrade, onDismiss }: SaveNudgeProps) {
               WebkitTapHighlightColor: "transparent",
             }}
           >
-            ⭐ Go Pro — 365 ZAR / year
+            ⭐ Get Promoted — 365 ZAR / year
           </button>
           <button
             onClick={onDismiss}
@@ -246,7 +246,7 @@ export default function ProNudge({ lessonCount, onUpgrade, onDismiss }: ProNudge
               WebkitTapHighlightColor: "transparent",
             }}
           >
-            ⭐ Go Pro — 365 ZAR / year
+            ⭐ Get Promoted — 365 ZAR / year
           </button>
           <button
             onClick={onDismiss}

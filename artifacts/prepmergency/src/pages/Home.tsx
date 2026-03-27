@@ -878,7 +878,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
 
       {/* ═══ FLOATING BUTTONS — deferred until user scrolls past hero ═══ */}
 
-      {/* "Go Pro" — bottom-left, hidden for Pro users */}
+      {/* "Get Promoted" — bottom-left, hidden for Pro users */}
       {hasScrolled && onUpgrade && !user?.isPro && (
         <button
           onClick={onUpgrade}
@@ -902,7 +902,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           onPointerEnter={e => { e.currentTarget.style.opacity = "1"; e.currentTarget.style.borderColor = "hsl(var(--primary)/0.6)"; }}
           onPointerLeave={e => { e.currentTarget.style.opacity = "0.85"; e.currentTarget.style.borderColor = "hsl(var(--primary)/0.35)"; }}
         >
-          ⭐ Go Pro
+          ⭐ Get Promoted
         </button>
       )}
 

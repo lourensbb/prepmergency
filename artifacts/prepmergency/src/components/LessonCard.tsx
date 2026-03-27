@@ -87,6 +87,7 @@ interface LessonCardProps {
   nextLoading?: boolean;
   onRegenerateCalmer?: () => void;
   onSave?: () => void;
+  onEndLesson?: () => void;
 }
 
 function BookmarkFilledIcon() {
@@ -107,7 +108,7 @@ function BookmarkIcon() {
 
 type DiffTab = "support" | "standard" | "extension";
 
-export default function LessonCard({ lesson, source, dbSource, onClose, onNext, nextLoading, onRegenerateCalmer, onSave }: LessonCardProps) {
+export default function LessonCard({ lesson, source, dbSource, onClose, onNext, nextLoading, onRegenerateCalmer, onSave, onEndLesson }: LessonCardProps) {
   const { isLoggedIn } = useAuth();
   const [saved, setSaved] = useState(false);
   const [diffTab, setDiffTab] = useState<DiffTab>("standard");
@@ -118,6 +119,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
   const [loggedSuccess, setLoggedSuccess] = useState(false);
   const [rating, setRating] = useState<LessonRating | null>(null);
   const [showGoMessage, setShowGoMessage] = useState(false);
+  const [stepsRevealed, setStepsRevealed] = useState(0);
   const [shareState, setShareState] = useState<"idle" | "loading" | "copied">("idle");
   const tipsKey = `prepmergency_tips_${lesson.title}`;
   const cachedTipsRaw = (() => { try { return localStorage.getItem(tipsKey); } catch { return null; } })();
@@ -188,6 +190,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
     setDiffTab("standard");
     setLoggedSuccess(false);
     setRating(null);
+    setStepsRevealed(0);
     const newKey = `prepmergency_tips_${lesson.title}`;
     const rawCached = (() => { try { return localStorage.getItem(newKey); } catch { return null; } })();
     const parsedCached: string[] | null = rawCached ? JSON.parse(rawCached) : null;
@@ -287,6 +290,13 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
 
   const active = diffContent[diffTab];
 
+  const TOTAL_STEPS = 3;
+  const revealLabels = [
+    "📋 Show me what to do step by step →",
+    "⏱️ Show me the timing →",
+    "🎯 Reveal the full lesson →",
+  ];
+
   return (
     <div style={{
       height: "100dvh",
@@ -296,6 +306,13 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
       display: "flex",
       flexDirection: "column",
     }}>
+      <style>{`
+        @keyframes lcReveal {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .lc-step-in { animation: lcReveal 0.35s ease both; }
+      `}</style>
       <div
         data-print-hide
         style={{
@@ -458,6 +475,38 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             {saved ? <BookmarkFilledIcon /> : <BookmarkIcon />}
           </button>
         </div>
+      </div>
+
+      {/* Step progress strip */}
+      <div data-print-hide style={{
+        backgroundColor: "hsl(var(--card))",
+        borderBottom: "1px solid hsl(var(--border))",
+        padding: "8px 16px",
+        display: "flex",
+        alignItems: "center",
+        gap: "8px",
+      }}>
+        {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
+          <div
+            key={i}
+            style={{
+              flex: 1,
+              height: "4px",
+              borderRadius: "2px",
+              backgroundColor: stepsRevealed > i ? "hsl(var(--primary))" : "hsl(var(--border))",
+              transition: "background-color 0.4s ease",
+            }}
+          />
+        ))}
+        <span style={{
+          fontSize: "10px", fontWeight: 700,
+          color: stepsRevealed >= TOTAL_STEPS ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
+          flexShrink: 0, whiteSpace: "nowrap",
+          letterSpacing: "0.04em",
+          transition: "color 0.3s",
+        }}>
+          {stepsRevealed >= TOTAL_STEPS ? "✓ Full lesson" : `${stepsRevealed + 1} of ${TOTAL_STEPS}`}
+        </span>
       </div>
 
       <div data-lesson-content style={{ flex: 1, padding: "20px 16px 120px", maxWidth: "600px", margin: "0 auto", width: "100%" }}>
@@ -637,51 +686,54 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           </div>
         </div>
 
-        <div style={{ marginBottom: "24px" }}>
-          <p style={{
-            fontSize: "13px",
-            fontWeight: 700,
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            color: "hsl(var(--muted-foreground))",
-            margin: "0 0 16px",
-          }}>
-            Step-by-step
-          </p>
-          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-            {lesson.teacherInstructions.map((step, idx) => (
-              <div key={idx} style={{ display: "flex", gap: "14px", alignItems: "flex-start" }}>
-                <span style={{
-                  flexShrink: 0,
-                  width: "28px",
-                  height: "28px",
-                  borderRadius: "8px",
-                  backgroundColor: "hsl(var(--primary) / 0.15)",
-                  color: "hsl(var(--primary))",
-                  fontSize: "13px",
-                  fontWeight: 800,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}>
-                  {idx + 1}
-                </span>
-                <p style={{
-                  fontSize: "15px",
-                  lineHeight: 1.65,
-                  color: "hsl(var(--foreground))",
-                  margin: 0,
-                  paddingTop: "4px",
-                }}>
-                  {step}
-                </p>
-              </div>
-            ))}
+        {stepsRevealed >= 1 && (
+          <div className="lc-step-in" style={{ marginBottom: "24px" }}>
+            <p style={{
+              fontSize: "13px",
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "hsl(var(--muted-foreground))",
+              margin: "0 0 16px",
+            }}>
+              Step-by-step
+            </p>
+            <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              {lesson.teacherInstructions.map((step, idx) => (
+                <div key={idx} style={{ display: "flex", gap: "14px", alignItems: "flex-start" }}>
+                  <span style={{
+                    flexShrink: 0,
+                    width: "28px",
+                    height: "28px",
+                    borderRadius: "8px",
+                    backgroundColor: "hsl(var(--primary) / 0.15)",
+                    color: "hsl(var(--primary))",
+                    fontSize: "13px",
+                    fontWeight: 800,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}>
+                    {idx + 1}
+                  </span>
+                  <p style={{
+                    fontSize: "15px",
+                    lineHeight: 1.65,
+                    color: "hsl(var(--foreground))",
+                    margin: 0,
+                    paddingTop: "4px",
+                  }}>
+                    {step}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
-        {/* Claude Teaching Tips */}
-        <div style={{
+        {/* Claude Teaching Tips — step 3 */}
+        {stepsRevealed >= 3 && (
+        <div className="lc-step-in" style={{
           background: "linear-gradient(145deg, hsl(252 50% 12%) 0%, hsl(252 50% 9%) 100%)",
           border: "1.5px solid hsl(252 60% 35% / 0.5)",
           borderRadius: "16px",
@@ -737,90 +789,97 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             </button>
           ) : null}
         </div>
+        )}
 
-        <div style={{
-          borderTop: "1px solid hsl(var(--border))",
-          paddingTop: "20px",
-          marginBottom: "20px",
-        }}>
-          <p style={{
-            fontSize: "12px",
-            fontWeight: 700,
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            color: "hsl(var(--muted-foreground))",
-            margin: "0 0 10px",
-          }}>
-            If they finish early
-          </p>
-          <p style={{ fontSize: "15px", lineHeight: 1.65, color: "hsl(var(--foreground))", margin: 0 }}>
-            {lesson.extension}
-          </p>
-        </div>
-
-        {lesson.timingBreakdown && lesson.timingBreakdown.length > 0 && (
-          <div style={{
-            borderTop: "1px solid hsl(var(--border))",
-            paddingTop: "20px",
-            marginBottom: "20px",
-          }}>
-            <p style={{
-              fontSize: "12px",
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "hsl(var(--muted-foreground))",
-              margin: "0 0 12px",
+        {/* Step 2: timing, extension, learner output */}
+        {stepsRevealed >= 2 && (
+          <div className="lc-step-in">
+            <div style={{
+              borderTop: "1px solid hsl(var(--border))",
+              paddingTop: "20px",
+              marginBottom: "20px",
             }}>
-              Timing
-            </p>
-            <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              {lesson.timingBreakdown.map((seg, idx) => (
-                <div key={idx} style={{ display: "flex", gap: "12px", alignItems: "baseline" }}>
-                  <span style={{
-                    flexShrink: 0,
-                    width: "44px",
-                    fontSize: "13px",
-                    fontWeight: 700,
-                    color: "hsl(var(--primary))",
-                  }}>
-                    {seg.duration}
-                  </span>
-                  <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", fontWeight: 600, flexShrink: 0 }}>
-                    {seg.phase}
-                  </span>
-                  <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
-                    — {seg.activity}
-                  </span>
-                </div>
-              ))}
+              <p style={{
+                fontSize: "12px",
+                fontWeight: 700,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                color: "hsl(var(--muted-foreground))",
+                margin: "0 0 10px",
+              }}>
+                If they finish early
+              </p>
+              <p style={{ fontSize: "15px", lineHeight: 1.65, color: "hsl(var(--foreground))", margin: 0 }}>
+                {lesson.extension}
+              </p>
             </div>
+
+            {lesson.timingBreakdown && lesson.timingBreakdown.length > 0 && (
+              <div style={{
+                borderTop: "1px solid hsl(var(--border))",
+                paddingTop: "20px",
+                marginBottom: "20px",
+              }}>
+                <p style={{
+                  fontSize: "12px",
+                  fontWeight: 700,
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  color: "hsl(var(--muted-foreground))",
+                  margin: "0 0 12px",
+                }}>
+                  Timing
+                </p>
+                <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                  {lesson.timingBreakdown.map((seg, idx) => (
+                    <div key={idx} style={{ display: "flex", gap: "12px", alignItems: "baseline" }}>
+                      <span style={{
+                        flexShrink: 0,
+                        width: "44px",
+                        fontSize: "13px",
+                        fontWeight: 700,
+                        color: "hsl(var(--primary))",
+                      }}>
+                        {seg.duration}
+                      </span>
+                      <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", fontWeight: 600, flexShrink: 0 }}>
+                        {seg.phase}
+                      </span>
+                      <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
+                        — {seg.activity}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {lesson.learnerOutput && (
+              <div style={{
+                borderTop: "1px solid hsl(var(--border))",
+                paddingTop: "20px",
+                marginBottom: "20px",
+              }}>
+                <p style={{
+                  fontSize: "12px",
+                  fontWeight: 700,
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  color: "hsl(var(--muted-foreground))",
+                  margin: "0 0 8px",
+                }}>
+                  What learners produce
+                </p>
+                <p style={{ fontSize: "14px", lineHeight: 1.6, color: "hsl(var(--muted-foreground))", margin: 0 }}>
+                  {lesson.learnerOutput}
+                </p>
+              </div>
+            )}
           </div>
         )}
 
-        {lesson.learnerOutput && (
-          <div style={{
-            borderTop: "1px solid hsl(var(--border))",
-            paddingTop: "20px",
-            marginBottom: "20px",
-          }}>
-            <p style={{
-              fontSize: "12px",
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "hsl(var(--muted-foreground))",
-              margin: "0 0 8px",
-            }}>
-              What learners produce
-            </p>
-            <p style={{ fontSize: "14px", lineHeight: 1.6, color: "hsl(var(--muted-foreground))", margin: 0 }}>
-              {lesson.learnerOutput}
-            </p>
-          </div>
-        )}
-
-        {hasDiff && (
+        {/* Step 3: differentiation, closing, wisdom, share */}
+        {stepsRevealed >= 3 && hasDiff && (
           <div style={{
             borderTop: "1px solid hsl(var(--border))",
             paddingTop: "20px",
@@ -917,8 +976,8 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           </div>
         )}
 
-        {lesson.closingRitual && (
-          <div style={{
+        {stepsRevealed >= 3 && lesson.closingRitual && (
+          <div className="lc-step-in" style={{
             borderTop: "1px solid hsl(var(--border))",
             paddingTop: "20px",
             marginBottom: "8px",
@@ -949,8 +1008,9 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           </div>
         )}
 
-        {/* Calm Wisdom Companion */}
-        <div data-print-hide style={{ marginBottom: "20px" }}>
+        {/* Calm Wisdom Companion — step 3 */}
+        {stepsRevealed >= 3 && (
+        <div className="lc-step-in" data-print-hide style={{ marginBottom: "20px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "10px" }}>
             <span style={{ fontSize: "14px" }}>🌿</span>
             <span style={{
@@ -1028,26 +1088,29 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             </div>
           )}
         </div>
+        )}
 
-        {/* Share this lesson */}
-        <div data-print-hide style={{
-          borderTop: "1px solid hsl(var(--border))",
-          paddingTop: "16px",
-          marginBottom: "8px",
-          textAlign: "center",
-        }}>
-          <p style={{
-            fontSize: "11px", fontWeight: 700, color: "hsl(var(--muted-foreground))",
-            letterSpacing: "0.08em", textTransform: "uppercase", margin: "0 0 8px",
+        {/* Share — step 3 */}
+        {stepsRevealed >= 3 && (
+          <div className="lc-step-in" data-print-hide style={{
+            borderTop: "1px solid hsl(var(--border))",
+            paddingTop: "16px",
+            marginBottom: "8px",
+            textAlign: "center",
           }}>
-            Share with a colleague
-          </p>
-          <ShareRow
-            message={`Just used PrepMergency to save my lesson in 60 seconds 🚨 "${lesson.title}" — try it free!`}
-            url="https://lesson-generator.replit.app"
-            compact
-          />
-        </div>
+            <p style={{
+              fontSize: "11px", fontWeight: 700, color: "hsl(var(--muted-foreground))",
+              letterSpacing: "0.08em", textTransform: "uppercase", margin: "0 0 8px",
+            }}>
+              Share with a colleague
+            </p>
+            <ShareRow
+              message={`Just used PrepMergency to save my lesson in 60 seconds 🚨 "${lesson.title}" — try it free!`}
+              url="https://lesson-generator.replit.app"
+              compact
+            />
+          </div>
+        )}
       </div>
 
       <div
@@ -1063,191 +1126,198 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           backdropFilter: "blur(12px)",
         }}
       >
+        {/* Feedback messages */}
         {showGoMessage && (
-          <p style={{
-            textAlign: "center",
-            fontSize: "14px",
-            fontWeight: 800,
-            color: "hsl(var(--primary))",
-            margin: "0 0 8px",
-            fontFamily: "var(--font-display)",
-            letterSpacing: "-0.01em",
-          }}>
+          <p style={{ textAlign: "center", fontSize: "14px", fontWeight: 800, color: "hsl(var(--primary))", margin: "0 0 8px", fontFamily: "var(--font-display)" }}>
             You've got this, teacher! 💪
           </p>
         )}
         {shareState === "copied" && (
-          <p style={{
-            textAlign: "center",
-            fontSize: "13px",
-            color: "#2ECC71",
-            margin: "0 0 8px",
-            fontWeight: 600,
-          }}>
+          <p style={{ textAlign: "center", fontSize: "13px", color: "#2ECC71", margin: "0 0 8px", fontWeight: 600 }}>
             ✓ Link copied — share it with a colleague!
           </p>
         )}
         {flagState === "flagged" && (
-          <p style={{
-            textAlign: "center",
-            fontSize: "13px",
-            color: "#F87171",
-            margin: "0 0 8px",
-          }}>
+          <p style={{ textAlign: "center", fontSize: "13px", color: "#F87171", margin: "0 0 8px" }}>
             🚩 Flagged — tap again to remove the flag.
           </p>
         )}
         {loggedSuccess && (
-          <p style={{
-            textAlign: "center",
-            fontSize: "13px",
-            color: "#2ECC71",
-            margin: "0 0 8px",
-            fontWeight: 600,
-          }}>
+          <p style={{ textAlign: "center", fontSize: "13px", color: "#2ECC71", margin: "0 0 8px", fontWeight: 600 }}>
             ✓ Lesson logged!
           </p>
         )}
-        <div style={{ display: "flex", gap: "8px" }}>
-          <button
-            onClick={handleFlag}
-            aria-label={flagState === "flagged" ? "Remove flag from this lesson" : "Flag this lesson as inappropriate"}
-            aria-pressed={flagState === "flagged"}
-            title={flagState === "flagged" ? "Tap to unflag" : "Flag this lesson"}
-            style={{
-              flexShrink: 0,
-              padding: "12px",
-              minWidth: "48px",
-              minHeight: "48px",
-              borderRadius: "12px",
-              border: `1px solid ${flagState === "flagged" ? "rgba(239,68,68,0.35)" : "hsl(var(--border))"}`,
-              backgroundColor: flagState === "flagged" ? "rgba(239,68,68,0.1)" : "hsl(var(--card))",
-              color: flagState === "flagged" ? "#F87171" : "hsl(var(--muted-foreground))",
-              fontSize: "16px",
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              transition: "all 0.15s",
-              WebkitTapHighlightColor: "transparent",
-            }}
-          >
-            🚩
-          </button>
 
-          <button
-            onClick={toggleSave}
-            aria-label={saved ? "Remove from saved" : "Save lesson"}
-            style={{
-              flexShrink: 0,
-              padding: "12px",
-              minWidth: "48px",
-              minHeight: "48px",
-              borderRadius: "12px",
-              border: `1px solid ${saved ? "#2ECC71" : "hsl(var(--border))"}`,
-              backgroundColor: saved ? "rgba(46,204,113,0.12)" : "hsl(var(--card))",
-              color: saved ? "#2ECC71" : "hsl(var(--muted-foreground))",
-              fontSize: "16px",
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              transition: "all 0.15s",
-              WebkitTapHighlightColor: "transparent",
-            }}
-          >
-            {saved ? <BookmarkFilledIcon /> : <BookmarkIcon />}
-          </button>
-
-          {isLoggedIn && (
+        {stepsRevealed < TOTAL_STEPS ? (
+          /* ── BUILDING: show icon actions + big reveal button ── */
+          <div style={{ display: "flex", gap: "8px", alignItems: "stretch" }}>
             <button
-              onClick={() => !loggedSuccess && setLogSheetOpen(true)}
-              aria-label={loggedSuccess ? "Lesson logged" : "Log this lesson"}
-              disabled={loggedSuccess}
+              onClick={handleFlag}
+              aria-label={flagState === "flagged" ? "Remove flag" : "Flag lesson"}
+              aria-pressed={flagState === "flagged"}
               style={{
-                flex: 1,
-                padding: "12px 16px",
-                minHeight: "48px",
-                borderRadius: "12px",
-                border: loggedSuccess ? "1px solid #2ECC71" : "1px solid hsl(var(--border))",
-                backgroundColor: loggedSuccess ? "rgba(46,204,113,0.12)" : "hsl(var(--card))",
-                color: loggedSuccess ? "#2ECC71" : "hsl(var(--foreground))",
-                fontSize: "14px",
-                fontWeight: 600,
-                cursor: loggedSuccess ? "default" : "pointer",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "6px",
-                transition: "all 0.15s",
-                WebkitTapHighlightColor: "transparent",
-                whiteSpace: "nowrap",
+                flexShrink: 0, padding: "12px", minWidth: "48px", minHeight: "54px",
+                borderRadius: "14px",
+                border: `1px solid ${flagState === "flagged" ? "rgba(239,68,68,0.35)" : "hsl(var(--border))"}`,
+                backgroundColor: flagState === "flagged" ? "rgba(239,68,68,0.1)" : "hsl(var(--card))",
+                color: flagState === "flagged" ? "#F87171" : "hsl(var(--muted-foreground))",
+                fontSize: "18px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
+                transition: "all 0.15s", WebkitTapHighlightColor: "transparent",
+              }}
+            >🚩</button>
+
+            <button
+              onClick={toggleSave}
+              aria-label={saved ? "Remove from saved" : "Save lesson"}
+              style={{
+                flexShrink: 0, padding: "12px", minWidth: "48px", minHeight: "54px",
+                borderRadius: "14px",
+                border: `1px solid ${saved ? "#2ECC71" : "hsl(var(--border))"}`,
+                backgroundColor: saved ? "rgba(46,204,113,0.12)" : "hsl(var(--card))",
+                color: saved ? "#2ECC71" : "hsl(var(--muted-foreground))",
+                fontSize: "18px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
+                transition: "all 0.15s", WebkitTapHighlightColor: "transparent",
               }}
             >
-              {loggedSuccess ? "✓ Logged" : "📋 Log lesson"}
+              {saved ? <BookmarkFilledIcon /> : <BookmarkIcon />}
             </button>
-          )}
 
-          {source !== "saved" && (
             <button
-              onClick={onNext}
-              disabled={nextLoading}
+              onClick={() => setStepsRevealed(s => Math.min(TOTAL_STEPS, s + 1))}
+              aria-label={revealLabels[stepsRevealed] || "Reveal next step"}
               style={{
-                flex: 1,
-                padding: "12px 16px",
-                minHeight: "48px",
-                borderRadius: "12px",
-                border: "none",
-                backgroundColor: "hsl(var(--primary))",
-                color: "#fff",
-                fontSize: "14px",
-                fontWeight: 700,
-                cursor: nextLoading ? "not-allowed" : "pointer",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "8px",
-                opacity: nextLoading ? 0.7 : 1,
+                flex: 1, padding: "14px 12px", minHeight: "54px",
+                borderRadius: "14px", border: "none",
+                background: "hsl(var(--primary))",
+                color: "#fff", fontSize: "14px", fontWeight: 700,
+                cursor: "pointer", display: "flex", alignItems: "center",
+                justifyContent: "center", gap: "6px",
+                letterSpacing: "-0.01em",
                 transition: "opacity 0.15s",
                 WebkitTapHighlightColor: "transparent",
                 whiteSpace: "nowrap",
               }}
+              onPointerDown={e => { e.currentTarget.style.opacity = "0.85"; }}
+              onPointerUp={e => { e.currentTarget.style.opacity = "1"; }}
+              onPointerLeave={e => { e.currentTarget.style.opacity = "1"; }}
             >
-              {nextLoading ? (
-                <>⏳ Loading…</>
-              ) : (
-                <>🔀 Next</>
-              )}
+              {revealLabels[stepsRevealed] ?? "Show next →"}
             </button>
-          )}
-        </div>
-        {onRegenerateCalmer && source === "browse" && (
-          <button
-            onClick={onRegenerateCalmer}
-            disabled={nextLoading}
-            style={{
-              width: "100%",
-              marginTop: "8px",
-              padding: "10px 16px",
-              minHeight: "40px",
-              borderRadius: "10px",
-              border: "1px solid hsl(var(--border))",
-              backgroundColor: "transparent",
-              color: "hsl(var(--muted-foreground))",
-              fontSize: "13px",
-              fontWeight: 600,
-              cursor: nextLoading ? "not-allowed" : "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "6px",
-              opacity: nextLoading ? 0.5 : 0.8,
-              transition: "all 0.15s",
-              WebkitTapHighlightColor: "transparent",
-            }}
-          >
-            😌 Regenerate with calmer tone
-          </button>
+          </div>
+        ) : (
+          /* ── COMPLETE: show utility row + End Lesson ── */
+          <>
+            <div style={{ display: "flex", gap: "8px", marginBottom: "8px" }}>
+              <button
+                onClick={handleFlag}
+                aria-label={flagState === "flagged" ? "Remove flag" : "Flag lesson"}
+                aria-pressed={flagState === "flagged"}
+                style={{
+                  flexShrink: 0, padding: "10px", minWidth: "44px", minHeight: "44px",
+                  borderRadius: "12px",
+                  border: `1px solid ${flagState === "flagged" ? "rgba(239,68,68,0.35)" : "hsl(var(--border))"}`,
+                  backgroundColor: flagState === "flagged" ? "rgba(239,68,68,0.1)" : "hsl(var(--card))",
+                  color: flagState === "flagged" ? "#F87171" : "hsl(var(--muted-foreground))",
+                  fontSize: "16px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
+                  transition: "all 0.15s", WebkitTapHighlightColor: "transparent",
+                }}
+              >🚩</button>
+
+              <button
+                onClick={toggleSave}
+                aria-label={saved ? "Remove from saved" : "Save lesson"}
+                style={{
+                  flexShrink: 0, padding: "10px", minWidth: "44px", minHeight: "44px",
+                  borderRadius: "12px",
+                  border: `1px solid ${saved ? "#2ECC71" : "hsl(var(--border))"}`,
+                  backgroundColor: saved ? "rgba(46,204,113,0.12)" : "hsl(var(--card))",
+                  color: saved ? "#2ECC71" : "hsl(var(--muted-foreground))",
+                  fontSize: "16px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
+                  transition: "all 0.15s", WebkitTapHighlightColor: "transparent",
+                }}
+              >
+                {saved ? <BookmarkFilledIcon /> : <BookmarkIcon />}
+              </button>
+
+              {isLoggedIn && (
+                <button
+                  onClick={() => !loggedSuccess && setLogSheetOpen(true)}
+                  aria-label={loggedSuccess ? "Lesson logged" : "Log this lesson"}
+                  disabled={loggedSuccess}
+                  style={{
+                    flex: 1, padding: "10px 14px", minHeight: "44px",
+                    borderRadius: "12px",
+                    border: loggedSuccess ? "1px solid #2ECC71" : "1px solid hsl(var(--border))",
+                    backgroundColor: loggedSuccess ? "rgba(46,204,113,0.12)" : "hsl(var(--card))",
+                    color: loggedSuccess ? "#2ECC71" : "hsl(var(--foreground))",
+                    fontSize: "13px", fontWeight: 600,
+                    cursor: loggedSuccess ? "default" : "pointer",
+                    display: "flex", alignItems: "center", justifyContent: "center", gap: "6px",
+                    transition: "all 0.15s", WebkitTapHighlightColor: "transparent", whiteSpace: "nowrap",
+                  }}
+                >
+                  {loggedSuccess ? "✓ Logged" : "📋 Log lesson"}
+                </button>
+              )}
+
+              <button
+                onClick={handlePrint}
+                aria-label="Print / Save as PDF"
+                style={{
+                  flexShrink: 0, padding: "10px", minWidth: "44px", minHeight: "44px",
+                  borderRadius: "12px", border: "1px solid hsl(var(--border))",
+                  backgroundColor: "hsl(var(--card))",
+                  color: "hsl(var(--muted-foreground))",
+                  fontSize: "16px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
+                  transition: "all 0.15s", WebkitTapHighlightColor: "transparent",
+                }}
+              >🖨️</button>
+            </div>
+
+            {/* End Lesson — the big amber CTA */}
+            <button
+              onClick={onEndLesson}
+              aria-label="End this lesson and go to the Break Room"
+              style={{
+                width: "100%", padding: "15px 16px", minHeight: "54px",
+                borderRadius: "14px",
+                border: "2px solid rgba(245,158,11,0.6)",
+                background: "linear-gradient(145deg, rgba(245,158,11,0.18) 0%, rgba(245,158,11,0.08) 100%)",
+                color: "#f59e0b", fontSize: "16px", fontWeight: 900,
+                cursor: "pointer",
+                display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
+                WebkitTapHighlightColor: "transparent",
+                fontFamily: "var(--font-display)",
+                letterSpacing: "-0.01em",
+                transition: "all 0.15s",
+                position: "relative", overflow: "hidden",
+              }}
+              onPointerDown={e => { e.currentTarget.style.transform = "scale(0.99)"; e.currentTarget.style.borderColor = "rgba(245,158,11,0.9)"; }}
+              onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.borderColor = "rgba(245,158,11,0.6)"; }}
+              onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.borderColor = "rgba(245,158,11,0.6)"; }}
+            >
+              🏁 End Lesson
+            </button>
+
+            {onRegenerateCalmer && source === "browse" && (
+              <button
+                onClick={onRegenerateCalmer}
+                disabled={nextLoading}
+                style={{
+                  width: "100%", marginTop: "6px", padding: "9px 16px", minHeight: "38px",
+                  borderRadius: "10px", border: "1px solid hsl(var(--border))",
+                  backgroundColor: "transparent", color: "hsl(var(--muted-foreground))",
+                  fontSize: "12px", fontWeight: 600,
+                  cursor: nextLoading ? "not-allowed" : "pointer",
+                  display: "flex", alignItems: "center", justifyContent: "center", gap: "6px",
+                  opacity: nextLoading ? 0.5 : 0.75, transition: "all 0.15s",
+                  WebkitTapHighlightColor: "transparent",
+                }}
+              >
+                😌 Regenerate with calmer tone
+              </button>
+            )}
+          </>
         )}
       </div>
 

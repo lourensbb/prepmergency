@@ -14,6 +14,7 @@ import Community from "@/pages/Community";
 import Quiz from "@/pages/Quiz";
 import Missions from "@/pages/Missions";
 import LessonCard from "@/components/LessonCard";
+import BreakRoom from "@/components/BreakRoom";
 import AuthGate from "@/components/AuthGate";
 import GeneratingScreen from "@/components/GeneratingScreen";
 import Onboarding, { ONBOARDING_KEY } from "@/components/Onboarding";
@@ -310,6 +311,7 @@ function AppInner() {
   const [proNudgeCount, setProNudgeCount] = useState(0);
   const [showSaveNudge, setShowSaveNudge] = useState(false);
   const [lessonChoices, setLessonChoices] = useState<LessonPickerData | null>(null);
+  const [showBreakRoom, setShowBreakRoom] = useState(false);
   const fadingIn = useFadeKey(tab);
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem("prepmergency_theme") !== "light");
 
@@ -442,6 +444,21 @@ function AppInner() {
     setActiveLesson({ lesson: getRandomOfflineLesson(), source: "chaos" });
   };
 
+  const handleEndLesson = () => {
+    setShowBreakRoom(true);
+  };
+
+  const handleBreakRoomLeave = () => {
+    setShowBreakRoom(false);
+    setLessonVisible(false);
+    setTimeout(() => setActiveLesson(null), 250);
+  };
+
+  const handleBreakRoomTryAnother = () => {
+    setShowBreakRoom(false);
+    handleNext();
+  };
+
   const handleGenerateRequest = (filters: GenerateLessonBody) => {
     const result = checkAndConsumeQuota();
     if (result === "gate") {
@@ -497,11 +514,13 @@ function AppInner() {
   };
 
   const handleClose = () => {
+    setShowBreakRoom(false);
     setLessonVisible(false);
     setTimeout(() => setActiveLesson(null), 250);
   };
 
   const handleNext = () => {
+    setShowBreakRoom(false);
     if (!activeLesson) return;
     if (activeLesson.source === "chaos") {
       setActiveLesson({ lesson: getRandomOfflineLesson(), source: "chaos" });
@@ -708,18 +727,30 @@ function AppInner() {
             transition: "opacity 0.25s ease, transform 0.25s ease",
           }}
         >
-          <LessonCard
-            lesson={activeLesson.lesson}
-            source={activeLesson.source}
-            dbSource={activeLesson.dbSource}
-            onClose={handleClose}
-            onNext={handleNext}
-            nextLoading={nextMutation.isPending}
-            onRegenerateCalmer={activeLesson.source === "browse" && activeLesson.filters ? handleRegenerateCalmer : undefined}
-            onSave={!user?.isPro ? () => {
-              if (shouldShowSaveNudge()) setShowSaveNudge(true);
-            } : undefined}
-          />
+          {!showBreakRoom && (
+            <LessonCard
+              lesson={activeLesson.lesson}
+              source={activeLesson.source}
+              dbSource={activeLesson.dbSource}
+              onClose={handleClose}
+              onNext={handleNext}
+              nextLoading={nextMutation.isPending}
+              onRegenerateCalmer={activeLesson.source === "browse" && activeLesson.filters ? handleRegenerateCalmer : undefined}
+              onSave={!user?.isPro ? () => {
+                if (shouldShowSaveNudge()) setShowSaveNudge(true);
+              } : undefined}
+              onEndLesson={handleEndLesson}
+            />
+          )}
+          {showBreakRoom && (
+            <BreakRoom
+              lesson={activeLesson.lesson}
+              onTryAnother={handleBreakRoomTryAnother}
+              onHome={handleBreakRoomLeave}
+              onUpgrade={() => { setShowBreakRoom(false); setShowUpgrade(true); }}
+              onSignIn={() => { setShowBreakRoom(false); setShowAuthGate(true); }}
+            />
+          )}
         </div>
       )}
 

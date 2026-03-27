@@ -167,7 +167,7 @@ export default function Benefits({ token, isNewUser, onUpgrade, onContinueFree }
             boxShadow: "0 4px 24px rgba(255,60,0,0.3)",
           }}
         >
-          Go Pro — 365 ZAR / year
+          Get Promoted — 365 ZAR / year
         </button>
 
         <button

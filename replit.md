@@ -11,6 +11,9 @@ This project is a pnpm workspace monorepo using TypeScript, designed to create a
 - User authentication and lesson logging.
 - Community features for sharing and rating lessons.
 - MCQ Quiz and Missions modules for engaging content.
+- Teacher-controlled step-by-step lesson reveal (3 taps to build full lesson).
+- "The Break Room" post-lesson space (warm amber/coffee aesthetic, save/share/rate/community/"Get Promoted").
+- "Get Promoted" (formerly "Go Pro") upgrade path throughout the app.
 
 ## User Preferences
 
