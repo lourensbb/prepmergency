@@ -1,1 +1,1 @@
-export { openrouter } from "./client.js";
+export { openrouter } from "./client";
