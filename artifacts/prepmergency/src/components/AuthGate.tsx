@@ -190,7 +190,9 @@ export default function AuthGate({ onSuccess, onDismiss, trigger = "quota" }: Au
             justifyContent: "center",
             marginBottom: "20px",
           }}>
-            <span style={{ fontSize: "28px" }}>⚡</span>
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M16 3 L8 16 H14 L12 25 L20 12 H14 Z" fill="hsl(var(--primary))"/>
+            </svg>
           </div>
 
           {trigger === "quota" && step === "info" && (

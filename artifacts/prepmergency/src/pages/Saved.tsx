@@ -35,7 +35,7 @@ function StarBadge({ rating }: { rating: number }) {
       border: isSecretWeapon ? "1px solid rgba(245,158,11,0.3)" : "none",
       flexShrink: 0,
     }}>
-      {isSecretWeapon ? "🏆" : "⭐"} {rating}/5
+      {rating}/5
     </span>
   );
 }
@@ -126,7 +126,7 @@ export default function Saved({ onLessonSelect }: SavedProps) {
               minHeight: "36px",
             }}
           >
-            {tab === "saved" ? "📌 Saved" : "📋 History"}
+            {tab === "saved" ? "Saved" : "History"}
           </button>
         ))}
       </div>
@@ -171,7 +171,12 @@ export default function Saved({ onLessonSelect }: SavedProps) {
               border: "1px dashed hsl(var(--border))",
               textAlign: "center",
             }}>
-              <div style={{ fontSize: "40px", marginBottom: "16px" }}>📌</div>
+              <div style={{ fontSize: "40px", marginBottom: "16px", color: "hsl(var(--muted-foreground))", opacity: 0.3 }}>
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <rect x="5" y="18" width="30" height="20" rx="4" stroke="currentColor" strokeWidth="2" />
+                  <path d="M12 18 L12 10 Q20 4 28 10 L28 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </div>
               <p style={{
                 color: "hsl(var(--muted-foreground))",
                 fontSize: "15px",
@@ -298,7 +303,9 @@ export default function Saved({ onLessonSelect }: SavedProps) {
               border: "1px dashed hsl(var(--border))",
               textAlign: "center",
             }}>
-              <div style={{ fontSize: "40px", marginBottom: "16px" }}>📋</div>
+              <div style={{ marginBottom: "16px" }}>
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--muted-foreground))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.4"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+              </div>
               <p style={{
                 color: "hsl(var(--muted-foreground))",
                 fontSize: "15px",
@@ -339,7 +346,6 @@ export default function Saved({ onLessonSelect }: SavedProps) {
                           textOverflow: "ellipsis",
                           whiteSpace: "nowrap",
                         }}>
-                          {isSecretWeapon && <span style={{ marginRight: "6px" }}>🏆</span>}
                           {log.lessonTitle}
                         </p>
                         <p style={{

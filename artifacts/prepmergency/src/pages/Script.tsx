@@ -130,7 +130,6 @@ export function Script() {
           ← Back to App
         </button>
         <div className="docs-header-logo">
-          <span>🎬</span>
           <span className="docs-header-title">PrepMergency</span>
           <span className="docs-header-badge">Google Flow Script</span>
         </div>
@@ -141,7 +140,6 @@ export function Script() {
         {/* Page Header */}
         <div className="script-page-header">
           <div className="script-runtime-badge">
-            <span>🎬</span>
             <span>~90 seconds · 7 scenes · ~12 sec each</span>
           </div>
           <h1 className="script-title">Google Flow Video Script</h1>
@@ -206,7 +204,7 @@ function SceneCard({ scene }: { scene: Scene }) {
       <div className="script-scene-body">
         <div className="script-field script-field--flow">
           <div className="script-field-label">
-            <span className="script-field-icon">🎥</span>
+            <span className="script-field-icon">▶</span>
             Google Flow Prompt
           </div>
           <p className="script-field-value">{scene.flowPrompt}</p>
@@ -214,7 +212,7 @@ function SceneCard({ scene }: { scene: Scene }) {
 
         <div className="script-field script-field--vo">
           <div className="script-field-label">
-            <span className="script-field-icon">🎙️</span>
+            <span className="script-field-icon">♪</span>
             Voiceover
           </div>
           <p className="script-field-value script-field-value--quote">{scene.voiceover}</p>
@@ -223,14 +221,14 @@ function SceneCard({ scene }: { scene: Scene }) {
         <div className="script-fields-row">
           <div className="script-field script-field--onscreen">
             <div className="script-field-label">
-              <span className="script-field-icon">📺</span>
+              <span className="script-field-icon">□</span>
               On-screen text
             </div>
             <p className="script-field-value">{scene.onScreen}</p>
           </div>
           <div className="script-field script-field--mood">
             <div className="script-field-label">
-              <span className="script-field-icon">🎭</span>
+              <span className="script-field-icon">~</span>
               Mood / direction
             </div>
             <p className="script-field-value">{scene.mood}</p>

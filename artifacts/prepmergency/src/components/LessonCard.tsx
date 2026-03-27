@@ -66,15 +66,15 @@ function unflagLesson(lesson: LessonPlan) {
   } catch { /* ignore */ }
 }
 
-export function categoryStyle(category?: string): { bg: string; text: string; emoji: string } {
+export function categoryStyle(category?: string): { bg: string; text: string } {
   switch (category) {
-    case "Debate":      return { bg: "rgba(59,130,246,0.18)", text: "#93C5FD", emoji: "🗣" };
-    case "Storytelling": return { bg: "rgba(168,85,247,0.18)", text: "#D8B4FE", emoji: "📖" };
-    case "Logic":       return { bg: "rgba(16,185,129,0.18)", text: "#6EE7B7", emoji: "🧩" };
-    case "Life Skills": return { bg: "rgba(245,158,11,0.18)", text: "#FCD34D", emoji: "🎯" };
-    case "Drawing":     return { bg: "rgba(236,72,153,0.18)", text: "#F9A8D4", emoji: "✏️" };
-    case "Group Game":  return { bg: "rgba(249,115,22,0.18)", text: "#FDBA74", emoji: "🎮" };
-    default:            return { bg: "rgba(139,155,180,0.18)", text: "#8B9BB4", emoji: "📋" };
+    case "Debate":      return { bg: "rgba(59,130,246,0.18)", text: "#93C5FD" };
+    case "Storytelling": return { bg: "rgba(168,85,247,0.18)", text: "#D8B4FE" };
+    case "Logic":       return { bg: "rgba(16,185,129,0.18)", text: "#6EE7B7" };
+    case "Life Skills": return { bg: "rgba(245,158,11,0.18)", text: "#FCD34D" };
+    case "Drawing":     return { bg: "rgba(236,72,153,0.18)", text: "#F9A8D4" };
+    case "Group Game":  return { bg: "rgba(249,115,22,0.18)", text: "#FDBA74" };
+    default:            return { bg: "rgba(139,155,180,0.18)", text: "#8B9BB4" };
   }
 }
 
@@ -112,10 +112,10 @@ const TOTAL_STEPS = 3;
 
 const STAGE_LABELS = ["Your script", "What to do", "Timing & wrap-up", "Save & share"];
 
-const VARIANT_PILLS: { key: "support" | "standard" | "extension"; label: string; emoji: string; color: string; bg: string; border: string }[] = [
-  { key: "support",   label: "Support",   emoji: "🟢", color: "#22c55e", bg: "rgba(34,197,94,0.15)",  border: "rgba(34,197,94,0.4)" },
-  { key: "standard",  label: "Standard",  emoji: "🔵", color: "hsl(var(--primary))", bg: "hsl(var(--primary)/0.15)", border: "hsl(var(--primary)/0.4)" },
-  { key: "extension", label: "Extension", emoji: "🟣", color: "#a855f7", bg: "rgba(168,85,247,0.15)", border: "rgba(168,85,247,0.4)" },
+const VARIANT_PILLS: { key: "support" | "standard" | "extension"; label: string; color: string; bg: string; border: string }[] = [
+  { key: "support",   label: "Support",   color: "#22c55e", bg: "rgba(34,197,94,0.15)",  border: "rgba(34,197,94,0.4)" },
+  { key: "standard",  label: "Standard",  color: "hsl(var(--primary))", bg: "hsl(var(--primary)/0.15)", border: "hsl(var(--primary)/0.4)" },
+  { key: "extension", label: "Extension", color: "#a855f7", bg: "rgba(168,85,247,0.15)", border: "rgba(168,85,247,0.4)" },
 ];
 
 export default function LessonCard({ lesson, source, dbSource, onClose, onNext, nextLoading, onRegenerateCalmer, onSave, onEndLesson }: LessonCardProps) {
@@ -297,10 +297,9 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
 
   const hasDiff = lesson.supportVariant || lesson.standardVariant || lesson.extensionVariant;
 
-  const diffContent: Record<DiffTab, { label: string; icon: string; color: string; bg: string; border: string; content: string | undefined }> = {
+  const diffContent: Record<DiffTab, { label: string; color: string; bg: string; border: string; content: string | undefined }> = {
     support: {
       label: "Support",
-      icon: "🤝",
       color: "#6EE7B7",
       bg: "rgba(16,185,129,0.1)",
       border: "rgba(16,185,129,0.25)",
@@ -308,7 +307,6 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
     },
     standard: {
       label: "Standard",
-      icon: "⭐",
       color: "#93C5FD",
       bg: "rgba(59,130,246,0.1)",
       border: "rgba(59,130,246,0.25)",
@@ -316,7 +314,6 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
     },
     extension: {
       label: "Extension",
-      icon: "🚀",
       color: "#D8B4FE",
       bg: "rgba(168,85,247,0.1)",
       border: "rgba(168,85,247,0.25)",
@@ -327,9 +324,9 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
   const active = diffContent[diffTab];
 
   const revealLabels = [
-    "📋 Show me what to do step by step →",
-    "⏱️ Show me the timing →",
-    "🎯 Reveal the full lesson →",
+    "Show me what to do step by step →",
+    "Show me the timing →",
+    "Reveal the full lesson →",
   ];
 
   return (
@@ -410,7 +407,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           flex: 1,
           textAlign: "center",
         }}>
-          {source === "chaos" ? "⚡ Quick Lesson" : source === "saved" ? "📌 Saved" : source === "library" ? "📚 Library" : "✨ AI Generated"}
+          {source === "chaos" ? "Quick Lesson" : source === "saved" ? "Saved" : source === "library" ? "Library" : "AI Generated"}
         </span>
 
         <div style={{ display: "flex", alignItems: "center", gap: "2px", flexShrink: 0 }}>
@@ -599,7 +596,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             color: catStyle.text,
             letterSpacing: "0.04em",
           }}>
-            {catStyle.emoji} {lesson.category ?? "Activity"}
+            {lesson.category ?? "Activity"}
           </span>
           {totalMins > 0 && (
             <span style={{
@@ -610,7 +607,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               backgroundColor: "hsl(var(--muted))",
               color: "hsl(var(--muted-foreground))",
             }}>
-              🕐 {totalMins} min
+              {totalMins} min
             </span>
           )}
           {lesson.materialsNeeded && (
@@ -622,7 +619,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               backgroundColor: "hsl(var(--muted))",
               color: "hsl(var(--muted-foreground))",
             }}>
-              ✏️ {lesson.materialsNeeded}
+              {lesson.materialsNeeded}
             </span>
           )}
           {dbSource && (
@@ -636,7 +633,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               letterSpacing: "0.05em",
               textTransform: "uppercase",
             }}>
-              {dbSource === "ai" ? "✨ AI-generated" : "👥 Community"}
+              {dbSource === "ai" ? "AI-generated" : "Community"}
             </span>
           )}
           {rating && rating.totalLogs > 0 && rating.averageRating !== null && (
@@ -649,7 +646,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               color: rating.averageRating >= 4.5 ? "#F59E0B" : "hsl(var(--muted-foreground))",
               border: rating.averageRating >= 4.5 ? "1px solid rgba(245,158,11,0.3)" : "none",
             }}>
-              {rating.averageRating >= 4.5 ? "🏆" : "⭐"} {rating.averageRating.toFixed(1)} ({rating.totalLogs})
+              {rating.averageRating.toFixed(1)} ({rating.totalLogs})
             </span>
           )}
         </div>
@@ -680,7 +677,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               textTransform: "uppercase", color: "#6EE7B7",
               margin: "0 0 10px",
             }}>
-              🎯 Here is what we will learn today
+              Here is what we will learn today
             </p>
             <p style={{
               fontFamily: "var(--font-display)",
@@ -707,7 +704,6 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             alignItems: "center",
             gap: "14px",
           }}>
-            <span style={{ fontSize: "24px", flexShrink: 0 }}>📝</span>
             <div>
               <p style={{ fontSize: "13px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "#FCD34D", margin: "0 0 2px" }}>
                 Today's word to use
@@ -739,7 +735,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             color: "hsl(var(--primary))",
             margin: "0 0 12px",
           }}>
-            🎙️ Your opening script — say this as you walk in:
+            Your opening script — say this as you walk in:
           </p>
           <p style={{
             fontSize: "16px",
@@ -761,7 +757,6 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           display: "flex",
           gap: "10px",
         }}>
-          <span style={{ fontSize: "18px", flexShrink: 0 }}>💡</span>
           <div>
             <p style={{ fontSize: "13px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#FCD34D", margin: "0 0 6px" }}>
               Teacher tip — this will help you:
@@ -776,7 +771,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
         {hasDiff && (
           <div style={{ marginBottom: "24px" }}>
             <p style={{ fontSize: "13px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "hsl(var(--muted-foreground))", margin: "0 0 8px" }}>
-              ✨ Try one of these for variety in today's lesson:
+              Adapt for your learners:
             </p>
             <div style={{ display: "flex", gap: "6px", marginBottom: "10px" }}>
               {VARIANT_PILLS.map(pill => {
@@ -806,7 +801,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                       WebkitTapHighlightColor: "transparent",
                     }}
                   >
-                    {pill.emoji} {pill.label}
+                    {pill.label}
                   </button>
                 );
               })}
@@ -889,7 +884,6 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, #818cf8, #a78bfa)" }} />
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: claudeTips && tipsExpanded ? "12px" : "0" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ fontSize: "16px" }}>✨</span>
               <span style={{ fontSize: "13px", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: "#818cf8" }}>
                 Teaching Tips
               </span>
@@ -929,7 +923,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                 WebkitTapHighlightColor: "transparent", transition: "background 0.15s",
               }}
             >
-              {tipLoading ? <>✨ Claude is thinking…</> : <>✨ Get 3 teaching tips from Claude</>}
+              {tipLoading ? <>Claude is thinking…</> : <>Get 3 teaching tips from Claude</>}
             </button>
           ) : null}
         </div>
@@ -1059,7 +1053,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                 color: "hsl(var(--muted-foreground))",
                 margin: 0,
               }}>
-                🧩 Adapt this lesson for different learners
+                Adapt this lesson for different learners
               </p>
               <span style={{
                 fontSize: "13px",
@@ -1103,7 +1097,6 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                           WebkitTapHighlightColor: "transparent",
                         }}
                       >
-                        <span aria-hidden="true">{t.icon}</span>
                         <span>{t.label}</span>
                       </button>
                     );
@@ -1150,7 +1143,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               }}
             >
               <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14px", fontWeight: 700, color: "hsl(var(--foreground))" }}>
-                <span>📚</span> Why this works
+                Why this works
               </span>
               <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", fontWeight: 600 }}>
                 {whyOpen ? "▲ Hide" : "▼ Show"}
@@ -1195,7 +1188,14 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               borderRadius: "10px",
               padding: "12px 14px",
             }}>
-              <span style={{ fontSize: "20px", flexShrink: 0 }}>🖐</span>
+              <span style={{ flexShrink: 0, display: "inline-flex", alignItems: "center" }}>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="2" y="10" width="3" height="8" rx="1.5" fill="hsl(var(--muted-foreground))" opacity="0.6"/>
+                  <rect x="6" y="6" width="3" height="12" rx="1.5" fill="hsl(var(--muted-foreground))" opacity="0.6"/>
+                  <rect x="10" y="4" width="3" height="14" rx="1.5" fill="hsl(var(--muted-foreground))" opacity="0.6"/>
+                  <rect x="14" y="6" width="3" height="12" rx="1.5" fill="hsl(var(--muted-foreground))" opacity="0.6"/>
+                </svg>
+              </span>
               <p style={{ fontSize: "16px", lineHeight: 1.55, color: "hsl(var(--foreground))", margin: 0, fontWeight: 600 }}>
                 {lesson.closingRitual}
               </p>
@@ -1207,7 +1207,6 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
         {stepsRevealed >= 3 && (
         <div className="lc-step-in" data-print-hide style={{ marginBottom: "20px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "10px" }}>
-            <span style={{ fontSize: "14px" }}>🌿</span>
             <span style={{
               fontSize: "13px", fontWeight: 800, letterSpacing: "0.1em",
               textTransform: "uppercase", color: "hsl(var(--muted-foreground))",
@@ -1223,8 +1222,8 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             </span>
           </div>
           <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
-            {(["🌱 Deepen", "Polish Script", "Fresh Twist", "Coach Tip"] as const).map((label) => {
-              const action = label.replace("🌱 ", "") as "Deepen" | "Polish Script" | "Fresh Twist" | "Coach Tip";
+            {(["Deepen", "Polish Script", "Fresh Twist", "Coach Tip"] as const).map((label) => {
+              const action = label as "Deepen" | "Polish Script" | "Fresh Twist" | "Coach Tip";
               const isActive = wisdomAction === action;
               const isLoading = isActive && wisdomLoading;
               return (
@@ -1270,7 +1269,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                 textTransform: "uppercase", color: "#a3e635",
                 margin: "0 0 8px", opacity: 0.8,
               }}>
-                🌿 Calm Wisdom Companion
+                Calm Wisdom Companion
               </p>
               <p style={{
                 fontSize: "16px", lineHeight: 1.7,
@@ -1378,7 +1377,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
         {/* Feedback messages */}
         {showGoMessage && (
           <p style={{ textAlign: "center", fontSize: "14px", fontWeight: 800, color: "hsl(var(--primary))", margin: "0 0 8px", fontFamily: "var(--font-display)" }}>
-            You've got this, teacher! 💪
+            You've got this, teacher!
           </p>
         )}
         {shareState === "copied" && (
@@ -1388,7 +1387,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
         )}
         {flagState === "flagged" && (
           <p style={{ textAlign: "center", fontSize: "13px", color: "#F87171", margin: "0 0 8px" }}>
-            🚩 Flagged — tap again to remove the flag.
+            Flagged — tap again to remove the flag.
           </p>
         )}
         {loggedSuccess && (
@@ -1568,7 +1567,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                     transition: "all 0.15s", WebkitTapHighlightColor: "transparent", whiteSpace: "nowrap",
                   }}
                 >
-                  {loggedSuccess ? "✓ Logged" : "📋 Log lesson"}
+                  {loggedSuccess ? "✓ Logged" : "Log lesson"}
                 </button>
               )}
 

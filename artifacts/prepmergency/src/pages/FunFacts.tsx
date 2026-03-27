@@ -30,14 +30,6 @@ const CATEGORY_COLORS: Record<Category, { bg: string; text: string; border: stri
   random: { bg: "hsl(330 60% 60% / 0.15)", text: "hsl(330 60% 65%)", border: "hsl(330 60% 60% / 0.4)" },
 };
 
-const CATEGORY_EMOJIS: Record<Category, string> = {
-  all: "💡",
-  science: "🔬",
-  biology: "🌿",
-  space: "🚀",
-  human_body: "🧬",
-  random: "🎲",
-};
 
 const DIFFICULTY_COLORS: Record<string, { bg: string; text: string }> = {
   easy: { bg: "hsl(142 60% 45% / 0.15)", text: "hsl(142 60% 50%)" },
@@ -120,7 +112,7 @@ export default function FunFacts() {
         flexShrink: 0,
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
-          <span style={{ fontSize: "26px" }}>💡</span>
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="11" r="7" stroke="hsl(var(--primary))" strokeWidth="2"/><path d="M10 18 L16 18" stroke="hsl(var(--primary))" strokeWidth="2" strokeLinecap="round"/><path d="M11 21 L15 21" stroke="hsl(var(--primary))" strokeWidth="2" strokeLinecap="round"/></svg>
           <div>
             <h1 style={{
               fontFamily: "var(--font-display)",
@@ -169,7 +161,6 @@ export default function FunFacts() {
                   gap: "4px",
                 }}
               >
-                <span style={{ fontSize: "13px" }}>{CATEGORY_EMOJIS[cat]}</span>
                 {CATEGORY_LABELS[cat]}
               </button>
             );
@@ -194,12 +185,16 @@ export default function FunFacts() {
           </div>
         ) : error ? (
           <div style={{ textAlign: "center" }}>
-            <div style={{ fontSize: "40px", marginBottom: "12px" }}>😬</div>
+            <div style={{ marginBottom: "12px", display: "flex", justifyContent: "center" }}>
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke="hsl(var(--muted-foreground))" strokeWidth="2" opacity="0.4"/><path d="M13 16 Q20 12 27 16" stroke="hsl(var(--muted-foreground))" strokeWidth="2" opacity="0.4" fill="none"/><circle cx="14" cy="22" r="2" fill="hsl(var(--muted-foreground))" opacity="0.4"/><circle cx="26" cy="22" r="2" fill="hsl(var(--muted-foreground))" opacity="0.4"/></svg>
+            </div>
             <p style={{ margin: 0, fontSize: "14px", color: "hsl(var(--muted-foreground))" }}>{error}</p>
           </div>
         ) : total === 0 ? (
           <div style={{ textAlign: "center" }}>
-            <div style={{ fontSize: "40px", marginBottom: "12px" }}>🤷</div>
+            <div style={{ marginBottom: "12px", display: "flex", justifyContent: "center" }}>
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke="hsl(var(--muted-foreground))" strokeWidth="2" opacity="0.4"/><path d="M14 25 Q20 29 26 25" stroke="hsl(var(--muted-foreground))" strokeWidth="2" opacity="0.4" fill="none"/><circle cx="14" cy="17" r="2" fill="hsl(var(--muted-foreground))" opacity="0.4"/><circle cx="26" cy="17" r="2" fill="hsl(var(--muted-foreground))" opacity="0.4"/></svg>
+            </div>
             <p style={{ margin: 0, fontSize: "14px", color: "hsl(var(--muted-foreground))" }}>No facts in this category yet.</p>
           </div>
         ) : currentFact && (
@@ -229,13 +224,9 @@ export default function FunFacts() {
               }} />
 
               <div style={{
-                fontSize: "48px",
                 textAlign: "center",
                 marginBottom: "16px",
-                lineHeight: 1,
-              }}>
-                {CATEGORY_EMOJIS[currentFact.category as Category] ?? "💡"}
-              </div>
+              }} />
 
               <p style={{
                 fontFamily: "var(--font-display)",
@@ -271,7 +262,7 @@ export default function FunFacts() {
                   textTransform: "uppercase",
                   border: `1px solid ${factCatColor.border}`,
                 }}>
-                  {CATEGORY_EMOJIS[currentFact.category as Category]} {CATEGORY_LABELS[currentFact.category as Category] ?? currentFact.category}
+                  {CATEGORY_LABELS[currentFact.category as Category] ?? currentFact.category}
                 </span>
                 <span style={{
                   display: "inline-block",
@@ -341,7 +332,7 @@ export default function FunFacts() {
                 onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; }}
                 onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
               >
-                🔀
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 4 H12 L16 9 L12 14 H2 L6 9 Z" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinejoin="round"/></svg>
               </button>
 
               <button

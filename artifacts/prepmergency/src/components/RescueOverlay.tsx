@@ -150,7 +150,11 @@ export default function RescueOverlay({ visible, onDone }: RescueOverlayProps) {
           position: "relative",
           zIndex: 1,
         }}>
-          🚑
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="36" height="36" rx="8" fill="white" opacity="0.15"/>
+            <rect x="19" y="10" width="6" height="24" rx="3" fill="white"/>
+            <rect x="10" y="19" width="24" height="6" rx="3" fill="white"/>
+          </svg>
         </div>
 
         {/* Headline */}

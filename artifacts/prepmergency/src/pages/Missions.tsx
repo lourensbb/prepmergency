@@ -235,7 +235,9 @@ function StandardMissionCard({
               alignItems: "flex-start",
               gap: "10px",
             }}>
-              <span style={{ fontSize: "18px", flexShrink: 0, marginTop: "1px" }}>🌟</span>
+              <span style={{ flexShrink: 0, marginTop: "1px", width: "18px", height: "18px", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2 L9.5 6 L14 6 L10.5 9 L12 13 L8 10.5 L4 13 L5.5 9 L2 6 L6.5 6 Z" fill="hsl(var(--primary))" opacity="0.7"/></svg>
+              </span>
               <p style={{
                 fontSize: "14px",
                 lineHeight: 1.55,
@@ -259,7 +261,7 @@ function StandardMissionCard({
               alignItems: "center",
               gap: "10px",
             }}>
-              <span style={{ fontSize: "22px" }}>🖐</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
               <p style={{
                 fontSize: "14px",
                 fontWeight: 700,
@@ -410,7 +412,7 @@ function DualTechCard({
               gap: "8px",
               marginBottom: "10px",
             }}>
-              <span style={{ fontSize: "18px" }}>📵</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
               <SectionLabel>Base Mode (No-Tech)</SectionLabel>
             </div>
             <p style={{
@@ -441,7 +443,7 @@ function DualTechCard({
               gap: "8px",
               marginBottom: "10px",
             }}>
-              <span style={{ fontSize: "18px" }}>📱</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
               <SectionLabel>Tech Upgrade</SectionLabel>
             </div>
             <p style={{
@@ -757,7 +759,9 @@ export default function Missions() {
           padding: "4px 12px",
           marginBottom: "12px",
         }}>
-          <span style={{ fontSize: "14px" }}>🎯</span>
+          <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="6" stroke="hsl(var(--primary))" strokeWidth="1.5"/><circle cx="7" cy="7" r="3.5" stroke="hsl(var(--primary))" strokeWidth="1.5"/><circle cx="7" cy="7" r="1.5" fill="hsl(var(--primary))"/></svg>
+          </span>
           <span style={{
             fontSize: "13px",
             fontWeight: 800,
@@ -828,7 +832,7 @@ export default function Missions() {
                   gap: "10px",
                 }}
               >
-                <span>📋</span> Browse All 26 Missions
+                Browse All 26 Missions
               </button>
               <button
                 onClick={() => pickRandom("standard")}
@@ -849,7 +853,7 @@ export default function Missions() {
                   gap: "10px",
                 }}
               >
-                <span>🎲</span> Random Surprise
+                Random Surprise
               </button>
               <button
                 onClick={() => { setMode("standard"); setScreen("number-picker"); }}
@@ -870,7 +874,7 @@ export default function Missions() {
                   gap: "10px",
                 }}
               >
-                <span>🔢</span> Pick a Number (1–26)
+                Pick a Number (1–26)
               </button>
             </div>
           </div>
@@ -915,7 +919,7 @@ export default function Missions() {
                   gap: "10px",
                 }}
               >
-                <span>📋</span> Browse All 10 Missions
+                Browse All 10 Missions
               </button>
               <button
                 onClick={() => pickRandom("dual-tech")}
@@ -936,7 +940,7 @@ export default function Missions() {
                   gap: "10px",
                 }}
               >
-                <span>🎲</span> Random Surprise
+                Random Surprise
               </button>
               <button
                 onClick={() => { setMode("dual-tech"); setScreen("number-picker"); }}
@@ -957,7 +961,7 @@ export default function Missions() {
                   gap: "10px",
                 }}
               >
-                <span>🔢</span> Pick a Number (1–10)
+                Pick a Number (1–10)
               </button>
             </div>
           </div>

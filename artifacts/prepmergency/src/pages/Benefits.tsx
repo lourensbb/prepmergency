@@ -2,12 +2,12 @@ import { useState } from "react";
 import { claimFreeCredits } from "@/lib/auth";
 
 const PRO_FEATURES = [
-  { icon: "⚡", title: "Unlimited AI lessons", desc: "Generate as many as you need — no caps, ever." },
-  { icon: "🎤", title: "Voice Emergency mode", desc: "Speak your crisis, get a lesson in 60 seconds." },
-  { icon: "🧠", title: "Galaxy MCQ quiz engine", desc: "Run live multiplayer quizzes with your class." },
-  { icon: "🎯", title: "All 26 offline Missions", desc: "Full library works without internet." },
-  { icon: "📚", title: "Full lesson library", desc: "Save, search, and reuse every lesson forever." },
-  { icon: "🔄", title: "Lifetime updates", desc: "Every new feature, free — no subscription." },
+  { title: "Unlimited AI lessons", desc: "Generate as many as you need — no caps, ever." },
+  { title: "Voice Emergency mode", desc: "Speak your crisis, get a lesson in 60 seconds." },
+  { title: "Galaxy MCQ quiz engine", desc: "Run live multiplayer quizzes with your class." },
+  { title: "All 26 offline Missions", desc: "Full library works without internet." },
+  { title: "Full lesson library", desc: "Save, search, and reuse every lesson forever." },
+  { title: "Lifetime updates", desc: "Every new feature, free — no subscription." },
 ];
 
 interface BenefitsProps {
@@ -57,10 +57,11 @@ export default function Benefits({ token, isNewUser, onUpgrade, onContinueFree }
             background: "linear-gradient(135deg, hsl(var(--primary)/0.2), hsl(var(--primary)/0.08))",
             border: "1px solid hsl(var(--primary)/0.3)",
             display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: "32px",
             margin: "0 auto 20px",
           }}>
-            ⭐
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 4 L19 12 L28 12 L21 18 L24 26 L16 21 L8 26 L11 18 L4 12 L13 12 Z" fill="hsl(var(--primary))" opacity="0.8" />
+            </svg>
           </div>
 
           {isNewUser && (
@@ -130,9 +131,9 @@ export default function Benefits({ token, isNewUser, onUpgrade, onContinueFree }
                   borderRadius: "8px",
                   background: "hsl(var(--primary)/0.1)",
                   display: "flex", alignItems: "center", justifyContent: "center",
-                  fontSize: "15px",
+                  fontSize: "12px", fontWeight: 800, color: "hsl(var(--primary))",
                 }}>
-                  {f.icon}
+                  {i + 1}
                 </span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p style={{ margin: 0, fontSize: "13px", fontWeight: 600, color: "hsl(var(--foreground))" }}>

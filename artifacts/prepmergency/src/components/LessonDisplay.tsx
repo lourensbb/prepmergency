@@ -98,7 +98,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
               border: "1px solid hsl(var(--primary)/0.25)",
               borderRadius: "20px", padding: "3px 10px",
             }}>
-              📚 {plan.category}
+              {plan.category}
             </span>
             {plan.materialsNeeded && (
               <span style={{
@@ -109,7 +109,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
                 border: "1px solid hsl(var(--border))",
                 borderRadius: "20px", padding: "3px 10px",
               }}>
-                🖊️ {plan.materialsNeeded}
+                {plan.materialsNeeded}
               </span>
             )}
           </div>
@@ -230,7 +230,6 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
           <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, #818cf8, #a78bfa)" }} />
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: claudeTips && tipsExpanded ? "12px" : "0" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ fontSize: "16px" }}>✨</span>
               <span style={{ fontSize: "13px", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: "#818cf8" }}>
                 Teaching Tips
               </span>
@@ -295,7 +294,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
                 marginTop: "10px",
               }}
             >
-              {tipLoading ? <>✨ Claude is thinking…</> : <>✨ Get 3 teaching tips from Claude</>}
+              {tipLoading ? <>Claude is thinking…</> : <>Get 3 teaching tips from Claude</>}
             </button>
           ) : null}
         </div>
@@ -312,7 +311,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
             <button
               onClick={() => {
                 const text = encodeURIComponent(
-                  `⚡ Just used PrepMergency to save my class in 60 seconds!\n\n"${plan.title}" — an AI-generated emergency lesson, paper and pens only.\n\nTry it FREE 👉 ${window.location.origin}`
+                  `Just used PrepMergency to save my class in 60 seconds!\n\n"${plan.title}" — an AI-generated emergency lesson, paper and pens only.\n\nTry it FREE: ${window.location.origin}`
                 );
                 window.open(`https://wa.me/?text=${text}`, "_blank", "noopener");
               }}
@@ -373,12 +372,12 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
           <div style={{ marginTop: "12px", borderTop: "1px solid hsl(var(--border))", paddingTop: "12px" }}>
             {waitlistState === "done" ? (
               <p style={{ fontSize: "13px", color: "#22c55e", fontWeight: 600, textAlign: "center" }}>
-                ✅ You're on the list! We'll keep you posted.
+                You're on the list! We'll keep you posted.
               </p>
             ) : (
               <>
                 <p style={{ fontSize: "13px", fontWeight: 700, color: "hsl(var(--foreground))", marginBottom: "3px", textAlign: "center" }}>
-                  💌 Want more lessons like this?
+                  Want more lessons like this?
                 </p>
                 <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", marginBottom: "10px", textAlign: "center" }}>
                   Get notified when new lesson packs drop.

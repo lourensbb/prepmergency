@@ -63,7 +63,7 @@ export default function ShareRow({ message = DEFAULT_MSG, url = DEFAULT_URL, com
       <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", justifyContent: "center" }}>
         {navigator.share && (
           <button onClick={handleNativeShare} style={btnStyle("#F04E23", "rgba(240,78,35,0.12)", "rgba(240,78,35,0.3)")}>
-            Share ⚡
+            Share
           </button>
         )}
         {buttons.map(b => (
@@ -88,7 +88,7 @@ export default function ShareRow({ message = DEFAULT_MSG, url = DEFAULT_URL, com
           WebkitTapHighlightColor: "transparent",
           display: "flex", alignItems: "center", gap: "5px",
         }}>
-          <span>⚡</span> Share
+          Share
         </button>
       )}
       {buttons.map(b => (

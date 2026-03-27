@@ -47,7 +47,7 @@ function CategoryBadge({ category }: { category: string }) {
       letterSpacing: "0.04em",
       flexShrink: 0,
     }}>
-      {style.emoji} {category}
+      {category}
     </span>
   );
 }
@@ -268,7 +268,11 @@ export default function Community({ onSignIn }: CommunityProps) {
         background: "linear-gradient(135deg, hsl(var(--primary) / 0.08) 0%, hsl(var(--card)) 60%)",
       }}>
         <div style={{ marginBottom: "12px" }}>
-          <span style={{ fontSize: "22px" }}>🏫</span>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <rect x="3" y="8" width="16" height="12" rx="2" stroke="hsl(var(--primary))" strokeWidth="1.5" fill="none" opacity="0.6"/>
+            <rect x="8" y="14" width="6" height="6" rx="1" fill="hsl(var(--primary))" opacity="0.4"/>
+            <path d="M1 10 L11 3 L21 10" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.6"/>
+          </svg>
           <h3 style={{
             margin: "6px 0 4px",
             fontFamily: "var(--font-display)",
@@ -353,7 +357,7 @@ export default function Community({ onSignIn }: CommunityProps) {
               alignItems: "center",
               gap: "6px",
             }}>
-              🔥 Trending this week
+              Trending this week
             </h3>
             {feed.trending.length === 0 ? (
               <p style={{ color: "hsl(var(--muted-foreground))", fontSize: "14px", margin: 0, padding: "12px 0" }}>
@@ -385,7 +389,7 @@ export default function Community({ onSignIn }: CommunityProps) {
               alignItems: "center",
               gap: "6px",
             }}>
-              👥 Recommended by colleagues
+              Recommended by colleagues
             </h3>
             <p style={{ margin: "0 0 12px", fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
               Community lessons marked as favourites by other teachers

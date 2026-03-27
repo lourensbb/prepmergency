@@ -728,7 +728,9 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
           padding: "24px 20px",
           textAlign: "center",
         }}>
-          <div style={{ fontSize: "32px", marginBottom: "12px", animation: "voiceWave 1s ease-in-out infinite" }}>🎯</div>
+          <div style={{ marginBottom: "12px", animation: "voiceWave 1s ease-in-out infinite", display: "flex", justifyContent: "center" }}>
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="#22c55e" strokeWidth="2"/><circle cx="16" cy="16" r="8" stroke="#22c55e" strokeWidth="2"/><circle cx="16" cy="16" r="3" fill="#22c55e"/></svg>
+          </div>
           <p style={{ fontSize: "14px", fontWeight: 700, color: "#22c55e", margin: "0 0 4px" }}>Finding your missions…</p>
           <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: 0 }}>Matching to your class right now</p>
         </div>
@@ -792,7 +794,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
                     WebkitTapHighlightColor: "transparent",
                   }}
                 >
-                  ✨ Try a ready-made lesson instead
+                  Try a ready-made lesson instead
                 </button>
               </div>
             )}
@@ -874,7 +876,9 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
           padding: "24px 20px",
           textAlign: "center",
         }}>
-          <div style={{ fontSize: "32px", marginBottom: "12px" }}>🎯</div>
+          <div style={{ marginBottom: "12px", display: "flex", justifyContent: "center" }}>
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="hsl(var(--primary))" strokeWidth="2"/><circle cx="16" cy="16" r="8" stroke="hsl(var(--primary))" strokeWidth="2"/><circle cx="16" cy="16" r="3" fill="hsl(var(--primary))"/></svg>
+          </div>
           <p style={{ fontSize: "14px", fontWeight: 700, color: "hsl(var(--primary))", margin: 0 }}>Finding your missions…</p>
         </div>
       )}

@@ -40,7 +40,7 @@ function CategoryChip({
         flexShrink: 0,
       }}
     >
-      {style.emoji} {label}
+      {label}
     </button>
   );
 }
@@ -59,7 +59,7 @@ function SourceBadge({ source }: { source: "ai" | "community" }) {
         textTransform: "uppercase",
       }}
     >
-      {source === "ai" ? "✨ AI" : "👥 Community"}
+      {source === "ai" ? "AI" : "Community"}
     </span>
   );
 }
@@ -102,7 +102,7 @@ function LessonListItem({
             color: catStyle.text,
           }}
         >
-          {catStyle.emoji} {record.category}
+          {record.category}
         </span>
         <SourceBadge source={record.source} />
         {record.timeAvailable && (
@@ -116,7 +116,7 @@ function LessonListItem({
               color: "hsl(var(--muted-foreground))",
             }}
           >
-            🕐 {record.timeAvailable} min
+            {record.timeAvailable} min
           </span>
         )}
       </div>
@@ -186,7 +186,9 @@ function SubmitForm({ onClose, categories }: { onClose: () => void; categories: 
   if (submitted) {
     return (
       <div style={{ padding: "40px 20px", textAlign: "center" }}>
-        <div style={{ fontSize: "48px", marginBottom: "16px" }}>🎉</div>
+        <div style={{ fontSize: "48px", marginBottom: "16px" }}>
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
         <h3 style={{ fontFamily: "var(--font-display)", fontSize: "20px", fontWeight: 700, margin: "0 0 8px" }}>
           Lesson submitted!
         </h3>
@@ -248,7 +250,7 @@ function SubmitForm({ onClose, categories }: { onClose: () => void; categories: 
                     transition: "all 0.15s",
                   }}
                 >
-                  {s.emoji} {cat}
+                  {cat}
                 </button>
               );
             })}
@@ -472,7 +474,7 @@ export default function Library({ onLessonSelect }: LibraryProps) {
               flexShrink: 0,
             }}
           >
-            <span>📊</span> CSV
+            CSV
           </button>
         )}
         {user && (
@@ -505,13 +507,13 @@ export default function Library({ onLessonSelect }: LibraryProps) {
             }}
           >
             {sheetsState === "loading" ? (
-              <><span style={{ fontSize: "13px" }}>⏳</span> Exporting…</>
+              <>Exporting…</>
             ) : sheetsState === "done" ? (
-              <><span style={{ fontSize: "13px" }}>✅</span> Opened!</>
+              <>Opened!</>
             ) : sheetsState === "error" ? (
-              <><span style={{ fontSize: "13px" }}>❌</span> Failed</>
+              <>Failed</>
             ) : (
-              <><span style={{ fontSize: "13px" }}>📗</span> Sheets</>
+              <>Sheets</>
             )}
           </button>
         )}
@@ -572,7 +574,7 @@ export default function Library({ onLessonSelect }: LibraryProps) {
               transition: "all 0.15s",
             }}
           >
-            {src === "all" ? "All sources" : src === "ai" ? "✨ AI-generated" : "👥 Community"}
+            {src === "all" ? "All sources" : src === "ai" ? "AI-generated" : "Community"}
           </button>
         ))}
         {user && (
@@ -591,7 +593,7 @@ export default function Library({ onLessonSelect }: LibraryProps) {
               transition: "all 0.15s",
             }}
           >
-            👤 My lessons
+            My lessons
           </button>
         )}
       </div>
@@ -624,7 +626,13 @@ export default function Library({ onLessonSelect }: LibraryProps) {
 
       {!isLoading && !isError && lessons.length === 0 && (
         <div style={{ textAlign: "center", padding: "40px 0", color: "hsl(var(--muted-foreground))" }}>
-          <p style={{ fontSize: "32px", margin: "0 0 12px" }}>📚</p>
+          <p style={{ margin: "0 0 12px", color: "hsl(var(--muted-foreground))", opacity: 0.4 }}>
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="4" y="6" width="20" height="22" rx="3" stroke="currentColor" strokeWidth="2" />
+              <rect x="8" y="6" width="20" height="22" rx="3" stroke="currentColor" strokeWidth="2" fill="none" />
+              <path d="M9 12 L19 12 M9 16 L19 16 M9 20 L15 20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </p>
           <p style={{ fontSize: "15px", fontWeight: 600, margin: "0 0 8px", color: "hsl(var(--foreground))" }}>
             No lessons yet
           </p>

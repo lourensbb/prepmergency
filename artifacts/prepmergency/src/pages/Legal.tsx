@@ -110,7 +110,11 @@ export default function Legal() {
           marginBottom: "28px",
           display: "flex", alignItems: "flex-start", gap: "10px",
         }}>
-          <span style={{ fontSize: "20px", flexShrink: 0, lineHeight: 1, marginTop: "2px" }}>⚖️</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" style={{ flexShrink: 0, marginTop: "2px" }}>
+            <rect x="2" y="16" width="16" height="2" rx="1" fill="hsl(var(--muted-foreground))" opacity="0.6"/>
+            <rect x="9" y="4" width="2" height="12" rx="1" fill="hsl(var(--muted-foreground))" opacity="0.6"/>
+            <path d="M3 8 L10 5 L17 8 L14 12 L6 12 Z" stroke="hsl(var(--muted-foreground))" strokeWidth="1.2" fill="none" opacity="0.6"/>
+          </svg>
           <p style={{
             margin: 0, fontSize: "13px", lineHeight: 1.6,
             color: "hsl(var(--foreground))", fontWeight: 500,

@@ -14,7 +14,7 @@ interface SaveNudgeProps {
 
 const MESSAGES: Record<number, { headline: string; sub: string }> = {
   3: {
-    headline: "You're on a roll! 🔥",
+    headline: "You're on a roll!",
     sub: "You've generated 3 lessons. Teachers who go Pro never look back.",
   },
   8: {
@@ -90,7 +90,7 @@ export function SaveNudge({ onUpgrade, onDismiss }: SaveNudgeProps) {
               color: "hsl(var(--foreground))",
               letterSpacing: "-0.02em",
             }}>
-              📌 Lesson saved to your library!
+              Lesson saved to your library!
             </p>
             <p style={{
               margin: 0,
@@ -137,7 +137,7 @@ export function SaveNudge({ onUpgrade, onDismiss }: SaveNudgeProps) {
               WebkitTapHighlightColor: "transparent",
             }}
           >
-            ⭐ Get Promoted — from R599 / year
+            Get Promoted — from R599 / year
           </button>
           <button
             onClick={onDismiss}
@@ -246,7 +246,7 @@ export default function ProNudge({ lessonCount, onUpgrade, onDismiss }: ProNudge
               WebkitTapHighlightColor: "transparent",
             }}
           >
-            ⭐ Get Promoted — from R599 / year
+            Get Promoted — from R599 / year
           </button>
           <button
             onClick={onDismiss}

@@ -64,7 +64,11 @@ export default function About() {
             fontSize: "42px", margin: "0 auto 16px",
             boxShadow: "0 8px 32px hsl(var(--primary) / 0.35)",
           }}>
-            🚨
+            <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+              <rect x="6" y="26" width="30" height="12" rx="4" fill="hsl(var(--primary))" opacity="0.8" />
+              <rect x="14" y="10" width="14" height="18" rx="7" fill="hsl(var(--primary))" />
+              <rect x="18" y="4" width="6" height="8" rx="3" fill="hsl(var(--primary))" opacity="0.6" />
+            </svg>
           </div>
           <h2 style={{
             fontFamily: "var(--font-display)", fontSize: "28px", fontWeight: 800,
@@ -101,7 +105,7 @@ export default function About() {
                   {teacherCount.toLocaleString()}
                 </div>
                 <div style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", marginTop: "2px" }}>
-                  👩‍🏫 {teacherCount === 1 ? "teacher" : "teachers"} joined
+                  {teacherCount === 1 ? "teacher" : "teachers"} joined
                 </div>
               </div>
             )}
@@ -114,7 +118,7 @@ export default function About() {
                   {salesCount}
                 </div>
                 <div style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", marginTop: "2px" }}>
-                  ⭐ Pro {salesCount === 1 ? "member" : "members"}
+                  Pro {salesCount === 1 ? "member" : "members"}
                 </div>
               </div>
             )}
@@ -191,10 +195,10 @@ export default function About() {
             Links
           </h3>
           {[
-            { label: "📖 User Guide", href: `${window.location.pathname.replace(/\/about\/?$/, "")}/docs` },
-            { label: "⚖️ Legal & Disclaimer", href: `${window.location.pathname.replace(/\/about\/?$/, "")}/legal` },
-            { label: "👥 Community (Skool)", href: "https://www.skool.com/prepmergency-1067", external: true },
-            { label: "🎬 Intro Video", href: `${window.location.pathname.replace(/\/about\/?$/, "")}/video` },
+            { label: "User Guide", href: `${window.location.pathname.replace(/\/about\/?$/, "")}/docs` },
+            { label: "Legal & Disclaimer", href: `${window.location.pathname.replace(/\/about\/?$/, "")}/legal` },
+            { label: "Community (Skool)", href: "https://www.skool.com/prepmergency-1067", external: true },
+            { label: "Intro Video", href: `${window.location.pathname.replace(/\/about\/?$/, "")}/video` },
           ].map((link, i) => (
             <a
               key={i}

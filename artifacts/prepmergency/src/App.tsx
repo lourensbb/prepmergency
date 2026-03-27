@@ -87,13 +87,9 @@ function LessonPickerScreen({
   onPick: (lesson: LessonPlan, source: LessonSource) => void;
   onClose: () => void;
 }) {
-  const CATEGORY_EMOJI: Record<string, string> = {
-    Debate: "🗣️", Storytelling: "📖", Logic: "🧠",
-    "Life Skills": "🌱", Drawing: "✏️", "Group Game": "🎮",
-  };
   const cards = [
-    { lesson: data.aiLesson, badge: "✨ AI generated for you", badgeColor: "hsl(var(--primary))", source: "browse" as LessonSource },
-    ...data.alternatives.map(l => ({ lesson: l, badge: "📚 From the library", badgeColor: "hsl(var(--muted-foreground))", source: "library" as LessonSource })),
+    { lesson: data.aiLesson, badge: "AI generated for you", badgeColor: "hsl(var(--primary))", source: "browse" as LessonSource },
+    ...data.alternatives.map(l => ({ lesson: l, badge: "From the library", badgeColor: "hsl(var(--muted-foreground))", source: "library" as LessonSource })),
   ];
   return (
     <div style={{
@@ -136,7 +132,6 @@ function LessonPickerScreen({
       <div style={{ padding: "16px", flex: 1 }}>
         {cards.map(({ lesson, badge, badgeColor, source }, i) => {
           const catStyle = categoryStyle(lesson.category);
-          const emoji = CATEGORY_EMOJI[lesson.category] ?? "📋";
           return (
             <button
               key={i}
@@ -160,7 +155,15 @@ function LessonPickerScreen({
                 <div style={{ height: "3px", background: "linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary)/0.3))", borderRadius: "18px 18px 0 0", margin: "-16px -16px 12px" }} />
               )}
               <div style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
-                <span style={{ fontSize: "28px", lineHeight: 1, flexShrink: 0, marginTop: "2px" }}>{emoji}</span>
+                <div style={{
+                  width: "36px", height: "36px", borderRadius: "10px", flexShrink: 0,
+                  background: catStyle.bg, display: "flex", alignItems: "center", justifyContent: "center",
+                  marginTop: "2px",
+                }}>
+                  <span style={{ fontSize: "16px", fontWeight: 800, color: catStyle.text }}>
+                    {(lesson.category ?? "?")[0]}
+                  </span>
+                </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <span style={{
                     display: "inline-block", fontSize: "13px", fontWeight: 700,
@@ -269,7 +272,13 @@ function QuizIcon() {
 }
 
 function MissionsIcon() {
-  return <span style={{ fontSize: "20px", lineHeight: 1 }}>🎯</span>;
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="12" r="6" />
+      <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+    </svg>
+  );
 }
 
 function FactsIcon() {
@@ -313,7 +322,15 @@ function AppInner() {
   const [lessonChoices, setLessonChoices] = useState<LessonPickerData | null>(null);
   const [showBreakRoom, setShowBreakRoom] = useState(false);
   const fadingIn = useFadeKey(tab);
-  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("prepmergency_theme") !== "light");
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("prepmergency_theme") === "dark");
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [darkMode]);
 
   function toggleTheme() {
     const next = !darkMode;
@@ -628,7 +645,19 @@ function AppInner() {
               padding: 0, lineHeight: 1,
             }}
           >
-            {darkMode ? "☀️" : "🌙"}
+            {darkMode ? (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            )}
           </button>
           {initials && (
             <div

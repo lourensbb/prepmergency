@@ -2,12 +2,12 @@ export default function JoinPage() {
   const appUrl = window.location.origin + import.meta.env.BASE_URL.replace(/\/$/, "");
 
   const features = [
-    { icon: "⚡", title: "60-second lessons", desc: "AI generates a full lesson plan before the class even settles down." },
-    { icon: "🎯", title: "Tailored to your class", desc: "Energy level, grade, subject, duration — every lesson fits your exact situation." },
-    { icon: "📚", title: "Huge offline library", desc: "Dozens of ready-made emergency activities work with zero internet." },
-    { icon: "🎤", title: "Voice Emergency mode", desc: "Describe your crisis out loud. The AI listens and builds the lesson." },
-    { icon: "🧠", title: "MCQ Quiz engine", desc: "Instant multiple-choice quizzes for any topic to keep learners busy." },
-    { icon: "🖨️", title: "Print & share", desc: "One tap to print, PDF, copy, or WhatsApp the lesson to a colleague." },
+    { title: "60-second lessons", desc: "AI generates a full lesson plan before the class even settles down." },
+    { title: "Tailored to your class", desc: "Energy level, grade, subject, duration — every lesson fits your exact situation." },
+    { title: "Huge offline library", desc: "Dozens of ready-made emergency activities work with zero internet." },
+    { title: "Voice Emergency mode", desc: "Describe your crisis out loud. The AI listens and builds the lesson." },
+    { title: "MCQ Quiz engine", desc: "Instant multiple-choice quizzes for any topic to keep learners busy." },
+    { title: "Print & share", desc: "One tap to print, PDF, copy, or WhatsApp the lesson to a colleague." },
   ];
 
   const steps = [
@@ -66,7 +66,7 @@ export default function JoinPage() {
             boxShadow: "0 0 40px rgba(240,78,35,0.4)",
             opacity: 0.95,
           }}>
-            Try it free — no account needed ⚡
+            Try it free — no account needed
           </a>
           <a href={`${appUrl}/video`} className="join-btn" style={{
             display: "block", width: "100%", padding: "14px 0",
@@ -112,7 +112,7 @@ export default function JoinPage() {
               border: "1px solid rgba(255,255,255,0.08)",
               borderRadius: "16px", padding: "20px 16px",
             }}>
-              <div style={{ fontSize: "28px", marginBottom: "10px" }}>{f.icon}</div>
+              <div style={{ fontSize: "14px", fontWeight: 800, color: "#F04E23", marginBottom: "10px" }}>{i + 1}</div>
               <div style={{ fontSize: "14px", fontWeight: 700, color: "#fff", marginBottom: "6px" }}>{f.title}</div>
               <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.5)", lineHeight: 1.5 }}>{f.desc}</div>
             </div>
@@ -131,7 +131,7 @@ export default function JoinPage() {
             textDecoration: "underline", textDecorationColor: "rgba(255,255,255,0.15)",
           }}
         >
-          📖 User Guide
+          User Guide
         </a>
       </div>
     </div>

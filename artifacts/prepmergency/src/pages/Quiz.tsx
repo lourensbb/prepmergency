@@ -45,11 +45,18 @@ const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   hard: "Hard",
 };
 
-const DIFFICULTY_EMOJI: Record<Difficulty, string> = {
-  any: "🎯",
-  easy: "🟢",
-  medium: "🟡",
-  hard: "🔴",
+const DIFFICULTY_DOT: Record<Difficulty, string> = {
+  any: "●",
+  easy: "●",
+  medium: "●",
+  hard: "●",
+};
+
+const DIFFICULTY_DOT_COLOR: Record<Difficulty, string> = {
+  any: "hsl(var(--primary))",
+  easy: "#22c55e",
+  medium: "#f59e0b",
+  hard: "#ef4444",
 };
 
 const DIFFICULTY_MAP: Record<Exclude<Difficulty, "any">, number> = {
@@ -409,7 +416,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
                 transition: "all 0.15s",
               }}
             >
-              {tab === "quiz" ? "🌌 Galaxy MCQ" : "📚 My Sources"}
+              {tab === "quiz" ? "Galaxy MCQ" : "My Sources"}
             </button>
           ))}
         </div>
@@ -452,7 +459,9 @@ export default function Quiz({ onSignIn }: QuizProps) {
   if (screen === "loading") {
     return (
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "60vh", gap: "16px" }}>
-        <div style={{ fontSize: "48px", animation: "spin 1s linear infinite" }}>⚡</div>
+        <div style={{ animation: "spin 1s linear infinite", display: "flex", justifyContent: "center" }}>
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M27 6 L14 27 H23 L21 42 L34 21 H25 Z" fill="hsl(var(--primary))"/></svg>
+        </div>
         <p style={{ color: "hsl(var(--muted-foreground))", fontSize: "15px" }}>Loading questions…</p>
         <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
       </div>
@@ -462,7 +471,9 @@ export default function Quiz({ onSignIn }: QuizProps) {
   if (screen === "empty") {
     return (
       <div style={{ padding: "32px 24px", maxWidth: "480px", margin: "0 auto", textAlign: "center" }}>
-        <div style={{ fontSize: "56px", marginBottom: "20px" }}>📭</div>
+        <div style={{ marginBottom: "20px", display: "flex", justifyContent: "center" }}>
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true"><rect x="8" y="14" width="40" height="32" rx="6" stroke="hsl(var(--muted-foreground))" strokeWidth="2" fill="none" opacity="0.4"/><path d="M8 22 L28 34 L48 22" stroke="hsl(var(--muted-foreground))" strokeWidth="2" opacity="0.4"/></svg>
+        </div>
         <h2 style={{ fontFamily: "var(--font-display)", fontSize: "22px", fontWeight: 800, margin: "0 0 12px" }}>
           No questions yet
         </h2>
@@ -593,7 +604,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
             marginBottom: "16px",
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
-              <span style={{ fontSize: "20px" }}>{isCorrect ? "✅" : "❌"}</span>
+              <span style={{ fontSize: "20px", fontWeight: 800, color: isCorrect ? "#4ade80" : "#f87171" }}>{isCorrect ? "✓" : "✗"}</span>
               <span style={{
                 fontFamily: "var(--font-display)",
                 fontWeight: 800,
@@ -633,7 +644,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
               boxShadow: "0 4px 20px hsl(var(--primary) / 0.35)",
             }}
           >
-            {currentIdx + 1 >= questions.length ? "🏁 Finish Quiz" : "Next Question →"}
+            {currentIdx + 1 >= questions.length ? "Finish Quiz" : "Next Question →"}
           </button>
         )}
       </div>
@@ -656,7 +667,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
       .filter(([, { correct, total }]) => total > 0 && correct / total < 0.5)
       .map(([cat]) => cat);
 
-    const emoji = pct >= 80 ? "🏆" : pct >= 60 ? "🎉" : pct >= 40 ? "💪" : "😅";
+    const emoji = "";
     const message =
       pct >= 80 ? "Outstanding!" :
       pct >= 60 ? "Well done!" :
@@ -681,7 +692,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
             height: "3px",
             background: "linear-gradient(90deg, hsl(var(--primary)), hsl(22 100% 72%))",
           }} />
-          <div style={{ fontSize: "56px", marginBottom: "12px" }}>{emoji}</div>
+          <div style={{ fontSize: "56px", marginBottom: "12px" }}></div>
           <h2 style={{
             fontFamily: "var(--font-display)",
             fontSize: "24px",
@@ -714,7 +725,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
             background: "hsl(var(--primary) / 0.12)",
             border: "1px solid hsl(var(--primary) / 0.3)",
           }}>
-            <span style={{ fontSize: "18px" }}>⚡</span>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M10 2 L5 10 H9 L8 16 L13 8 H9 Z" fill="hsl(var(--primary))"/></svg>
             <span style={{
               fontFamily: "var(--font-display)",
               fontWeight: 800,
@@ -755,7 +766,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
                 textAlign: "center",
               }}>
                 <div style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>Streak</div>
-                <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "20px", color: "hsl(var(--foreground))" }}>🔥{finalStats.streak}</div>
+                <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "20px", color: "hsl(var(--foreground))" }}>{finalStats.streak}</div>
               </div>
             </div>
           )}
@@ -791,7 +802,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
             marginBottom: "20px",
           }}>
             <p style={{ margin: "0 0 10px", fontWeight: 700, fontSize: "14px", color: "#f87171", display: "flex", alignItems: "center", gap: "6px" }}>
-              <span>📉</span> Focus areas
+              Focus areas
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
               {weakAreas.map((cat) => (
@@ -829,7 +840,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
               boxShadow: "0 4px 20px hsl(var(--primary) / 0.35)",
             }}
           >
-            🔄 Retry same settings
+            Retry same settings
           </button>
           <button
             onClick={resetToStart}
@@ -885,7 +896,7 @@ function StartScreen({
     <div style={{ padding: "24px 20px 48px", maxWidth: "480px", margin: "0 auto" }}>
       <div style={{ marginBottom: "28px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
-          <span style={{ fontSize: "28px" }}>🌌</span>
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12" stroke="hsl(var(--primary))" strokeWidth="1.5" opacity="0.4"/><circle cx="14" cy="14" r="7" stroke="hsl(var(--primary))" strokeWidth="1.5" opacity="0.6"/><circle cx="14" cy="14" r="3" fill="hsl(var(--primary))"/></svg>
           <h1 style={{
             fontFamily: "var(--font-display)",
             fontSize: "22px",
@@ -935,8 +946,12 @@ function StartScreen({
                     borderRadius: "14px 14px 0 0",
                   }} />
                 )}
-                <div style={{ fontSize: "24px", marginBottom: "6px" }}>
-                  {m === "quick" ? "⚡" : "🔥"}
+                <div style={{ fontSize: "24px", marginBottom: "6px", display: "flex", justifyContent: "center" }}>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    {m === "quick"
+                      ? <path d="M11 2 L5 11 H10 L9 18 L15 9 H10 Z" fill="hsl(var(--primary))"/>
+                      : <path d="M10 2 C10 2 14 6 14 10 C14 13.3 12.2 15 10 15 C7.8 15 6 13.3 6 10 C6 7 8 5 8 5 C8 7 10 8 10 8 C10 6 10 2 10 2Z" fill="hsl(var(--primary))"/>}
+                  </svg>
                 </div>
                 <div style={{
                   fontFamily: "var(--font-display)",
@@ -967,7 +982,7 @@ function StartScreen({
             onClick={() => setSelectedCategory(null)}
             style={chipStyle(selectedCategory === null)}
           >
-            🎯 Any category
+            Any category
           </button>
           {categories.map((cat) => (
             <button
@@ -1008,7 +1023,7 @@ function StartScreen({
                   transition: "all 0.15s",
                 }}
               >
-                <div style={{ fontSize: "18px", marginBottom: "4px" }}>{DIFFICULTY_EMOJI[d]}</div>
+                <div style={{ fontSize: "18px", marginBottom: "4px", color: DIFFICULTY_DOT_COLOR[d] }}>{DIFFICULTY_DOT[d]}</div>
                 <div style={{
                   fontWeight: 700,
                   fontSize: "13px",
@@ -1030,7 +1045,7 @@ function StartScreen({
               onClick={() => setSourceFilter("all")}
               style={chipStyle(sourceFilter === "all")}
             >
-              🌐 All questions
+              All questions
             </button>
             {mySources.map((src) => (
               <button
@@ -1038,7 +1053,7 @@ function StartScreen({
                 onClick={() => setSourceFilter(sourceFilter === src.id ? "all" : src.id)}
                 style={chipStyle(sourceFilter === src.id)}
               >
-                📄 {src.title.length > 20 ? src.title.slice(0, 20) + "…" : src.title}
+                {src.title.length > 20 ? src.title.slice(0, 20) + "…" : src.title}
               </button>
             ))}
           </div>
@@ -1072,7 +1087,6 @@ function StartScreen({
           gap: "10px",
         }}
       >
-        <span>🚀</span>
         Start Quiz
       </button>
     </div>
@@ -1330,7 +1344,9 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
   if (!isLoggedIn) {
     return (
       <div style={{ padding: "32px 20px", textAlign: "center" }}>
-        <p style={{ fontSize: "32px", marginBottom: "12px" }}>📚</p>
+        <p style={{ marginBottom: "12px" }}>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--muted-foreground))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </p>
         <h3 style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 800, margin: "0 0 8px" }}>
           My Sources
         </h3>
@@ -1364,7 +1380,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
         <div>
           <h3 style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 800, margin: "0 0 2px", letterSpacing: "-0.02em" }}>
-            📚 My Sources
+            My Sources
           </h3>
           <p style={{ margin: 0, fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
             Paste your notes — AI generates quiz questions from them.
@@ -1525,7 +1541,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                 WebkitTapHighlightColor: "transparent", flexShrink: 0,
               }}
             >
-              💬 Chat
+              Chat
             </button>
           </div>
 
@@ -1540,7 +1556,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
               WebkitTapHighlightColor: "transparent", marginBottom: "8px",
             }}
           >
-            {generating ? "Generating…" : "⚡ Generate Questions from this Source (5–15)"}
+            {generating ? "Generating…" : "Generate Questions from this Source (5–15)"}
           </button>
 
           {generateMsg && (
@@ -1684,7 +1700,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                         })}
                       </div>
                       <p style={{ margin: "0 0 10px", fontSize: "13px", color: "hsl(var(--muted-foreground))", fontStyle: "italic", lineHeight: 1.4 }}>
-                        💡 {q.explanation}
+                        {q.explanation}
                       </p>
                       <div style={{ display: "flex", gap: "6px" }}>
                         <button
@@ -1757,7 +1773,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
               Sources
             </button>
             <span style={{ marginLeft: "auto", fontSize: "13px", fontWeight: 700, color: "hsl(var(--primary))" }}>
-              💬 Chat with Source
+              Chat with Source
             </span>
           </div>
 
@@ -1858,7 +1874,9 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
             background: "hsl(var(--card))", border: "2px dashed hsl(var(--border))",
             borderRadius: "16px", padding: "32px 20px", textAlign: "center",
           }}>
-            <p style={{ fontSize: "32px", margin: "0 0 8px" }}>📄</p>
+            <p style={{ margin: "0 0 8px" }}>
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--muted-foreground))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </p>
             <p style={{ fontWeight: 700, fontSize: "14px", margin: "0 0 6px" }}>No sources yet</p>
             <p style={{ color: "hsl(var(--muted-foreground))", fontSize: "13px", margin: "0 0 16px" }}>
               Paste any text — lesson notes, textbook excerpts, articles — and AI generates quiz questions from it.
@@ -1898,7 +1916,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                         WebkitTapHighlightColor: "transparent",
                       }}
                     >
-                      ⚡ Generate &amp; Review
+                      Generate &amp; Review
                     </button>
                     <button
                       onClick={() => openChat(src)}
@@ -1910,7 +1928,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                         WebkitTapHighlightColor: "transparent",
                       }}
                     >
-                      💬 Chat
+                      Chat
                     </button>
                   </div>
                 </div>

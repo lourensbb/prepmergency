@@ -3,6 +3,7 @@ import { saveLesson, isSavedLesson } from "@/lib/saved-lessons";
 import type { LessonPlan } from "@workspace/api-client-react";
 import { categoryStyle } from "./LessonCard";
 import { useAuth } from "@/contexts/AuthContext";
+import MascotSlot from "./MascotSlot";
 
 const API_BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 const WAITLIST_LS_KEY = "prepmergency_waitlist_email";
@@ -125,8 +126,17 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
 
         {/* ══ HEADER ══ */}
         <div className="br-section" style={{ animationDelay: "0ms", textAlign: "center", padding: "36px 0 24px" }}>
+          {/* Mascot slot — owner drops in character here */}
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: "8px" }}>
+            <MascotSlot mood="happy" size={100} />
+          </div>
           <div style={{ position: "relative", display: "inline-block", marginBottom: "16px" }}>
-            <span style={{ fontSize: "64px", lineHeight: 1 }}>☕</span>
+            {/* SVG coffee cup replacing emoji */}
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-label="Coffee cup" style={{ display: "block" }}>
+              <rect x="6" y="20" width="26" height="18" rx="4" fill="#f59e0b" opacity="0.2" stroke="#f59e0b" strokeWidth="2" />
+              <path d="M32 24 Q40 24 40 30 Q40 36 32 36" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" fill="none" />
+              <rect x="10" y="16" width="18" height="6" rx="2" fill="#f59e0b" opacity="0.3" />
+            </svg>
             {[0, 1, 2].map(i => (
               <div key={i} style={{
                 position: "absolute",
@@ -155,7 +165,7 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
             margin: "0 0 8px",
             color: "hsl(30 10% 96%)",
           }}>
-            Take a breath. ☺
+            Take a breath.
           </h1>
           <p style={{ fontSize: "15px", color: "rgba(245,158,11,0.85)", fontWeight: 500, margin: 0, lineHeight: 1.5 }}>
             Your class is sorted. You did well.
@@ -179,7 +189,9 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
               color: catStyle.text,
               flexShrink: 0,
             }}>
-              {catStyle.emoji}
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="6" fill={catStyle.text} opacity="0.6"/>
+              </svg>
             </span>
             <div style={{ minWidth: 0 }}>
               <p style={{ margin: "0 0 3px", fontSize: "13px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "#f59e0b", opacity: 0.7 }}>
@@ -229,7 +241,7 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
             </div>
             {ratingSubmitted && (
               <p style={{ margin: "10px 0 0", fontSize: "13px", color: "#f59e0b", fontWeight: 600 }}>
-                {rating! >= 4 ? "Brilliant! Thank you 🙏" : rating === 3 ? "Fair enough — noted ✓" : "Thanks, we'll improve it ✓"}
+                {rating! >= 4 ? "Brilliant! Thank you." : rating === 3 ? "Fair enough — noted ✓" : "Thanks, we'll improve it ✓"}
               </p>
             )}
           </div>
@@ -322,7 +334,6 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
                 position: "absolute", top: 0, left: 0, right: 0, height: "2px",
                 background: "linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b)",
               }} />
-              <span style={{ fontSize: "32px", flexShrink: 0 }}>⭐</span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <p style={{ margin: "0 0 2px", fontSize: "15px", fontWeight: 900, color: "#f59e0b", fontFamily: "var(--font-display)", letterSpacing: "-0.01em" }}>
                   Get Promoted
@@ -349,14 +360,13 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
             }}>
               {waitlistState === "done" ? (
                 <div style={{ textAlign: "center", padding: "8px 0" }}>
-                  <p style={{ fontSize: "16px", margin: "0 0 4px" }}>✅</p>
                   <p style={{ margin: 0, fontSize: "13px", fontWeight: 700, color: "#f59e0b" }}>You're in!</p>
                   <p style={{ margin: "4px 0 0", fontSize: "13px", color: "hsl(30 10% 60%)" }}>We'll send lesson updates your way.</p>
                 </div>
               ) : (
                 <>
                   <p style={{ margin: "0 0 4px", fontSize: "14px", fontWeight: 800, color: "hsl(30 10% 92%)" }}>
-                    💌 Want more lessons like this?
+                    Want more lessons like this?
                   </p>
                   <p style={{ margin: "0 0 10px", fontSize: "13px", color: "hsl(30 10% 60%)" }}>
                     Get notified when new packs drop.
@@ -434,7 +444,12 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
             onPointerEnter={e => { e.currentTarget.style.borderColor = "rgba(245,158,11,0.35)"; }}
             onPointerLeave={e => { e.currentTarget.style.borderColor = "rgba(245,158,11,0.15)"; }}
           >
-            <span style={{ fontSize: "30px", flexShrink: 0 }}>👩‍🏫</span>
+            <span style={{ flexShrink: 0, display: "inline-flex", alignItems: "center" }}>
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <circle cx="14" cy="9" r="5" fill="hsl(30 10% 92%)" opacity="0.7"/>
+                <path d="M6 26 C6 20 22 20 22 26" fill="hsl(30 10% 92%)" opacity="0.7"/>
+              </svg>
+            </span>
             <div>
               <p style={{ margin: "0 0 2px", fontSize: "13px", fontWeight: 700, color: "hsl(30 10% 92%)" }}>
                 Join the Break Room community

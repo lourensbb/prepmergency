@@ -32,22 +32,22 @@ const TIME_OPTIONS: { value: FilterState["timeAvailable"]; label: string; sub: s
   { value: "45", label: "45", sub: "min" },
 ];
 
-const SIZE_OPTIONS: { value: FilterState["classSize"]; label: string; sub: string; emoji: string }[] = [
-  { value: "small",  label: "Small",  sub: "Under 15", emoji: "👤" },
-  { value: "medium", label: "Medium", sub: "15–30",    emoji: "👥" },
-  { value: "large",  label: "Large",  sub: "30+",      emoji: "🏫" },
+const SIZE_OPTIONS: { value: FilterState["classSize"]; label: string; sub: string }[] = [
+  { value: "small",  label: "Small",  sub: "Under 15" },
+  { value: "medium", label: "Medium", sub: "15–30" },
+  { value: "large",  label: "Large",  sub: "30+" },
 ];
 
-const ENERGY_OPTIONS: { value: NonNullable<FilterState["classEnergy"]>; label: string; sub: string; emoji: string }[] = [
-  { value: "calm",   label: "Calm",   sub: "Focused",  emoji: "😌" },
-  { value: "normal", label: "Normal", sub: "Typical",  emoji: "⚖️" },
-  { value: "high",   label: "High",   sub: "Restless", emoji: "⚡" },
+const ENERGY_OPTIONS: { value: NonNullable<FilterState["classEnergy"]>; label: string; sub: string }[] = [
+  { value: "calm",   label: "Calm",   sub: "Focused" },
+  { value: "normal", label: "Normal", sub: "Typical" },
+  { value: "high",   label: "High",   sub: "Restless" },
 ];
 
-const GRADE_OPTIONS: { value: string; label: string; sub: string; emoji: string }[] = [
-  { value: "primary",   label: "Primary",   sub: "Ages 5–12",  emoji: "🌱" },
-  { value: "middle",    label: "Middle",    sub: "Ages 11–14", emoji: "📚" },
-  { value: "secondary", label: "Secondary", sub: "Ages 14–18", emoji: "🎓" },
+const GRADE_OPTIONS: { value: string; label: string; sub: string }[] = [
+  { value: "primary",   label: "Primary",   sub: "Ages 5–12" },
+  { value: "middle",    label: "Middle",    sub: "Ages 11–14" },
+  { value: "secondary", label: "Secondary", sub: "Ages 14–18" },
 ];
 
 const CATEGORY_OPTIONS = ["Debate", "Storytelling", "Logic", "Life Skills", "Drawing", "Group Game"] as const;
@@ -55,14 +55,12 @@ const CATEGORY_OPTIONS = ["Debate", "Storytelling", "Logic", "Life Skills", "Dra
 function FilterChip({
   label,
   sub,
-  emoji,
   selected,
   onClick,
   wide,
 }: {
   label: string;
   sub?: string;
-  emoji?: string;
   selected: boolean;
   onClick: () => void;
   wide?: boolean;
@@ -111,12 +109,9 @@ function FilterChip({
           borderRadius: "14px 14px 0 0",
         }} />
       )}
-      {emoji && (
-        <span style={{ fontSize: "16px", lineHeight: 1, marginBottom: "2px" }}>{emoji}</span>
-      )}
       <span style={{
         fontWeight: 700,
-        fontSize: emoji ? "13px" : "15px",
+        fontSize: "15px",
         letterSpacing: "-0.01em",
         lineHeight: 1.2,
       }}>
@@ -190,14 +185,6 @@ function highlightText(text: string, query: string): React.ReactNode {
   );
 }
 
-const CATEGORY_EMOJI: Record<string, string> = {
-  Debate: "🗣️",
-  Storytelling: "📖",
-  Logic: "🧠",
-  "Life Skills": "🌱",
-  Drawing: "✏️",
-  "Group Game": "🎮",
-};
 
 function LessonCard({
   lesson,
@@ -208,8 +195,6 @@ function LessonCard({
   query: string;
   onGenerateRequest: (filters: FilterState) => void;
 }) {
-  const emoji = CATEGORY_EMOJI[lesson.category] ?? "📋";
-
   return (
     <div
       style={{
@@ -231,9 +216,6 @@ function LessonCard({
         background: "linear-gradient(90deg, hsl(var(--primary) / 0.4), hsl(var(--primary) / 0.1))",
       }} />
       <div style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
-        <span style={{ fontSize: "24px", lineHeight: 1, flexShrink: 0, marginTop: "2px" }}>
-          {emoji}
-        </span>
         <div style={{ flex: 1, minWidth: 0 }}>
           <h3 style={{
             fontFamily: "var(--font-display)",
@@ -439,7 +421,9 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
                 fontSize: "32px",
                 marginBottom: "12px",
                 lineHeight: 1,
-              }}>🔍</p>
+              }}>
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </p>
               <p style={{
                 fontFamily: "var(--font-display)",
                 fontWeight: 800,
@@ -477,7 +461,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
                   WebkitTapHighlightColor: "transparent",
                 }}
               >
-                ⚡ Generate a lesson
+                Generate a lesson
               </button>
             </div>
           ) : (
@@ -517,7 +501,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
-                <span aria-hidden="true" style={{ fontSize: "16px" }}>📶</span>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
                 <span style={{ fontWeight: 700, fontSize: "14px", color: "hsl(var(--foreground))" }}>
                   No internet — AI needs a connection
                 </span>
@@ -548,7 +532,6 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
                   boxShadow: "0 4px 16px hsl(var(--primary) / 0.3)",
                 }}
               >
-                <span aria-hidden="true">⚡</span>
                 Get an instant lesson
               </button>
             </div>
@@ -595,12 +578,11 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
           <div style={{ marginBottom: "24px" }}>
             <SectionLabel>Class size</SectionLabel>
             <div style={{ display: "flex", gap: "8px" }}>
-              {SIZE_OPTIONS.map(({ value, label, sub, emoji }) => (
+              {SIZE_OPTIONS.map(({ value, label, sub }) => (
                 <FilterChip
                   key={value}
                   label={label}
                   sub={sub}
-                  emoji={emoji}
                   selected={size === value}
                   onClick={() => setSize(value)}
                 />
@@ -611,12 +593,11 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
           <div style={{ marginBottom: "24px" }}>
             <SectionLabel>Class energy</SectionLabel>
             <div style={{ display: "flex", gap: "8px" }}>
-              {ENERGY_OPTIONS.map(({ value, label, sub, emoji }) => (
+              {ENERGY_OPTIONS.map(({ value, label, sub }) => (
                 <FilterChip
                   key={value}
                   label={label}
                   sub={sub}
-                  emoji={emoji}
                   selected={energy === value}
                   onClick={() => setEnergy(value)}
                 />
@@ -627,12 +608,11 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
           <div style={{ marginBottom: "32px" }}>
             <SectionLabel>Grade level <span style={{ fontWeight: 400, textTransform: "none", fontSize: "13px", opacity: 0.7 }}>(optional)</span></SectionLabel>
             <div style={{ display: "flex", gap: "8px" }}>
-              {GRADE_OPTIONS.map(({ value, label, sub, emoji }) => (
+              {GRADE_OPTIONS.map(({ value, label, sub }) => (
                 <FilterChip
                   key={value}
                   label={label}
                   sub={sub}
-                  emoji={emoji}
                   selected={gradeLevel === value}
                   onClick={() => setGradeLevel(gradeLevel === value ? null : value)}
                 />
@@ -673,17 +653,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
               letterSpacing: "-0.01em",
             }}
           >
-            {!isOnline ? (
-              <>
-                <span aria-hidden="true" style={{ fontSize: "16px" }}>📵</span>
-                AI needs internet
-              </>
-            ) : (
-              <>
-                <span aria-hidden="true" style={{ fontSize: "18px" }}>⚡</span>
-                Generate my lesson
-              </>
-            )}
+            {!isOnline ? "AI needs internet" : "Generate my lesson"}
           </button>
 
           
@@ -704,7 +674,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
           borderRadius: "16px", padding: "0 16px", height: "52px",
           transition: "border-color 0.15s",
         }}>
-          <span style={{ fontSize: "18px", opacity: 0.5, flexShrink: 0 }}>🔍</span>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.5, flexShrink: 0 }}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input
             ref={searchInputRef}
             type="search"
@@ -760,7 +730,7 @@ export default function Browse({ onGenerateRequest, onChaosMode }: BrowseProps) 
                   cursor: "pointer", WebkitTapHighlightColor: "transparent",
                 }}
               >
-                {CATEGORY_EMOJI[cat]} {cat}
+                {cat}
               </button>
             ))}
           </div>

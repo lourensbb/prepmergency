@@ -50,7 +50,13 @@ export default function ReferralCard() {
     }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "7px" }}>
-          <span style={{ fontSize: "16px" }}>🎁</span>
+          <span style={{ display: "inline-flex", alignItems: "center" }}>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="7" width="12" height="8" rx="2" fill="hsl(var(--primary))" opacity="0.7"/>
+              <rect x="5" y="5" width="6" height="2" rx="1" fill="hsl(var(--primary))"/>
+              <rect x="7" y="3" width="2" height="10" rx="1" fill="hsl(var(--primary))" opacity="0.6"/>
+            </svg>
+          </span>
           <p style={{ margin: 0, fontSize: "13px", fontWeight: 700, color: "hsl(var(--foreground))" }}>
             Refer a teacher
           </p>

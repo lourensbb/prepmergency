@@ -53,12 +53,12 @@ const DEFAULT_CONFIG: PayFastConfig = {
 };
 
 const FEATURES = [
-  { icon: "⚡", label: "Unlimited AI lesson generation" },
-  { icon: "🎤", label: "Voice Emergency — speak your crisis" },
-  { icon: "🧠", label: "Galaxy MCQ multiplayer quiz engine" },
-  { icon: "🎯", label: "All 26 offline Missions — no internet needed" },
-  { icon: "📚", label: "Full lesson library & community access" },
-  { icon: "🔄", label: "All future updates included" },
+  { label: "Unlimited AI lesson generation" },
+  { label: "Voice Emergency — speak your crisis" },
+  { label: "Galaxy MCQ multiplayer quiz engine" },
+  { label: "All 26 offline Missions — no internet needed" },
+  { label: "Full lesson library & community access" },
+  { label: "All future updates included" },
 ];
 
 interface UpgradeProps {
@@ -189,7 +189,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
           textAlign: "center",
         }}>
           <span style={{ fontSize: "14px", fontWeight: 700, color: "hsl(45 100% 60%)" }}>
-            🧪 SANDBOX TEST MODE — no real money charged
+            SANDBOX TEST MODE — no real money charged
           </span>
           <p style={{ fontSize: "13px", color: "hsl(45 100% 50%)", margin: "4px 0 0", opacity: 0.85 }}>
             Use PayFast test card: 4000 0000 0000 0002 · Any future date · CVV 123
@@ -209,7 +209,6 @@ export default function Upgrade({ onBack }: UpgradeProps) {
           padding: "4px 14px",
           marginBottom: "14px",
         }}>
-          <span style={{ fontSize: "13px" }}>⭐</span>
           <span style={{ fontSize: "13px", fontWeight: 700, color: "hsl(var(--primary))", letterSpacing: "0.04em" }}>
             PrepMergency Pro
           </span>
@@ -390,7 +389,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
           marginBottom: "12px",
           animation: "pulseBadge 2.5s ease-in-out infinite",
         }}>
-          🔥 Best Value
+          Best Value
         </div>
 
         {/* Countdown */}
@@ -403,7 +402,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
           textAlign: "center",
         }}>
           <p style={{ margin: 0, fontSize: "13px", fontWeight: 700, color: "hsl(var(--primary))" }}>
-            🔥 Only <strong style={{ fontSize: "18px" }}>{remaining}</strong> lifetime accesses remaining
+            Only <strong style={{ fontSize: "18px" }}>{remaining}</strong> lifetime accesses remaining
           </p>
           <p style={{ margin: "2px 0 0", fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
             Once they're gone, Lifetime won't be offered again
@@ -440,8 +439,8 @@ export default function Upgrade({ onBack }: UpgradeProps) {
                 borderRadius: "8px",
                 background: "hsl(var(--primary)/0.1)",
                 display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: "14px", flexShrink: 0,
-              }}>{f.icon}</span>
+                fontSize: "12px", fontWeight: 800, color: "hsl(var(--primary))", flexShrink: 0,
+              }}>{i + 1}</span>
               <span style={{ fontSize: "13px", color: "hsl(var(--foreground))", fontWeight: 500 }}>{f.label}</span>
               <span style={{ marginLeft: "auto", color: "#22c55e", fontSize: "14px" }}>✓</span>
             </div>
@@ -466,10 +465,10 @@ export default function Upgrade({ onBack }: UpgradeProps) {
               <input required type="hidden" name="item_name" value={config.lifetimeItemName} />
               <input type="hidden" name="item_description" value="Permanent lifetime access to PrepMergency Pro — all features, all future updates, forever." />
               <button type="submit" className="pf-btn pf-btn-primary">
-                🔓 Get Lifetime Access · R999
+                Get Lifetime Access · R999
               </button>
             </form>
-            <p className="pf-secure-note">🔒 Secured by PayFast · One-time payment · No recurring charges</p>
+            <p className="pf-secure-note">Secured by PayFast · One-time payment · No recurring charges</p>
           </>
         ) : (
           <div style={{ textAlign: "center", padding: "16px", color: "hsl(var(--muted-foreground))", fontSize: "13px" }}>
@@ -487,15 +486,15 @@ export default function Upgrade({ onBack }: UpgradeProps) {
         flexWrap: "wrap",
       }}>
         {[
-          { icon: "🔒", text: "Secure checkout" },
-          { icon: "💳", text: "Visa & Mastercard" },
-          { icon: "✅", text: "Instant access" },
+          { text: "Secure checkout" },
+          { text: "Visa & Mastercard" },
+          { text: "Instant access" },
         ].map((t, i) => (
           <div key={i} style={{
             display: "flex", alignItems: "center", gap: "5px",
             fontSize: "13px", color: "hsl(var(--muted-foreground))", fontWeight: 600,
           }}>
-            <span>{t.icon}</span><span>{t.text}</span>
+            <span>{t.text}</span>
           </div>
         ))}
       </div>

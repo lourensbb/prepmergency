@@ -2,34 +2,79 @@ import { useState, useRef } from "react";
 
 const ONBOARDING_KEY = "prepmergency_onboarded";
 
+function SlideIcon({ index, color }: { index: number; color: string }) {
+  const s = 52;
+  if (index === 0) {
+    return (
+      <svg width={s} height={s} viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <rect x="10" y="30" width="32" height="14" rx="4" fill={color} opacity="0.9" />
+        <rect x="18" y="16" width="16" height="16" rx="8" fill={color} />
+        <rect x="23" y="8" width="6" height="10" rx="3" fill={color} opacity="0.6" />
+        <circle cx="20" cy="24" r="2" fill="#fff" opacity="0.8" />
+        <circle cx="32" cy="24" r="2" fill="#fff" opacity="0.8" />
+      </svg>
+    );
+  }
+  if (index === 1) {
+    return (
+      <svg width={s} height={s} viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <polygon points="26,6 32,22 48,22 35,32 40,48 26,38 12,48 17,32 4,22 20,22" fill={color} opacity="0.85" />
+      </svg>
+    );
+  }
+  if (index === 2) {
+    return (
+      <svg width={s} height={s} viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <circle cx="26" cy="26" r="20" stroke={color} strokeWidth="4" fill="none" opacity="0.3" />
+        <circle cx="26" cy="26" r="12" stroke={color} strokeWidth="4" fill="none" opacity="0.6" />
+        <circle cx="26" cy="26" r="5" fill={color} />
+      </svg>
+    );
+  }
+  if (index === 3) {
+    return (
+      <svg width={s} height={s} viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <ellipse cx="26" cy="30" rx="16" ry="14" fill={color} opacity="0.2" stroke={color} strokeWidth="2" />
+        <ellipse cx="26" cy="28" rx="10" ry="9" fill={color} opacity="0.5" />
+        <rect x="22" y="10" width="8" height="14" rx="4" fill={color} />
+        <rect x="20" y="22" width="12" height="4" rx="2" fill={color} opacity="0.7" />
+      </svg>
+    );
+  }
+  return (
+    <svg width={s} height={s} viewBox="0 0 52 52" fill="none" aria-hidden="true">
+      <ellipse cx="26" cy="22" rx="18" ry="16" fill={color} opacity="0.2" stroke={color} strokeWidth="2" />
+      <circle cx="18" cy="20" r="3" fill={color} />
+      <circle cx="34" cy="20" r="3" fill={color} />
+      <path d="M18 28 Q26 36 34 28" stroke={color} strokeWidth="2.5" strokeLinecap="round" fill="none" />
+      <path d="M26 6 Q30 2 34 6 Q38 10 34 14" stroke={color} strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.6" />
+    </svg>
+  );
+}
+
 const SLIDES = [
   {
-    emoji: "🚨",
-    emojiColor: "#FF3C00",
+    color: "#FF3C00",
     title: "PrepMergency",
     body: "Emergency lessons for teachers. 60 seconds. No prep needed.",
   },
   {
-    emoji: "⚡",
-    emojiColor: "#ff8c00",
+    color: "#ff8c00",
     title: "AI Lessons",
     body: "Describe your class and get a full paper-and-pen lesson plan instantly.",
   },
   {
-    emoji: "🎯",
-    emojiColor: "#22c55e",
+    color: "#22c55e",
     title: "26 Missions",
     body: "Pre-built offline classroom activities. No internet? No problem.",
   },
   {
-    emoji: "🎤",
-    emojiColor: "#818cf8",
+    color: "#818cf8",
     title: "Voice Emergency",
     body: "Speak your situation. Get 3 matched missions in seconds.",
   },
   {
-    emoji: "🧠",
-    emojiColor: "#a855f7",
+    color: "#a855f7",
     title: "Galaxy MCQ",
     body: "Turn any topic into a multiplayer quiz with XP and levels.",
   },
@@ -152,21 +197,20 @@ export default function Onboarding({ onDone }: OnboardingProps) {
           animation: !exiting ? "slideIn 0.28s ease" : "none",
         }}
       >
-        {/* Emoji icon */}
+        {/* SVG icon */}
         <div style={{
           width: "100px",
           height: "100px",
           borderRadius: "28px",
-          background: `linear-gradient(145deg, ${slide.emojiColor}28, ${slide.emojiColor}10)`,
-          border: `1.5px solid ${slide.emojiColor}40`,
+          background: `linear-gradient(145deg, ${slide.color}28, ${slide.color}10)`,
+          border: `1.5px solid ${slide.color}40`,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: "52px",
           marginBottom: "32px",
-          boxShadow: `0 0 32px ${slide.emojiColor}25`,
+          boxShadow: `0 0 32px ${slide.color}25`,
         }}>
-          {slide.emoji}
+          <SlideIcon index={step} color={slide.color} />
         </div>
 
         <h2 style={{

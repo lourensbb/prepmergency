@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import MascotSlot from "./MascotSlot";
 
 const GENERATING_STEPS = [
   "Reading your timing…",
@@ -36,6 +37,8 @@ export default function GeneratingScreen() {
     };
   }, []);
 
+  const mood = activeStep === 0 ? "idle" : activeStep === 1 ? "thinking" : "happy";
+
   return (
     <div
       role="status"
@@ -62,36 +65,14 @@ export default function GeneratingScreen() {
         width: "280px",
         height: "280px",
         borderRadius: "50%",
-        background: "radial-gradient(ellipse, hsl(var(--primary) / 0.1) 0%, transparent 70%)",
+        background: "radial-gradient(ellipse, hsl(var(--primary) / 0.08) 0%, transparent 70%)",
         pointerEvents: "none",
         animation: "glow-pulse 3s ease-in-out infinite",
       }} />
 
-      {/* Icon */}
-      <div style={{ position: "relative", marginBottom: "28px" }}>
-        <div style={{
-          position: "absolute",
-          inset: "-16px",
-          borderRadius: "50%",
-          background: "radial-gradient(ellipse, hsl(var(--primary) / 0.2) 0%, transparent 70%)",
-          filter: "blur(12px)",
-          animation: "gen-pulse 2s ease-in-out infinite",
-        }} />
-        <div style={{
-          position: "relative",
-          width: "80px",
-          height: "80px",
-          borderRadius: "24px",
-          background: "linear-gradient(145deg, hsl(var(--primary) / 0.2) 0%, hsl(var(--primary) / 0.08) 100%)",
-          border: "1px solid hsl(var(--primary) / 0.3)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          boxShadow: "0 0 0 1px hsl(var(--primary) / 0.08)",
-          animation: "gen-pulse 2s ease-in-out infinite",
-        }}>
-          <span style={{ fontSize: "36px", lineHeight: 1 }}>⚡</span>
-        </div>
+      {/* Mascot slot — swap for owner's character */}
+      <div style={{ position: "relative", marginBottom: "20px" }}>
+        <MascotSlot mood={mood} size={110} />
       </div>
 
       <h2 style={{
@@ -172,10 +153,6 @@ export default function GeneratingScreen() {
       </div>
 
       <style>{`
-        @keyframes gen-pulse {
-          0%, 100% { transform: scale(1); opacity: 1; }
-          50% { transform: scale(1.08); opacity: 0.8; }
-        }
         @keyframes glow-pulse {
           0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
           50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
