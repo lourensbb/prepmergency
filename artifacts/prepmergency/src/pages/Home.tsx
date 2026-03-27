@@ -707,13 +707,37 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </button>
       </div>
 
-      {/* Disclaimer + copyright — scrollable footer */}
+      {/* Footer links — Legal & About */}
       <div className="pm-anim" style={{ animationDelay: "620ms", width: "100%", maxWidth: "360px", marginBottom: "16px", textAlign: "center", zIndex: 1 }}>
-        <p style={{ fontSize: "10px", lineHeight: 1.5, color: "hsl(var(--muted-foreground))", margin: "0 0 4px", opacity: 0.6 }}>
-          All activities are designed for supervised classroom use only. Teachers remain fully responsible for learner welfare. No learner data is ever collected or stored.
-        </p>
-        <p style={{ fontSize: "10px", lineHeight: 1.5, color: "hsl(var(--muted-foreground))", margin: 0, opacity: 0.5 }}>
-          © 2026 Lourens Breytenbach. All Rights Reserved.
+        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "4px" }}>
+          {[
+            { label: "⚖️ Legal", path: "/legal" },
+            { label: "·", path: null },
+            { label: "ℹ️ About", path: "/about" },
+          ].map((item, i) =>
+            item.path ? (
+              <button
+                key={i}
+                onClick={() => { window.location.href = window.location.pathname.replace(/\/$/, "") + item.path; }}
+                style={{
+                  background: "none", border: "none", cursor: "pointer",
+                  fontSize: "11px", color: "hsl(var(--muted-foreground))",
+                  fontWeight: 500, padding: "4px 6px",
+                  opacity: 0.65, transition: "opacity 0.15s",
+                  WebkitTapHighlightColor: "transparent",
+                }}
+                onPointerEnter={e => { e.currentTarget.style.opacity = "1"; }}
+                onPointerLeave={e => { e.currentTarget.style.opacity = "0.65"; }}
+              >
+                {item.label}
+              </button>
+            ) : (
+              <span key={i} style={{ fontSize: "10px", color: "hsl(var(--muted-foreground))", opacity: 0.4 }}>·</span>
+            )
+          )}
+        </div>
+        <p style={{ fontSize: "10px", color: "hsl(var(--muted-foreground))", margin: "4px 0 0", opacity: 0.4 }}>
+          © {new Date().getFullYear()} Lourens Breytenbach
         </p>
       </div>
 
