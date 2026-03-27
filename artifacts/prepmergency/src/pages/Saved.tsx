@@ -26,7 +26,7 @@ function StarBadge({ rating }: { rating: number }) {
       display: "inline-flex",
       alignItems: "center",
       gap: "3px",
-      fontSize: "11px",
+      fontSize: "13px",
       fontWeight: 700,
       padding: "3px 8px",
       borderRadius: "6px",
@@ -225,7 +225,7 @@ export default function Saved({ onLessonSelect }: SavedProps) {
                       </p>
                       <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
                         <span style={{
-                          fontSize: "11px",
+                          fontSize: "13px",
                           fontWeight: 600,
                           padding: "3px 8px",
                           borderRadius: "6px",
@@ -236,7 +236,7 @@ export default function Saved({ onLessonSelect }: SavedProps) {
                         </span>
                         {time && (
                           <span style={{
-                            fontSize: "11px",
+                            fontSize: "13px",
                             fontWeight: 600,
                             padding: "3px 8px",
                             borderRadius: "6px",
@@ -343,7 +343,7 @@ export default function Saved({ onLessonSelect }: SavedProps) {
                           {log.lessonTitle}
                         </p>
                         <p style={{
-                          fontSize: "12px",
+                          fontSize: "13px",
                           color: "hsl(var(--muted-foreground))",
                           margin: 0,
                         }}>
@@ -354,7 +354,7 @@ export default function Saved({ onLessonSelect }: SavedProps) {
                     </div>
 
                     <p style={{
-                      fontSize: "12px",
+                      fontSize: "13px",
                       fontWeight: 600,
                       color: isSecretWeapon ? "#F59E0B" : "hsl(var(--muted-foreground))",
                       margin: "0 0 6px",
@@ -376,7 +376,7 @@ export default function Saved({ onLessonSelect }: SavedProps) {
 
                     {log.recommended && (
                       <span style={{
-                        fontSize: "11px",
+                        fontSize: "13px",
                         fontWeight: 600,
                         padding: "2px 8px",
                         borderRadius: "6px",

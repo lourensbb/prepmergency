@@ -128,7 +128,7 @@ function LessonPickerScreen({
           }}>
             Pick a lesson
           </h2>
-          <p style={{ margin: 0, fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
+          <p style={{ margin: 0, fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
             3 options for your class — tap to open
           </p>
         </div>
@@ -163,7 +163,7 @@ function LessonPickerScreen({
                 <span style={{ fontSize: "28px", lineHeight: 1, flexShrink: 0, marginTop: "2px" }}>{emoji}</span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <span style={{
-                    display: "inline-block", fontSize: "10px", fontWeight: 700,
+                    display: "inline-block", fontSize: "13px", fontWeight: 700,
                     color: badgeColor, letterSpacing: "0.05em",
                     marginBottom: "5px",
                   }}>
@@ -176,7 +176,7 @@ function LessonPickerScreen({
                     {lesson.title}
                   </h3>
                   <span style={{
-                    display: "inline-block", fontSize: "10px", fontWeight: 700,
+                    display: "inline-block", fontSize: "13px", fontWeight: 700,
                     color: catStyle.text, background: catStyle.bg,
                     borderRadius: "6px", padding: "2px 7px", marginBottom: "7px",
                     letterSpacing: "0.05em", textTransform: "uppercase",
@@ -198,7 +198,7 @@ function LessonPickerScreen({
                 display: "flex", alignItems: "center", justifyContent: "center",
                 gap: "6px",
               }}>
-                <span style={{ fontSize: "12px", fontWeight: 700, color: i === 0 ? "hsl(var(--primary))" : "hsl(var(--foreground))" }}>
+                <span style={{ fontSize: "13px", fontWeight: 700, color: i === 0 ? "hsl(var(--primary))" : "hsl(var(--foreground))" }}>
                   {i === 0 ? "Use this lesson →" : "Use this lesson →"}
                 </span>
               </div>
@@ -710,7 +710,7 @@ function AppInner() {
               }}
             >
               <Icon />
-              <span style={{ fontSize: "10px", fontWeight: active ? 700 : 400, letterSpacing: "0.02em" }}>{label}</span>
+              <span style={{ fontSize: "13px", fontWeight: active ? 700 : 400, letterSpacing: "0.02em" }}>{label}</span>
             </button>
           );
         })}

@@ -167,7 +167,7 @@ export default function LogLessonSheet({ lesson, onClose, onSuccess }: LogLesson
         <div style={{ marginBottom: "20px" }}>
           <label style={{
             display: "block",
-            fontSize: "12px",
+            fontSize: "13px",
             fontWeight: 700,
             letterSpacing: "0.08em",
             textTransform: "uppercase",
@@ -197,7 +197,7 @@ export default function LogLessonSheet({ lesson, onClose, onSuccess }: LogLesson
         <div style={{ marginBottom: "20px" }}>
           <label style={{
             display: "block",
-            fontSize: "12px",
+            fontSize: "13px",
             fontWeight: 700,
             letterSpacing: "0.08em",
             textTransform: "uppercase",
@@ -251,7 +251,7 @@ export default function LogLessonSheet({ lesson, onClose, onSuccess }: LogLesson
         <div style={{ marginBottom: "20px" }}>
           <label style={{
             display: "block",
-            fontSize: "12px",
+            fontSize: "13px",
             fontWeight: 700,
             letterSpacing: "0.08em",
             textTransform: "uppercase",
@@ -280,7 +280,7 @@ export default function LogLessonSheet({ lesson, onClose, onSuccess }: LogLesson
             }}
           />
           <p style={{
-            fontSize: "12px",
+            fontSize: "13px",
             color: "hsl(var(--muted-foreground))",
             textAlign: "right",
             margin: "4px 0 0",
@@ -311,7 +311,7 @@ export default function LogLessonSheet({ lesson, onClose, onSuccess }: LogLesson
               <p style={{ fontSize: "14px", fontWeight: 600, margin: "0 0 2px", color: "hsl(var(--foreground))" }}>
                 Recommend to colleagues
               </p>
-              <p style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", margin: 0 }}>
+              <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: 0 }}>
                 Promote this lesson in the library
               </p>
             </div>

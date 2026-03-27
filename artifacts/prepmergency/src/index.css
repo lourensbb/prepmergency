@@ -49,6 +49,12 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* ── Global base typography ──────────────────────────────── */
+body {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
 /* ── Responsive container widths ─────────────────────────── */
 :root {
   --pm-container-width: 420px;

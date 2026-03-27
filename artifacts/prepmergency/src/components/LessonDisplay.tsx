@@ -92,7 +92,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px", marginTop: "10px" }}>
             <span style={{
               display: "inline-flex", alignItems: "center", gap: "4px",
-              fontSize: "11px", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase",
+              fontSize: "13px", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase",
               color: "hsl(var(--primary))",
               background: "hsl(var(--primary)/0.1)",
               border: "1px solid hsl(var(--primary)/0.25)",
@@ -103,7 +103,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
             {plan.materialsNeeded && (
               <span style={{
                 display: "inline-flex", alignItems: "center", gap: "4px",
-                fontSize: "11px", fontWeight: 600, letterSpacing: "0.03em",
+                fontSize: "13px", fontWeight: 600, letterSpacing: "0.03em",
                 color: "hsl(var(--muted-foreground))",
                 background: "hsl(var(--card))",
                 border: "1px solid hsl(var(--border))",
@@ -231,7 +231,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: claudeTips && tipsExpanded ? "12px" : "0" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
               <span style={{ fontSize: "16px" }}>✨</span>
-              <span style={{ fontSize: "11px", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: "#818cf8" }}>
+              <span style={{ fontSize: "13px", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: "#818cf8" }}>
                 Teaching Tips
               </span>
               <span style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", color: "#a78bfa", background: "hsl(252 60% 25% / 0.5)", padding: "2px 7px", borderRadius: "8px" }}>
@@ -243,7 +243,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
                 onClick={() => setTipsExpanded(prev => !prev)}
                 style={{
                   background: "none", border: "none",
-                  color: "#a78bfa", fontSize: "12px", fontWeight: 600,
+                  color: "#a78bfa", fontSize: "13px", fontWeight: 600,
                   cursor: "pointer", padding: "2px 6px",
                   WebkitTapHighlightColor: "transparent",
                 }}
@@ -263,7 +263,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
                     borderRadius: "50%",
                     background: "hsl(252 60% 30% / 0.6)",
                     color: "#c4b5fd",
-                    fontSize: "10px", fontWeight: 800,
+                    fontSize: "13px", fontWeight: 800,
                     display: "flex", alignItems: "center", justifyContent: "center",
                   }}>{i + 1}</span>
                   <p style={{ margin: 0, color: "hsl(var(--foreground)/0.85)", fontSize: "13px", lineHeight: 1.6 }}>
@@ -305,7 +305,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
           className="border border-border rounded-2xl p-5"
           style={{ background: "linear-gradient(145deg, hsl(var(--card)) 0%, hsl(211 50% 12%) 100%)" }}
         >
-          <p style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "hsl(var(--muted-foreground))", marginBottom: "10px" }}>
+          <p style={{ fontSize: "13px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "hsl(var(--muted-foreground))", marginBottom: "10px" }}>
             Know another teacher who needs this?
           </p>
           <div style={{ display: "flex", gap: "10px" }}>
@@ -380,7 +380,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
                 <p style={{ fontSize: "13px", fontWeight: 700, color: "hsl(var(--foreground))", marginBottom: "3px", textAlign: "center" }}>
                   💌 Want more lessons like this?
                 </p>
-                <p style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", marginBottom: "10px", textAlign: "center" }}>
+                <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", marginBottom: "10px", textAlign: "center" }}>
                   Get notified when new lesson packs drop.
                 </p>
                 <div style={{ display: "flex", gap: "8px" }}>
@@ -414,7 +414,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
                       background: waitlistEmail.trim() && waitlistState !== "loading"
                         ? "hsl(var(--primary))" : "hsl(var(--muted))",
                       color: "#fff",
-                      fontSize: "12px",
+                      fontSize: "13px",
                       fontWeight: 700,
                       cursor: waitlistEmail.trim() ? "pointer" : "default",
                       whiteSpace: "nowrap",
@@ -425,7 +425,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
                   </button>
                 </div>
                 {waitlistState === "error" && (
-                  <p style={{ fontSize: "11px", color: "hsl(var(--destructive))", marginTop: "4px" }}>
+                  <p style={{ fontSize: "13px", color: "hsl(var(--destructive))", marginTop: "4px" }}>
                     Something went wrong. Please try again.
                   </p>
                 )}

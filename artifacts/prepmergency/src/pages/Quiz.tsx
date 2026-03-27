@@ -61,7 +61,7 @@ const DIFFICULTY_MAP: Record<Exclude<Difficulty, "any">, number> = {
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <p style={{
-      fontSize: "11px",
+      fontSize: "13px",
       fontWeight: 700,
       letterSpacing: "0.1em",
       textTransform: "uppercase",
@@ -524,7 +524,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
           }} />
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
             <span style={{
-              fontSize: "11px",
+              fontSize: "13px",
               fontWeight: 700,
               padding: "3px 10px",
               borderRadius: "8px",
@@ -536,7 +536,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
               {q.category}
             </span>
             <span style={{
-              fontSize: "11px",
+              fontSize: "13px",
               fontWeight: 600,
               color: "hsl(var(--muted-foreground))",
               padding: "3px 8px",
@@ -734,7 +734,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
                 background: "hsl(var(--muted))",
                 textAlign: "center",
               }}>
-                <div style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>Total XP</div>
+                <div style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>Total XP</div>
                 <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "20px", color: "hsl(var(--foreground))" }}>{finalStats.xp}</div>
               </div>
               <div style={{
@@ -744,7 +744,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
                 background: "hsl(var(--muted))",
                 textAlign: "center",
               }}>
-                <div style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>Level</div>
+                <div style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>Level</div>
                 <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "20px", color: "hsl(var(--foreground))" }}>{finalStats.level}</div>
               </div>
               <div style={{
@@ -754,7 +754,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
                 background: "hsl(var(--muted))",
                 textAlign: "center",
               }}>
-                <div style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>Streak</div>
+                <div style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>Streak</div>
                 <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "20px", color: "hsl(var(--foreground))" }}>🔥{finalStats.streak}</div>
               </div>
             </div>
@@ -948,7 +948,7 @@ function StartScreen({
                   {m === "quick" ? "Quick Quiz" : "Challenge"}
                 </div>
                 <div style={{
-                  fontSize: "12px",
+                  fontSize: "13px",
                   color: "hsl(var(--muted-foreground))",
                   fontWeight: 500,
                 }}>
@@ -1043,7 +1043,7 @@ function StartScreen({
             ))}
           </div>
           {sourceFilter !== "all" && (
-            <p style={{ margin: "6px 0 0", fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
+            <p style={{ margin: "6px 0 0", fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
               Quiz will use only approved questions from the selected source.
             </p>
           )}
@@ -1356,7 +1356,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
     width: "100%", height: "38px", borderRadius: "10px",
     border: "1px solid hsl(var(--border))",
     background: "hsl(var(--background))", color: "hsl(var(--foreground))",
-    padding: "0 10px", fontSize: "12px", outline: "none", boxSizing: "border-box",
+    padding: "0 10px", fontSize: "13px", outline: "none", boxSizing: "border-box",
   };
 
   return (
@@ -1366,7 +1366,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
           <h3 style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 800, margin: "0 0 2px", letterSpacing: "-0.02em" }}>
             📚 My Sources
           </h3>
-          <p style={{ margin: 0, fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
+          <p style={{ margin: 0, fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
             Paste your notes — AI generates quiz questions from them.
           </p>
         </div>
@@ -1376,7 +1376,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
             style={{
               padding: "8px 14px", borderRadius: "12px", border: "none",
               background: "hsl(var(--primary))", color: "#fff",
-              fontSize: "12px", fontWeight: 700, cursor: "pointer",
+              fontSize: "13px", fontWeight: 700, cursor: "pointer",
               WebkitTapHighlightColor: "transparent", flexShrink: 0,
             }}
           >
@@ -1422,13 +1422,13 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                 resize: "vertical", boxSizing: "border-box", lineHeight: 1.5,
               }}
             />
-            <p style={{ margin: "2px 0 0", fontSize: "10px", color: "hsl(var(--muted-foreground))" }}>
+            <p style={{ margin: "2px 0 0", fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
               {formContent.length}/20000 characters
             </p>
           </div>
 
           <div style={{ marginBottom: "10px" }}>
-            <p style={{ margin: "0 0 4px", fontSize: "11px", color: "hsl(var(--muted-foreground))", fontWeight: 600 }}>
+            <p style={{ margin: "0 0 4px", fontSize: "13px", color: "hsl(var(--muted-foreground))", fontWeight: 600 }}>
               Or fetch text from a URL (optional)
             </p>
             <input
@@ -1443,7 +1443,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                 padding: "0 12px", fontSize: "13px", outline: "none", boxSizing: "border-box",
               }}
             />
-            <p style={{ margin: "2px 0 0", fontSize: "10px", color: "hsl(var(--muted-foreground))" }}>
+            <p style={{ margin: "2px 0 0", fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
               If both text and URL are provided, the pasted text takes precedence.
             </p>
           </div>
@@ -1471,7 +1471,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
             </select>
           </div>
 
-          {formError && <p style={{ color: "hsl(var(--destructive))", fontSize: "12px", margin: "0 0 10px" }}>{formError}</p>}
+          {formError && <p style={{ color: "hsl(var(--destructive))", fontSize: "13px", margin: "0 0 10px" }}>{formError}</p>}
 
           <div style={{ display: "flex", gap: "8px" }}>
             <button
@@ -1521,7 +1521,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
               style={{
                 padding: "5px 10px", borderRadius: "8px", border: "1px solid hsl(var(--border))",
                 background: "none", color: "hsl(var(--primary))",
-                fontSize: "11px", fontWeight: 700, cursor: "pointer",
+                fontSize: "13px", fontWeight: 700, cursor: "pointer",
                 WebkitTapHighlightColor: "transparent", flexShrink: 0,
               }}
             >
@@ -1545,7 +1545,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
 
           {generateMsg && (
             <p style={{
-              fontSize: "12px", margin: "0 0 12px",
+              fontSize: "13px", margin: "0 0 12px",
               color: generateMsg.startsWith("✓") ? "#22c55e" : "hsl(var(--destructive))",
               fontWeight: 600,
             }}>
@@ -1569,7 +1569,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "4px" }}>
-                <p style={{ margin: 0, fontSize: "11px", fontWeight: 700, color: "hsl(var(--muted-foreground))", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                <p style={{ margin: 0, fontSize: "13px", fontWeight: 700, color: "hsl(var(--muted-foreground))", letterSpacing: "0.08em", textTransform: "uppercase" }}>
                   {pendingQuestions.length} pending
                 </p>
                 <button
@@ -1578,7 +1578,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                   style={{
                     padding: "5px 12px", borderRadius: "8px", border: "none",
                     background: "rgba(34,197,94,0.15)", color: "#22c55e",
-                    fontSize: "11px", fontWeight: 700, cursor: approvingAll ? "wait" : "pointer",
+                    fontSize: "13px", fontWeight: 700, cursor: approvingAll ? "wait" : "pointer",
                     WebkitTapHighlightColor: "transparent",
                   }}
                 >
@@ -1600,7 +1600,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                           width: "100%", borderRadius: "8px",
                           border: "1px solid hsl(var(--border))",
                           background: "hsl(var(--background))", color: "hsl(var(--foreground))",
-                          padding: "8px 10px", fontSize: "12px", outline: "none",
+                          padding: "8px 10px", fontSize: "13px", outline: "none",
                           resize: "vertical", boxSizing: "border-box",
                         }}
                         placeholder="Question text"
@@ -1608,7 +1608,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                       {(["A", "B", "C", "D"] as const).map(opt => (
                         <div key={opt} style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                           <span style={{
-                            fontSize: "11px", fontWeight: 700, minWidth: "20px",
+                            fontSize: "13px", fontWeight: 700, minWidth: "20px",
                             color: editDraft.correctAnswer === opt ? "#22c55e" : "hsl(var(--muted-foreground))",
                           }}>{opt}</span>
                           <input
@@ -1623,7 +1623,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                               padding: "4px 8px", borderRadius: "6px", border: "none",
                               background: editDraft.correctAnswer === opt ? "rgba(34,197,94,0.2)" : "hsl(var(--muted))",
                               color: editDraft.correctAnswer === opt ? "#22c55e" : "hsl(var(--muted-foreground))",
-                              fontSize: "10px", fontWeight: 700, cursor: "pointer",
+                              fontSize: "13px", fontWeight: 700, cursor: "pointer",
                               WebkitTapHighlightColor: "transparent", flexShrink: 0,
                             }}
                           >
@@ -1643,7 +1643,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                           style={{
                             flex: 1, height: "34px", borderRadius: "8px", border: "none",
                             background: "hsl(var(--primary))", color: "#fff",
-                            fontSize: "12px", fontWeight: 700, cursor: "pointer",
+                            fontSize: "13px", fontWeight: 700, cursor: "pointer",
                           }}
                         >
                           Save changes
@@ -1653,7 +1653,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                           style={{
                             padding: "0 12px", height: "34px", borderRadius: "8px",
                             border: "1px solid hsl(var(--border))", background: "none",
-                            color: "hsl(var(--muted-foreground))", fontSize: "12px", cursor: "pointer",
+                            color: "hsl(var(--muted-foreground))", fontSize: "13px", cursor: "pointer",
                           }}
                         >
                           Cancel
@@ -1676,14 +1676,14 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                               background: correct ? "rgba(34,197,94,0.1)" : "transparent",
                               border: correct ? "1px solid rgba(34,197,94,0.3)" : "1px solid transparent",
                             }}>
-                              <span style={{ fontSize: "11px", fontWeight: 700, color: correct ? "#22c55e" : "hsl(var(--muted-foreground))", minWidth: "16px" }}>{opt}</span>
-                              <span style={{ fontSize: "12px", color: correct ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground))" }}>{text}</span>
-                              {correct && <span style={{ fontSize: "11px", color: "#22c55e", marginLeft: "auto" }}>✓</span>}
+                              <span style={{ fontSize: "13px", fontWeight: 700, color: correct ? "#22c55e" : "hsl(var(--muted-foreground))", minWidth: "16px" }}>{opt}</span>
+                              <span style={{ fontSize: "13px", color: correct ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground))" }}>{text}</span>
+                              {correct && <span style={{ fontSize: "13px", color: "#22c55e", marginLeft: "auto" }}>✓</span>}
                             </div>
                           );
                         })}
                       </div>
-                      <p style={{ margin: "0 0 10px", fontSize: "11px", color: "hsl(var(--muted-foreground))", fontStyle: "italic", lineHeight: 1.4 }}>
+                      <p style={{ margin: "0 0 10px", fontSize: "13px", color: "hsl(var(--muted-foreground))", fontStyle: "italic", lineHeight: 1.4 }}>
                         💡 {q.explanation}
                       </p>
                       <div style={{ display: "flex", gap: "6px" }}>
@@ -1692,7 +1692,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                           style={{
                             flex: 1, height: "34px", borderRadius: "10px", border: "none",
                             background: "rgba(34,197,94,0.12)", color: "#22c55e",
-                            fontSize: "12px", fontWeight: 700, cursor: "pointer",
+                            fontSize: "13px", fontWeight: 700, cursor: "pointer",
                             WebkitTapHighlightColor: "transparent",
                           }}
                         >
@@ -1703,7 +1703,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                           style={{
                             padding: "0 12px", height: "34px", borderRadius: "10px",
                             border: "1px solid hsl(var(--border))", background: "none",
-                            color: "hsl(var(--foreground))", fontSize: "12px",
+                            color: "hsl(var(--foreground))", fontSize: "13px",
                             fontWeight: 600, cursor: "pointer",
                             WebkitTapHighlightColor: "transparent",
                           }}
@@ -1715,7 +1715,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                           style={{
                             padding: "0 12px", height: "34px", borderRadius: "10px",
                             border: "1px solid hsl(var(--border))", background: "none",
-                            color: "hsl(var(--muted-foreground))", fontSize: "12px",
+                            color: "hsl(var(--muted-foreground))", fontSize: "13px",
                             fontWeight: 600, cursor: "pointer",
                             WebkitTapHighlightColor: "transparent",
                           }}
@@ -1765,10 +1765,10 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
             background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
             borderRadius: "14px", padding: "10px", marginBottom: "8px",
           }}>
-            <p style={{ margin: "0 0 4px", fontSize: "11px", fontWeight: 700, color: "hsl(var(--muted-foreground))", letterSpacing: "0.05em", textTransform: "uppercase" }}>
+            <p style={{ margin: "0 0 4px", fontSize: "13px", fontWeight: 700, color: "hsl(var(--muted-foreground))", letterSpacing: "0.05em", textTransform: "uppercase" }}>
               Source: {selectedSource.title}
             </p>
-            <p style={{ margin: 0, fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
+            <p style={{ margin: 0, fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
               Ask any question about this material. Claude will answer based only on the source text.
             </p>
           </div>
@@ -1860,7 +1860,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
           }}>
             <p style={{ fontSize: "32px", margin: "0 0 8px" }}>📄</p>
             <p style={{ fontWeight: 700, fontSize: "14px", margin: "0 0 6px" }}>No sources yet</p>
-            <p style={{ color: "hsl(var(--muted-foreground))", fontSize: "12px", margin: "0 0 16px" }}>
+            <p style={{ color: "hsl(var(--muted-foreground))", fontSize: "13px", margin: "0 0 16px" }}>
               Paste any text — lesson notes, textbook excerpts, articles — and AI generates quiz questions from it.
             </p>
             <button
@@ -1885,7 +1885,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
               }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p style={{ margin: "0 0 3px", fontWeight: 700, fontSize: "13px" }}>{src.title}</p>
-                  <p style={{ margin: "0 0 6px", fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
+                  <p style={{ margin: "0 0 6px", fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
                     {src.category} · {src.content.trim().split(/\s+/).filter(Boolean).length.toLocaleString()} words · {src.questionCount} questions
                   </p>
                   <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
@@ -1894,7 +1894,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                       style={{
                         padding: "5px 10px", borderRadius: "8px", border: "none",
                         background: "hsl(var(--primary)/0.12)", color: "hsl(var(--primary))",
-                        fontSize: "11px", fontWeight: 700, cursor: "pointer",
+                        fontSize: "13px", fontWeight: 700, cursor: "pointer",
                         WebkitTapHighlightColor: "transparent",
                       }}
                     >
@@ -1906,7 +1906,7 @@ function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: Sour
                         padding: "5px 10px", borderRadius: "8px",
                         border: "1px solid hsl(var(--border))", background: "none",
                         color: "hsl(var(--foreground))",
-                        fontSize: "11px", fontWeight: 700, cursor: "pointer",
+                        fontSize: "13px", fontWeight: 700, cursor: "pointer",
                         WebkitTapHighlightColor: "transparent",
                       }}
                     >

@@ -78,8 +78,8 @@ export default function Upgrade({ onBack }: UpgradeProps) {
           padding: "4px 14px",
           marginBottom: "14px",
         }}>
-          <span style={{ fontSize: "12px" }}>⭐</span>
-          <span style={{ fontSize: "12px", fontWeight: 700, color: "hsl(var(--primary))", letterSpacing: "0.04em" }}>
+          <span style={{ fontSize: "13px" }}>⭐</span>
+          <span style={{ fontSize: "13px", fontWeight: 700, color: "hsl(var(--primary))", letterSpacing: "0.04em" }}>
             PrepMergency Pro
           </span>
         </div>
@@ -142,7 +142,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
             }}>20</span>
             <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "14px", alignSelf: "center" }}>/ year</span>
           </div>
-          <p style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", margin: 0 }}>
+          <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: 0 }}>
             Billed in ZAR · pay in your local currency via PayFast multi-currency
           </p>
         </div>
@@ -203,7 +203,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
         ].map((t, i) => (
           <div key={i} style={{
             display: "flex", alignItems: "center", gap: "5px",
-            fontSize: "11px", color: "hsl(var(--muted-foreground))", fontWeight: 600,
+            fontSize: "13px", color: "hsl(var(--muted-foreground))", fontWeight: 600,
           }}>
             <span>{t.icon}</span><span>{t.text}</span>
           </div>
@@ -211,7 +211,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
       </div>
 
       <p style={{
-        fontSize: "10px",
+        fontSize: "13px",
         color: "hsl(var(--muted-foreground))",
         opacity: 0.5,
         textAlign: "center",

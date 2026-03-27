@@ -71,7 +71,7 @@ export default function AppRating() {
   if (submitted) {
     return (
       <div style={{ textAlign: "center", padding: "6px 0" }}>
-        <p style={{ fontSize: "12px", color: "#22c55e", fontWeight: 600, margin: 0 }}>
+        <p style={{ fontSize: "13px", color: "#22c55e", fontWeight: 600, margin: 0 }}>
           ⭐ Thanks for rating PrepMergency!
         </p>
       </div>
@@ -89,7 +89,7 @@ export default function AppRating() {
         textAlign: "center",
       }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "4px" }}>
-          <p style={{ margin: 0, fontSize: "11px", fontWeight: 700, color: "hsl(var(--foreground))" }}>
+          <p style={{ margin: 0, fontSize: "13px", fontWeight: 700, color: "hsl(var(--foreground))" }}>
             Enjoying PrepMergency?
           </p>
           <button
@@ -99,7 +99,7 @@ export default function AppRating() {
             ✕
           </button>
         </div>
-        <p style={{ margin: "0 0 8px", fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
+        <p style={{ margin: "0 0 8px", fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
           Tap a star to rate us — it helps other teachers find us.
         </p>
         <div style={{ display: "flex", justifyContent: "center", gap: "6px" }}>
@@ -123,7 +123,7 @@ export default function AppRating() {
           ))}
         </div>
         {rateError && (
-          <p style={{ fontSize: "11px", color: "#ef4444", margin: "6px 0 0", fontWeight: 600 }}>
+          <p style={{ fontSize: "13px", color: "#ef4444", margin: "6px 0 0", fontWeight: 600 }}>
             {rateError}
           </p>
         )}
@@ -135,7 +135,7 @@ export default function AppRating() {
     return (
       <div style={{ textAlign: "center", padding: "4px 0" }}>
         <span style={{
-          fontSize: "11px", color: "hsl(var(--muted-foreground))",
+          fontSize: "13px", color: "hsl(var(--muted-foreground))",
           display: "inline-flex", alignItems: "center", gap: "4px",
         }}>
           <span style={{ color: "#f59e0b" }}>★</span>

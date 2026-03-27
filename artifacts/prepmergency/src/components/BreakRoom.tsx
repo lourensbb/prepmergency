@@ -135,7 +135,7 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
             ))}
           </div>
           <p style={{
-            fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em",
+            fontSize: "13px", fontWeight: 700, letterSpacing: "0.12em",
             textTransform: "uppercase", color: "#f59e0b",
             margin: "0 0 6px", opacity: 0.8,
           }}>
@@ -176,7 +176,7 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
               {catStyle.emoji}
             </span>
             <div style={{ minWidth: 0 }}>
-              <p style={{ margin: "0 0 3px", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "#f59e0b", opacity: 0.7 }}>
+              <p style={{ margin: "0 0 3px", fontSize: "13px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "#f59e0b", opacity: 0.7 }}>
                 Lesson completed
               </p>
               <p style={{ margin: 0, fontSize: "15px", fontWeight: 800, color: "hsl(30 10% 96%)", lineHeight: 1.25, fontFamily: "var(--font-display)" }}>
@@ -283,7 +283,7 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
               >
                 <span style={{ fontSize: "22px", marginBottom: "4px" }}>{item.icon}</span>
                 <span style={{ fontSize: "13px", fontWeight: 700, color: item.done ? "#f59e0b" : "hsl(30 10% 92%)", lineHeight: 1.2 }}>{item.label}</span>
-                <span style={{ fontSize: "11px", color: "rgba(245,158,11,0.5)", fontWeight: 500 }}>{item.sublabel}</span>
+                <span style={{ fontSize: "13px", color: "rgba(245,158,11,0.5)", fontWeight: 500 }}>{item.sublabel}</span>
               </button>
             ))}
           </div>
@@ -321,10 +321,10 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
                 <p style={{ margin: "0 0 2px", fontSize: "15px", fontWeight: 900, color: "#f59e0b", fontFamily: "var(--font-display)", letterSpacing: "-0.01em" }}>
                   Get Promoted
                 </p>
-                <p style={{ margin: "0 0 6px", fontSize: "12px", color: "hsl(30 10% 70%)" }}>
+                <p style={{ margin: "0 0 6px", fontSize: "13px", color: "hsl(30 10% 70%)" }}>
                   Unlimited lessons, saved history, lesson library, no limits.
                 </p>
-                <p style={{ margin: 0, fontSize: "12px", fontWeight: 700, color: "#fbbf24" }}>
+                <p style={{ margin: 0, fontSize: "13px", fontWeight: 700, color: "#fbbf24" }}>
                   365 ZAR / year — less than R1 a day →
                 </p>
               </div>
@@ -345,14 +345,14 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
                 <div style={{ textAlign: "center", padding: "8px 0" }}>
                   <p style={{ fontSize: "16px", margin: "0 0 4px" }}>✅</p>
                   <p style={{ margin: 0, fontSize: "13px", fontWeight: 700, color: "#f59e0b" }}>You're in!</p>
-                  <p style={{ margin: "4px 0 0", fontSize: "12px", color: "hsl(30 10% 60%)" }}>We'll send lesson updates your way.</p>
+                  <p style={{ margin: "4px 0 0", fontSize: "13px", color: "hsl(30 10% 60%)" }}>We'll send lesson updates your way.</p>
                 </div>
               ) : (
                 <>
                   <p style={{ margin: "0 0 4px", fontSize: "14px", fontWeight: 800, color: "hsl(30 10% 92%)" }}>
                     💌 Want more lessons like this?
                   </p>
-                  <p style={{ margin: "0 0 10px", fontSize: "12px", color: "hsl(30 10% 60%)" }}>
+                  <p style={{ margin: "0 0 10px", fontSize: "13px", color: "hsl(30 10% 60%)" }}>
                     Get notified when new packs drop.
                   </p>
                   <div style={{ display: "flex", gap: "6px" }}>
@@ -379,7 +379,7 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
                         borderRadius: "10px", border: "none",
                         background: waitlistEmail.trim() ? "#f59e0b" : "hsl(30 20% 20%)",
                         color: waitlistEmail.trim() ? "#000" : "hsl(30 10% 50%)",
-                        fontSize: "12px", fontWeight: 700,
+                        fontSize: "13px", fontWeight: 700,
                         cursor: waitlistEmail.trim() ? "pointer" : "default",
                         WebkitTapHighlightColor: "transparent",
                         whiteSpace: "nowrap",
@@ -390,14 +390,14 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
                     </button>
                   </div>
                   {waitlistState === "error" && (
-                    <p style={{ margin: "6px 0 0", fontSize: "11px", color: "#f87171" }}>Something went wrong — try again.</p>
+                    <p style={{ margin: "6px 0 0", fontSize: "13px", color: "#f87171" }}>Something went wrong — try again.</p>
                   )}
                   <p style={{ margin: "10px 0 0", textAlign: "center" }}>
                     <button
                       onClick={onSignIn}
                       style={{
                         background: "none", border: "none",
-                        color: "#f59e0b", fontSize: "12px", fontWeight: 600,
+                        color: "#f59e0b", fontSize: "13px", fontWeight: 600,
                         cursor: "pointer", textDecoration: "underline",
                         WebkitTapHighlightColor: "transparent", opacity: 0.8,
                       }}
@@ -433,7 +433,7 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
               <p style={{ margin: "0 0 2px", fontSize: "13px", fontWeight: 700, color: "hsl(30 10% 92%)" }}>
                 Join the Break Room community
               </p>
-              <p style={{ margin: 0, fontSize: "12px", color: "hsl(30 10% 55%)" }}>
+              <p style={{ margin: 0, fontSize: "13px", color: "hsl(30 10% 55%)" }}>
                 Share lessons, tips, and survive together →
               </p>
             </div>
@@ -442,7 +442,7 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
 
         {/* ══ NEXT STEPS ══ */}
         <div className="br-section" style={{ animationDelay: "410ms", marginBottom: "20px" }}>
-          <p style={{ margin: "0 0 10px", fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "rgba(245,158,11,0.5)", textAlign: "center" }}>
+          <p style={{ margin: "0 0 10px", fontSize: "13px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "rgba(245,158,11,0.5)", textAlign: "center" }}>
             What's next?
           </p>
           <div style={{ display: "flex", gap: "8px" }}>
@@ -487,7 +487,7 @@ export default function BreakRoom({ lesson, onTryAnother, onHome, onUpgrade, onS
 
         {/* Footer */}
         <div className="br-section" style={{ animationDelay: "450ms", textAlign: "center", paddingBottom: "16px", opacity: 0.4 }}>
-          <p style={{ margin: 0, fontSize: "11px", color: "hsl(30 10% 55%)" }}>
+          <p style={{ margin: 0, fontSize: "13px", color: "hsl(30 10% 55%)" }}>
             PrepMergency · © {new Date().getFullYear()} Lourens Breytenbach
           </p>
         </div>

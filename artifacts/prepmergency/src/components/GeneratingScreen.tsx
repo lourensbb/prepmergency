@@ -150,7 +150,7 @@ export default function GeneratingScreen() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "11px",
+                fontSize: "13px",
                 color: "hsl(var(--primary))",
                 fontWeight: 800,
                 transition: "all 0.3s ease",
