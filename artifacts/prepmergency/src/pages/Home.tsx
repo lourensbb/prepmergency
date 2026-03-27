@@ -122,11 +122,11 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
 
   return (
     <div style={{
-      minHeight: "calc(100dvh - 65px)",
+      minHeight: "calc(100dvh - 56px)",
       display: "flex",
       flexDirection: "column",
       alignItems: "center",
-      padding: "12px 20px 80px",
+      padding: "0 20px 100px",
       position: "relative",
       overflow: "auto",
     }}>
@@ -147,9 +147,9 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         position: "fixed",
         top: "10px", left: "50%",
         transform: "translateX(-50%)",
-        width: "360px", height: "360px",
+        width: "400px", height: "400px",
         borderRadius: "50%",
-        background: "radial-gradient(ellipse, hsl(var(--primary)/0.12) 0%, transparent 70%)",
+        background: "radial-gradient(ellipse, hsl(var(--primary)/0.14) 0%, transparent 70%)",
         pointerEvents: "none",
         zIndex: 0,
       }} />
@@ -224,84 +224,72 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </div>
       )}
 
-      {/* ═══════════════════════════════════════════════ */}
-      {/* ABOVE THE FOLD — everything here must be ≤780px */}
-      {/* ═══════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════════════════════════════ */}
+      {/* ABOVE THE FOLD — hero · panic button · or · browse CTA */}
+      {/* ═══════════════════════════════════════════════════════ */}
 
-      {/* Title + tagline */}
-      <div className="pm-anim" style={{ animationDelay: "0ms", textAlign: "center", marginBottom: "10px", marginTop: "12px", zIndex: 1 }}>
+      {/* ═══ HERO ═══ */}
+      <div className="pm-anim" style={{
+        animationDelay: "0ms",
+        textAlign: "center",
+        marginTop: "28px",
+        marginBottom: "24px",
+        zIndex: 1,
+        width: "100%",
+        maxWidth: "360px",
+      }}>
+        {/* For teachers badge */}
+        <div style={{
+          display: "inline-flex", alignItems: "center", gap: "5px",
+          backgroundColor: "hsl(var(--primary)/0.1)",
+          border: "1px solid hsl(var(--primary)/0.25)",
+          borderRadius: "20px", padding: "4px 12px",
+          marginBottom: "14px",
+        }}>
+          <span style={{ fontSize: "12px" }}>👩‍🏫</span>
+          <span style={{
+            fontSize: "11px", fontWeight: 700,
+            color: "hsl(var(--primary))", letterSpacing: "0.06em",
+            textTransform: "uppercase",
+          }}>
+            For Teachers
+          </span>
+        </div>
+
+        {/* Main headline */}
         <h1 style={{
           fontFamily: "var(--font-display)",
-          fontSize: "clamp(30px, 9vw, 44px)",
-          fontWeight: 800,
-          lineHeight: 1.05,
-          margin: "0 0 4px",
+          fontSize: "clamp(22px, 7vw, 34px)",
+          fontWeight: 900,
+          lineHeight: 1.15,
           letterSpacing: "-0.03em",
+          margin: "0 0 12px",
+          color: "hsl(var(--foreground))",
         }}>
-          <span style={{ color: "hsl(var(--foreground))" }}>Prep</span>
-          <span style={{ color: "hsl(var(--primary))" }}>Mergency</span>
+          Your lesson.<br />
+          <span style={{ color: "hsl(var(--primary))" }}>60 seconds.</span><br />
+          No prep needed.
         </h1>
-        <p style={{
-          color: "hsl(var(--muted-foreground))",
-          fontSize: "13px",
-          lineHeight: 1.4,
-          margin: "0 0 8px",
-          fontStyle: "italic",
-        }}>
-          Emergency lessons. 60 seconds. No prep needed.
-        </p>
 
-        {/* Live stats row — compact */}
-        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "5px" }}>
-          {lessonsGenerated !== null && (
-            <div style={{
-              display: "inline-flex", alignItems: "center", gap: "4px",
-              backgroundColor: "hsl(var(--primary)/0.12)",
-              border: "1px solid hsl(var(--primary)/0.2)",
-              borderRadius: "20px", padding: "3px 9px",
-            }}>
-              <span style={{ fontSize: "11px" }}>⚡</span>
-              <span style={{ fontSize: "10px", fontWeight: 700, color: "hsl(var(--primary))", letterSpacing: "0.02em" }}>
-                {lessonsGenerated > 0
-                  ? `${lessonsGenerated.toLocaleString()} lessons generated`
-                  : "Be one of the first teachers to try it"}
-              </span>
-            </div>
-          )}
-          {totalTeachers !== null && (
-            <div style={{
-              display: "inline-flex", alignItems: "center", gap: "4px",
-              backgroundColor: "hsl(var(--card))",
-              border: "1px solid hsl(var(--border))",
-              borderRadius: "20px", padding: "3px 9px",
-            }}>
-              <span style={{ fontSize: "11px" }}>👩‍🏫</span>
-              <span style={{ fontSize: "10px", fontWeight: 700, color: "hsl(var(--foreground))", letterSpacing: "0.02em" }}>
-                {totalTeachers.toLocaleString()} {totalTeachers === 1 ? "teacher" : "teachers"} joined
-              </span>
-            </div>
-          )}
-          <div style={{
-            display: "inline-flex", alignItems: "center", gap: "4px",
-            backgroundColor: "hsl(var(--card))",
-            border: "1px solid hsl(var(--border))",
-            borderRadius: "20px", padding: "3px 9px",
-          }}>
-            <span style={{ fontSize: "11px" }}>⭐</span>
-            <span style={{ fontSize: "10px", fontWeight: 700, color: "hsl(var(--foreground))", letterSpacing: "0.02em" }}>
-              {salesCount} Pro {salesCount === 1 ? "member" : "members"}
-            </span>
-          </div>
-        </div>
+        {/* Supporting sentence */}
+        <p style={{
+          fontSize: "clamp(14px, 4vw, 16px)",
+          lineHeight: 1.55,
+          margin: 0,
+          color: "hsl(var(--muted-foreground))",
+          fontWeight: 500,
+        }}>
+          Tap the button — a full lesson plan<br />arrives before your class sits down.
+        </p>
       </div>
 
-      {/* ═══ PANIC BUTTON — centrepiece ═══ */}
-      <div className="pm-anim" style={{ animationDelay: "100ms", marginBottom: "16px", zIndex: 1 }}>
+      {/* ═══ PANIC BUTTON ═══ */}
+      <div className="pm-anim" style={{ animationDelay: "120ms", marginBottom: "20px", zIndex: 1 }}>
         <button
           ref={panicRef}
           onClick={onChaosMode}
           style={{
-            width: "172px", height: "172px",
+            width: "180px", height: "180px",
             borderRadius: "50%",
             border: "3px solid hsl(18 100% 68% / 0.6)",
             background: "linear-gradient(145deg, hsl(22 100% 62%) 0%, hsl(8 100% 48%) 100%)",
@@ -309,7 +297,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             cursor: "pointer",
             display: "flex", flexDirection: "column",
             alignItems: "center", justifyContent: "center",
-            gap: "5px",
+            gap: "6px",
             animation: "panicGlow 2.4s ease-in-out infinite",
             WebkitTapHighlightColor: "transparent",
             transition: "transform 0.1s ease",
@@ -321,7 +309,6 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
           aria-label="I need a lesson NOW"
         >
-          {/* Inner ring */}
           <div style={{
             position: "absolute",
             inset: "8px",
@@ -329,11 +316,13 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             border: "1px solid rgba(255,255,255,0.18)",
             pointerEvents: "none",
           }} />
-          <span style={{ fontSize: "36px", lineHeight: 1 }}>⚡</span>
+          <span style={{ fontSize: "38px", lineHeight: 1 }}>⚡</span>
           <span style={{
             fontFamily: "var(--font-display)",
-            fontSize: "15px", fontWeight: 900,
-            lineHeight: 1.15, letterSpacing: "-0.01em",
+            fontSize: "clamp(14px, 4vw, 17px)",
+            fontWeight: 900,
+            lineHeight: 1.2,
+            letterSpacing: "-0.01em",
             textAlign: "center",
           }}>
             I need a<br />lesson NOW
@@ -341,50 +330,29 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </button>
       </div>
 
-      {/* ═══ VOICE EMERGENCY — above the fold ═══ */}
-      <div className="pm-anim" style={{ animationDelay: "180ms", width: "100%", maxWidth: "360px", marginBottom: "12px", zIndex: 1 }}>
-        <VoiceEmergency onVoiceMission={onVoiceMission} compact />
-      </div>
-
-      {/* ═══ HOW IT WORKS strip ═══ */}
-      <div className="pm-anim" style={{ animationDelay: "240ms", width: "100%", maxWidth: "340px", marginBottom: "12px", zIndex: 1 }}>
-        <div style={{
-          display: "flex", alignItems: "center", justifyContent: "center",
-          background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
-          borderRadius: "14px", padding: "8px 0",
-        }}>
-          {HOW_IT_WORKS.map((step, i) => (
-            <div key={i} style={{ display: "flex", alignItems: "center" }}>
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "0 14px" }}>
-                <span style={{ fontSize: "15px", lineHeight: 1 }}>{step.icon}</span>
-                <span style={{ fontSize: "10px", color: "hsl(var(--muted-foreground))", fontWeight: 600, marginTop: "3px", letterSpacing: "0.02em" }}>{step.label}</span>
-              </div>
-              {i < HOW_IT_WORKS.length - 1 && (
-                <span style={{ color: "hsl(var(--border))", fontSize: "15px", opacity: 0.7 }}>›</span>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Divider */}
-      <div className="pm-anim" style={{ animationDelay: "290ms", display: "flex", alignItems: "center", gap: "12px", width: "100%", maxWidth: "360px", marginBottom: "12px", zIndex: 1 }}>
+      {/* ═══ OR DIVIDER ═══ */}
+      <div className="pm-anim" style={{
+        animationDelay: "200ms",
+        display: "flex", alignItems: "center", gap: "12px",
+        width: "100%", maxWidth: "360px",
+        marginBottom: "12px", zIndex: 1,
+      }}>
         <div style={{ flex: 1, height: "1px", background: "linear-gradient(to right, transparent, hsl(var(--border)))" }} />
         <span style={{ color: "hsl(var(--muted-foreground))", fontSize: "11px", fontWeight: 500 }}>or</span>
         <div style={{ flex: 1, height: "1px", background: "linear-gradient(to left, transparent, hsl(var(--border)))" }} />
       </div>
 
       {/* ═══ SECONDARY CTA ═══ */}
-      <div className="pm-anim" style={{ animationDelay: "340ms", width: "100%", maxWidth: "360px", marginBottom: "12px", zIndex: 1 }}>
+      <div className="pm-anim" style={{ animationDelay: "260ms", width: "100%", maxWidth: "360px", marginBottom: "8px", zIndex: 1 }}>
         <button
           onClick={onBrowse}
           style={{
-            width: "100%", height: "50px",
+            width: "100%", height: "52px",
             borderRadius: "16px",
             border: "1px solid hsl(var(--card-border))",
             background: "linear-gradient(160deg, hsl(var(--card)) 0%, hsl(var(--card-gradient-to)) 100%)",
             color: "hsl(var(--foreground))",
-            fontSize: "14px", fontWeight: 600,
+            fontSize: "clamp(13px, 4vw, 15px)", fontWeight: 600,
             cursor: "pointer",
             display: "flex", alignItems: "center", justifyContent: "center",
             gap: "8px",
@@ -402,17 +370,108 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </button>
       </div>
 
+      {/* ════════════════════════════════════════════════════ */}
+      {/* BELOW THE FOLD — scroll to discover                 */}
+      {/* Order: stats → voice → how it works → feature tiles */}
+      {/*        → quota → pain → tip → waitlist → community  */}
+      {/* ════════════════════════════════════════════════════ */}
+
+      {/* ═══ SOCIAL PROOF — stats badges ═══ */}
+      <div className="pm-anim" style={{
+        animationDelay: "320ms",
+        display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px",
+        width: "100%", maxWidth: "360px",
+        marginTop: "20px", marginBottom: "16px", zIndex: 1,
+      }}>
+        {lessonsGenerated !== null && (
+          <div style={{
+            display: "inline-flex", alignItems: "center", gap: "5px",
+            backgroundColor: "hsl(var(--primary)/0.12)",
+            border: "1px solid hsl(var(--primary)/0.2)",
+            borderRadius: "20px", padding: "4px 11px",
+          }}>
+            <span style={{ fontSize: "12px" }}>⚡</span>
+            <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--primary))", letterSpacing: "0.02em" }}>
+              {lessonsGenerated > 0
+                ? `${lessonsGenerated.toLocaleString()} lessons generated`
+                : "Be one of the first teachers to try it"}
+            </span>
+          </div>
+        )}
+        {totalTeachers !== null && (
+          <div style={{
+            display: "inline-flex", alignItems: "center", gap: "5px",
+            backgroundColor: "hsl(var(--card))",
+            border: "1px solid hsl(var(--border))",
+            borderRadius: "20px", padding: "4px 11px",
+          }}>
+            <span style={{ fontSize: "12px" }}>👩‍🏫</span>
+            <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--foreground))", letterSpacing: "0.02em" }}>
+              {totalTeachers.toLocaleString()} {totalTeachers === 1 ? "teacher" : "teachers"} joined
+            </span>
+          </div>
+        )}
+        <div style={{
+          display: "inline-flex", alignItems: "center", gap: "5px",
+          backgroundColor: "hsl(var(--card))",
+          border: "1px solid hsl(var(--border))",
+          borderRadius: "20px", padding: "4px 11px",
+        }}>
+          <span style={{ fontSize: "12px" }}>⭐</span>
+          <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--foreground))", letterSpacing: "0.02em" }}>
+            {salesCount} Pro {salesCount === 1 ? "member" : "members"}
+          </span>
+        </div>
+      </div>
+
+      {/* ═══ VOICE EMERGENCY ═══ */}
+      <div className="pm-anim" style={{ animationDelay: "360ms", width: "100%", maxWidth: "360px", marginBottom: "16px", zIndex: 1 }}>
+        <VoiceEmergency onVoiceMission={onVoiceMission} compact />
+      </div>
+
+      {/* ═══ HOW IT WORKS ═══ */}
+      <div className="pm-anim" style={{ animationDelay: "400ms", width: "100%", maxWidth: "360px", marginBottom: "16px", zIndex: 1 }}>
+        <p style={{
+          margin: "0 0 8px", fontSize: "11px", fontWeight: 700,
+          color: "hsl(var(--muted-foreground))", letterSpacing: "0.08em",
+          textTransform: "uppercase", textAlign: "center",
+        }}>
+          How it works
+        </p>
+        <div style={{
+          display: "flex", alignItems: "center", justifyContent: "center",
+          background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
+          borderRadius: "14px", padding: "10px 0",
+        }}>
+          {HOW_IT_WORKS.map((step, i) => (
+            <div key={i} style={{ display: "flex", alignItems: "center" }}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "0 16px" }}>
+                <span style={{ fontSize: "18px", lineHeight: 1 }}>{step.icon}</span>
+                <span style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", fontWeight: 600, marginTop: "4px", letterSpacing: "0.02em" }}>{step.label}</span>
+              </div>
+              {i < HOW_IT_WORKS.length - 1 && (
+                <span style={{ color: "hsl(var(--border))", fontSize: "16px", opacity: 0.7 }}>›</span>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* ═══ FEATURE TILES — Quiz / Missions / Facts ═══ */}
       {(onQuiz || onMissions || onFacts) && (
-        <div className="pm-anim" style={{ animationDelay: "360ms", width: "100%", maxWidth: "360px", marginBottom: "12px", zIndex: 1 }}>
-          <p style={{ margin: "0 0 7px", fontSize: "10px", fontWeight: 700, color: "hsl(var(--muted-foreground))", letterSpacing: "0.08em", textTransform: "uppercase", textAlign: "center" }}>
-            More ways to learn
+        <div className="pm-anim" style={{ animationDelay: "440ms", width: "100%", maxWidth: "360px", marginBottom: "16px", zIndex: 1 }}>
+          <p style={{
+            margin: "0 0 8px", fontSize: "11px", fontWeight: 700,
+            color: "hsl(var(--muted-foreground))", letterSpacing: "0.08em",
+            textTransform: "uppercase", textAlign: "center",
+          }}>
+            More tools
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px" }}>
             {onQuiz && (
               <button onClick={onQuiz} style={{
                 display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-                gap: "5px", padding: "12px 6px",
+                gap: "5px", padding: "14px 6px",
                 borderRadius: "14px", border: "1px solid hsl(var(--border))",
                 background: "hsl(var(--card))", cursor: "pointer",
                 WebkitTapHighlightColor: "transparent",
@@ -423,14 +482,14 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
                 onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
               >
                 <span style={{ fontSize: "22px", lineHeight: 1 }}>🧠</span>
-                <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--foreground))" }}>Quiz</span>
-                <span style={{ fontSize: "9px", color: "hsl(var(--muted-foreground))", lineHeight: 1.3, textAlign: "center" }}>Test your knowledge</span>
+                <span style={{ fontSize: "12px", fontWeight: 700, color: "hsl(var(--foreground))" }}>Quiz</span>
+                <span style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", lineHeight: 1.3, textAlign: "center" }}>Test your knowledge</span>
               </button>
             )}
             {onMissions && (
               <button onClick={onMissions} style={{
                 display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-                gap: "5px", padding: "12px 6px",
+                gap: "5px", padding: "14px 6px",
                 borderRadius: "14px", border: "1px solid hsl(var(--border))",
                 background: "hsl(var(--card))", cursor: "pointer",
                 WebkitTapHighlightColor: "transparent",
@@ -441,14 +500,14 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
                 onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
               >
                 <span style={{ fontSize: "22px", lineHeight: 1 }}>🎯</span>
-                <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--foreground))" }}>Missions</span>
-                <span style={{ fontSize: "9px", color: "hsl(var(--muted-foreground))", lineHeight: 1.3, textAlign: "center" }}>Daily teacher goals</span>
+                <span style={{ fontSize: "12px", fontWeight: 700, color: "hsl(var(--foreground))" }}>Missions</span>
+                <span style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", lineHeight: 1.3, textAlign: "center" }}>Daily teacher goals</span>
               </button>
             )}
             {onFacts && (
               <button onClick={onFacts} style={{
                 display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-                gap: "5px", padding: "12px 6px",
+                gap: "5px", padding: "14px 6px",
                 borderRadius: "14px", border: "1px solid hsl(var(--border))",
                 background: "hsl(var(--card))", cursor: "pointer",
                 WebkitTapHighlightColor: "transparent",
@@ -459,8 +518,8 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
                 onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
               >
                 <span style={{ fontSize: "22px", lineHeight: 1 }}>💡</span>
-                <span style={{ fontSize: "11px", fontWeight: 700, color: "hsl(var(--foreground))" }}>Fun Facts</span>
-                <span style={{ fontSize: "9px", color: "hsl(var(--muted-foreground))", lineHeight: 1.3, textAlign: "center" }}>Spark curiosity</span>
+                <span style={{ fontSize: "12px", fontWeight: 700, color: "hsl(var(--foreground))" }}>Fun Facts</span>
+                <span style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", lineHeight: 1.3, textAlign: "center" }}>Spark curiosity</span>
               </button>
             )}
           </div>
@@ -468,16 +527,16 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       )}
 
       {/* ═══ QUOTA / AUTH PILL ═══ */}
-      <div className="pm-anim" style={{ animationDelay: "400ms", width: "100%", maxWidth: "360px", marginBottom: "6px", zIndex: 1 }}>
+      <div className="pm-anim" style={{ animationDelay: "480ms", width: "100%", maxWidth: "360px", marginBottom: "20px", zIndex: 1 }}>
         {!isLoggedIn ? (
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
             <div style={{
               display: "inline-flex", alignItems: "center", gap: "6px",
               backgroundColor: "hsl(var(--card))",
               border: "1px solid hsl(var(--border))",
-              borderRadius: "24px", padding: "4px 12px",
+              borderRadius: "24px", padding: "5px 14px",
             }}>
-              <span style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
+              <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
                 {lessonsLeft === FREE_LESSON_LIMIT
                   ? `✨ ${FREE_LESSON_LIMIT} free AI lessons — no account needed`
                   : `${lessonsLeft} free AI lesson${lessonsLeft === 1 ? "" : "s"} remaining`}
@@ -487,7 +546,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
               onClick={onSignIn}
               style={{
                 background: "none", border: "none",
-                color: "hsl(var(--primary))", fontSize: "12px", fontWeight: 600,
+                color: "hsl(var(--primary))", fontSize: "13px", fontWeight: 600,
                 cursor: "pointer", padding: "2px 8px",
                 WebkitTapHighlightColor: "transparent", opacity: 0.85,
               }}
@@ -500,31 +559,31 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             <div style={{
               display: "inline-flex", alignItems: "center", gap: "7px",
               backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
-              borderRadius: "24px", padding: "5px 12px",
+              borderRadius: "24px", padding: "5px 14px",
             }}>
               <span style={{
-                width: "18px", height: "18px", borderRadius: "50%",
+                width: "20px", height: "20px", borderRadius: "50%",
                 backgroundColor: "hsl(var(--primary)/0.2)", color: "hsl(var(--primary))",
-                fontSize: "9px", fontWeight: 700,
+                fontSize: "10px", fontWeight: 700,
                 display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
               }}>
                 {user.name.split(" ").map((w: string) => w[0]).join("").toUpperCase().slice(0, 2)}
               </span>
-              <span style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
+              <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
                 {user.name}
               </span>
               {user.isPro && (
                 <span style={{
-                  fontSize: "10px", fontWeight: 700, color: "#f59e0b",
+                  fontSize: "11px", fontWeight: 700, color: "#f59e0b",
                   background: "rgba(245,158,11,0.12)", borderRadius: "8px",
-                  padding: "1px 7px", letterSpacing: "0.04em",
+                  padding: "2px 8px", letterSpacing: "0.04em",
                 }}>
                   ⭐ PRO
                 </span>
               )}
             </div>
             {!user.isPro && (
-              <div style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", opacity: 0.8 }}>
+              <div style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", opacity: 0.8 }}>
                 {(() => {
                   const total = 5 + (user.bonusCredits ?? 0);
                   const used = user.freeUsageCount ?? 0;
@@ -539,46 +598,46 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         ) : null}
       </div>
 
-      {/* ══════════════════════════════════════════════ */}
-      {/* BELOW THE FOLD — scrollable marketing content */}
-      {/* ══════════════════════════════════════════════ */}
-
-      {/* Why teachers love it */}
-      <div className="pm-anim" style={{ animationDelay: "440ms", width: "100%", maxWidth: "360px", marginTop: "20px", marginBottom: "12px", zIndex: 1 }}>
-        <p style={{ margin: "0 0 8px", fontSize: "10px", fontWeight: 700, color: "hsl(var(--muted-foreground))", letterSpacing: "0.1em", textTransform: "uppercase", textAlign: "center" }}>
+      {/* ═══ WHY TEACHERS LOVE IT ═══ */}
+      <div className="pm-anim" style={{ animationDelay: "520ms", width: "100%", maxWidth: "360px", marginBottom: "16px", zIndex: 1 }}>
+        <p style={{
+          margin: "0 0 8px", fontSize: "11px", fontWeight: 700,
+          color: "hsl(var(--muted-foreground))", letterSpacing: "0.08em",
+          textTransform: "uppercase", textAlign: "center",
+        }}>
           Built for real classroom emergencies
         </p>
-        <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
           {PAIN_BULLETS.map((b, i) => (
             <div key={i} style={{
-              display: "flex", alignItems: "flex-start", gap: "8px",
+              display: "flex", alignItems: "flex-start", gap: "10px",
               background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
-              borderRadius: "10px", padding: "8px 10px",
+              borderRadius: "12px", padding: "10px 12px",
             }}>
-              <span style={{ fontSize: "14px", flexShrink: 0, lineHeight: "18px" }}>{b.icon}</span>
-              <span style={{ fontSize: "12px", color: "hsl(var(--muted-foreground))", lineHeight: "18px" }}>{b.text}</span>
+              <span style={{ fontSize: "15px", flexShrink: 0, lineHeight: "20px" }}>{b.icon}</span>
+              <span style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", lineHeight: "20px" }}>{b.text}</span>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Teacher Tip of the Day */}
-      <div className="pm-anim" style={{ animationDelay: "480ms", width: "100%", maxWidth: "360px", marginBottom: "12px", zIndex: 1 }}>
+      {/* ═══ TEACHER TIP OF THE DAY ═══ */}
+      <div className="pm-anim" style={{ animationDelay: "540ms", width: "100%", maxWidth: "360px", marginBottom: "16px", zIndex: 1 }}>
         <div style={{
           background: "linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--card-gradient-to)) 100%)",
           border: "1px solid hsl(var(--border))",
           borderRadius: "14px",
-          padding: "12px 14px",
+          padding: "14px 16px",
           display: "flex",
           alignItems: "flex-start",
           gap: "10px",
           textAlign: "left",
         }}>
-          <span style={{ fontSize: "16px", flexShrink: 0, lineHeight: 1, marginTop: "2px" }}>💡</span>
+          <span style={{ fontSize: "18px", flexShrink: 0, lineHeight: 1, marginTop: "2px" }}>💡</span>
           <div style={{ minWidth: 0 }}>
             <p style={{
-              margin: "0 0 3px",
-              fontSize: "9px",
+              margin: "0 0 4px",
+              fontSize: "10px",
               fontWeight: 700,
               color: "hsl(var(--primary))",
               letterSpacing: "0.1em",
@@ -588,9 +647,9 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             </p>
             <p style={{
               margin: 0,
-              fontSize: "12px",
+              fontSize: "13px",
               color: "hsl(var(--muted-foreground))",
-              lineHeight: 1.5,
+              lineHeight: 1.6,
             }}>
               {todaysTip}
             </p>
@@ -598,12 +657,12 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </div>
       </div>
 
-      {/* Waitlist form (non-logged in) */}
+      {/* ═══ WAITLIST (non-logged in) ═══ */}
       {!isLoggedIn && (
-        <div className="pm-anim" style={{ animationDelay: "510ms", width: "100%", maxWidth: "360px", marginBottom: "12px", zIndex: 1 }}>
+        <div className="pm-anim" style={{ animationDelay: "560ms", width: "100%", maxWidth: "360px", marginBottom: "16px", zIndex: 1 }}>
           {waitlistState === "done" ? (
             <div style={{
-              fontSize: "12px", color: "#22c55e", fontWeight: 600,
+              fontSize: "13px", color: "#22c55e", fontWeight: 600,
               display: "flex", alignItems: "center", justifyContent: "center", gap: "5px",
             }}>
               ✓ You're on the list!
@@ -622,7 +681,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
                 onChange={e => { setWaitlistState("idle"); setWaitlistEmail(e.target.value); }}
                 onKeyDown={e => { if (e.key === "Enter") handleWaitlistSubmit(); }}
                 style={{
-                  flex: 1, height: "38px",
+                  flex: 1, height: "42px",
                   borderRadius: "10px",
                   border: "1px solid hsl(var(--border))",
                   background: "hsl(var(--card))",
@@ -637,11 +696,11 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
                 onClick={handleWaitlistSubmit}
                 disabled={waitlistState === "loading" || !waitlistEmail.trim()}
                 style={{
-                  height: "38px", padding: "0 14px",
+                  height: "42px", padding: "0 16px",
                   borderRadius: "10px", border: "none",
                   background: waitlistEmail.trim() ? "hsl(var(--primary))" : "hsl(var(--muted))",
                   color: "#fff",
-                  fontSize: "12px", fontWeight: 700,
+                  fontSize: "13px", fontWeight: 700,
                   cursor: waitlistEmail.trim() ? "pointer" : "default",
                   WebkitTapHighlightColor: "transparent",
                   transition: "background 0.15s",
@@ -653,48 +712,48 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             </div>
           )}
           {waitlistState === "error" && (
-            <p style={{ fontSize: "11px", color: "hsl(var(--destructive))", margin: "4px 0 0", textAlign: "center" }}>
+            <p style={{ fontSize: "12px", color: "hsl(var(--destructive))", margin: "4px 0 0", textAlign: "center" }}>
               Something went wrong — try again.
             </p>
           )}
         </div>
       )}
 
-      {/* Referral Card — logged-in users only */}
+      {/* ═══ REFERRAL (logged-in) ═══ */}
       {isLoggedIn && (
-        <div className="pm-anim" style={{ animationDelay: "520ms", width: "100%", maxWidth: "360px", marginBottom: "12px", zIndex: 1 }}>
+        <div className="pm-anim" style={{ animationDelay: "560ms", width: "100%", maxWidth: "360px", marginBottom: "16px", zIndex: 1 }}>
           <ReferralCard />
         </div>
       )}
 
-      {/* Tell a colleague section */}
-      <div className="pm-anim" style={{ animationDelay: "540ms", width: "100%", maxWidth: "360px", marginBottom: "12px", textAlign: "center", zIndex: 1 }}>
-        <p style={{ margin: "0 0 2px", fontSize: "13px", fontWeight: 700, color: "hsl(var(--foreground))" }}>
+      {/* ═══ TELL A COLLEAGUE ═══ */}
+      <div className="pm-anim" style={{ animationDelay: "580ms", width: "100%", maxWidth: "360px", marginBottom: "16px", textAlign: "center", zIndex: 1 }}>
+        <p style={{ margin: "0 0 4px", fontSize: "14px", fontWeight: 700, color: "hsl(var(--foreground))" }}>
           👩‍🏫 Know a teacher who'd love this?
         </p>
-        <p style={{ margin: "0 0 10px", fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
+        <p style={{ margin: "0 0 10px", fontSize: "12px", color: "hsl(var(--muted-foreground))" }}>
           Share PrepMergency and help them survive their next crisis.
         </p>
         <ShareRow />
       </div>
 
-      {/* App rating widget */}
-      <div className="pm-anim" style={{ animationDelay: "560ms", marginBottom: "12px", width: "100%", maxWidth: "360px", zIndex: 1 }}>
+      {/* ═══ APP RATING ═══ */}
+      <div className="pm-anim" style={{ animationDelay: "600ms", marginBottom: "16px", width: "100%", maxWidth: "360px", zIndex: 1 }}>
         <AppRating />
       </div>
 
-      {/* Testimonial ticker */}
-      <div className="pm-anim" style={{ animationDelay: "580ms", marginBottom: "14px", width: "100%", maxWidth: "360px", zIndex: 1 }}>
+      {/* ═══ TESTIMONIAL TICKER ═══ */}
+      <div className="pm-anim" style={{ animationDelay: "620ms", marginBottom: "20px", width: "100%", maxWidth: "360px", zIndex: 1 }}>
         <TestimonialTicker />
       </div>
 
-      {/* User guide link */}
-      <div className="pm-anim" style={{ animationDelay: "600ms", marginBottom: "4px", zIndex: 1 }}>
+      {/* ═══ USER GUIDE LINK ═══ */}
+      <div className="pm-anim" style={{ animationDelay: "640ms", marginBottom: "6px", zIndex: 1 }}>
         <button
           onClick={() => { window.location.href = window.location.pathname.replace(/\/$/, "") + "/docs"; }}
           style={{
             background: "none", border: "none", cursor: "pointer",
-            fontSize: "12px", color: "hsl(var(--muted-foreground))",
+            fontSize: "13px", color: "hsl(var(--muted-foreground))",
             fontWeight: 500, padding: "4px 8px",
             textDecoration: "underline", textDecorationColor: "hsl(var(--border))",
             opacity: 0.7, transition: "opacity 0.15s",
@@ -707,8 +766,8 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </button>
       </div>
 
-      {/* Footer links — Legal & About */}
-      <div className="pm-anim" style={{ animationDelay: "620ms", width: "100%", maxWidth: "360px", marginBottom: "16px", textAlign: "center", zIndex: 1 }}>
+      {/* ═══ FOOTER LINKS — Legal & About ═══ */}
+      <div className="pm-anim" style={{ animationDelay: "660ms", width: "100%", maxWidth: "360px", marginBottom: "16px", textAlign: "center", zIndex: 1 }}>
         <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "4px" }}>
           {[
             { label: "⚖️ Legal", path: "/legal" },
@@ -721,7 +780,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
                 onClick={() => { window.location.href = window.location.pathname.replace(/\/$/, "") + item.path; }}
                 style={{
                   background: "none", border: "none", cursor: "pointer",
-                  fontSize: "11px", color: "hsl(var(--muted-foreground))",
+                  fontSize: "12px", color: "hsl(var(--muted-foreground))",
                   fontWeight: 500, padding: "4px 6px",
                   opacity: 0.65, transition: "opacity 0.15s",
                   WebkitTapHighlightColor: "transparent",
@@ -736,12 +795,14 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             )
           )}
         </div>
-        <p style={{ fontSize: "10px", color: "hsl(var(--muted-foreground))", margin: "4px 0 0", opacity: 0.4 }}>
+        <p style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", margin: "4px 0 0", opacity: 0.4 }}>
           © {new Date().getFullYear()} Lourens Breytenbach
         </p>
       </div>
 
-      {/* "Go Pro" button — bottom-left — hidden for Pro users */}
+      {/* ═══ FLOATING BUTTONS ═══ */}
+
+      {/* "Go Pro" — bottom-left, hidden for Pro users */}
       {onUpgrade && !user?.isPro && (
         <button
           onClick={onUpgrade}
@@ -769,7 +830,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </button>
       )}
 
-      {/* Watch video pill */}
+      {/* Watch video pill — bottom-right-ish */}
       {onWatchVideo && (
         <button
           onClick={onWatchVideo}
@@ -797,7 +858,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </button>
       )}
 
-      {/* "?" help button */}
+      {/* "?" help button — bottom-right */}
       {onShowOnboarding && (
         <button
           onClick={onShowOnboarding}
