@@ -263,23 +263,34 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           marginBottom: "28px",
           width: "100%",
         }}>
-          {/* For teachers badge */}
+          {/* App name */}
           <div style={{
-            display: "inline-flex", alignItems: "center", gap: "5px",
-            backgroundColor: "hsl(var(--primary)/0.1)",
-            border: "1px solid hsl(var(--primary)/0.25)",
-            borderRadius: "20px", padding: "4px 12px",
-            marginBottom: "14px",
+            display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
+            marginBottom: "10px",
           }}>
-            <span style={{ fontSize: "14px" }}>👩‍🏫</span>
+            <span style={{ fontSize: "26px", lineHeight: 1 }}>⚡</span>
             <span style={{
-              fontSize: "13px", fontWeight: 700,
-              color: "hsl(var(--primary))", letterSpacing: "0.06em",
-              textTransform: "uppercase",
+              fontFamily: "var(--font-display)",
+              fontSize: "clamp(22px, 6vw, 28px)",
+              fontWeight: 900,
+              letterSpacing: "-0.02em",
+              color: "hsl(var(--foreground))",
             }}>
-              For Teachers
+              Prep<span style={{ color: "hsl(var(--primary))" }}>Mergency</span>
             </span>
           </div>
+
+          {/* Subtitle */}
+          <p style={{
+            fontSize: "13px",
+            fontWeight: 600,
+            color: "hsl(var(--muted-foreground))",
+            letterSpacing: "0.05em",
+            textTransform: "uppercase",
+            margin: "0 0 18px",
+          }}>
+            Emergency lesson generator for teachers
+          </p>
 
           {/* Main headline — 2 lines */}
           <h1 style={{
