@@ -45,7 +45,7 @@ type VoiceScreen =
 
 const SESSION_KEY = "prepmergency_voice_sessions";
 const MAX_SESSIONS = 3;
-const LISTEN_TIMEOUT_MS = 9000;
+const LISTEN_TIMEOUT_MS = 18000;
 
 interface VoiceSession {
   transcript: string;
@@ -771,9 +771,30 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
             {missions.length > 0 ? (
               missions.map((m) => <MissionResultCard key={m.number} mission={m} onSelect={onVoiceMission} />)
             ) : (
-              <p style={{ fontSize: "14px", color: "hsl(var(--muted-foreground))", textAlign: "center", padding: "16px 0" }}>
-                Could not match missions. Please try again.
-              </p>
+              <div style={{ textAlign: "center", padding: "12px 0 4px" }}>
+                <p style={{ fontSize: "14px", color: "hsl(var(--muted-foreground))", margin: "0 0 6px" }}>
+                  No exact match found for what you described.
+                </p>
+                <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: "0 0 14px", lineHeight: 1.4 }}>
+                  Try being more specific — e.g. <em>"Grade 8, 30 learners, they're restless, 20 minutes"</em>
+                </p>
+                <button
+                  onClick={() => onVoiceMission({ number: 1, title: "Quick Creative Writing Sprint", subject: "English", grade: "Any", duration: 20, energyLevel: "calm", description: "Learners write a short story opening from a random prompt.", tags: [] })}
+                  style={{
+                    background: "hsl(var(--primary)/0.12)",
+                    border: "1px solid hsl(var(--primary)/0.3)",
+                    borderRadius: "12px",
+                    padding: "10px 18px",
+                    fontSize: "13px",
+                    fontWeight: 700,
+                    color: "hsl(var(--primary))",
+                    cursor: "pointer",
+                    WebkitTapHighlightColor: "transparent",
+                  }}
+                >
+                  ✨ Try a ready-made lesson instead
+                </button>
+              </div>
             )}
           </div>
           <SessionHistory />

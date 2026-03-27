@@ -295,11 +295,11 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           {/* Main headline — 2 lines */}
           <h1 style={{
             fontFamily: "var(--font-display)",
-            fontSize: "clamp(26px, 7vw, 34px)",
+            fontSize: "clamp(22px, 5.5vw, 28px)",
             fontWeight: 900,
             lineHeight: 1.2,
             letterSpacing: "-0.03em",
-            margin: "0 0 12px",
+            margin: "0 0 10px",
             color: "hsl(var(--foreground))",
           }}>
             Your lesson. <span style={{ color: "hsl(var(--primary))" }}>60 seconds.</span><br />
@@ -308,18 +308,18 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
 
           {/* Supporting sentence */}
           <p style={{
-            fontSize: "clamp(16px, 4.5vw, 19px)",
-            lineHeight: 1.55,
+            fontSize: "clamp(14px, 3.8vw, 16px)",
+            lineHeight: 1.5,
             margin: 0,
             color: "hsl(var(--muted-foreground))",
             fontWeight: 500,
           }}>
-            Tap the button — a full lesson plan<br />arrives before your class sits down.
+            Tap the button — a full lesson plan arrives before your class sits down.
           </p>
         </div>
 
         {/* ═══ PANIC BUTTON ═══ */}
-        <div className="pm-anim" style={{ animationDelay: "120ms", marginBottom: "22px" }}>
+        <div className="pm-anim" style={{ animationDelay: "120ms", marginBottom: "22px", width: "100%", maxWidth: "var(--pm-container-width)" }}>
           <button
             ref={panicRef}
             onClick={() => {
@@ -330,60 +330,48 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             }}
             disabled={rescueMode !== "idle"}
             style={{
-              width: "180px", height: "180px",
-              borderRadius: "50%",
+              width: "100%",
+              height: "72px",
+              borderRadius: "20px",
               border: rescueMode === "green" || rescueMode === "overlay"
-                ? "3px solid rgba(34,197,94,0.6)"
+                ? "2px solid rgba(34,197,94,0.5)"
                 : rescueMode === "amber"
-                  ? "3px solid rgba(251,191,36,0.6)"
-                  : "3px solid hsl(18 100% 68% / 0.6)",
+                  ? "2px solid rgba(251,191,36,0.5)"
+                  : "2px solid hsl(18 100% 62% / 0.4)",
               background: rescueMode === "green" || rescueMode === "overlay"
-                ? "linear-gradient(145deg, #22c55e 0%, #16a34a 100%)"
+                ? "linear-gradient(135deg, #22c55e 0%, #16a34a 100%)"
                 : rescueMode === "amber"
-                  ? "linear-gradient(145deg, hsl(38 100% 60%) 0%, hsl(28 100% 52%) 100%)"
-                  : "linear-gradient(145deg, hsl(22 100% 62%) 0%, hsl(8 100% 48%) 100%)",
+                  ? "linear-gradient(135deg, hsl(38 100% 58%) 0%, hsl(28 100% 50%) 100%)"
+                  : "linear-gradient(135deg, hsl(22 100% 60%) 0%, hsl(8 100% 46%) 100%)",
               color: "#fff",
               cursor: rescueMode !== "idle" ? "default" : "pointer",
-              display: "flex", flexDirection: "column",
+              display: "flex",
               alignItems: "center", justifyContent: "center",
-              gap: "6px",
+              gap: "10px",
               animation: rescueMode === "green" || rescueMode === "overlay"
                 ? "rescueGlow 2.4s ease-in-out infinite"
                 : "panicGlow 2.4s ease-in-out infinite",
               WebkitTapHighlightColor: "transparent",
               transition: "background 0.6s ease, border-color 0.6s ease, transform 0.1s ease",
               userSelect: "none",
-              position: "relative",
+              boxShadow: "0 4px 20px hsl(var(--primary) / 0.35)",
             }}
-            onPointerDown={e => { if (rescueMode === "idle") e.currentTarget.style.transform = "scale(0.92)"; }}
+            onPointerDown={e => { if (rescueMode === "idle") e.currentTarget.style.transform = "scale(0.97)"; }}
             onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; }}
             onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
             aria-label={rescueMode !== "idle" ? "On the way…" : "I need a lesson NOW"}
           >
-            <div style={{
-              position: "absolute",
-              inset: "8px",
-              borderRadius: "50%",
-              border: "1px solid rgba(255,255,255,0.18)",
-              pointerEvents: "none",
-            }} />
-            <span style={{
-              fontSize: "38px", lineHeight: 1,
-              transition: "transform 0.4s ease",
-              transform: rescueMode !== "idle" ? "scale(1.1)" : "scale(1)",
-            }}>
-              {rescueMode !== "idle" ? "🚑" : "⚡"}
+            <span style={{ fontSize: "24px", lineHeight: 1, transition: "transform 0.4s ease", transform: rescueMode !== "idle" ? "scale(1.1)" : "scale(1)" }}>
+              {rescueMode !== "idle" ? "🚑" : "🚨"}
             </span>
             <span style={{
               fontFamily: "var(--font-display)",
-              fontSize: "clamp(15px, 4vw, 18px)",
+              fontSize: "clamp(17px, 4.5vw, 20px)",
               fontWeight: 900,
-              lineHeight: 1.2,
               letterSpacing: "-0.01em",
-              textAlign: "center",
               transition: "opacity 0.3s ease",
             }}>
-              {rescueMode !== "idle" ? <>On the<br />way…</> : <>I need a<br />lesson NOW</>}
+              {rescueMode !== "idle" ? "On the way…" : "I need a lesson NOW"}
             </span>
           </button>
         </div>
@@ -467,30 +455,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             </span>
           </div>
         )}
-        {totalTeachers !== null && (
-          <div style={{
-            display: "inline-flex", alignItems: "center", gap: "5px",
-            backgroundColor: "hsl(var(--card))",
-            border: "1px solid hsl(var(--border))",
-            borderRadius: "20px", padding: "4px 11px",
-          }}>
-            <span style={{ fontSize: "14px" }}>👩‍🏫</span>
-            <span style={{ fontSize: "13px", fontWeight: 700, color: "hsl(var(--foreground))", letterSpacing: "0.02em" }}>
-              {totalTeachers.toLocaleString()} {totalTeachers === 1 ? "teacher" : "teachers"} joined
-            </span>
-          </div>
-        )}
-        <div style={{
-          display: "inline-flex", alignItems: "center", gap: "5px",
-          backgroundColor: "hsl(var(--card))",
-          border: "1px solid hsl(var(--border))",
-          borderRadius: "20px", padding: "4px 11px",
-        }}>
-          <span style={{ fontSize: "14px" }}>⭐</span>
-          <span style={{ fontSize: "13px", fontWeight: 700, color: "hsl(var(--foreground))", letterSpacing: "0.02em" }}>
-            {salesCount} Pro {salesCount === 1 ? "member" : "members"}
-          </span>
-        </div>
+        
       </div>
 
       {/* ═══ VOICE EMERGENCY ═══ */}

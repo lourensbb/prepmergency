@@ -1,6 +1,24 @@
+import { useState, useEffect } from "react";
+
+function getApiBase(): string {
+  return import.meta.env.VITE_API_BASE ?? "";
+}
+
 export default function About() {
   const appUrl = "https://lesson-generator.replit.app";
   const year = new Date().getFullYear();
+  const [teacherCount, setTeacherCount] = useState<number | null>(null);
+  const [salesCount, setSalesCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    fetch(`${getApiBase()}/api/stats`)
+      .then(r => r.json())
+      .then(d => {
+        if (d?.teacherCount != null) setTeacherCount(d.teacherCount);
+        if (d?.salesCount != null) setSalesCount(d.salesCount);
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <div style={{
@@ -68,6 +86,40 @@ export default function About() {
             Version 1.0 · {appUrl}
           </p>
         </div>
+
+        {/* Community stats */}
+        {(teacherCount !== null || salesCount !== null) && (
+          <div style={{
+            display: "flex", gap: "12px", marginBottom: "20px",
+          }}>
+            {teacherCount !== null && (
+              <div style={{
+                flex: 1, background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
+                borderRadius: "16px", padding: "16px", textAlign: "center",
+              }}>
+                <div style={{ fontSize: "28px", fontWeight: 900, fontFamily: "var(--font-display)", color: "hsl(var(--foreground))" }}>
+                  {teacherCount.toLocaleString()}
+                </div>
+                <div style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", marginTop: "2px" }}>
+                  👩‍🏫 {teacherCount === 1 ? "teacher" : "teachers"} joined
+                </div>
+              </div>
+            )}
+            {salesCount !== null && (
+              <div style={{
+                flex: 1, background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
+                borderRadius: "16px", padding: "16px", textAlign: "center",
+              }}>
+                <div style={{ fontSize: "28px", fontWeight: 900, fontFamily: "var(--font-display)", color: "hsl(var(--primary))" }}>
+                  {salesCount}
+                </div>
+                <div style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", marginTop: "2px" }}>
+                  ⭐ Pro {salesCount === 1 ? "member" : "members"}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* The story */}
         <div style={{
