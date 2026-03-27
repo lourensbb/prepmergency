@@ -34,6 +34,7 @@ interface AnswerRecord {
 type QuizMode = "quick" | "challenge";
 type Difficulty = "any" | "easy" | "medium" | "hard";
 type Screen = "start" | "loading" | "empty" | "question" | "end";
+type SourceFilter = "all" | number;
 
 const OPTION_KEYS = ["A", "B", "C", "D"] as const;
 
@@ -217,6 +218,8 @@ export default function Quiz({ onSignIn }: QuizProps) {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [difficulty, setDifficulty] = useState<Difficulty>("any");
   const [categories, setCategories] = useState<string[]>([]);
+  const [sourceFilter, setSourceFilter] = useState<SourceFilter>("all");
+  const [mySources, setMySources] = useState<{ id: number; title: string }[]>([]);
 
   const [questions, setQuestions] = useState<McqQuestion[]>([]);
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -234,6 +237,16 @@ export default function Quiz({ onSignIn }: QuizProps) {
       .catch(() => setCategories([]));
   }, []);
 
+  useEffect(() => {
+    if (!user || !session?.token) return;
+    fetch(`${getApiBase()}/api/mcq/sources`, {
+      headers: { Authorization: `Bearer ${session.token}` },
+    })
+      .then((r) => r.ok ? r.json() : { sources: [] })
+      .then((data) => setMySources((data.sources ?? []).map((s: { id: number; title: string }) => ({ id: s.id, title: s.title }))))
+      .catch(() => setMySources([]));
+  }, [user, session?.token]);
+
   const startQuiz = async () => {
     setScreen("loading");
     setAnswers([]);
@@ -248,8 +261,16 @@ export default function Quiz({ onSignIn }: QuizProps) {
       const params = new URLSearchParams({ mode });
       if (selectedCategory) params.set("category", selectedCategory);
       if (difficulty !== "any") params.set("difficulty", String(DIFFICULTY_MAP[difficulty as Exclude<Difficulty, "any">]));
+      if (sourceFilter !== "all") {
+        params.set("sourceId", String(sourceFilter));
+        params.set("limit", String(requiredCount));
+      }
 
-      const res = await fetch(`${getApiBase()}/api/mcq/questions?${params}`);
+      const token = session?.token ?? getSession()?.token;
+      const headers: Record<string, string> = {};
+      if (token) headers["Authorization"] = `Bearer ${token}`;
+
+      const res = await fetch(`${getApiBase()}/api/mcq/questions?${params}`, { headers });
       const data = await res.json();
       const qs: McqQuestion[] = data.questions ?? [];
 
@@ -402,6 +423,10 @@ export default function Quiz({ onSignIn }: QuizProps) {
             selectedCategory={selectedCategory}
             setSelectedCategory={setSelectedCategory}
             categories={categories}
+            sourceFilter={sourceFilter}
+            setSourceFilter={setSourceFilter}
+            mySources={mySources}
+            isLoggedIn={!!user}
             onStart={startQuiz}
           />
         ) : (
@@ -409,6 +434,15 @@ export default function Quiz({ onSignIn }: QuizProps) {
             session={session}
             onSignIn={onSignIn}
             isLoggedIn={!!user}
+            onSourcesChanged={() => {
+              if (!user || !session?.token) return;
+              fetch(`${getApiBase()}/api/mcq/sources`, {
+                headers: { Authorization: `Bearer ${session.token}` },
+              })
+                .then((r) => r.ok ? r.json() : { sources: [] })
+                .then((data) => setMySources((data.sources ?? []).map((s: { id: number; title: string }) => ({ id: s.id, title: s.title }))))
+                .catch(() => {});
+            }}
           />
         )}
       </div>
@@ -830,6 +864,10 @@ interface StartScreenProps {
   selectedCategory: string | null;
   setSelectedCategory: (c: string | null) => void;
   categories: string[];
+  sourceFilter: SourceFilter;
+  setSourceFilter: (s: SourceFilter) => void;
+  mySources: { id: number; title: string }[];
+  isLoggedIn: boolean;
   onStart: () => void;
 }
 
@@ -838,6 +876,9 @@ function StartScreen({
   difficulty, setDifficulty,
   selectedCategory, setSelectedCategory,
   categories,
+  sourceFilter, setSourceFilter,
+  mySources,
+  isLoggedIn,
   onStart,
 }: StartScreenProps) {
   return (
@@ -981,6 +1022,34 @@ function StartScreen({
         </div>
       </div>
 
+      {isLoggedIn && mySources.length > 0 && (
+        <div style={{ marginBottom: "28px" }}>
+          <SectionLabel>Source filter</SectionLabel>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+            <button
+              onClick={() => setSourceFilter("all")}
+              style={chipStyle(sourceFilter === "all")}
+            >
+              🌐 All questions
+            </button>
+            {mySources.map((src) => (
+              <button
+                key={src.id}
+                onClick={() => setSourceFilter(sourceFilter === src.id ? "all" : src.id)}
+                style={chipStyle(sourceFilter === src.id)}
+              >
+                📄 {src.title.length > 20 ? src.title.slice(0, 20) + "…" : src.title}
+              </button>
+            ))}
+          </div>
+          {sourceFilter !== "all" && (
+            <p style={{ margin: "6px 0 0", fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
+              Quiz will use only approved questions from the selected source.
+            </p>
+          )}
+        </div>
+      )}
+
       <button
         onClick={onStart}
         style={{
@@ -1016,6 +1085,7 @@ interface SourceManagerProps {
   session: { token: string } | null;
   onSignIn: () => void;
   isLoggedIn: boolean;
+  onSourcesChanged?: () => void;
 }
 
 interface McqSourceItem {
@@ -1041,20 +1111,30 @@ interface McqSourceQuestionItem {
   status: string;
 }
 
-function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
+type SourceView = "list" | "review" | "chat";
+
+function SourceManager({ session, onSignIn, isLoggedIn, onSourcesChanged }: SourceManagerProps) {
   const [sources, setSources] = useState<McqSourceItem[]>([]);
   const [loadingList, setLoadingList] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [formTitle, setFormTitle] = useState("");
   const [formContent, setFormContent] = useState("");
+  const [formUrl, setFormUrl] = useState("");
   const [formCategory, setFormCategory] = useState("custom");
   const [formState, setFormState] = useState<"idle" | "loading" | "error">("idle");
   const [formError, setFormError] = useState("");
   const [selectedSource, setSelectedSource] = useState<McqSourceItem | null>(null);
+  const [sourceView, setSourceView] = useState<SourceView>("list");
   const [pendingQuestions, setPendingQuestions] = useState<McqSourceQuestionItem[]>([]);
   const [pendingLoading, setPendingLoading] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [generateMsg, setGenerateMsg] = useState("");
+  const [approvingAll, setApprovingAll] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editDraft, setEditDraft] = useState<Partial<McqSourceQuestionItem>>({});
+  const [chatInput, setChatInput] = useState("");
+  const [chatHistory, setChatHistory] = useState<{ role: "user" | "ai"; text: string }[]>([]);
+  const [chatLoading, setChatLoading] = useState(false);
 
   const apiBase = getApiBase();
   const authHeader = session?.token ? { Authorization: `Bearer ${session.token}` } : {};
@@ -1066,14 +1146,19 @@ function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
       const r = await fetch(`${apiBase}/api/mcq/sources`, { headers: authHeader });
       const d = await r.json();
       setSources(d.sources ?? []);
+      onSourcesChanged?.();
     } catch { setSources([]); }
     finally { setLoadingList(false); }
   };
 
   useEffect(() => { if (isLoggedIn) loadSources(); else setLoadingList(false); }, [isLoggedIn]);
 
-  const loadPendingQuestions = async (source: McqSourceItem) => {
+  const openReview = async (source: McqSourceItem) => {
     setSelectedSource(source);
+    setSourceView("review");
+    setEditingId(null);
+    setEditDraft({});
+    setGenerateMsg("");
     setPendingLoading(true);
     try {
       const r = await fetch(`${apiBase}/api/mcq/sources/${source.id}/questions`, { headers: authHeader });
@@ -1083,27 +1168,44 @@ function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
     finally { setPendingLoading(false); }
   };
 
+  const openChat = (source: McqSourceItem) => {
+    setSelectedSource(source);
+    setSourceView("chat");
+    setChatHistory([]);
+    setChatInput("");
+  };
+
   const handleCreateSource = async () => {
-    if (!formTitle.trim() || !formContent.trim()) {
-      setFormError("Title and content are required.");
+    if (!formTitle.trim()) {
+      setFormError("Title is required.");
+      return;
+    }
+    if (!formContent.trim() && !formUrl.trim()) {
+      setFormError("Paste text or enter a URL to scrape.");
       return;
     }
     setFormState("loading");
     setFormError("");
     try {
+      const body: Record<string, string> = { title: formTitle.trim(), category: formCategory };
+      if (formContent.trim()) body.content = formContent.trim();
+      if (formUrl.trim()) body.url = formUrl.trim();
       const r = await fetch(`${apiBase}/api/mcq/sources`, {
         method: "POST",
         headers: { ...authHeader, "Content-Type": "application/json" },
-        body: JSON.stringify({ title: formTitle.trim(), content: formContent.trim(), category: formCategory }),
+        body: JSON.stringify(body),
       });
-      if (!r.ok) throw new Error("Failed");
-      setFormTitle(""); setFormContent(""); setFormCategory("custom");
+      if (!r.ok) {
+        const d = await r.json();
+        throw new Error(d.error ?? "Failed");
+      }
+      setFormTitle(""); setFormContent(""); setFormUrl(""); setFormCategory("custom");
       setShowForm(false);
       setFormState("idle");
       await loadSources();
-    } catch {
+    } catch (e: unknown) {
       setFormState("error");
-      setFormError("Failed to save source. Please try again.");
+      setFormError(e instanceof Error ? e.message : "Failed to save source. Please try again.");
     }
   };
 
@@ -1117,8 +1219,19 @@ function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error ?? "Failed");
-      setGenerateMsg(`✓ Generated ${d.generated ?? 0} questions — review them below.`);
-      await loadPendingQuestions(source);
+      const msg = `✓ Generated ${d.generated ?? 0} questions — review them below.`;
+      setSelectedSource(source);
+      setSourceView("review");
+      setEditingId(null);
+      setEditDraft({});
+      setPendingLoading(true);
+      try {
+        const r2 = await fetch(`${apiBase}/api/mcq/sources/${source.id}/questions`, { headers: authHeader });
+        const d2 = await r2.json();
+        setPendingQuestions(d2.questions ?? []);
+      } catch { setPendingQuestions([]); }
+      finally { setPendingLoading(false); }
+      setGenerateMsg(msg);
     } catch (e: unknown) {
       setGenerateMsg(`Failed: ${e instanceof Error ? e.message : "Unknown error"}`);
     } finally { setGenerating(false); }
@@ -1130,6 +1243,25 @@ function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
       method: "POST", headers: authHeader,
     });
     setPendingQuestions(prev => prev.filter(p => p.id !== q.id));
+    setEditingId(null);
+    onSourcesChanged?.();
+  };
+
+  const handleApproveAll = async () => {
+    if (!selectedSource || pendingQuestions.length === 0) return;
+    setApprovingAll(true);
+    try {
+      const r = await fetch(`${apiBase}/api/mcq/sources/${selectedSource.id}/questions/approve-all`, {
+        method: "POST", headers: authHeader,
+      });
+      const d = await r.json();
+      if (r.ok) {
+        setPendingQuestions([]);
+        setGenerateMsg(`✓ Approved ${d.approved ?? 0} questions — now in your quiz pool.`);
+        onSourcesChanged?.();
+      }
+    } catch { /* ignore */ }
+    finally { setApprovingAll(false); }
   };
 
   const handleReject = async (q: McqSourceQuestionItem) => {
@@ -1138,12 +1270,61 @@ function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
       method: "DELETE", headers: authHeader,
     });
     setPendingQuestions(prev => prev.filter(p => p.id !== q.id));
+    setEditingId(null);
   };
 
   const handleDeleteSource = async (id: number) => {
     await fetch(`${apiBase}/api/mcq/sources/${id}`, { method: "DELETE", headers: authHeader });
-    if (selectedSource?.id === id) { setSelectedSource(null); setPendingQuestions([]); }
+    if (selectedSource?.id === id) { setSelectedSource(null); setSourceView("list"); setPendingQuestions([]); }
     await loadSources();
+  };
+
+  const startEdit = (q: McqSourceQuestionItem) => {
+    setEditingId(q.id);
+    setEditDraft({
+      questionText: q.questionText,
+      optionA: q.optionA,
+      optionB: q.optionB,
+      optionC: q.optionC,
+      optionD: q.optionD,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      difficulty: q.difficulty,
+    });
+  };
+
+  const saveEdit = async (q: McqSourceQuestionItem) => {
+    if (!selectedSource) return;
+    const r = await fetch(`${apiBase}/api/mcq/sources/${selectedSource.id}/questions/${q.id}`, {
+      method: "PATCH",
+      headers: { ...authHeader, "Content-Type": "application/json" },
+      body: JSON.stringify(editDraft),
+    });
+    if (r.ok) {
+      const updated: McqSourceQuestionItem = await r.json();
+      setPendingQuestions(prev => prev.map(p => p.id === q.id ? updated : p));
+    }
+    setEditingId(null);
+    setEditDraft({});
+  };
+
+  const handleChat = async () => {
+    const q = chatInput.trim();
+    if (!q || !selectedSource || chatLoading) return;
+    setChatInput("");
+    setChatHistory(prev => [...prev, { role: "user", text: q }]);
+    setChatLoading(true);
+    try {
+      const r = await fetch(`${apiBase}/api/mcq/sources/${selectedSource.id}/chat`, {
+        method: "POST",
+        headers: { ...authHeader, "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q }),
+      });
+      const d = await r.json();
+      setChatHistory(prev => [...prev, { role: "ai", text: d.answer ?? "Sorry, I couldn't generate an answer." }]);
+    } catch {
+      setChatHistory(prev => [...prev, { role: "ai", text: "Failed to get a response. Please try again." }]);
+    } finally { setChatLoading(false); }
   };
 
   if (!isLoggedIn) {
@@ -1171,6 +1352,13 @@ function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
     );
   }
 
+  const inputStyle: React.CSSProperties = {
+    width: "100%", height: "38px", borderRadius: "10px",
+    border: "1px solid hsl(var(--border))",
+    background: "hsl(var(--background))", color: "hsl(var(--foreground))",
+    padding: "0 10px", fontSize: "12px", outline: "none", boxSizing: "border-box",
+  };
+
   return (
     <div style={{ padding: "20px 20px 60px", maxWidth: "480px", margin: "0 auto" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
@@ -1182,7 +1370,7 @@ function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
             Paste your notes — AI generates quiz questions from them.
           </p>
         </div>
-        {!showForm && !selectedSource && (
+        {!showForm && sourceView === "list" && (
           <button
             onClick={() => setShowForm(true)}
             style={{
@@ -1236,6 +1424,27 @@ function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
             />
             <p style={{ margin: "2px 0 0", fontSize: "10px", color: "hsl(var(--muted-foreground))" }}>
               {formContent.length}/20000 characters
+            </p>
+          </div>
+
+          <div style={{ marginBottom: "10px" }}>
+            <p style={{ margin: "0 0 4px", fontSize: "11px", color: "hsl(var(--muted-foreground))", fontWeight: 600 }}>
+              Or fetch text from a URL (optional)
+            </p>
+            <input
+              type="url"
+              placeholder="https://example.com/article"
+              value={formUrl}
+              onChange={e => setFormUrl(e.target.value)}
+              style={{
+                width: "100%", height: "38px", borderRadius: "10px",
+                border: "1px solid hsl(var(--border))",
+                background: "hsl(var(--background))", color: "hsl(var(--foreground))",
+                padding: "0 12px", fontSize: "13px", outline: "none", boxSizing: "border-box",
+              }}
+            />
+            <p style={{ margin: "2px 0 0", fontSize: "10px", color: "hsl(var(--muted-foreground))" }}>
+              If both text and URL are provided, the pasted text takes precedence.
             </p>
           </div>
 
@@ -1293,11 +1502,11 @@ function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
       )}
 
       {/* Question review panel */}
-      {selectedSource && !showForm && (
+      {selectedSource && sourceView === "review" && !showForm && (
         <div style={{ marginBottom: "16px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
             <button
-              onClick={() => { setSelectedSource(null); setPendingQuestions([]); setGenerateMsg(""); }}
+              onClick={() => { setSelectedSource(null); setSourceView("list"); setPendingQuestions([]); setGenerateMsg(""); }}
               style={{
                 background: "none", border: "none",
                 color: "hsl(var(--primary))", fontSize: "13px",
@@ -1306,7 +1515,18 @@ function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
             >
               ← Back
             </button>
-            <span style={{ fontSize: "13px", fontWeight: 700, flex: 1 }}>{selectedSource.title}</span>
+            <span style={{ fontSize: "13px", fontWeight: 700, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{selectedSource.title}</span>
+            <button
+              onClick={() => openChat(selectedSource)}
+              style={{
+                padding: "5px 10px", borderRadius: "8px", border: "1px solid hsl(var(--border))",
+                background: "none", color: "hsl(var(--primary))",
+                fontSize: "11px", fontWeight: 700, cursor: "pointer",
+                WebkitTapHighlightColor: "transparent", flexShrink: 0,
+              }}
+            >
+              💬 Chat
+            </button>
           </div>
 
           <button
@@ -1320,7 +1540,7 @@ function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
               WebkitTapHighlightColor: "transparent", marginBottom: "8px",
             }}
           >
-            {generating ? "Generating…" : "⚡ Generate 5 Questions from this Source"}
+            {generating ? "Generating…" : "⚡ Generate Questions from this Source (5–15)"}
           </button>
 
           {generateMsg && (
@@ -1348,63 +1568,163 @@ function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
             </div>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-              <p style={{ margin: "0 0 4px", fontSize: "11px", fontWeight: 700, color: "hsl(var(--muted-foreground))", letterSpacing: "0.08em", textTransform: "uppercase" }}>
-                {pendingQuestions.length} pending — approve to add to quiz pool
-              </p>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "4px" }}>
+                <p style={{ margin: 0, fontSize: "11px", fontWeight: 700, color: "hsl(var(--muted-foreground))", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                  {pendingQuestions.length} pending
+                </p>
+                <button
+                  onClick={handleApproveAll}
+                  disabled={approvingAll}
+                  style={{
+                    padding: "5px 12px", borderRadius: "8px", border: "none",
+                    background: "rgba(34,197,94,0.15)", color: "#22c55e",
+                    fontSize: "11px", fontWeight: 700, cursor: approvingAll ? "wait" : "pointer",
+                    WebkitTapHighlightColor: "transparent",
+                  }}
+                >
+                  {approvingAll ? "Approving…" : "✓ Approve All"}
+                </button>
+              </div>
               {pendingQuestions.map(q => (
                 <div key={q.id} style={{
                   background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
                   borderRadius: "14px", padding: "14px",
                 }}>
-                  <p style={{ margin: "0 0 8px", fontSize: "13px", fontWeight: 600, lineHeight: 1.5 }}>
-                    {q.questionText}
-                  </p>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginBottom: "10px" }}>
-                    {(["A", "B", "C", "D"] as const).map(opt => {
-                      const text = q[`option${opt}` as keyof typeof q] as string;
-                      const correct = q.correctAnswer === opt;
-                      return (
-                        <div key={opt} style={{
-                          display: "flex", alignItems: "center", gap: "6px",
-                          padding: "5px 8px", borderRadius: "8px",
-                          background: correct ? "rgba(34,197,94,0.1)" : "transparent",
-                          border: correct ? "1px solid rgba(34,197,94,0.3)" : "1px solid transparent",
-                        }}>
-                          <span style={{ fontSize: "11px", fontWeight: 700, color: correct ? "#22c55e" : "hsl(var(--muted-foreground))", minWidth: "16px" }}>{opt}</span>
-                          <span style={{ fontSize: "12px", color: correct ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground))" }}>{text}</span>
-                          {correct && <span style={{ fontSize: "11px", color: "#22c55e", marginLeft: "auto" }}>✓</span>}
+                  {editingId === q.id ? (
+                    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                      <textarea
+                        value={editDraft.questionText ?? ""}
+                        onChange={e => setEditDraft(d => ({ ...d, questionText: e.target.value }))}
+                        rows={3}
+                        style={{
+                          width: "100%", borderRadius: "8px",
+                          border: "1px solid hsl(var(--border))",
+                          background: "hsl(var(--background))", color: "hsl(var(--foreground))",
+                          padding: "8px 10px", fontSize: "12px", outline: "none",
+                          resize: "vertical", boxSizing: "border-box",
+                        }}
+                        placeholder="Question text"
+                      />
+                      {(["A", "B", "C", "D"] as const).map(opt => (
+                        <div key={opt} style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                          <span style={{
+                            fontSize: "11px", fontWeight: 700, minWidth: "20px",
+                            color: editDraft.correctAnswer === opt ? "#22c55e" : "hsl(var(--muted-foreground))",
+                          }}>{opt}</span>
+                          <input
+                            value={(editDraft[`option${opt}` as keyof typeof editDraft] ?? "") as string}
+                            onChange={e => setEditDraft(d => ({ ...d, [`option${opt}`]: e.target.value }))}
+                            style={{ ...inputStyle, flex: 1 }}
+                            placeholder={`Option ${opt}`}
+                          />
+                          <button
+                            onClick={() => setEditDraft(d => ({ ...d, correctAnswer: opt }))}
+                            style={{
+                              padding: "4px 8px", borderRadius: "6px", border: "none",
+                              background: editDraft.correctAnswer === opt ? "rgba(34,197,94,0.2)" : "hsl(var(--muted))",
+                              color: editDraft.correctAnswer === opt ? "#22c55e" : "hsl(var(--muted-foreground))",
+                              fontSize: "10px", fontWeight: 700, cursor: "pointer",
+                              WebkitTapHighlightColor: "transparent", flexShrink: 0,
+                            }}
+                          >
+                            {editDraft.correctAnswer === opt ? "✓" : "Set"}
+                          </button>
                         </div>
-                      );
-                    })}
-                  </div>
-                  <p style={{ margin: "0 0 10px", fontSize: "11px", color: "hsl(var(--muted-foreground))", fontStyle: "italic", lineHeight: 1.4 }}>
-                    💡 {q.explanation}
-                  </p>
-                  <div style={{ display: "flex", gap: "8px" }}>
-                    <button
-                      onClick={() => handleApprove(q)}
-                      style={{
-                        flex: 1, height: "36px", borderRadius: "10px", border: "none",
-                        background: "rgba(34,197,94,0.12)", color: "#22c55e",
-                        fontSize: "12px", fontWeight: 700, cursor: "pointer",
-                        WebkitTapHighlightColor: "transparent",
-                      }}
-                    >
-                      ✓ Approve
-                    </button>
-                    <button
-                      onClick={() => handleReject(q)}
-                      style={{
-                        flex: 1, height: "36px", borderRadius: "10px",
-                        border: "1px solid hsl(var(--border))", background: "none",
-                        color: "hsl(var(--muted-foreground))", fontSize: "12px",
-                        fontWeight: 600, cursor: "pointer",
-                        WebkitTapHighlightColor: "transparent",
-                      }}
-                    >
-                      ✕ Reject
-                    </button>
-                  </div>
+                      ))}
+                      <input
+                        value={(editDraft.explanation ?? "") as string}
+                        onChange={e => setEditDraft(d => ({ ...d, explanation: e.target.value }))}
+                        style={inputStyle}
+                        placeholder="Explanation"
+                      />
+                      <div style={{ display: "flex", gap: "6px" }}>
+                        <button
+                          onClick={() => saveEdit(q)}
+                          style={{
+                            flex: 1, height: "34px", borderRadius: "8px", border: "none",
+                            background: "hsl(var(--primary))", color: "#fff",
+                            fontSize: "12px", fontWeight: 700, cursor: "pointer",
+                          }}
+                        >
+                          Save changes
+                        </button>
+                        <button
+                          onClick={() => { setEditingId(null); setEditDraft({}); }}
+                          style={{
+                            padding: "0 12px", height: "34px", borderRadius: "8px",
+                            border: "1px solid hsl(var(--border))", background: "none",
+                            color: "hsl(var(--muted-foreground))", fontSize: "12px", cursor: "pointer",
+                          }}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <p style={{ margin: "0 0 8px", fontSize: "13px", fontWeight: 600, lineHeight: 1.5 }}>
+                        {q.questionText}
+                      </p>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginBottom: "10px" }}>
+                        {(["A", "B", "C", "D"] as const).map(opt => {
+                          const text = q[`option${opt}` as keyof typeof q] as string;
+                          const correct = q.correctAnswer === opt;
+                          return (
+                            <div key={opt} style={{
+                              display: "flex", alignItems: "center", gap: "6px",
+                              padding: "5px 8px", borderRadius: "8px",
+                              background: correct ? "rgba(34,197,94,0.1)" : "transparent",
+                              border: correct ? "1px solid rgba(34,197,94,0.3)" : "1px solid transparent",
+                            }}>
+                              <span style={{ fontSize: "11px", fontWeight: 700, color: correct ? "#22c55e" : "hsl(var(--muted-foreground))", minWidth: "16px" }}>{opt}</span>
+                              <span style={{ fontSize: "12px", color: correct ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground))" }}>{text}</span>
+                              {correct && <span style={{ fontSize: "11px", color: "#22c55e", marginLeft: "auto" }}>✓</span>}
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <p style={{ margin: "0 0 10px", fontSize: "11px", color: "hsl(var(--muted-foreground))", fontStyle: "italic", lineHeight: 1.4 }}>
+                        💡 {q.explanation}
+                      </p>
+                      <div style={{ display: "flex", gap: "6px" }}>
+                        <button
+                          onClick={() => handleApprove(q)}
+                          style={{
+                            flex: 1, height: "34px", borderRadius: "10px", border: "none",
+                            background: "rgba(34,197,94,0.12)", color: "#22c55e",
+                            fontSize: "12px", fontWeight: 700, cursor: "pointer",
+                            WebkitTapHighlightColor: "transparent",
+                          }}
+                        >
+                          ✓ Approve
+                        </button>
+                        <button
+                          onClick={() => startEdit(q)}
+                          style={{
+                            padding: "0 12px", height: "34px", borderRadius: "10px",
+                            border: "1px solid hsl(var(--border))", background: "none",
+                            color: "hsl(var(--foreground))", fontSize: "12px",
+                            fontWeight: 600, cursor: "pointer",
+                            WebkitTapHighlightColor: "transparent",
+                          }}
+                        >
+                          ✎ Edit
+                        </button>
+                        <button
+                          onClick={() => handleReject(q)}
+                          style={{
+                            padding: "0 12px", height: "34px", borderRadius: "10px",
+                            border: "1px solid hsl(var(--border))", background: "none",
+                            color: "hsl(var(--muted-foreground))", fontSize: "12px",
+                            fontWeight: 600, cursor: "pointer",
+                            WebkitTapHighlightColor: "transparent",
+                          }}
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    </>
+                  )}
                 </div>
               ))}
             </div>
@@ -1412,8 +1732,123 @@ function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
         </div>
       )}
 
+      {/* Chat with source panel */}
+      {selectedSource && sourceView === "chat" && !showForm && (
+        <div style={{ marginBottom: "16px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
+            <button
+              onClick={() => openReview(selectedSource)}
+              style={{
+                background: "none", border: "none",
+                color: "hsl(var(--primary))", fontSize: "13px",
+                cursor: "pointer", fontWeight: 600, padding: "4px 0",
+              }}
+            >
+              ← Review
+            </button>
+            <button
+              onClick={() => { setSelectedSource(null); setSourceView("list"); }}
+              style={{
+                background: "none", border: "none",
+                color: "hsl(var(--muted-foreground))", fontSize: "13px",
+                cursor: "pointer", fontWeight: 500, padding: "4px 0",
+              }}
+            >
+              Sources
+            </button>
+            <span style={{ marginLeft: "auto", fontSize: "13px", fontWeight: 700, color: "hsl(var(--primary))" }}>
+              💬 Chat with Source
+            </span>
+          </div>
+
+          <div style={{
+            background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
+            borderRadius: "14px", padding: "10px", marginBottom: "8px",
+          }}>
+            <p style={{ margin: "0 0 4px", fontSize: "11px", fontWeight: 700, color: "hsl(var(--muted-foreground))", letterSpacing: "0.05em", textTransform: "uppercase" }}>
+              Source: {selectedSource.title}
+            </p>
+            <p style={{ margin: 0, fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
+              Ask any question about this material. Claude will answer based only on the source text.
+            </p>
+          </div>
+
+          <div style={{
+            minHeight: "200px", maxHeight: "380px", overflowY: "auto",
+            display: "flex", flexDirection: "column", gap: "10px",
+            marginBottom: "10px", padding: "4px 0",
+          }}>
+            {chatHistory.length === 0 && (
+              <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", textAlign: "center", padding: "32px 16px" }}>
+                Ask a question about this source to get started.
+              </p>
+            )}
+            {chatHistory.map((msg, i) => (
+              <div key={i} style={{
+                maxWidth: "88%",
+                alignSelf: msg.role === "user" ? "flex-end" : "flex-start",
+                background: msg.role === "user"
+                  ? "hsl(var(--primary))"
+                  : "hsl(var(--card))",
+                border: msg.role === "ai" ? "1px solid hsl(var(--border))" : "none",
+                borderRadius: msg.role === "user" ? "14px 14px 4px 14px" : "14px 14px 14px 4px",
+                padding: "10px 13px",
+              }}>
+                <p style={{
+                  margin: 0, fontSize: "13px", lineHeight: 1.55,
+                  color: msg.role === "user" ? "#fff" : "hsl(var(--foreground))",
+                  whiteSpace: "pre-wrap",
+                }}>
+                  {msg.text}
+                </p>
+              </div>
+            ))}
+            {chatLoading && (
+              <div style={{
+                alignSelf: "flex-start",
+                background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
+                borderRadius: "14px 14px 14px 4px", padding: "10px 13px",
+              }}>
+                <p style={{ margin: 0, fontSize: "13px", color: "hsl(var(--muted-foreground))" }}>
+                  Thinking…
+                </p>
+              </div>
+            )}
+          </div>
+
+          <div style={{ display: "flex", gap: "8px" }}>
+            <input
+              type="text"
+              value={chatInput}
+              onChange={e => setChatInput(e.target.value)}
+              onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleChat(); } }}
+              placeholder="Ask a question about this source…"
+              style={{
+                flex: 1, height: "42px", borderRadius: "12px",
+                border: "1px solid hsl(var(--border))",
+                background: "hsl(var(--background))", color: "hsl(var(--foreground))",
+                padding: "0 14px", fontSize: "13px", outline: "none",
+              }}
+            />
+            <button
+              onClick={handleChat}
+              disabled={chatLoading || !chatInput.trim()}
+              style={{
+                width: "42px", height: "42px", borderRadius: "12px", border: "none",
+                background: "hsl(var(--primary))", color: "#fff",
+                fontSize: "18px", cursor: chatLoading || !chatInput.trim() ? "default" : "pointer",
+                opacity: chatLoading || !chatInput.trim() ? 0.5 : 1,
+                WebkitTapHighlightColor: "transparent", flexShrink: 0,
+              }}
+            >
+              ↑
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Sources list */}
-      {!selectedSource && !showForm && (
+      {sourceView === "list" && !showForm && (
         loadingList ? (
           <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", textAlign: "center", padding: "32px" }}>
             Loading sources…
@@ -1451,23 +1886,32 @@ function SourceManager({ session, onSignIn, isLoggedIn }: SourceManagerProps) {
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p style={{ margin: "0 0 3px", fontWeight: 700, fontSize: "13px" }}>{src.title}</p>
                   <p style={{ margin: "0 0 6px", fontSize: "11px", color: "hsl(var(--muted-foreground))" }}>
-                    {src.category} · {src.content.length.toLocaleString()} chars
+                    {src.category} · {src.content.trim().split(/\s+/).filter(Boolean).length.toLocaleString()} words · {src.questionCount} questions
                   </p>
                   <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
                     <button
-                      onClick={() => loadPendingQuestions(src)}
+                      onClick={() => openReview(src)}
                       style={{
-                        padding: "5px 12px", borderRadius: "8px", border: "none",
+                        padding: "5px 10px", borderRadius: "8px", border: "none",
                         background: "hsl(var(--primary)/0.12)", color: "hsl(var(--primary))",
                         fontSize: "11px", fontWeight: 700, cursor: "pointer",
                         WebkitTapHighlightColor: "transparent",
                       }}
                     >
-                      View &amp; Generate →
+                      ⚡ Generate &amp; Review
                     </button>
-                    <span style={{ fontSize: "10px", color: "hsl(var(--muted-foreground))" }}>
-                      {src.questionCount} questions generated
-                    </span>
+                    <button
+                      onClick={() => openChat(src)}
+                      style={{
+                        padding: "5px 10px", borderRadius: "8px",
+                        border: "1px solid hsl(var(--border))", background: "none",
+                        color: "hsl(var(--foreground))",
+                        fontSize: "11px", fontWeight: 700, cursor: "pointer",
+                        WebkitTapHighlightColor: "transparent",
+                      }}
+                    >
+                      💬 Chat
+                    </button>
                   </div>
                 </div>
                 <button

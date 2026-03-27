@@ -110,6 +110,7 @@ export const mcqSources = pgTable("mcq_sources", {
   userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   title: text("title").notNull(),
   content: text("content").notNull(),
+  url: text("url"),
   category: text("category").notNull().default("custom"),
   questionCount: integer("question_count").notNull().default(0),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
