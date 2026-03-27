@@ -1,7 +1,7 @@
 import { Router, type IRouter, type Request, type Response } from "express";
 import { createHash } from "crypto";
 import { db, payments, users } from "@workspace/db";
-import { eq, and, sql } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { tagKitSubscriberAsPro } from "../lib/kitcom";
 
 const router: IRouter = Router();
@@ -31,6 +31,17 @@ const PAYFAST_VALID_IPS = SANDBOX_MODE ? PAYFAST_SANDBOX_IPS : PAYFAST_PRODUCTIO
 
 const LIFETIME_TOTAL_SLOTS = 159;
 
+const PRODUCTS = {
+  annual: {
+    itemName: "PrepMergency - One Year Full Access",
+    minAmountZAR: 599,
+  },
+  lifetime: {
+    itemName: "PrepMergency - Lifetime Access",
+    minAmountZAR: 999,
+  },
+} as const;
+
 export const SANDBOX_CONFIG = {
   sandbox: SANDBOX_MODE,
   merchantId: SANDBOX_MODE ? "10004002" : (process.env.PAYFAST_MERCHANT_ID ?? "10010820"),
@@ -38,11 +49,11 @@ export const SANDBOX_CONFIG = {
   actionUrl: SANDBOX_MODE
     ? "https://sandbox.payfast.co.za/eng/process"
     : "https://payment.payfast.io/eng/process",
-  annualAmount: "599",
-  annualItemName: "PrepMergency - One Year Full Access",
-  lifetimeAmount: "999",
-  lifetimeItemName: "PrepMergency - Lifetime Access",
-  amount: "599",
+  annualAmount: String(PRODUCTS.annual.minAmountZAR),
+  annualItemName: PRODUCTS.annual.itemName,
+  lifetimeAmount: String(PRODUCTS.lifetime.minAmountZAR),
+  lifetimeItemName: PRODUCTS.lifetime.itemName,
+  amount: String(PRODUCTS.annual.minAmountZAR),
 };
 
 function verifyPayFastSignature(body: Record<string, string>): boolean {
@@ -76,7 +87,7 @@ router.get("/payfast/lifetime-slots", async (_req: Request, res: Response): Prom
       .where(
         and(
           eq(payments.isComplete, true),
-          sql`lower(${payments.itemName}) like '%lifetime%'`,
+          eq(payments.itemName, PRODUCTS.lifetime.itemName),
         )
       );
 
@@ -127,11 +138,18 @@ router.post("/payfast/notify", async (req: Request, res: Response): Promise<void
 
     console.info(`PayFast notify [sandbox=${SANDBOX_MODE}] status=${paymentStatus} item="${itemName}" email=${emailAddress ?? "none"}`);
 
-    const isLifetime = itemName.toLowerCase().includes("lifetime");
+    const amountPaid = parseFloat(amountGross ?? "0");
+    const isLifetime = itemName === PRODUCTS.lifetime.itemName && amountPaid >= PRODUCTS.lifetime.minAmountZAR;
+    const isAnnual = itemName === PRODUCTS.annual.itemName && amountPaid >= PRODUCTS.annual.minAmountZAR;
+    const isKnownProduct = isLifetime || isAnnual;
+
+    if (isComplete && !isKnownProduct) {
+      console.warn(`PayFast notify — unknown product or underpaid: item="${itemName}" amount=${amountGross}`);
+    }
 
     let linkedUserId: string | null = null;
 
-    if (isComplete && emailAddress) {
+    if (isComplete && isKnownProduct && emailAddress) {
       const matchedUsers = await db
         .select({ id: users.id })
         .from(users)
