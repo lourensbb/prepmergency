@@ -1,7 +1,9 @@
 import { Router } from "express";
 import { db } from "@workspace/db";
 import { funFacts } from "@workspace/db/schema";
-import { eq, sql } from "drizzle-orm";
+import { eq, and, sql } from "drizzle-orm";
+
+const VALID_CATEGORIES = new Set(["science", "biology", "space", "human_body", "random"]);
 
 const router = Router();
 
@@ -11,18 +13,20 @@ router.get("/fun-facts", async (req, res) => {
 
     const orderBy = random === "true" ? sql`RANDOM()` : funFacts.id;
 
+    const approvedOnly = eq(funFacts.approved, true);
+
     let facts;
-    if (category && category !== "all") {
+    if (category && category !== "all" && VALID_CATEGORIES.has(category)) {
       facts = await db
         .select()
         .from(funFacts)
-        .where(eq(funFacts.approved, true) && eq(funFacts.category, category))
+        .where(and(approvedOnly, eq(funFacts.category, category)))
         .orderBy(orderBy);
     } else {
       facts = await db
         .select()
         .from(funFacts)
-        .where(eq(funFacts.approved, true))
+        .where(approvedOnly)
         .orderBy(orderBy);
     }
 
