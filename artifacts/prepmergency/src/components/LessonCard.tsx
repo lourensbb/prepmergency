@@ -439,7 +439,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             }}
           >
             <span style={{ fontSize: "14px" }}>↺</span>
-            <span style={{ fontSize: "12px" }}>
+            <span style={{ fontSize: "13px" }}>
               {hasCompleted ? "Explore again" : "Replay"}
             </span>
           </button>
@@ -542,7 +542,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                 justifyContent: "center",
                 WebkitTapHighlightColor: "transparent",
                 transition: "all 0.15s",
-                fontSize: shareState === "copied" ? "11px" : undefined,
+                fontSize: shareState === "copied" ? "13px" : undefined,
                 fontWeight: shareState === "copied" ? 700 : undefined,
               }}
             >
@@ -628,7 +628,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                   boxShadow: isActive && !hasCompleted ? "0 0 0 3px hsl(var(--primary)/0.2)" : isActive && hasCompleted ? "0 0 0 3px rgba(34,197,94,0.2)" : "none",
                 }} />
                 <span style={{
-                  fontSize: "12px",
+                  fontSize: "13px",
                   fontWeight: isActive ? 700 : 500,
                   color: isFilled ? (hasCompleted ? "#22c55e" : "hsl(var(--primary))") : "hsl(var(--muted-foreground))",
                   letterSpacing: "0.03em",
@@ -668,7 +668,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
         </div>
       </div>
 
-      <div data-lesson-content style={{ flex: 1, padding: "20px 16px 120px", maxWidth: "600px", margin: "0 auto", width: "100%" }}>
+      <div data-lesson-content style={{ flex: 1, padding: "20px 16px 120px", maxWidth: "var(--pm-container-width, 600px)", margin: "0 auto", width: "100%" }}>
 
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px", marginBottom: "16px" }}>
           <span style={{
@@ -968,14 +968,14 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               <span style={{ fontSize: "13px", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: "#818cf8" }}>
                 Teaching Tips
               </span>
-              <span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", color: "#a78bfa", background: "hsl(252 60% 25% / 0.5)", padding: "2px 7px", borderRadius: "8px" }}>
+              <span style={{ fontSize: "13px", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", color: "#a78bfa", background: "hsl(252 60% 25% / 0.5)", padding: "2px 7px", borderRadius: "8px" }}>
                 Powered by Claude
               </span>
             </div>
             {claudeTips && (
               <button
                 onClick={() => setTipsExpanded(prev => !prev)}
-                style={{ background: "none", border: "none", color: "#a78bfa", fontSize: "12px", fontWeight: 600, cursor: "pointer", padding: "2px 6px", WebkitTapHighlightColor: "transparent" }}
+                style={{ background: "none", border: "none", color: "#a78bfa", fontSize: "13px", fontWeight: 600, cursor: "pointer", padding: "6px 8px", minHeight: "44px", WebkitTapHighlightColor: "transparent" }}
               >
                 {tipsExpanded ? "▲" : "▼"}
               </button>
@@ -985,7 +985,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "8px" }}>
               {claudeTips.map((tip, i) => (
                 <li key={i} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
-                  <span style={{ flexShrink: 0, width: "20px", height: "20px", borderRadius: "50%", background: "hsl(252 60% 30% / 0.6)", color: "#c4b5fd", fontSize: "12px", fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>
+                  <span style={{ flexShrink: 0, width: "20px", height: "20px", borderRadius: "50%", background: "hsl(252 60% 30% / 0.6)", color: "#c4b5fd", fontSize: "13px", fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>
                   <p style={{ margin: 0, color: "hsl(var(--foreground)/0.85)", fontSize: "15px", lineHeight: 1.6 }}>{tip}</p>
                 </li>
               ))}
@@ -995,7 +995,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               onClick={fetchClaudeTips}
               disabled={tipLoading}
               style={{
-                width: "100%", height: "40px", borderRadius: "10px", marginTop: "10px",
+                width: "100%", minHeight: "48px", borderRadius: "10px", marginTop: "10px",
                 border: "1px solid hsl(252 60% 40% / 0.4)",
                 background: tipLoading ? "hsl(252 60% 20% / 0.5)" : "hsl(252 60% 25% / 0.4)",
                 color: "#c4b5fd", fontSize: "15px", fontWeight: 600,
@@ -1290,7 +1290,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               Calm Wisdom Companion
             </span>
             <span style={{
-              fontSize: "12px", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase",
+              fontSize: "13px", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase",
               color: "#a3e635", background: "rgba(163,230,53,0.1)",
               padding: "2px 6px", borderRadius: "6px",
             }}>
@@ -1638,7 +1638,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                 onClick={onRegenerateCalmer}
                 disabled={nextLoading}
                 style={{
-                  width: "100%", marginTop: "6px", padding: "9px 16px", minHeight: "38px",
+                  width: "100%", marginTop: "6px", padding: "9px 16px", minHeight: "48px",
                   borderRadius: "10px", border: "1px solid hsl(var(--border))",
                   backgroundColor: "transparent", color: "hsl(var(--muted-foreground))",
                   fontSize: "14px", fontWeight: 600,

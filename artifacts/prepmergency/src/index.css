@@ -342,7 +342,7 @@ a:focus-visible {
 }
 .docs-header-title { color: hsl(var(--foreground)); }
 .docs-header-badge {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 10px;
@@ -627,7 +627,7 @@ a:focus-visible {
   position: relative;
 }
 .docs-pricing-tier {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -642,7 +642,7 @@ a:focus-visible {
   line-height: 1;
 }
 .docs-pricing-period {
-  font-size: 12px;
+  font-size: 13px;
   color: hsl(var(--muted-foreground));
   margin: 4px 0 16px;
 }

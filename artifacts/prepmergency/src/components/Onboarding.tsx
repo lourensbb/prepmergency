@@ -171,7 +171,7 @@ export default function Onboarding({ onDone }: OnboardingProps) {
 
         <h2 style={{
           fontFamily: "var(--font-display)",
-          fontSize: "clamp(24px, 7vw, 30px)",
+          fontSize: "clamp(28px, 7vw, 34px)",
           fontWeight: 800,
           lineHeight: 1.1,
           margin: "0 0 14px",
@@ -215,7 +215,7 @@ export default function Onboarding({ onDone }: OnboardingProps) {
       </div>
 
       {/* Navigation buttons */}
-      <div style={{ display: "flex", gap: "12px", width: "100%", maxWidth: "340px" }}>
+      <div style={{ display: "flex", gap: "12px", width: "100%", maxWidth: "380px" }}>
         {step > 0 && (
           <button
             onClick={handleBack}

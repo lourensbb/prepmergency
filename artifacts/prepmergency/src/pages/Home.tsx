@@ -284,7 +284,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           {/* Main headline — 2 lines */}
           <h1 style={{
             fontFamily: "var(--font-display)",
-            fontSize: "clamp(26px, 6vw, 32px)",
+            fontSize: "clamp(26px, 7vw, 34px)",
             fontWeight: 900,
             lineHeight: 1.2,
             letterSpacing: "-0.03em",
@@ -297,7 +297,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
 
           {/* Supporting sentence */}
           <p style={{
-            fontSize: "clamp(16px, 4.5vw, 18px)",
+            fontSize: "clamp(16px, 4.5vw, 19px)",
             lineHeight: 1.55,
             margin: 0,
             color: "hsl(var(--muted-foreground))",
