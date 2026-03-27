@@ -74,7 +74,7 @@ router.post("/voice", async (req: Request, res: Response): Promise<void> => {
     });
 
     const reply = completion.choices[0]?.message?.content?.trim() ?? "";
-    res.json({ reply, poweredBy: "Grok" });
+    res.json({ reply });
   } catch (err) {
     console.error("Grok voice error:", err);
     res.status(500).json({ error: "Could not generate a reply. Please try again." });

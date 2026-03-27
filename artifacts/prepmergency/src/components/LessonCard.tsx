@@ -123,6 +123,14 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ activity: lesson, action }),
       });
+      if (res.status === 429) {
+        setWisdomReply("You're moving fast! Give it a moment and try again.");
+        return;
+      }
+      if (!res.ok) {
+        setWisdomReply("Something went wrong — please try again.");
+        return;
+      }
       const data = await res.json();
       if (data.reply) setWisdomReply(data.reply);
       else setWisdomReply("Something went wrong — please try again.");
