@@ -31,7 +31,7 @@ export function LessonDisplay({ plan }: LessonDisplayProps) {
     const t3 = setTimeout(() => setStageVisible(3), 600 + 800);
     const t4 = setTimeout(() => setStageVisible(4), 600 + 800 + 500);
     return () => { clearTimeout(t2); clearTimeout(t3); clearTimeout(t4); };
-  }, [plan.title]);
+  }, [plan.lessonId ?? plan.title]);
 
   const fetchClaudeTips = async () => {
     if (tipLoading || claudeTips) { setTipsExpanded(true); return; }
