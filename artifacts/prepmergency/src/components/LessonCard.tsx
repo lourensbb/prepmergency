@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import type { LessonPlan } from "@workspace/api-client-react";
 import { saveLesson, removeSavedLesson, isSavedLesson } from "@/lib/saved-lessons";
 import { useAuth } from "@/contexts/AuthContext";
@@ -108,8 +108,19 @@ function BookmarkIcon() {
 
 type DiffTab = "support" | "standard" | "extension";
 
+const TOTAL_STEPS = 3;
+
+const STAGE_LABELS = ["Your script", "What to do", "Timing & wrap-up", "Save & share"];
+
+const VARIANT_PILLS: { key: "support" | "standard" | "extension"; label: string; emoji: string; color: string; bg: string; border: string }[] = [
+  { key: "support",   label: "Support",   emoji: "🟢", color: "#22c55e", bg: "rgba(34,197,94,0.15)",  border: "rgba(34,197,94,0.4)" },
+  { key: "standard",  label: "Standard",  emoji: "🔵", color: "hsl(var(--primary))", bg: "hsl(var(--primary)/0.15)", border: "hsl(var(--primary)/0.4)" },
+  { key: "extension", label: "Extension", emoji: "🟣", color: "#a855f7", bg: "rgba(168,85,247,0.15)", border: "rgba(168,85,247,0.4)" },
+];
+
 export default function LessonCard({ lesson, source, dbSource, onClose, onNext, nextLoading, onRegenerateCalmer, onSave, onEndLesson }: LessonCardProps) {
   const { isLoggedIn } = useAuth();
+  const containerRef = useRef<HTMLDivElement>(null);
   const [saved, setSaved] = useState(false);
   const [diffTab, setDiffTab] = useState<DiffTab>("standard");
   const [largeText, setLargeText] = useLargeText();
@@ -120,6 +131,9 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
   const [rating, setRating] = useState<LessonRating | null>(null);
   const [showGoMessage, setShowGoMessage] = useState(false);
   const [stepsRevealed, setStepsRevealed] = useState(0);
+  const [hasCompleted, setHasCompleted] = useState(false);
+  const [activeVariant, setActiveVariant] = useState<"support" | "standard" | "extension">("standard");
+  const [whyOpen, setWhyOpen] = useState(false);
   const [shareState, setShareState] = useState<"idle" | "loading" | "copied">("idle");
   const tipsKey = `prepmergency_tips_${lesson.title}`;
   const cachedTipsRaw = (() => { try { return localStorage.getItem(tipsKey); } catch { return null; } })();
@@ -191,6 +205,9 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
     setLoggedSuccess(false);
     setRating(null);
     setStepsRevealed(0);
+    setHasCompleted(false);
+    setActiveVariant("standard");
+    setWhyOpen(false);
     const newKey = `prepmergency_tips_${lesson.title}`;
     const rawCached = (() => { try { return localStorage.getItem(newKey); } catch { return null; } })();
     const parsedCached: string[] | null = rawCached ? JSON.parse(rawCached) : null;
@@ -205,6 +222,18 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
       .then(setRating)
       .catch(() => {});
   }, [lesson]);
+
+  useEffect(() => {
+    if (stepsRevealed >= TOTAL_STEPS && !hasCompleted) {
+      setHasCompleted(true);
+    }
+  }, [stepsRevealed]);
+
+  const handleReplay = () => {
+    setStepsRevealed(0);
+    setHasCompleted(false);
+    containerRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const handleFlag = () => {
     if (flagState === "flagged") {
@@ -290,7 +319,6 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
 
   const active = diffContent[diffTab];
 
-  const TOTAL_STEPS = 3;
   const revealLabels = [
     "📋 Show me what to do step by step →",
     "⏱️ Show me the timing →",
@@ -298,7 +326,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
   ];
 
   return (
-    <div style={{
+    <div ref={containerRef} style={{
       height: "100dvh",
       overflowY: "auto",
       backgroundColor: "hsl(var(--background))",
@@ -312,6 +340,19 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           to { opacity: 1; transform: translateY(0); }
         }
         .lc-step-in { animation: lcReveal 0.35s ease both; }
+        @keyframes completePulse {
+          0%   { box-shadow: 0 0 0 0 rgba(34,197,94,0.55); }
+          60%  { box-shadow: 0 0 0 18px rgba(34,197,94,0); }
+          100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+        }
+        @keyframes completeFadeIn {
+          from { opacity: 0; transform: translateY(4px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes variantFade {
+          from { opacity: 0; }
+          to   { opacity: 1; }
+        }
       `}</style>
       <div
         data-print-hide
@@ -366,6 +407,36 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
         </span>
 
         <div style={{ display: "flex", alignItems: "center", gap: "2px", flexShrink: 0 }}>
+          <button
+            onClick={handleReplay}
+            aria-label={hasCompleted ? "Explore lesson again" : "Replay lesson from start"}
+            title={hasCompleted ? "Explore again" : "Replay lesson"}
+            style={{
+              background: "none",
+              border: "none",
+              color: hasCompleted ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
+              cursor: "pointer",
+              padding: "6px 8px",
+              minWidth: "44px",
+              minHeight: "44px",
+              borderRadius: "8px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "11px",
+              fontWeight: 700,
+              gap: "3px",
+              WebkitTapHighlightColor: "transparent",
+              transition: "color 0.15s",
+            }}
+          >
+            <span style={{ fontSize: "14px" }}>↺</span>
+            {hasCompleted && (
+              <span style={{ fontSize: "10px" }}>
+                Explore again
+              </span>
+            )}
+          </button>
           <button
             onClick={handlePrint}
             aria-label="Print / Save as PDF"
@@ -481,32 +552,58 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
       <div data-print-hide style={{
         backgroundColor: "hsl(var(--card))",
         borderBottom: "1px solid hsl(var(--border))",
-        padding: "8px 16px",
-        display: "flex",
-        alignItems: "center",
-        gap: "8px",
+        padding: "8px 16px 6px",
       }}>
-        {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
-          <div
-            key={i}
-            style={{
-              flex: 1,
-              height: "4px",
-              borderRadius: "2px",
-              backgroundColor: stepsRevealed > i ? "hsl(var(--primary))" : "hsl(var(--border))",
-              transition: "background-color 0.4s ease",
-            }}
-          />
-        ))}
-        <span style={{
-          fontSize: "10px", fontWeight: 700,
-          color: stepsRevealed >= TOTAL_STEPS ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
-          flexShrink: 0, whiteSpace: "nowrap",
-          letterSpacing: "0.04em",
-          transition: "color 0.3s",
-        }}>
-          {stepsRevealed >= TOTAL_STEPS ? "✓ Full lesson" : `${stepsRevealed + 1} of ${TOTAL_STEPS}`}
-        </span>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
+            <div
+              key={i}
+              style={{
+                flex: 1,
+                height: "4px",
+                borderRadius: "2px",
+                backgroundColor: stepsRevealed > i ? (hasCompleted ? "#22c55e" : "hsl(var(--primary))") : "hsl(var(--border))",
+                transition: "background-color 0.4s ease",
+              }}
+            />
+          ))}
+          <span style={{
+            fontSize: "10px", fontWeight: 700,
+            color: hasCompleted ? "#22c55e" : stepsRevealed >= TOTAL_STEPS ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
+            flexShrink: 0, whiteSpace: "nowrap",
+            letterSpacing: "0.04em",
+            transition: "color 0.3s",
+          }}>
+            {hasCompleted ? "✓ Full lesson" : `${stepsRevealed + 1} of ${TOTAL_STEPS}`}
+          </span>
+        </div>
+        {/* Step label + completion badge */}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "4px" }}>
+          <span style={{
+            fontSize: "10px",
+            color: "hsl(var(--muted-foreground))",
+            fontStyle: "italic",
+          }}>
+            {stepsRevealed < TOTAL_STEPS
+              ? `Step ${stepsRevealed + 1} of ${TOTAL_STEPS} — ${STAGE_LABELS[stepsRevealed]}`
+              : `Step ${TOTAL_STEPS} of ${TOTAL_STEPS} — ${STAGE_LABELS[TOTAL_STEPS]}`
+            }
+          </span>
+          {hasCompleted && (
+            <span style={{
+              fontSize: "10px", fontWeight: 700,
+              color: "#22c55e",
+              background: "rgba(34,197,94,0.12)",
+              border: "1px solid rgba(34,197,94,0.3)",
+              borderRadius: "20px",
+              padding: "2px 8px",
+              animation: "completeFadeIn 0.4s ease both",
+              whiteSpace: "nowrap",
+            }}>
+              ✓ Lesson explored
+            </span>
+          )}
+        </div>
       </div>
 
       <div data-lesson-content style={{ flex: 1, padding: "20px 16px 120px", maxWidth: "600px", margin: "0 auto", width: "100%" }}>
@@ -671,7 +768,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           border: "1px solid rgba(245,158,11,0.25)",
           borderRadius: "12px",
           padding: "16px",
-          marginBottom: "24px",
+          marginBottom: "20px",
           display: "flex",
           gap: "10px",
         }}>
@@ -685,6 +782,64 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             </p>
           </div>
         </div>
+
+        {/* ── Variant Explorer — always visible, no step required ── */}
+        {hasDiff && (
+          <div style={{ marginBottom: "24px" }}>
+            <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "hsl(var(--muted-foreground))", margin: "0 0 8px" }}>
+              Lesson variant
+            </p>
+            <div style={{ display: "flex", gap: "6px", marginBottom: "10px" }}>
+              {VARIANT_PILLS.map(pill => {
+                const isActive = activeVariant === pill.key;
+                return (
+                  <button
+                    key={pill.key}
+                    onClick={() => setActiveVariant(pill.key)}
+                    aria-pressed={isActive}
+                    aria-label={`Show ${pill.label} variant`}
+                    style={{
+                      flex: 1,
+                      padding: "8px 6px",
+                      minHeight: "44px",
+                      borderRadius: "10px",
+                      border: `1px solid ${isActive ? pill.border : "hsl(var(--border))"}`,
+                      backgroundColor: isActive ? pill.bg : "transparent",
+                      color: isActive ? pill.color : "hsl(var(--muted-foreground))",
+                      fontSize: "12px",
+                      fontWeight: 700,
+                      cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "4px",
+                      transition: "all 0.2s ease",
+                      WebkitTapHighlightColor: "transparent",
+                    }}
+                  >
+                    {pill.emoji} {pill.label}
+                  </button>
+                );
+              })}
+            </div>
+            <div
+              key={activeVariant}
+              style={{
+                backgroundColor: VARIANT_PILLS.find(p => p.key === activeVariant)?.bg ?? "hsl(var(--muted))",
+                border: `1px solid ${VARIANT_PILLS.find(p => p.key === activeVariant)?.border ?? "hsl(var(--border))"}`,
+                borderRadius: "12px",
+                padding: "14px 16px",
+                animation: "variantFade 0.25s ease both",
+              }}
+            >
+              <p style={{ fontSize: "14px", lineHeight: 1.65, color: "hsl(var(--foreground))", margin: 0 }}>
+                {activeVariant === "support" ? (lesson.supportVariant ?? "—")
+                  : activeVariant === "extension" ? (lesson.extensionVariant ?? "—")
+                  : (lesson.standardVariant ?? "—")}
+              </p>
+            </div>
+          </div>
+        )}
 
         {stepsRevealed >= 1 && (
           <div className="lc-step-in" style={{ marginBottom: "24px" }}>
@@ -972,6 +1127,52 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                   </p>
                 </div>
               </>
+            )}
+          </div>
+        )}
+
+        {/* "Why It Works" collapsible — step 3 */}
+        {stepsRevealed >= 3 && lesson.whyItWorks && (
+          <div className="lc-step-in" style={{
+            borderTop: "1px solid hsl(var(--border))",
+            paddingTop: "16px",
+            marginBottom: "16px",
+          }}>
+            <button
+              onClick={() => setWhyOpen(o => !o)}
+              aria-expanded={whyOpen}
+              aria-label={whyOpen ? "Hide why this works" : "Show why this works"}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                width: "100%",
+                background: "none",
+                border: "none",
+                cursor: "pointer",
+                padding: "4px 0 8px",
+                minHeight: "44px",
+                WebkitTapHighlightColor: "transparent",
+              }}
+            >
+              <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13px", fontWeight: 700, color: "hsl(var(--foreground))" }}>
+                <span>📚</span> Why this works
+              </span>
+              <span style={{ fontSize: "11px", color: "hsl(var(--muted-foreground))", fontWeight: 600 }}>
+                {whyOpen ? "▲ Hide" : "▼ Show"}
+              </span>
+            </button>
+            {whyOpen && (
+              <div style={{
+                backgroundColor: "hsl(var(--muted))",
+                borderRadius: "10px",
+                padding: "12px 14px",
+                animation: "completeFadeIn 0.25s ease both",
+              }}>
+                <p style={{ fontSize: "14px", lineHeight: 1.65, color: "hsl(var(--foreground)/0.8)", margin: 0 }}>
+                  {lesson.whyItWorks}
+                </p>
+              </div>
             )}
           </div>
         )}
@@ -1291,6 +1492,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                 letterSpacing: "-0.01em",
                 transition: "all 0.15s",
                 position: "relative", overflow: "hidden",
+                animation: hasCompleted ? "completePulse 0.8s ease" : "none",
               }}
               onPointerDown={e => { e.currentTarget.style.transform = "scale(0.99)"; e.currentTarget.style.borderColor = "rgba(245,158,11,0.9)"; }}
               onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.borderColor = "rgba(245,158,11,0.6)"; }}
