@@ -48,7 +48,7 @@ const DEFAULT_CONFIG: PayFastConfig = {
   annualFrequency: "6",
   annualCycles: "0",
   annualSubscriptionType: "1",
-  lifetimeAmount: "999",
+  lifetimeAmount: "999.00",
   lifetimeItemName: "PrepMergency - Lifetime Access",
 };
 
@@ -440,7 +440,7 @@ export default function Upgrade({ onBack }: UpgradeProps) {
             <input type="hidden" name="item_description" value="Permanent lifetime access to PrepMergency Pro — all features, all future updates, forever." />
             <input
               type="image"
-              src="https://my.payfast.io/images/buttons/BuyNow/Dark-Large-BuyNow.png"
+              src="https://my.payfast.io/images/buttons/BuyNow/Primary-Large-BuyNow.png"
               alt="Buy Now — Lifetime Access"
               title="Buy Now with Payfast"
             />

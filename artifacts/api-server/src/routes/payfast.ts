@@ -51,6 +51,7 @@ const PRODUCTS = {
   lifetime: {
     itemName: "PrepMergency - Lifetime Access",
     minAmountZAR: 999,
+    amount: "999.00",
   },
 } as const;
 
@@ -73,9 +74,9 @@ export const SANDBOX_CONFIG = {
   annualFrequency: PRODUCTS.annual.frequency,
   annualCycles: PRODUCTS.annual.cycles,
   annualSubscriptionType: PRODUCTS.annual.subscriptionType,
-  lifetimeAmount: String(PRODUCTS.lifetime.minAmountZAR),
+  lifetimeAmount: PRODUCTS.lifetime.amount,
   lifetimeItemName: PRODUCTS.lifetime.itemName,
-  amount: String(PRODUCTS.annual.minAmountZAR),
+  amount: PRODUCTS.annual.recurringAmount,
 };
 
 function verifyPayFastSignature(body: Record<string, string>): boolean {
