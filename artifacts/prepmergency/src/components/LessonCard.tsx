@@ -132,6 +132,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
   const [showGoMessage, setShowGoMessage] = useState(false);
   const [stepsRevealed, setStepsRevealed] = useState(0);
   const [hasCompleted, setHasCompleted] = useState(false);
+  const [guideMode, setGuideMode] = useState(false);
   const [activeVariant, setActiveVariant] = useState<"support" | "standard" | "extension">("standard");
   const [whyOpen, setWhyOpen] = useState(false);
   const [shareState, setShareState] = useState<"idle" | "loading" | "copied">("idle");
@@ -206,6 +207,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
     setRating(null);
     setStepsRevealed(0);
     setHasCompleted(false);
+    setGuideMode(false);
     setActiveVariant("standard");
     setWhyOpen(false);
     const newKey = `prepmergency_tips_${lesson.title}`;
@@ -228,6 +230,11 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
       setHasCompleted(true);
     }
   }, [stepsRevealed]);
+
+  const scrollToStage = (stage: number) => {
+    const el = containerRef.current?.querySelector(`[data-stage="${stage}"]`);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const handleReplay = () => {
     setStepsRevealed(0);
@@ -410,10 +417,10 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           <button
             onClick={handleReplay}
             aria-label={hasCompleted ? "Explore lesson again" : "Replay lesson from start"}
-            title={hasCompleted ? "Explore again" : "Replay lesson"}
+            title={hasCompleted ? "Explore again" : "Replay"}
             style={{
-              background: "none",
-              border: "none",
+              background: hasCompleted ? "hsl(var(--primary)/0.1)" : "none",
+              border: hasCompleted ? "1px solid hsl(var(--primary)/0.3)" : "none",
               color: hasCompleted ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
               cursor: "pointer",
               padding: "6px 8px",
@@ -427,15 +434,42 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
               fontWeight: 700,
               gap: "3px",
               WebkitTapHighlightColor: "transparent",
-              transition: "color 0.15s",
+              transition: "all 0.2s",
+              whiteSpace: "nowrap",
             }}
           >
-            <span style={{ fontSize: "14px" }}>↺</span>
-            {hasCompleted && (
-              <span style={{ fontSize: "10px" }}>
-                Explore again
-              </span>
-            )}
+            <span style={{ fontSize: "13px" }}>↺</span>
+            <span style={{ fontSize: "10px" }}>
+              {hasCompleted ? "Explore again" : "Replay"}
+            </span>
+          </button>
+          <button
+            onClick={() => setGuideMode(g => !g)}
+            aria-label={guideMode ? "Switch to normal mode" : "Switch to Guide Me mode"}
+            aria-pressed={guideMode}
+            title={guideMode ? "Guide Me mode ON — tap to switch" : "Guide Me mode — manual step-through"}
+            style={{
+              background: guideMode ? "rgba(34,197,94,0.15)" : "none",
+              border: guideMode ? "1px solid rgba(34,197,94,0.4)" : "none",
+              color: guideMode ? "#22c55e" : "hsl(var(--muted-foreground))",
+              cursor: "pointer",
+              padding: "6px 8px",
+              minWidth: "44px",
+              minHeight: "44px",
+              borderRadius: "8px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "10px",
+              fontWeight: 700,
+              gap: "3px",
+              WebkitTapHighlightColor: "transparent",
+              transition: "all 0.2s",
+              whiteSpace: "nowrap",
+            }}
+          >
+            <span style={{ fontSize: "12px" }}>🗺</span>
+            <span>Guide Me</span>
           </button>
           <button
             onClick={handlePrint}
@@ -554,40 +588,65 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
         borderBottom: "1px solid hsl(var(--border))",
         padding: "8px 16px 6px",
       }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
-            <div
-              key={i}
-              style={{
-                flex: 1,
-                height: "4px",
-                borderRadius: "2px",
-                backgroundColor: stepsRevealed > i ? (hasCompleted ? "#22c55e" : "hsl(var(--primary))") : "hsl(var(--border))",
-                transition: "background-color 0.4s ease",
-              }}
-            />
-          ))}
-          <span style={{
-            fontSize: "10px", fontWeight: 700,
-            color: hasCompleted ? "#22c55e" : stepsRevealed >= TOTAL_STEPS ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
-            flexShrink: 0, whiteSpace: "nowrap",
-            letterSpacing: "0.04em",
-            transition: "color 0.3s",
-          }}>
-            {hasCompleted ? "✓ Full lesson" : `${stepsRevealed + 1} of ${TOTAL_STEPS}`}
-          </span>
+        {/* 4 tappable stage dots */}
+        <div style={{ display: "flex", alignItems: "center", gap: "0", justifyContent: "space-between" }}>
+          {[0, 1, 2, 3].map((stageIdx) => {
+            const stageNum = stageIdx + 1;
+            const isActive = stepsRevealed === stageIdx;
+            const isFilled = stepsRevealed >= stageIdx;
+            const isReachable = stepsRevealed >= stageIdx;
+            const dotColor = isFilled ? (hasCompleted ? "#22c55e" : "hsl(var(--primary))") : "hsl(var(--border))";
+            return (
+              <button
+                key={stageIdx}
+                onClick={() => isReachable ? scrollToStage(stageNum) : undefined}
+                aria-label={`Go to stage ${stageNum}: ${STAGE_LABELS[stageIdx]}`}
+                disabled={!isReachable}
+                style={{
+                  flex: 1,
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: "4px",
+                  background: "none",
+                  border: "none",
+                  cursor: isReachable ? "pointer" : "default",
+                  padding: "4px 4px 2px",
+                  WebkitTapHighlightColor: "transparent",
+                  opacity: isReachable ? 1 : 0.35,
+                }}
+              >
+                <div style={{
+                  width: isActive ? "12px" : "10px",
+                  height: isActive ? "12px" : "10px",
+                  borderRadius: "50%",
+                  backgroundColor: dotColor,
+                  transition: "all 0.3s ease",
+                  boxShadow: isActive && !hasCompleted ? "0 0 0 3px hsl(var(--primary)/0.2)" : isActive && hasCompleted ? "0 0 0 3px rgba(34,197,94,0.2)" : "none",
+                }} />
+                <span style={{
+                  fontSize: "9px",
+                  fontWeight: isActive ? 700 : 500,
+                  color: isFilled ? (hasCompleted ? "#22c55e" : "hsl(var(--primary))") : "hsl(var(--muted-foreground))",
+                  letterSpacing: "0.03em",
+                  whiteSpace: "nowrap",
+                  transition: "color 0.3s",
+                }}>
+                  {stageNum}
+                </span>
+              </button>
+            );
+          })}
         </div>
-        {/* Step label + completion badge */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "4px" }}>
+        {/* Current stage label + completion badge */}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "2px" }}>
           <span style={{
             fontSize: "10px",
-            color: "hsl(var(--muted-foreground))",
+            color: hasCompleted ? "#22c55e" : "hsl(var(--muted-foreground))",
             fontStyle: "italic",
+            transition: "color 0.3s",
           }}>
-            {stepsRevealed < TOTAL_STEPS
-              ? `Step ${stepsRevealed + 1} of ${TOTAL_STEPS} — ${STAGE_LABELS[stepsRevealed]}`
-              : `Step ${TOTAL_STEPS} of ${TOTAL_STEPS} — ${STAGE_LABELS[TOTAL_STEPS]}`
-            }
+            Step {Math.min(stepsRevealed + 1, 4)} of 4 — {STAGE_LABELS[Math.min(stepsRevealed, 3)]}
           </span>
           {hasCompleted && (
             <span style={{
@@ -735,7 +794,9 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           </div>
         )}
 
-        <div style={{
+        <div
+          data-stage="1"
+          style={{
           backgroundColor: "hsl(var(--primary) / 0.12)",
           border: "1px solid hsl(var(--primary) / 0.3)",
           borderRadius: "14px",
@@ -842,7 +903,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
         )}
 
         {stepsRevealed >= 1 && (
-          <div className="lc-step-in" style={{ marginBottom: "24px" }}>
+          <div data-stage="2" className="lc-step-in" style={{ marginBottom: "24px" }}>
             <p style={{
               fontSize: "13px",
               fontWeight: 700,
@@ -948,7 +1009,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
 
         {/* Step 2: timing, extension, learner output */}
         {stepsRevealed >= 2 && (
-          <div className="lc-step-in">
+          <div data-stage="3" className="lc-step-in">
             <div style={{
               borderTop: "1px solid hsl(var(--border))",
               paddingTop: "20px",
@@ -1035,7 +1096,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
 
         {/* Step 3: differentiation, closing, wisdom, share */}
         {stepsRevealed >= 3 && hasDiff && (
-          <div style={{
+          <div data-stage="4" style={{
             borderTop: "1px solid hsl(var(--border))",
             paddingTop: "20px",
             marginBottom: "20px",
@@ -1325,6 +1386,7 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
           backgroundColor: "hsl(var(--card))",
           borderTop: "1px solid hsl(var(--border))",
           backdropFilter: "blur(12px)",
+          animation: hasCompleted ? "completePulse 0.8s ease" : "none",
         }}
       >
         {/* Feedback messages */}
@@ -1350,61 +1412,124 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
         )}
 
         {stepsRevealed < TOTAL_STEPS ? (
-          /* ── BUILDING: show icon actions + big reveal button ── */
-          <div style={{ display: "flex", gap: "8px", alignItems: "stretch" }}>
-            <button
-              onClick={handleFlag}
-              aria-label={flagState === "flagged" ? "Remove flag" : "Flag lesson"}
-              aria-pressed={flagState === "flagged"}
-              style={{
-                flexShrink: 0, padding: "12px", minWidth: "48px", minHeight: "54px",
-                borderRadius: "14px",
-                border: `1px solid ${flagState === "flagged" ? "rgba(239,68,68,0.35)" : "hsl(var(--border))"}`,
-                backgroundColor: flagState === "flagged" ? "rgba(239,68,68,0.1)" : "hsl(var(--card))",
-                color: flagState === "flagged" ? "#F87171" : "hsl(var(--muted-foreground))",
-                fontSize: "18px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
-                transition: "all 0.15s", WebkitTapHighlightColor: "transparent",
-              }}
-            >🚩</button>
+          /* ── BUILDING ── */
+          guideMode ? (
+            /* Guide Me mode: Back | step label | Next */
+            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <span style={{
+                  fontSize: "11px", fontWeight: 700,
+                  color: "#22c55e",
+                  background: "rgba(34,197,94,0.1)",
+                  border: "1px solid rgba(34,197,94,0.3)",
+                  borderRadius: "20px",
+                  padding: "4px 12px",
+                  letterSpacing: "0.02em",
+                }}>
+                  Step {stepsRevealed + 1} of 4 — {STAGE_LABELS[stepsRevealed]}
+                </span>
+              </div>
+              <div style={{ display: "flex", gap: "8px", alignItems: "stretch" }}>
+                <button
+                  onClick={() => setStepsRevealed(s => Math.max(0, s - 1))}
+                  disabled={stepsRevealed === 0}
+                  aria-label="Go back to previous step"
+                  style={{
+                    flexShrink: 0, padding: "12px 16px", minHeight: "54px",
+                    borderRadius: "14px",
+                    border: "1px solid hsl(var(--border))",
+                    backgroundColor: stepsRevealed === 0 ? "transparent" : "hsl(var(--card))",
+                    color: stepsRevealed === 0 ? "hsl(var(--muted-foreground)/0.3)" : "hsl(var(--muted-foreground))",
+                    fontSize: "15px", fontWeight: 700,
+                    cursor: stepsRevealed === 0 ? "default" : "pointer",
+                    display: "flex", alignItems: "center", justifyContent: "center", gap: "4px",
+                    transition: "all 0.15s", WebkitTapHighlightColor: "transparent",
+                    opacity: stepsRevealed === 0 ? 0.35 : 1,
+                  }}
+                  onPointerDown={e => { if (stepsRevealed > 0) e.currentTarget.style.opacity = "0.7"; }}
+                  onPointerUp={e => { e.currentTarget.style.opacity = stepsRevealed === 0 ? "0.35" : "1"; }}
+                  onPointerLeave={e => { e.currentTarget.style.opacity = stepsRevealed === 0 ? "0.35" : "1"; }}
+                >
+                  ← Back
+                </button>
+                <button
+                  onClick={() => setStepsRevealed(s => Math.min(TOTAL_STEPS, s + 1))}
+                  aria-label={`Advance to ${STAGE_LABELS[stepsRevealed + 1] ?? "complete lesson"}`}
+                  style={{
+                    flex: 1, padding: "14px 16px", minHeight: "54px",
+                    borderRadius: "14px", border: "none",
+                    background: "linear-gradient(135deg, #22c55e, #16a34a)",
+                    color: "#fff", fontSize: "15px", fontWeight: 800,
+                    cursor: "pointer", display: "flex", alignItems: "center",
+                    justifyContent: "center", gap: "6px",
+                    transition: "opacity 0.15s",
+                    WebkitTapHighlightColor: "transparent",
+                  }}
+                  onPointerDown={e => { e.currentTarget.style.transform = "scale(0.97)"; }}
+                  onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; }}
+                  onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
+                >
+                  Next →
+                </button>
+              </div>
+            </div>
+          ) : (
+            /* Normal mode: flag | save | reveal */
+            <div style={{ display: "flex", gap: "8px", alignItems: "stretch" }}>
+              <button
+                onClick={handleFlag}
+                aria-label={flagState === "flagged" ? "Remove flag" : "Flag lesson"}
+                aria-pressed={flagState === "flagged"}
+                style={{
+                  flexShrink: 0, padding: "12px", minWidth: "48px", minHeight: "54px",
+                  borderRadius: "14px",
+                  border: `1px solid ${flagState === "flagged" ? "rgba(239,68,68,0.35)" : "hsl(var(--border))"}`,
+                  backgroundColor: flagState === "flagged" ? "rgba(239,68,68,0.1)" : "hsl(var(--card))",
+                  color: flagState === "flagged" ? "#F87171" : "hsl(var(--muted-foreground))",
+                  fontSize: "18px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
+                  transition: "all 0.15s", WebkitTapHighlightColor: "transparent",
+                }}
+              >🚩</button>
 
-            <button
-              onClick={toggleSave}
-              aria-label={saved ? "Remove from saved" : "Save lesson"}
-              style={{
-                flexShrink: 0, padding: "12px", minWidth: "48px", minHeight: "54px",
-                borderRadius: "14px",
-                border: `1px solid ${saved ? "#2ECC71" : "hsl(var(--border))"}`,
-                backgroundColor: saved ? "rgba(46,204,113,0.12)" : "hsl(var(--card))",
-                color: saved ? "#2ECC71" : "hsl(var(--muted-foreground))",
-                fontSize: "18px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
-                transition: "all 0.15s", WebkitTapHighlightColor: "transparent",
-              }}
-            >
-              {saved ? <BookmarkFilledIcon /> : <BookmarkIcon />}
-            </button>
+              <button
+                onClick={toggleSave}
+                aria-label={saved ? "Remove from saved" : "Save lesson"}
+                style={{
+                  flexShrink: 0, padding: "12px", minWidth: "48px", minHeight: "54px",
+                  borderRadius: "14px",
+                  border: `1px solid ${saved ? "#2ECC71" : "hsl(var(--border))"}`,
+                  backgroundColor: saved ? "rgba(46,204,113,0.12)" : "hsl(var(--card))",
+                  color: saved ? "#2ECC71" : "hsl(var(--muted-foreground))",
+                  fontSize: "18px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
+                  transition: "all 0.15s", WebkitTapHighlightColor: "transparent",
+                }}
+              >
+                {saved ? <BookmarkFilledIcon /> : <BookmarkIcon />}
+              </button>
 
-            <button
-              onClick={() => setStepsRevealed(s => Math.min(TOTAL_STEPS, s + 1))}
-              aria-label={revealLabels[stepsRevealed] || "Reveal next step"}
-              style={{
-                flex: 1, padding: "14px 12px", minHeight: "54px",
-                borderRadius: "14px", border: "none",
-                background: "hsl(var(--primary))",
-                color: "#fff", fontSize: "14px", fontWeight: 700,
-                cursor: "pointer", display: "flex", alignItems: "center",
-                justifyContent: "center", gap: "6px",
-                letterSpacing: "-0.01em",
-                transition: "opacity 0.15s",
-                WebkitTapHighlightColor: "transparent",
-                whiteSpace: "nowrap",
-              }}
-              onPointerDown={e => { e.currentTarget.style.opacity = "0.85"; }}
-              onPointerUp={e => { e.currentTarget.style.opacity = "1"; }}
-              onPointerLeave={e => { e.currentTarget.style.opacity = "1"; }}
-            >
-              {revealLabels[stepsRevealed] ?? "Show next →"}
-            </button>
-          </div>
+              <button
+                onClick={() => setStepsRevealed(s => Math.min(TOTAL_STEPS, s + 1))}
+                aria-label={revealLabels[stepsRevealed] || "Reveal next step"}
+                style={{
+                  flex: 1, padding: "14px 12px", minHeight: "54px",
+                  borderRadius: "14px", border: "none",
+                  background: "hsl(var(--primary))",
+                  color: "#fff", fontSize: "14px", fontWeight: 700,
+                  cursor: "pointer", display: "flex", alignItems: "center",
+                  justifyContent: "center", gap: "6px",
+                  letterSpacing: "-0.01em",
+                  transition: "opacity 0.15s",
+                  WebkitTapHighlightColor: "transparent",
+                  whiteSpace: "nowrap",
+                }}
+                onPointerDown={e => { e.currentTarget.style.opacity = "0.85"; }}
+                onPointerUp={e => { e.currentTarget.style.opacity = "1"; }}
+                onPointerLeave={e => { e.currentTarget.style.opacity = "1"; }}
+              >
+                {revealLabels[stepsRevealed] ?? "Show next →"}
+              </button>
+            </div>
+          )
         ) : (
           /* ── COMPLETE: show utility row + End Lesson ── */
           <>
@@ -1492,7 +1617,6 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
                 letterSpacing: "-0.01em",
                 transition: "all 0.15s",
                 position: "relative", overflow: "hidden",
-                animation: hasCompleted ? "completePulse 0.8s ease" : "none",
               }}
               onPointerDown={e => { e.currentTarget.style.transform = "scale(0.99)"; e.currentTarget.style.borderColor = "rgba(245,158,11,0.9)"; }}
               onPointerUp={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.borderColor = "rgba(245,158,11,0.6)"; }}
