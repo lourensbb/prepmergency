@@ -58,7 +58,6 @@ const PRODUCTS = {
 export const SANDBOX_CONFIG = {
   sandbox: SANDBOX_MODE,
   merchantId: SANDBOX_MODE ? "10004002" : (process.env.PAYFAST_MERCHANT_ID ?? "10010820"),
-  merchantKey: SANDBOX_MODE ? "46f0cd694581a" : (process.env.PAYFAST_MERCHANT_KEY ?? ""),
   actionUrl: SANDBOX_MODE
     ? "https://sandbox.payfast.co.za/eng/process"
     : "https://payment.payfast.io/eng/process",
@@ -76,7 +75,6 @@ export const SANDBOX_CONFIG = {
   annualSubscriptionType: PRODUCTS.annual.subscriptionType,
   lifetimeAmount: PRODUCTS.lifetime.amount,
   lifetimeItemName: PRODUCTS.lifetime.itemName,
-  amount: PRODUCTS.annual.recurringAmount,
 };
 
 function verifyPayFastSignature(body: Record<string, string>): boolean {
