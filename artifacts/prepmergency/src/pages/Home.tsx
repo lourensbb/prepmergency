@@ -251,7 +251,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       {/* hero · panic button · or divider · browse CTA — nothing else  */}
       {/* ════════════════════════════════════════════════════════════════ */}
       <div style={{
-        minHeight: "calc(100dvh - 56px - env(safe-area-inset-bottom, 0px))",
+        minHeight: "calc(100dvh - 50px - env(safe-area-inset-bottom, 0px))",
         width: "100%", maxWidth: "var(--pm-container-width)",
         display: "flex", flexDirection: "column",
         alignItems: "center", justifyContent: "center",
@@ -1047,90 +1047,6 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
         </p>
       </div>
 
-      {/* ═══ FLOATING BUTTONS — deferred until user scrolls past hero ═══ */}
-
-      {/* "Get Promoted" — bottom-left, hidden for Pro users */}
-      {hasScrolled && onUpgrade && !user?.isPro && (
-        <button
-          onClick={onUpgrade}
-          title="PrepMergency Pro — Annual Plan"
-          aria-label="Upgrade to PrepMergency Pro"
-          style={{
-            position: "fixed", bottom: "calc(env(safe-area-inset-bottom, 0px) + 14px)", left: "14px",
-            minHeight: "48px", padding: "0 12px",
-            borderRadius: "24px",
-            border: "1px solid hsl(var(--primary)/0.35)",
-            background: "linear-gradient(135deg, hsl(var(--primary)/0.15), hsl(var(--primary)/0.05))",
-            color: "hsl(var(--primary))",
-            fontSize: "13px", fontWeight: 700,
-            cursor: "pointer",
-            display: "flex", alignItems: "center", gap: "4px",
-            WebkitTapHighlightColor: "transparent",
-            letterSpacing: "0.02em", opacity: 0.85,
-            transition: "opacity 0.15s",
-            zIndex: 10,
-          }}
-          onPointerEnter={e => { e.currentTarget.style.opacity = "1"; e.currentTarget.style.borderColor = "hsl(var(--primary)/0.6)"; }}
-          onPointerLeave={e => { e.currentTarget.style.opacity = "0.85"; e.currentTarget.style.borderColor = "hsl(var(--primary)/0.35)"; }}
-        >
-          ⭐ Get Promoted
-        </button>
-      )}
-
-      {/* Watch video pill — bottom-right-ish */}
-      {hasScrolled && onWatchVideo && (
-        <button
-          onClick={onWatchVideo}
-          title="Watch the PrepMergency intro video"
-          aria-label="Watch intro video"
-          style={{
-            position: "fixed", bottom: "calc(env(safe-area-inset-bottom, 0px) + 14px)", right: "58px",
-            minHeight: "48px", padding: "0 11px",
-            borderRadius: "24px",
-            border: "1px solid hsl(var(--border))",
-            background: "hsl(var(--card))",
-            color: "hsl(var(--muted-foreground))",
-            fontSize: "13px", fontWeight: 600,
-            cursor: "pointer",
-            display: "flex", alignItems: "center", gap: "4px",
-            WebkitTapHighlightColor: "transparent",
-            opacity: 0.7,
-            transition: "opacity 0.15s",
-            zIndex: 10,
-          }}
-          onPointerEnter={e => { e.currentTarget.style.opacity = "1"; }}
-          onPointerLeave={e => { e.currentTarget.style.opacity = "0.7"; }}
-        >
-          ▶ Watch intro
-        </button>
-      )}
-
-      {/* "?" help button — bottom-right */}
-      {hasScrolled && onShowOnboarding && (
-        <button
-          onClick={onShowOnboarding}
-          title="How to use PrepMergency"
-          aria-label="Show onboarding guide"
-          style={{
-            position: "fixed", bottom: "calc(env(safe-area-inset-bottom, 0px) + 14px)", right: "14px",
-            width: "48px", height: "48px",
-            borderRadius: "50%",
-            border: "1px solid hsl(var(--border))",
-            background: "hsl(var(--card))",
-            color: "hsl(var(--muted-foreground))",
-            fontSize: "15px", fontWeight: 700,
-            cursor: "pointer",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            WebkitTapHighlightColor: "transparent", opacity: 0.7,
-            transition: "opacity 0.15s",
-            zIndex: 10,
-          }}
-          onPointerEnter={e => { e.currentTarget.style.opacity = "1"; }}
-          onPointerLeave={e => { e.currentTarget.style.opacity = "0.7"; }}
-        >
-          ?
-        </button>
-      )}
     </div>
   );
 }
