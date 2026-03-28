@@ -1,9 +1,21 @@
-const CAUIS_SRC = `${import.meta.env.BASE_URL}cauis-dent.jpg`;
+const BASE = import.meta.env.BASE_URL;
+
+const IMAGES: Record<string, string> = {
+  idle:      `${BASE}caius-dent.jpg`,
+  thinking:  `${BASE}caius-thinking.png`,
+  happy:     `${BASE}caius-dent.jpg`,
+};
+
+const OBJECT_POSITION: Record<string, string> = {
+  idle:     "center 10%",
+  thinking: "center 15%",
+  happy:    "center 10%",
+};
 
 const BUBBLES: Record<string, string | null> = {
-  idle: null,
+  idle:     null,
   thinking: "On it…",
-  happy: "Lesson ready!",
+  happy:    "Lesson ready!",
 };
 
 interface MascotSlotProps {
@@ -13,7 +25,9 @@ interface MascotSlotProps {
 }
 
 export default function MascotSlot({ mood = "idle", size = 120, className }: MascotSlotProps) {
-  const bubble = BUBBLES[mood];
+  const src      = IMAGES[mood] ?? IMAGES.idle;
+  const objPos   = OBJECT_POSITION[mood] ?? "center 10%";
+  const bubble   = BUBBLES[mood];
 
   return (
     <div
@@ -36,14 +50,14 @@ export default function MascotSlot({ mood = "idle", size = 120, className }: Mas
       data-mascot-mood={mood}
     >
       <img
-        src={CAUIS_SRC}
+        src={src}
         alt="Caius Dent"
         style={{
           width: size,
           height: size,
           borderRadius: "50%",
           objectFit: "cover",
-          objectPosition: "center 10%",
+          objectPosition: objPos,
           boxShadow: `0 0 0 3px hsl(var(--primary) / 0.25), 0 6px 24px hsl(24 30% 50% / 0.18)`,
           display: "block",
           userSelect: "none",
