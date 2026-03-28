@@ -6,3 +6,9 @@ id = "hx5VPFrdhMllj66Y5LQku"
 uri = "file://attached_assets/caius-dent-lovable-brief.md"
 type = "text"
 title = "Caius Dent — Lovable Character Brief"
+
+[[outputs]]
+id = "Oc8qbrctPpMuveKih5Xi5"
+uri = "file://PITCH.md"
+type = "text"
+title = "PrepMergency — Full Marketing & Portfolio Pack"
