@@ -725,11 +725,42 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
           background: "linear-gradient(145deg, hsl(var(--card-gradient-to)) 0%, hsl(var(--card-gradient-deep)) 100%)",
           border: "1.5px solid rgba(34, 197, 94, 0.4)",
           borderRadius: "20px",
-          padding: "24px 20px",
+          padding: "20px",
           textAlign: "center",
+          overflow: "hidden",
         }}>
-          <div style={{ marginBottom: "12px", animation: "voiceWave 1s ease-in-out infinite", display: "flex", justifyContent: "center" }}>
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="#22c55e" strokeWidth="2"/><circle cx="16" cy="16" r="8" stroke="#22c55e" strokeWidth="2"/><circle cx="16" cy="16" r="3" fill="#22c55e"/></svg>
+          {/* Caius thinking video */}
+          <div style={{
+            width: "170px",
+            margin: "0 auto 14px",
+            borderRadius: "12px",
+            overflow: "hidden",
+            position: "relative",
+            boxShadow: "0 0 0 2px rgba(34,197,94,0.3), 0 4px 16px rgba(0,0,0,0.3)",
+          }}>
+            <video
+              src={`${import.meta.env.BASE_URL}caius-hmm.mp4`}
+              autoPlay
+              muted
+              loop
+              playsInline
+              style={{ width: "100%", display: "block", maxHeight: "150px", objectFit: "cover" }}
+            />
+            <div style={{
+              position: "absolute",
+              bottom: "6px",
+              left: "8px",
+              display: "flex",
+              alignItems: "center",
+              gap: "5px",
+            }}>
+              <img
+                src={`${import.meta.env.BASE_URL}caius-dent.jpg`}
+                alt="Caius"
+                style={{ width: "18px", height: "18px", borderRadius: "50%", objectFit: "cover", objectPosition: "center 10%", border: "1.5px solid rgba(34,197,94,0.7)" }}
+              />
+              <span style={{ fontSize: "10px", fontWeight: 700, color: "#fff", textShadow: "0 1px 3px rgba(0,0,0,0.8)" }}>Caius Dent</span>
+            </div>
           </div>
           <p style={{ fontSize: "14px", fontWeight: 700, color: "#22c55e", margin: "0 0 4px" }}>Finding your missions…</p>
           <p style={{ fontSize: "13px", color: "hsl(var(--muted-foreground))", margin: 0 }}>Matching to your class right now</p>
