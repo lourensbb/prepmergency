@@ -30,15 +30,18 @@ Caius is the face and personality of PrepMergency — a friendly educational ass
 
 ## Existing assets (already in use)
 
-Three images have been generated and are live in the app:
+Five images and one video are live in the app:
 
-| File | Use | Mood |
-|------|-----|------|
-| `cauis-dent.jpg` | Home hero, circular avatar | `idle` — gentle smile, relaxed |
-| `ChatGPT_Image_Mar_28,_2026,_12_26_05_AM.png` | Generating screen | `thinking` — alert, slightly worried, handing paper |
-| `ChatGPT_Image_Mar_28,_2026,_12_53_12_AM.png` | Browse / lesson reveal | `happy` — grinning, "Here, try this." speech bubble |
+| Public filename | Use | Mood |
+|----------------|-----|------|
+| `caius-dent.jpg` | Home hero, Break Room, circular avatar baseline | `idle` — gentle smile, relaxed |
+| `caius-thinking.png` | Generating screen (step 2) | `thinking` — chin in hand, looking up, contemplative |
+| `caius-searching.png` | Saved for Browse page (not yet wired) | searching — rummaging in bag, "Hold on, let me have a look" |
+| `caius-encouragement.mp4` | Home page exploration card + Generating screen footer | video — "Don't worry — you've got this!" (6 sec loop) |
 
-The app currently routes all three through a single React component (`MascotSlot.tsx`) which accepts a `mood` prop. Adding new moods = adding a new image file + a new prop value. Everything else is automatic.
+> Images from the original ChatGPT filenames have been renamed and moved to `public/` using the naming convention above. The `caius-searching.png` pose has speech bubble text baked in — acceptable for Browse only.
+
+The app routes all static character appearances through a single React component (`MascotSlot.tsx`) which accepts a `mood` prop. Adding new moods = adding a new image file + a new prop value. Everything else is automatic.
 
 ---
 
@@ -63,14 +66,17 @@ The app currently routes all three through a single React component (`MascotSlot
 Name files by mood so the integration is direct and unambiguous:
 
 ```
-caius-idle.png          ← currently: cauis-dent.jpg (needs to be re-exported as PNG with transparency)
-caius-thinking.png      ← currently: ChatGPT_Image_Mar_28,_2026,_12_26_05_AM.png
-caius-happy.png         ← currently: ChatGPT_Image_Mar_28,_2026,_12_53_12_AM.png
+caius-dent.jpg          ✅ LIVE — idle / welcoming (used as circular avatar baseline)
+caius-thinking.png      ✅ LIVE — chin-in-hand contemplative (generating screen)
+caius-searching.png     ✅ READY — rummaging in bag (Browse page, pending wire-up)
+caius-encouragement.mp4 ✅ LIVE — "Don't worry — you've got this!" video (6 sec)
+
+caius-happy.png         ← NEW: clean happy/offering pose without baked text
 caius-listening.png     ← NEW: needed for voice input screen
 caius-celebrate.png     ← NEW: needed for quiz correct answers
 caius-sorry.png         ← NEW: needed for errors and wrong answers
-caius-pointing.png      ← NEW: needed for empty states and browse
-caius-sleeping.png      ← OPTIONAL: break room relaxed state
+caius-pointing.png      ← NEW: needed for empty states and Browse
+caius-sleeping.png      ← OPTIONAL: Break Room relaxed state
 ```
 
 ---
@@ -189,12 +195,12 @@ The component handles: circular crop, ring shadow, speech bubble with triangle t
 
 ## Limitations to be aware of
 
-1. **No video** — The agent that maintains the codebase cannot view or process video files. Deliver character animations as Lottie JSON, React/CSS, or static PNG, never as MP4/MOV.
+1. **Video embeds work — but the agent can't watch them** — MP4 video files can be placed in the app (see `caius-encouragement.mp4`, live on both the Home and Generating screens). However, the developer agent cannot view video content to make placement decisions. Always attach a video with a description of what it shows and which screen it belongs on. For character animations specifically, Lottie JSON or Framer Motion React components are still preferred over video because they scale cleanly and respond to theme/size props.
 2. **No animated GIFs** — Performance on mobile is critical. CSS animations on static images are faster and crisper.
 3. **Transparent backgrounds required** — For all non-circular contexts (pointing, full body). JPG has no transparency layer.
-4. **No speech text in images** — All bubble text is controlled by code so it can be changed, translated, or hidden. Keep the image clean.
-5. **File size discipline** — Each image should be under 150 KB optimised (WebP or compressed PNG). Use Squoosh or similar before handoff.
-6. **Fixed image path structure** — Images go in the `public/` folder and are referenced by a bare path. No CDN URLs, no imports — just public path strings.
+4. **No speech text baked into images** — All bubble text is controlled by code so it can be changed, translated, or hidden per context. The `caius-searching.png` pose is an exception (text baked in by the AI) and is therefore limited to the Browse use case only.
+5. **File size discipline** — Each image should be under 150 KB optimised (WebP or compressed PNG). Current assets are oversized (~2 MB each); compress via Squoosh before next handoff.
+6. **Fixed image path structure** — Images and video go in `public/` and are referenced by bare path string. No CDN URLs, no Vite imports — just `${import.meta.env.BASE_URL}caius-[mood].png`.
 
 ---
 

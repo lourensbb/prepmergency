@@ -59,6 +59,28 @@ The project is structured as a pnpm monorepo, separating deployable applications
 - **MCQ Quiz Engine:** Features 86 seeded questions across 10 categories, with Quick Quiz and Challenge modes, scoring, and user stats tracking.
 - **Missions Module:** Contains 26 standard and 10 dual-tech static missions. Includes a "Voice Emergency" feature using Web Speech API for matching missions.
 
+## Caius Dent — App Mascot
+
+Caius is the PrepMergency character mascot — a warm, slightly chaotic young teacher who lives throughout the app and provides encouragement to stressed teachers. He appears via the `MascotSlot.tsx` component which accepts a `mood` prop.
+
+**Current assets in `artifacts/prepmergency/public/`:**
+| File | Mood prop | Placement |
+|------|-----------|-----------|
+| `caius-dent.jpg` | `idle` | Home hero, Break Room, avatar baseline |
+| `caius-thinking.png` | `thinking` | Generating screen (step 2) |
+| `caius-searching.png` | _(pending: browsing)_ | Browse page (not yet wired) |
+| `caius-encouragement.mp4` | _(video)_ | Home exploration card + Generating screen footer |
+
+**To add a new mood:**
+1. Drop PNG into `public/` named `caius-[mood].png`
+2. Add entry to `IMAGES` map in `MascotSlot.tsx`
+3. Add to `MascotSlotProps` type union
+4. Optionally add to `BUBBLES` map for default speech text
+
+**Full character brief:** `attached_assets/caius-dent-lovable-brief.md`
+
+**Upcoming poses needed:** `caius-happy.png`, `caius-listening.png`, `caius-celebrate.png`, `caius-sorry.png`, `caius-pointing.png`
+
 ## External Dependencies
 
 - **AI Integrations (via Replit AI Integrations):**
