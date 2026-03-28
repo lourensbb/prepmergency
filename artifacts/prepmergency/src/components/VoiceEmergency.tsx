@@ -428,7 +428,8 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
             color: "hsl(var(--foreground))",
             display: "flex",
             alignItems: "center",
-            gap: "10px",
+            justifyContent: "center",
+            gap: "8px",
             padding: "0 16px",
             cursor: "pointer",
             WebkitTapHighlightColor: "transparent",
@@ -439,9 +440,8 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
           onPointerLeave={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.borderColor = "rgba(34,197,94,0.35)"; }}
           aria-label="Speak to get a lesson"
         >
-          <span style={{ fontSize: "20px", flexShrink: 0 }}>🎤</span>
-          <span style={{ flex: 1, textAlign: "left", fontSize: "14px", fontWeight: 600, color: "hsl(var(--foreground))" }}>Tell me what you need</span>
-          <span style={{ fontSize: "13px", color: "#22c55e", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase" }}>Speak now →</span>
+          <span style={{ fontSize: "18px", flexShrink: 0 }}>🎤</span>
+          <span style={{ fontSize: "14px", color: "#22c55e", fontWeight: 800, letterSpacing: "0.05em", textTransform: "uppercase" }}>Speak Now →</span>
         </button>
       )}
 

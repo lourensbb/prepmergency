@@ -25,6 +25,7 @@ interface HomeProps {
   onQuiz?: () => void;
   onMissions?: () => void;
   onFacts?: () => void;
+  onCaius?: () => void;
 }
 
 const HOW_IT_WORKS = [
@@ -54,7 +55,7 @@ const TEACHER_TIPS = [
 
 const PWA_DISMISSED_KEY = "prepmergency_pwa_dismissed";
 
-export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVoiceMission, onShowOnboarding, onUpgrade, onWatchVideo, onQuiz, onMissions, onFacts }: HomeProps) {
+export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVoiceMission, onShowOnboarding, onUpgrade, onWatchVideo, onQuiz, onMissions, onFacts, onCaius }: HomeProps) {
   const { user } = useAuth();
   const usageCount = getAnonymousUsage();
   const lessonsLeft = Math.max(0, FREE_LESSON_LIMIT - usageCount);
@@ -476,8 +477,41 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       </div>
 
       {/* ═══ VOICE EMERGENCY ═══ */}
-      <div className="pm-anim" style={{ animationDelay: "360ms", width: "100%", maxWidth: "var(--pm-container-width)", marginBottom: "16px", zIndex: 1 }}>
+      <div className="pm-anim" style={{ animationDelay: "360ms", width: "100%", maxWidth: "var(--pm-container-width)", marginBottom: "8px", zIndex: 1 }}>
         <VoiceEmergency onVoiceMission={onVoiceMission} compact />
+      </div>
+
+      {/* ═══ CAIUS LINK ═══ */}
+      <div className="pm-anim" style={{ animationDelay: "380ms", width: "100%", maxWidth: "var(--pm-container-width)", marginBottom: "12px", zIndex: 1, display: "flex", justifyContent: "center" }}>
+        <button
+          onClick={onCaius}
+          style={{
+            background: "none",
+            border: "none",
+            cursor: "pointer",
+            padding: "4px 8px",
+            display: "flex",
+            alignItems: "center",
+            gap: "6px",
+            color: "hsl(var(--muted-foreground))",
+            fontSize: "13px",
+            fontWeight: 600,
+            WebkitTapHighlightColor: "transparent",
+            borderRadius: "8px",
+            transition: "color 0.15s",
+          }}
+          onPointerEnter={e => { e.currentTarget.style.color = "hsl(var(--foreground))"; }}
+          onPointerLeave={e => { e.currentTarget.style.color = "hsl(var(--muted-foreground))"; }}
+          aria-label="Chat with Caius Dent, our mascot"
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}caius-happy.png`}
+            alt="Caius Dent"
+            style={{ width: "20px", height: "20px", borderRadius: "50%", objectFit: "cover", objectPosition: "center 10%", border: "1.5px solid rgba(249,115,22,0.6)", flexShrink: 0 }}
+            onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+          />
+          Talk to our man, Caius →
+        </button>
       </div>
 
       {/* ═══ CAIUS VIDEO — encouragement card ═══ */}

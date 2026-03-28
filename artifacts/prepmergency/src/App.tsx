@@ -734,6 +734,7 @@ function AppInner() {
                 onQuiz={() => setTab("quiz")}
                 onMissions={() => setTab("missions")}
                 onFacts={() => setTab("facts")}
+                onCaius={() => setTab("caius")}
               />
             )}
             {tab === "browse" && (
