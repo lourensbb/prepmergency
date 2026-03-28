@@ -5,6 +5,7 @@ import type { LessonPlan, GenerateLessonBody } from "@workspace/api-client-react
 import { getSession } from "@/lib/auth";
 import { getRandomOfflineLesson, OFFLINE_LIBRARY } from "@/lib/offline-library";
 import { categoryStyle } from "@/components/LessonCard";
+import type { CaiusMood } from "@/components/MascotSlot";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import Home from "@/pages/Home";
 import Browse from "@/pages/Browse";
@@ -332,6 +333,7 @@ function AppInner() {
   const [proNudgeCount, setProNudgeCount] = useState(0);
   const [showSaveNudge, setShowSaveNudge] = useState(false);
   const [lessonChoices, setLessonChoices] = useState<LessonPickerData | null>(null);
+  const [appCaiusMood, setAppCaiusMood] = useState<CaiusMood>("idle");
   const [showBreakRoom, setShowBreakRoom] = useState(false);
   const fadingIn = useFadeKey(tab);
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem("prepmergency_theme") === "dark");
@@ -735,6 +737,8 @@ function AppInner() {
                 onMissions={() => setTab("missions")}
                 onFacts={() => setTab("facts")}
                 onCaius={() => setTab("caius")}
+                externalMood={appCaiusMood}
+                onMoodReset={() => setAppCaiusMood("idle")}
               />
             )}
             {tab === "browse" && (
@@ -790,6 +794,12 @@ function AppInner() {
                 if (shouldShowSaveNudge()) setShowSaveNudge(true);
               } : undefined}
               onEndLesson={handleEndLesson}
+              onMoodChange={(mood) => {
+                setAppCaiusMood(mood);
+                if (mood === "happy") {
+                  setTimeout(() => setAppCaiusMood("idle"), 4000);
+                }
+              }}
             />
           )}
           {showBreakRoom && (

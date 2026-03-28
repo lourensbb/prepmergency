@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import type { LessonPlan } from "@workspace/api-client-react";
+import type { CaiusMood } from "@/components/MascotSlot";
 import { saveLesson, removeSavedLesson, isSavedLesson } from "@/lib/saved-lessons";
 import { useAuth } from "@/contexts/AuthContext";
 import LogLessonSheet from "./LogLessonSheet";
@@ -88,6 +89,7 @@ interface LessonCardProps {
   onRegenerateCalmer?: () => void;
   onSave?: () => void;
   onEndLesson?: () => void;
+  onMoodChange?: (mood: CaiusMood) => void;
 }
 
 function BookmarkFilledIcon() {
@@ -118,9 +120,20 @@ const VARIANT_PILLS: { key: "support" | "standard" | "extension"; label: string;
   { key: "extension", label: "Extension", color: "#a855f7", bg: "rgba(168,85,247,0.15)", border: "rgba(168,85,247,0.4)" },
 ];
 
-export default function LessonCard({ lesson, source, dbSource, onClose, onNext, nextLoading, onRegenerateCalmer, onSave, onEndLesson }: LessonCardProps) {
+export default function LessonCard({ lesson, source, dbSource, onClose, onNext, nextLoading, onRegenerateCalmer, onSave, onEndLesson, onMoodChange }: LessonCardProps) {
   const { isLoggedIn } = useAuth();
   const containerRef = useRef<HTMLDivElement>(null);
+  const wasLoadingRef = useRef(false);
+
+  useEffect(() => {
+    if (nextLoading && !wasLoadingRef.current) {
+      wasLoadingRef.current = true;
+      onMoodChange?.("thinking");
+    } else if (!nextLoading && wasLoadingRef.current) {
+      wasLoadingRef.current = false;
+      onMoodChange?.("happy");
+    }
+  }, [nextLoading, onMoodChange]);
   const [saved, setSaved] = useState(false);
   const [diffTab, setDiffTab] = useState<DiffTab>("standard");
   const [largeText, setLargeText] = useLargeText();

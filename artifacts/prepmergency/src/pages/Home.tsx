@@ -26,6 +26,8 @@ interface HomeProps {
   onMissions?: () => void;
   onFacts?: () => void;
   onCaius?: () => void;
+  externalMood?: CaiusMood;
+  onMoodReset?: () => void;
 }
 
 const HOW_IT_WORKS = [
@@ -55,7 +57,7 @@ const TEACHER_TIPS = [
 
 const PWA_DISMISSED_KEY = "prepmergency_pwa_dismissed";
 
-export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVoiceMission, onShowOnboarding, onUpgrade, onWatchVideo, onQuiz, onMissions, onFacts, onCaius }: HomeProps) {
+export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVoiceMission, onShowOnboarding, onUpgrade, onWatchVideo, onQuiz, onMissions, onFacts, onCaius, externalMood, onMoodReset }: HomeProps) {
   const { user } = useAuth();
   const usageCount = getAnonymousUsage();
   const lessonsLeft = Math.max(0, FREE_LESSON_LIMIT - usageCount);
@@ -77,6 +79,16 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
   const [rescueMode, setRescueMode] = useState<"idle" | "amber" | "green" | "overlay">("idle");
   const [caiusMood, setCaiusMood] = useState<CaiusMood>("idle");
   const moodTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (externalMood && externalMood !== "idle") {
+      if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
+      setCaiusMood(externalMood);
+    } else if (externalMood === "idle") {
+      setCaiusMood("idle");
+      onMoodReset?.();
+    }
+  }, [externalMood]);
 
   const triggerMoodSequence = (first: CaiusMood, second: CaiusMood, finalMood: CaiusMood = "idle") => {
     if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
@@ -415,8 +427,13 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           visible={rescueMode === "overlay"}
           onDone={() => {
             setRescueMode("idle");
-            triggerMoodSequence("happy", "thankyou");
-            onChaosMode();
+            setCaiusMood("happy");
+            setTimeout(() => {
+              onChaosMode();
+              if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
+              moodTimerRef.current = setTimeout(() => setCaiusMood("thankyou"), 1500);
+              setTimeout(() => setCaiusMood("idle"), 4000);
+            }, 600);
           }}
         />
 

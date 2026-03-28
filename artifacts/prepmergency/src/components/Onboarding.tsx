@@ -261,7 +261,7 @@ export default function Onboarding({ onDone }: OnboardingProps) {
 
       {/* Navigation buttons */}
       <div style={{ display: "flex", gap: "12px", width: "100%", maxWidth: "380px" }}>
-        {step > 0 && (
+        {step > 0 && !isLast && (
           <button
             onClick={handleBack}
             style={{
