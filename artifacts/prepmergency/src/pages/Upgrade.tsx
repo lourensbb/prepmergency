@@ -237,6 +237,26 @@ export default function Upgrade({ onBack }: UpgradeProps) {
         </p>
       </div>
 
+      {/* Caius upgrade nudge */}
+      <div style={{
+        width: "100%",
+        maxWidth: "400px",
+        marginBottom: "20px",
+        display: "flex",
+        justifyContent: "center",
+      }}>
+        <img
+          src={`${import.meta.env.BASE_URL}caius-pointing.png`}
+          alt="Caius Dent pointing — 'Look, you might have to upgrade to get that promotion!'"
+          style={{
+            width: "200px",
+            borderRadius: "16px",
+            display: "block",
+            filter: "drop-shadow(0 4px 20px hsl(var(--primary)/0.25))",
+          }}
+        />
+      </div>
+
       {/* ── 1. MONTHLY SUBSCRIPTION CARD ── */}
       <div style={{
         width: "100%",

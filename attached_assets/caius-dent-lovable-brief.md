@@ -42,6 +42,7 @@ Five images and one video are live in the app:
 | `caius-wait-here.mp4` | Generating screen footer | video — "Wait here… I'll be right back." (context: lesson is being built) |
 | `caius-hmm.mp4` | Voice Emergency — matching screen | video — "Hmmm, let me think about this." (Caius processing the teacher's voice request) |
 | `caius-greet.mp4` | Voice Emergency — idle screen (welcome) | video — "Hi, sorry I'm late — how can I help you?" (plays once on arrival, before teacher taps mic) |
+| `caius-pointing.png` | Upgrade page — between hero and pricing cards | static — winking, pointing, speech bubble: "Look, you might have to upgrade to get that promotion!" (baked text acceptable here) |
 
 > Images from the original ChatGPT filenames have been renamed and moved to `public/` using the naming convention above. The `caius-searching.png` pose has speech bubble text baked in — acceptable for Browse only.
 
