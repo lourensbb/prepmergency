@@ -3,31 +3,39 @@ const BASE = import.meta.env.BASE_URL;
 const IMAGES: Record<string, string> = {
   idle:      `${BASE}caius-dent.jpg`,
   thinking:  `${BASE}caius-thinking.png`,
-  happy:     `${BASE}caius-dent.jpg`,
+  happy:     `${BASE}caius-happy.png`,
+  sorry:     `${BASE}caius-thinking.png`,
 };
 
 const OBJECT_POSITION: Record<string, string> = {
   idle:     "center 10%",
   thinking: "center 15%",
   happy:    "center 10%",
+  sorry:    "center 15%",
 };
 
 const BUBBLES: Record<string, string | null> = {
   idle:     null,
   thinking: "On it…",
   happy:    "Lesson ready!",
+  sorry:    "Sorry…",
 };
 
+export type CaiusMood = "idle" | "thinking" | "happy" | "sorry";
+
 interface MascotSlotProps {
-  mood?: "idle" | "thinking" | "happy";
+  mood?: CaiusMood;
   size?: number;
   className?: string;
+  /** Pass false to suppress the speech bubble even when the mood has one */
+  bubble?: boolean;
 }
 
-export default function MascotSlot({ mood = "idle", size = 120, className }: MascotSlotProps) {
+export default function MascotSlot({ mood = "idle", size = 120, className, bubble = true }: MascotSlotProps) {
   const src      = IMAGES[mood] ?? IMAGES.idle;
   const objPos   = OBJECT_POSITION[mood] ?? "center 10%";
-  const bubble   = BUBBLES[mood];
+  const rawBubble = BUBBLES[mood];
+  const showBubble = bubble && rawBubble !== null;
 
   return (
     <div
@@ -42,7 +50,7 @@ export default function MascotSlot({ mood = "idle", size = 120, className }: Mas
         flexShrink: 0,
         animation: mood === "happy"
           ? "mascot-bounce 0.6s ease 1"
-          : mood === "thinking"
+          : mood === "thinking" || mood === "sorry"
           ? "mascot-tilt 2.2s ease-in-out infinite"
           : "mascot-float 3.2s ease-in-out infinite",
       }}
@@ -65,7 +73,7 @@ export default function MascotSlot({ mood = "idle", size = 120, className }: Mas
         draggable={false}
       />
 
-      {bubble && (
+      {showBubble && (
         <div
           className="cauis-bubble"
           style={{
@@ -86,7 +94,7 @@ export default function MascotSlot({ mood = "idle", size = 120, className }: Mas
             zIndex: 2,
           }}
         >
-          {bubble}
+          {rawBubble}
         </div>
       )}
 

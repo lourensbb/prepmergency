@@ -1,0 +1,59 @@
+Caius Dent — Drop-in Chat Component Package
+Files included
+Components (copy to your `src/components/`)
+`CaiusChat.tsx` — Full chat UI. Use `variant="full"` for a page, `variant="compact"` for embedding.
+`CaiusChatSheet.tsx` — Floating button + slide-in sheet. Just drop `<CaiusChatSheet />` anywhere.
+`ChatMessage.tsx` — Individual message bubble with markdown rendering.
+`MascotSlot.tsx` — Reusable Caius avatar with mood-driven image, animation, and speech bubble.
+`RescueOverlay.tsx` — Panic button overlay with countdown timer.
+Streaming Client (copy to your `src/lib/`)
+`caius-stream.ts` — SSE streaming fetch. Change `CHAT_URL` on line 3 to your own endpoint.
+Edge Function (server-side reference)
+`edge-function.ts` — The Supabase edge function that proxies to Google Gemini with Caius's system prompt. Adapt for your own backend (Claude Haiku, etc.).
+Assets (copy to your `public/`)
+`caius-happy.png` — Used for idle, happy, celebrate, pointing moods
+`caius-thinking.png` — Used for thinking, listening, sorry, sleeping moods
+CSS Animations (add to your global CSS)
+`css/caius-animations.css` — The `@keyframes` and utility classes for float, tilt, bounce, and typing dots.
+Quick Start
+Option A: Floating chat button
+```tsx
+import CaiusChatSheet from "./components/CaiusChatSheet";
+
+// Drop this anywhere in your app layout
+<CaiusChatSheet />
+```
+Option B: Embedded panel
+```tsx
+import CaiusChat from "./components/CaiusChat";
+
+// Inside any container with a set height
+<CaiusChat variant="compact" />
+```
+Wiring to your backend
+In `caius-stream.ts`, change:
+```ts
+const CHAT_URL = `https://your-api.com/chat`;
+```
+Your endpoint must return OpenAI-style SSE:
+```
+data: {"choices":[{"delta":{"content":"Hello"}}]}
+
+data: {"choices":[{"delta":{"content":" there"}}]}
+
+data: [DONE]
+```
+Dependencies
+react, react-dom
+framer-motion
+lucide-react
+react-markdown
+sonner (for toast notifications)
+@radix-ui/react-dialog (for Sheet)
+class-variance-authority, clsx, tailwind-merge
+Tailwind CSS with the shadcn/ui setup
+CSS Variables needed
+```css
+--caius-bubble: 36 40% 93%;  /* light mode */
+--user-bubble: 25 70% 45%;
+```

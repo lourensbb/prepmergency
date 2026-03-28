@@ -28,6 +28,7 @@ import { Script } from "@/pages/Script";
 import FunFacts from "@/pages/FunFacts";
 import Legal from "@/pages/Legal";
 import About from "@/pages/About";
+import CaiusChatSheet from "@/components/CaiusChatSheet";
 
 setAuthTokenGetter(() => getSession()?.token ?? null);
 
@@ -816,6 +817,8 @@ function AppInner() {
           onDismiss={() => setShowSaveNudge(false)}
         />
       )}
+
+      <CaiusChatSheet />
     </div>
   );
 }

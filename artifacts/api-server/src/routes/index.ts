@@ -16,6 +16,7 @@ import shareRouter from "./share";
 import reviewsRouter from "./reviews";
 import funFactsRouter from "./fun-facts";
 import voiceRouter from "./voice";
+import caiusChatRouter from "./caius-chat";
 
 const router: IRouter = Router();
 
@@ -36,5 +37,6 @@ router.use(exportRouter);
 router.use(reviewsRouter);
 router.use(funFactsRouter);
 router.use(voiceRouter);
+router.use(caiusChatRouter);
 
 export default router;

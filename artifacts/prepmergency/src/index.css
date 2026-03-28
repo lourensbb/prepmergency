@@ -1084,3 +1084,9 @@ a:focus-visible {
     border-radius: 16px;
   }
 }
+
+/* ── Caius Chat animations ── */
+@keyframes typing-dot {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
