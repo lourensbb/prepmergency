@@ -69,7 +69,8 @@ Caius is the PrepMergency character mascot — a warm, slightly chaotic young te
 | `caius-dent.jpg` | `idle` | Home hero, Break Room, avatar baseline |
 | `caius-thinking.png` | `thinking` | Generating screen (step 2) |
 | `caius-searching.png` | _(pending: browsing)_ | Browse page (not yet wired) |
-| `caius-encouragement.mp4` | _(video)_ | Home exploration card + Generating screen footer |
+| `caius-encouragement.mp4` | _(video)_ | Home exploration card |
+| `caius-let-me-see.mp4` | _(video)_ | Generating screen footer ("Let me see what I can do for you.") |
 
 **To add a new mood:**
 1. Drop PNG into `public/` named `caius-[mood].png`
