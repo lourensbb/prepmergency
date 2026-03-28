@@ -38,7 +38,8 @@ Five images and one video are live in the app:
 | `caius-thinking.png` | Generating screen (step 2) | `thinking` — chin in hand, looking up, contemplative |
 | `caius-searching.png` | Saved for Browse page (not yet wired) | searching — rummaging in bag, "Hold on, let me have a look" |
 | `caius-encouragement.mp4` | Home page exploration card | video — "Don't worry — you've got this!" (6 sec loop) |
-| `caius-let-me-see.mp4` | Generating screen footer | video — "Let me see what I can do for you." (context: lesson is being built) |
+| `caius-let-me-see.mp4` | Rescue overlay (2.5s countdown) | video — "Let me see what I can do for you." (Caius accepts the mission) |
+| `caius-wait-here.mp4` | Generating screen footer | video — "Wait here… I'll be right back." (context: lesson is being built) |
 
 > Images from the original ChatGPT filenames have been renamed and moved to `public/` using the naming convention above. The `caius-searching.png` pose has speech bubble text baked in — acceptable for Browse only.
 

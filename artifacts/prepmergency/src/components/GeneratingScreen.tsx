@@ -10,7 +10,7 @@ const GENERATING_STEPS = [
 const STEP_DURATION = 2200;
 const FADE_DURATION = 400;
 
-const VIDEO_SRC = `${import.meta.env.BASE_URL}caius-let-me-see.mp4`;
+const VIDEO_SRC = `${import.meta.env.BASE_URL}caius-wait-here.mp4`;
 
 export default function GeneratingScreen() {
   const [activeStep, setActiveStep] = useState(0);

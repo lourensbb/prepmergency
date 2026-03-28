@@ -141,20 +141,40 @@ export default function RescueOverlay({ visible, onDone }: RescueOverlayProps) {
           animation: "rescuePulse 2s ease-in-out infinite",
         }} />
 
-        {/* Icon */}
+        {/* Caius video — "Let me see what I can do for you" */}
         <div style={{
-          fontSize: "72px",
-          lineHeight: 1,
-          marginBottom: "28px",
-          animation: "rescueIconPulse 1.4s ease-in-out infinite",
           position: "relative",
           zIndex: 1,
+          marginBottom: "20px",
+          width: "190px",
+          borderRadius: "14px",
+          overflow: "hidden",
+          boxShadow: "0 0 0 2px rgba(34,197,94,0.35), 0 4px 24px rgba(0,0,0,0.5)",
         }}>
-          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-            <rect x="4" y="4" width="36" height="36" rx="8" fill="white" opacity="0.15"/>
-            <rect x="19" y="10" width="6" height="24" rx="3" fill="white"/>
-            <rect x="10" y="19" width="24" height="6" rx="3" fill="white"/>
-          </svg>
+          <video
+            src={`${import.meta.env.BASE_URL}caius-let-me-see.mp4`}
+            autoPlay
+            muted
+            playsInline
+            style={{ width: "100%", display: "block", maxHeight: "160px", objectFit: "cover" }}
+          />
+          <div style={{
+            position: "absolute",
+            bottom: "7px",
+            left: "9px",
+            display: "flex",
+            alignItems: "center",
+            gap: "5px",
+          }}>
+            <img
+              src={`${import.meta.env.BASE_URL}caius-dent.jpg`}
+              alt="Caius"
+              style={{ width: "20px", height: "20px", borderRadius: "50%", objectFit: "cover", objectPosition: "center 10%", border: "1.5px solid rgba(34,197,94,0.7)" }}
+            />
+            <span style={{ fontSize: "10px", fontWeight: 700, color: "#fff", textShadow: "0 1px 4px rgba(0,0,0,0.7)" }}>
+              Caius Dent
+            </span>
+          </div>
         </div>
 
         {/* Headline */}
