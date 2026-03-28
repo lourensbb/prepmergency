@@ -75,6 +75,7 @@ Caius is the PrepMergency character mascot — a warm, slightly chaotic young te
 | `caius-hmm.mp4` | _(video)_ | Voice Emergency matching screen ("Hmmm, let me think about this.") |
 | `caius-greet.mp4` | _(video)_ | Voice Emergency idle screen ("Hi, sorry I'm late — how can I help you?") |
 | `caius-pointing.png` | `pointing` | Upgrade page hero nudge (winking, pointing at teacher) |
+| `caius-subscribe.png` | _(subscribe)_ | ProNudge + SaveNudge banner header (intense close-up, "It is time — you have to subscribe") |
 
 **To add a new mood:**
 1. Drop PNG into `public/` named `caius-[mood].png`

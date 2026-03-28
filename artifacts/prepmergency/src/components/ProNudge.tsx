@@ -53,6 +53,8 @@ function markSaveNudgeShown() {
   try { sessionStorage.setItem(SAVE_SESSION_KEY, "1"); } catch {}
 }
 
+const CAIUS_SUBSCRIBE = `${import.meta.env.BASE_URL}caius-subscribe.png`;
+
 export function SaveNudge({ onUpgrade, onDismiss }: SaveNudgeProps) {
   markSaveNudgeShown();
 
@@ -76,10 +78,24 @@ export function SaveNudge({ onUpgrade, onDismiss }: SaveNudgeProps) {
         background: "hsl(var(--card))",
         borderTop: "1px solid hsl(var(--border))",
         borderRadius: "20px 20px 0 0",
-        padding: "24px 24px 36px",
+        overflow: "hidden",
         maxWidth: "480px",
         margin: "0 auto",
       }}>
+        {/* Caius banner */}
+        <div style={{ position: "relative", height: "120px", overflow: "hidden" }}>
+          <img
+            src={CAIUS_SUBSCRIBE}
+            alt="Caius says: It is time — you have to subscribe to get the full benefits"
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 15%", display: "block" }}
+          />
+          <div style={{
+            position: "absolute",
+            inset: 0,
+            background: "linear-gradient(to bottom, transparent 40%, hsl(var(--card)) 100%)",
+          }} />
+        </div>
+        <div style={{ padding: "0 24px 36px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "14px" }}>
           <div style={{ flex: 1 }}>
             <p style={{
@@ -155,6 +171,7 @@ export function SaveNudge({ onUpgrade, onDismiss }: SaveNudgeProps) {
             Maybe later
           </button>
         </div>
+        </div>{/* end inner padding div */}
       </div>
     </>
   );
@@ -185,10 +202,24 @@ export default function ProNudge({ lessonCount, onUpgrade, onDismiss }: ProNudge
         background: "hsl(var(--card))",
         borderTop: "1px solid hsl(var(--border))",
         borderRadius: "20px 20px 0 0",
-        padding: "24px 24px 36px",
+        overflow: "hidden",
         maxWidth: "480px",
         margin: "0 auto",
       }}>
+        {/* Caius banner */}
+        <div style={{ position: "relative", height: "120px", overflow: "hidden" }}>
+          <img
+            src={CAIUS_SUBSCRIBE}
+            alt="Caius says: It is time — you have to subscribe to get the full benefits"
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 15%", display: "block" }}
+          />
+          <div style={{
+            position: "absolute",
+            inset: 0,
+            background: "linear-gradient(to bottom, transparent 40%, hsl(var(--card)) 100%)",
+          }} />
+        </div>
+        <div style={{ padding: "0 24px 36px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "14px" }}>
           <div style={{ flex: 1 }}>
             <p style={{
@@ -264,6 +295,7 @@ export default function ProNudge({ lessonCount, onUpgrade, onDismiss }: ProNudge
             Maybe later
           </button>
         </div>
+        </div>{/* end inner padding div */}
       </div>
     </>
   );
