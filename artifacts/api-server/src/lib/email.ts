@@ -5,6 +5,24 @@ const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
   : null;
 
+// Falls back to Resend's shared sender until prepmergency.com is verified at resend.com/domains
+const FROM_ADDRESS =
+  process.env.RESEND_FROM_EMAIL ?? "PrepMergency <onboarding@resend.dev>";
+const APP_URL = "https://prepmergency.com";
+
+async function safeSend(payload: Parameters<Resend["emails"]["send"]>[0]): Promise<void> {
+  if (!resend) return;
+  const { data, error } = await resend.emails.send(payload);
+  if (error) {
+    logger.error(
+      { error, to: payload.to, subject: payload.subject },
+      "[Resend] Email send failed — check domain verification at resend.com/domains"
+    );
+    throw new Error(`Resend error: ${error.message}`);
+  }
+  logger.info({ id: data?.id, to: payload.to, subject: payload.subject }, "[Resend] Email sent");
+}
+
 export async function sendOTPEmail(
   to: string,
   name: string,
@@ -15,8 +33,8 @@ export async function sendOTPEmail(
     return;
   }
 
-  await resend.emails.send({
-    from: "PrepMergency <hello@prepmergency.com>",
+  await safeSend({
+    from: FROM_ADDRESS,
     to,
     subject: `Your PrepMergency login code: ${otp}`,
     html: `
@@ -49,8 +67,8 @@ export async function sendWelcomeEmail(
     return;
   }
 
-  await resend.emails.send({
-    from: "PrepMergency <hello@prepmergency.com>",
+  await safeSend({
+    from: FROM_ADDRESS,
     to,
     subject: "Welcome to PrepMergency — emergency lessons, sorted ⚡",
     html: `
@@ -69,7 +87,7 @@ export async function sendWelcomeEmail(
           Tap <strong style="color: #FF6B35;">I need a lesson NOW</strong> for an instant activity, or choose your situation for a tailored AI-generated lesson.
         </p>
         <div style="text-align: center; margin-bottom: 32px;">
-          <a href="https://lesson-generator.replit.app" style="display: inline-block; background: #FF6B35; color: #fff; font-weight: 700; font-size: 16px; padding: 14px 28px; border-radius: 12px; text-decoration: none;">
+          <a href="${APP_URL}" style="display: inline-block; background: #FF6B35; color: #fff; font-weight: 700; font-size: 16px; padding: 14px 28px; border-radius: 12px; text-decoration: none;">
             Open PrepMergency ⚡
           </a>
         </div>

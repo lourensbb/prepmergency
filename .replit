@@ -55,5 +55,7 @@ channel = "stable-25_05"
 [userenv.shared]
 SKOOL_COMMUNITY_URL = "https://www.skool.com/prepmergency-1067"
 PAYFAST_SANDBOX = "true"
+KIT_FREE_TAG_ID = "18153849"
+KIT_PRO_TAG_ID = "18153850"
 
 [userenv.development]
