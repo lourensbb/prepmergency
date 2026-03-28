@@ -145,6 +145,11 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
   const [wisdomAction, setWisdomAction] = useState<string | null>(null);
   const [wisdomReply, setWisdomReply] = useState<string | null>(null);
   const [wisdomLoading, setWisdomLoading] = useState(false);
+  type MCQQuestion = { id: number; question: string; optionA: string; optionB: string; optionC: string; optionD: string; correctAnswer: string; explanation: string };
+  const [mcqQuestions, setMcqQuestions] = useState<MCQQuestion[] | null>(null);
+  const [mcqLoading, setMcqLoading] = useState(false);
+  const [mcqAnswers, setMcqAnswers] = useState<Record<number, string>>({});
+  const [mcqOpen, setMcqOpen] = useState(false);
 
   const fetchWisdomReply = async (action: "Deepen" | "Polish Script" | "Fresh Twist" | "Coach Tip") => {
     if (wisdomLoading) return;
@@ -173,6 +178,26 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
     } finally {
       setWisdomLoading(false);
     }
+  };
+
+  const fetchMCQ = async () => {
+    if (mcqOpen && mcqQuestions) { setMcqOpen(false); return; }
+    if (mcqOpen) { setMcqOpen(false); return; }
+    if (mcqLoading) return;
+    if (mcqQuestions) { setMcqOpen(true); return; }
+    setMcqLoading(true);
+    try {
+      const cat = encodeURIComponent(lesson.category ?? "");
+      const res = await fetch(`${getApiBase()}/api/mcq/questions?category=${cat}&limit=3`);
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.questions) && data.questions.length > 0) {
+          setMcqQuestions(data.questions);
+          setMcqOpen(true);
+        }
+      }
+    } catch { /* silent */ }
+    setMcqLoading(false);
   };
 
   const fetchClaudeTips = async () => {
@@ -219,6 +244,10 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
     setWisdomAction(null);
     setWisdomReply(null);
     setWisdomLoading(false);
+    setMcqQuestions(null);
+    setMcqLoading(false);
+    setMcqAnswers({});
+    setMcqOpen(false);
     const slug = lessonSlug(lesson);
     fetchLessonRating(slug)
       .then(setRating)
@@ -1282,6 +1311,101 @@ export default function LessonCard({ lesson, source, dbSource, onClose, onNext, 
             </div>
           )}
         </div>
+        )}
+
+        {/* ── MCQ Practice — step 3 ── */}
+        {stepsRevealed >= 3 && (
+          <div className="lc-step-in" data-print-hide style={{ marginBottom: "20px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
+              <span style={{ fontSize: "13px", fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "hsl(var(--muted-foreground))" }}>
+                Practice Quiz
+              </span>
+              <span style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", color: "hsl(var(--primary))", background: "hsl(var(--primary)/0.1)", padding: "2px 6px", borderRadius: "6px" }}>
+                {lesson.category ?? "MCQ"}
+              </span>
+            </div>
+            <button
+              onClick={fetchMCQ}
+              disabled={mcqLoading}
+              aria-label={mcqOpen ? "Hide practice questions" : "Load practice quiz questions"}
+              style={{
+                width: "100%", padding: "10px 14px", borderRadius: "12px",
+                border: `1px solid ${mcqOpen ? "hsl(var(--primary)/0.4)" : "hsl(var(--border))"}`,
+                backgroundColor: mcqOpen ? "hsl(var(--primary)/0.08)" : "transparent",
+                color: mcqOpen ? "hsl(var(--primary))" : "hsl(var(--muted-foreground))",
+                fontSize: "13px", fontWeight: 700, cursor: mcqLoading ? "wait" : "pointer",
+                display: "flex", alignItems: "center", justifyContent: "center", gap: "6px",
+                transition: "all 0.15s", WebkitTapHighlightColor: "transparent",
+              }}
+            >
+              {mcqLoading ? "Loading questions…" : mcqOpen ? "▲ Hide practice questions" : "🎯 Practice with 3 quiz questions"}
+            </button>
+            {mcqOpen && mcqQuestions && mcqQuestions.length > 0 && (
+              <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "16px" }}>
+                {mcqQuestions.map((q, qi) => {
+                  const chosen = mcqAnswers[q.id];
+                  const isCorrect = chosen === q.correctAnswer;
+                  const opts: [string, string][] = [["A", q.optionA], ["B", q.optionB], ["C", q.optionC], ["D", q.optionD]];
+                  return (
+                    <div key={q.id} style={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "14px", padding: "14px 14px 10px", position: "relative" }}>
+                      <p style={{ fontSize: "14px", fontWeight: 700, lineHeight: 1.5, margin: "0 0 10px", color: "hsl(var(--foreground))" }}>
+                        <span style={{ color: "hsl(var(--primary))", marginRight: "6px" }}>Q{qi + 1}.</span>
+                        {q.question}
+                      </p>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                        {opts.map(([letter, text]) => {
+                          const isChosen = chosen === letter;
+                          const isCorrectOpt = letter === q.correctAnswer;
+                          let bg = "transparent";
+                          let borderColor = "hsl(var(--border))";
+                          let color = "hsl(var(--foreground))";
+                          if (chosen) {
+                            if (isCorrectOpt) { bg = "rgba(34,197,94,0.12)"; borderColor = "rgba(34,197,94,0.5)"; color = "#22c55e"; }
+                            else if (isChosen) { bg = "rgba(239,68,68,0.1)"; borderColor = "rgba(239,68,68,0.4)"; color = "#f87171"; }
+                            else { color = "hsl(var(--muted-foreground))"; }
+                          }
+                          return (
+                            <button
+                              key={letter}
+                              disabled={!!chosen}
+                              onClick={() => setMcqAnswers(a => ({ ...a, [q.id]: letter }))}
+                              style={{
+                                width: "100%", textAlign: "left", padding: "8px 12px", borderRadius: "10px",
+                                border: `1px solid ${borderColor}`, background: bg, color,
+                                fontSize: "13px", fontWeight: isChosen || (chosen && isCorrectOpt) ? 700 : 500,
+                                cursor: chosen ? "default" : "pointer", transition: "all 0.15s",
+                                WebkitTapHighlightColor: "transparent", display: "flex", gap: "8px", alignItems: "flex-start",
+                              }}
+                            >
+                              <span style={{ fontWeight: 800, flexShrink: 0, opacity: chosen && !isChosen && !isCorrectOpt ? 0.4 : 1 }}>{letter}.</span>
+                              <span style={{ lineHeight: 1.4, opacity: chosen && !isChosen && !isCorrectOpt ? 0.5 : 1 }}>{text}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {chosen && (
+                        <div style={{ marginTop: "10px", padding: "8px 12px", borderRadius: "10px", background: isCorrect ? "rgba(34,197,94,0.08)" : "rgba(239,68,68,0.07)", borderTop: `1px solid ${isCorrect ? "rgba(34,197,94,0.2)" : "rgba(239,68,68,0.2)"}` }}>
+                          <p style={{ margin: 0, fontSize: "13px", fontWeight: 700, color: isCorrect ? "#22c55e" : "#f87171" }}>
+                            {isCorrect ? "✓ Correct!" : `✗ Correct answer: ${q.correctAnswer}`}
+                          </p>
+                          {q.explanation && (
+                            <p style={{ margin: "4px 0 0", fontSize: "12px", lineHeight: 1.5, color: "hsl(var(--muted-foreground))" }}>
+                              {q.explanation}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+                {Object.keys(mcqAnswers).length === mcqQuestions.length && (
+                  <p style={{ textAlign: "center", fontSize: "13px", fontWeight: 700, color: "hsl(var(--primary))", margin: "4px 0 0" }}>
+                    {mcqQuestions.filter(q => mcqAnswers[q.id] === q.correctAnswer).length} / {mcqQuestions.length} correct — visit the MCQ Quiz tab for more!
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
         )}
 
         {/* Share — step 3 */}
