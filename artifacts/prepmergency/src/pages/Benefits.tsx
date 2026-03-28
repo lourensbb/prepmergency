@@ -4,7 +4,7 @@ import { claimFreeCredits } from "@/lib/auth";
 const PRO_FEATURES = [
   { title: "Unlimited AI lessons", desc: "Generate as many as you need — no caps, ever." },
   { title: "Voice Emergency mode", desc: "Speak your crisis, get a lesson in 60 seconds." },
-  { title: "Galaxy MCQ quiz engine", desc: "Run live multiplayer quizzes with your class." },
+  { title: "PrepMergency MCQ quiz engine", desc: "Run live multiplayer quizzes with your class." },
   { title: "All 26 offline Missions", desc: "Full library works without internet." },
   { title: "Full lesson library", desc: "Save, search, and reuse every lesson forever." },
   { title: "Lifetime updates", desc: "Every new feature, free — no subscription." },

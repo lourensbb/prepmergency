@@ -75,7 +75,7 @@ const SLIDES = [
   },
   {
     color: "#a855f7",
-    title: "Galaxy MCQ",
+    title: "PrepMergency MCQ",
     body: "Turn any topic into a multiplayer quiz with XP and levels.",
   },
 ];

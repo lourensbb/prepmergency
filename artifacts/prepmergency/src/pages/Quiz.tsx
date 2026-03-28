@@ -416,7 +416,7 @@ export default function Quiz({ onSignIn }: QuizProps) {
                 transition: "all 0.15s",
               }}
             >
-              {tab === "quiz" ? "Galaxy MCQ" : "My Sources"}
+              {tab === "quiz" ? "MCQ Quiz" : "My Sources"}
             </button>
           ))}
         </div>
@@ -904,7 +904,7 @@ function StartScreen({
             margin: 0,
             letterSpacing: "-0.02em",
           }}>
-            Galaxy MCQ
+            PrepMergency MCQ
           </h1>
         </div>
         <p style={{ color: "hsl(var(--muted-foreground))", fontSize: "14px", margin: 0 }}>

@@ -55,7 +55,7 @@ const DEFAULT_CONFIG: PayFastConfig = {
 const FEATURES = [
   { label: "Unlimited AI lesson generation" },
   { label: "Voice Emergency — speak your crisis" },
-  { label: "Galaxy MCQ multiplayer quiz engine" },
+  { label: "PrepMergency MCQ multiplayer quiz engine" },
   { label: "All 26 offline Missions — no internet needed" },
   { label: "Full lesson library & community access" },
   { label: "All future updates included" },
