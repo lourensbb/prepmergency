@@ -207,7 +207,7 @@ The following is derived from explicit references in the planning archive plus i
 
 | ID | Content Set | Claimed Count | Verification Method | Pass Criteria | Status |
 |----|------------|--------------|-------------------|---------------|--------|
-| C01 | Offline library activities | 30 | Count rows in `offline-library.ts` or Library tab | Exactly 30 unique activities | |
+| C01 | Offline library activities | 30 | Count rows in `offline-library.ts` or Library tab | Exactly 30 unique activities (confirmed ✅) | |
 | C02 | Standard Missions | 26 | Count in Missions tab | Exactly 26 missions listed | |
 | C03 | Dual-Tech Missions | 10 | Count in Missions tab | Exactly 10 dual-tech missions | |
 | C04 | MCQ questions | ≥322 (scratchpad) / 41 (README) | `SELECT COUNT(*) FROM mcq_questions` | Count matches whichever figure is current; README updated to match | |
