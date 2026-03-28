@@ -90,16 +90,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
     }
   }, [externalMood]);
 
-  const triggerMoodSequence = (first: CaiusMood, second: CaiusMood, finalMood: CaiusMood = "idle") => {
-    if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
-    setCaiusMood(first);
-    moodTimerRef.current = setTimeout(() => {
-      setCaiusMood(second);
-      moodTimerRef.current = setTimeout(() => {
-        setCaiusMood(finalMood);
-      }, 2000);
-    }, 1500);
-  };
+
   const [videoMuted, setVideoMuted] = useState(true);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -428,12 +419,10 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           onDone={() => {
             setRescueMode("idle");
             setCaiusMood("happy");
-            setTimeout(() => {
-              onChaosMode();
-              if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
-              moodTimerRef.current = setTimeout(() => setCaiusMood("thankyou"), 1500);
-              setTimeout(() => setCaiusMood("idle"), 4000);
-            }, 600);
+            if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
+            moodTimerRef.current = setTimeout(() => setCaiusMood("thankyou"), 1000);
+            setTimeout(() => setCaiusMood("idle"), 3000);
+            onChaosMode();
           }}
         />
 

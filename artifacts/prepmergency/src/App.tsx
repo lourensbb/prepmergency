@@ -770,6 +770,45 @@ function AppInner() {
         )}
       </div>
 
+      {activeLesson && appCaiusMood !== "idle" && (
+        <div
+          style={{
+            position: "absolute",
+            top: "58px",
+            right: "14px",
+            zIndex: 60,
+            display: "flex",
+            alignItems: "center",
+            gap: "7px",
+            background: "hsl(var(--card))",
+            border: "1px solid hsl(var(--border))",
+            borderRadius: "20px",
+            padding: "5px 10px 5px 6px",
+            boxShadow: "0 2px 12px rgba(0,0,0,0.12)",
+            pointerEvents: "none",
+            animation: "caiusBadgePop 0.2s ease",
+          }}
+        >
+          <style>{`@keyframes caiusBadgePop { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }`}</style>
+          <img
+            src={`${import.meta.env.BASE_URL}${
+              appCaiusMood === "thinking" ? "caius-thinking.png"
+              : appCaiusMood === "happy" ? "caius-happy.png"
+              : appCaiusMood === "thankyou" ? "caius-pointing.png"
+              : "caius-happy.png"
+            }`}
+            alt="Caius"
+            style={{ width: "26px", height: "26px", borderRadius: "50%", objectFit: "cover", objectPosition: "center 10%" }}
+          />
+          <span style={{ fontSize: "12px", fontWeight: 600, color: "hsl(var(--foreground))", whiteSpace: "nowrap" }}>
+            {appCaiusMood === "thinking" ? "On it…"
+              : appCaiusMood === "happy" ? "Got it!"
+              : appCaiusMood === "thankyou" ? "There you go!"
+              : ""}
+          </span>
+        </div>
+      )}
+
       {activeLesson && (
         <div
           style={{
