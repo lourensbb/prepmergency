@@ -47,3 +47,6 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# AI-generated reference assets (development only)
+attached_assets/
