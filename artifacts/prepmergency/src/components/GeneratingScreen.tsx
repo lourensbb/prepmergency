@@ -183,7 +183,7 @@ export default function GeneratingScreen() {
           gap: "6px",
         }}>
           <img
-            src={`${import.meta.env.BASE_URL}caius-dent.jpg`}
+            src={`${import.meta.env.BASE_URL}caius-happy.png`}
             alt="Caius"
             style={{ width: "22px", height: "22px", borderRadius: "50%", objectFit: "cover", objectPosition: "center 10%", border: "1.5px solid rgba(255,255,255,0.6)" }}
           />

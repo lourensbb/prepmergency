@@ -1,7 +1,7 @@
 const BASE = import.meta.env.BASE_URL;
 
 const IMAGES: Record<string, string> = {
-  idle:      `${BASE}caius-dent.jpg`,
+  idle:      `${BASE}caius-happy.png`,
   thinking:  `${BASE}caius-thinking.png`,
   happy:     `${BASE}caius-happy.png`,
   sorry:     `${BASE}caius-thinking.png`,

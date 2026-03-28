@@ -167,7 +167,7 @@ export default function RescueOverlay({ visible, onDone }: RescueOverlayProps) {
             gap: "5px",
           }}>
             <img
-              src={`${import.meta.env.BASE_URL}caius-dent.jpg`}
+              src={`${import.meta.env.BASE_URL}caius-happy.png`}
               alt="Caius"
               style={{ width: "20px", height: "20px", borderRadius: "50%", objectFit: "cover", objectPosition: "center 10%", border: "1.5px solid rgba(34,197,94,0.7)" }}
             />
