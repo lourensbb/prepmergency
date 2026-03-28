@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import MascotSlot from "./MascotSlot";
 
 const GENERATING_STEPS = [
@@ -10,9 +10,12 @@ const GENERATING_STEPS = [
 const STEP_DURATION = 2200;
 const FADE_DURATION = 400;
 
+const VIDEO_SRC = `${import.meta.env.BASE_URL}caius-encouragement.mp4`;
+
 export default function GeneratingScreen() {
   const [activeStep, setActiveStep] = useState(0);
   const [stepVisible, setStepVisible] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     let step = 0;
@@ -150,6 +153,49 @@ export default function GeneratingScreen() {
             </div>
           );
         })}
+      </div>
+
+      {/* Caius encouragement video — plays while teacher waits */}
+      <div style={{
+        marginTop: "32px",
+        width: "100%",
+        maxWidth: "260px",
+        borderRadius: "16px",
+        overflow: "hidden",
+        position: "relative",
+        boxShadow: "0 2px 16px hsl(24 30% 50% / 0.12)",
+      }}>
+        <video
+          ref={videoRef}
+          src={VIDEO_SRC}
+          autoPlay
+          muted
+          loop
+          playsInline
+          style={{ width: "100%", display: "block", maxHeight: "220px", objectFit: "cover" }}
+        />
+        <div style={{
+          position: "absolute",
+          bottom: "8px",
+          left: "10px",
+          display: "flex",
+          alignItems: "center",
+          gap: "6px",
+        }}>
+          <img
+            src={`${import.meta.env.BASE_URL}caius-dent.jpg`}
+            alt="Caius"
+            style={{ width: "22px", height: "22px", borderRadius: "50%", objectFit: "cover", objectPosition: "center 10%", border: "1.5px solid rgba(255,255,255,0.6)" }}
+          />
+          <span style={{
+            fontSize: "11px",
+            fontWeight: 700,
+            color: "#fff",
+            textShadow: "0 1px 4px rgba(0,0,0,0.6)",
+          }}>
+            Caius Dent
+          </span>
+        </div>
       </div>
 
       <style>{`

@@ -74,7 +74,9 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
   });
   const [hasScrolled, setHasScrolled] = useState(false);
   const [rescueMode, setRescueMode] = useState<"idle" | "amber" | "green" | "overlay">("idle");
+  const [videoMuted, setVideoMuted] = useState(true);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const encourageVideoRef = useRef<HTMLVideoElement>(null);
   const todaysTip = TEACHER_TIPS[Math.floor(Date.now() / 86400000) % TEACHER_TIPS.length];
 
   useEffect(() => {
@@ -474,6 +476,97 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
       {/* ═══ VOICE EMERGENCY ═══ */}
       <div className="pm-anim" style={{ animationDelay: "360ms", width: "100%", maxWidth: "var(--pm-container-width)", marginBottom: "16px", zIndex: 1 }}>
         <VoiceEmergency onVoiceMission={onVoiceMission} compact />
+      </div>
+
+      {/* ═══ CAIUS VIDEO — encouragement card ═══ */}
+      <div className="pm-anim" style={{ animationDelay: "380ms", width: "100%", maxWidth: "var(--pm-container-width)", marginBottom: "16px", zIndex: 1 }}>
+        <div style={{
+          borderRadius: "18px",
+          overflow: "hidden",
+          background: "hsl(var(--card))",
+          boxShadow: "0 2px 16px hsl(24 30% 50% / 0.10)",
+          position: "relative",
+        }}>
+          <video
+            ref={encourageVideoRef}
+            src={`${import.meta.env.BASE_URL}caius-encouragement.mp4`}
+            autoPlay
+            muted={videoMuted}
+            loop
+            playsInline
+            style={{
+              width: "100%",
+              display: "block",
+              maxHeight: "260px",
+              objectFit: "cover",
+            }}
+          />
+          {/* Mute toggle */}
+          <button
+            onClick={() => {
+              const newMuted = !videoMuted;
+              setVideoMuted(newMuted);
+              if (encourageVideoRef.current) {
+                encourageVideoRef.current.muted = newMuted;
+              }
+            }}
+            style={{
+              position: "absolute",
+              bottom: "10px",
+              right: "10px",
+              background: "rgba(0,0,0,0.55)",
+              border: "none",
+              borderRadius: "50%",
+              width: "36px",
+              height: "36px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: "pointer",
+              WebkitTapHighlightColor: "transparent",
+              backdropFilter: "blur(4px)",
+              color: "#fff",
+              fontSize: "15px",
+              flexShrink: 0,
+            }}
+            aria-label={videoMuted ? "Unmute Caius" : "Mute Caius"}
+          >
+            {videoMuted ? "🔇" : "🔊"}
+          </button>
+          {/* Label strip */}
+          <div style={{
+            position: "absolute",
+            bottom: "10px",
+            left: "12px",
+            display: "flex",
+            alignItems: "center",
+            gap: "7px",
+          }}>
+            <img
+              src={`${import.meta.env.BASE_URL}caius-dent.jpg`}
+              alt="Caius"
+              style={{ width: "26px", height: "26px", borderRadius: "50%", objectFit: "cover", objectPosition: "center 10%", border: "1.5px solid rgba(255,255,255,0.6)" }}
+            />
+            <span style={{
+              fontSize: "12px",
+              fontWeight: 700,
+              color: "#fff",
+              textShadow: "0 1px 4px rgba(0,0,0,0.5)",
+              letterSpacing: "0.02em",
+            }}>
+              Caius Dent
+            </span>
+            {videoMuted && (
+              <span style={{
+                fontSize: "11px",
+                color: "rgba(255,255,255,0.75)",
+                textShadow: "0 1px 4px rgba(0,0,0,0.5)",
+              }}>
+                · tap to unmute
+              </span>
+            )}
+          </div>
+        </div>
       </div>
 
       {/* ═══ HOW IT WORKS ═══ */}
