@@ -56,7 +56,7 @@ export default function MascotSlot({ mood = "idle", size = 120, className, bubbl
         tabIndex={0}
         aria-label="Meet Caius Dent"
         onClick={() => setOpen(true)}
-        onKeyDown={e => { if (e.key === "Enter" || e.key === " ") setOpen(true); }}
+        onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(true); } }}
         style={{
           display: "inline-flex",
           alignItems: "center",
@@ -157,6 +157,9 @@ export default function MascotSlot({ mood = "idle", size = 120, className, bubbl
       {/* ── Lightbox overlay ── */}
       {open && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Caius Dent"
           onClick={() => setOpen(false)}
           style={{
             position: "fixed",
@@ -184,7 +187,7 @@ export default function MascotSlot({ mood = "idle", size = 120, className, bubbl
               style={{
                 width: "min(340px, 82vw)",
                 height: "min(340px, 82vw)",
-                borderRadius: "20px",
+                borderRadius: "16px",
                 objectFit: "cover",
                 objectPosition: "center 10%",
                 boxShadow: "0 8px 48px rgba(0,0,0,0.45)",
