@@ -286,9 +286,10 @@ function SessionHistory() {
 interface VoiceEmergencyProps {
   onVoiceMission?: (mission: StandardMission) => void;
   compact?: boolean;
+  onMoodChange?: (mood: "idle" | "thinking" | "happy" | "sorry" | "thankyou") => void;
 }
 
-export default function VoiceEmergency({ onVoiceMission, compact = false }: VoiceEmergencyProps) {
+export default function VoiceEmergency({ onVoiceMission, compact = false, onMoodChange }: VoiceEmergencyProps) {
   const [screen, setScreen] = useState<VoiceScreen>(
     hasSpeechSupport() ? "idle" : "fallback"
   );
@@ -313,6 +314,7 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
 
   const matchMissions = useCallback(async (text: string) => {
     setScreen("matching");
+    onMoodChange?.("thinking");
     try {
       const res = await fetch(`${getApiBase()}/api/voice-missions`, {
         method: "POST",
@@ -324,11 +326,13 @@ export default function VoiceEmergency({ onVoiceMission, compact = false }: Voic
       setMissions(matched);
       saveSession({ transcript: text, timestamp: Date.now(), missions: matched });
       setScreen("results");
+      onMoodChange?.("happy");
     } catch {
       setMissions([]);
       setScreen("results");
+      onMoodChange?.("happy");
     }
-  }, []);
+  }, [onMoodChange]);
 
   const startListening = useCallback(() => {
     const SR = window.SpeechRecognition ?? window.webkitSpeechRecognition;

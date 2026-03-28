@@ -165,19 +165,20 @@ export default function Onboarding({ onDone }: OnboardingProps) {
         style={{
           position: "absolute",
           top: "20px",
-          right: "20px",
-          background: "none",
-          border: "none",
+          right: "16px",
+          background: "hsl(var(--card))",
+          border: "1px solid hsl(var(--border))",
+          borderRadius: "20px",
           color: "hsl(var(--muted-foreground))",
           fontSize: "13px",
-          fontWeight: 600,
+          fontWeight: 700,
           cursor: "pointer",
-          padding: "8px 12px",
+          padding: "6px 14px",
           WebkitTapHighlightColor: "transparent",
-          opacity: 0.7,
+          letterSpacing: "0.02em",
         }}
       >
-        Skip
+        Skip →
       </button>
 
       {/* Slide content */}

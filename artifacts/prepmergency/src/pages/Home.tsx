@@ -7,7 +7,7 @@ import ShareRow from "@/components/ShareRow";
 import AppRating from "@/components/AppRating";
 import ReferralCard from "@/components/ReferralCard";
 import RescueOverlay from "@/components/RescueOverlay";
-import MascotSlot from "@/components/MascotSlot";
+import MascotSlot, { type CaiusMood } from "@/components/MascotSlot";
 import type { StandardMission } from "@/lib/missions-library";
 
 const API_BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -75,6 +75,19 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
   });
   const [hasScrolled, setHasScrolled] = useState(false);
   const [rescueMode, setRescueMode] = useState<"idle" | "amber" | "green" | "overlay">("idle");
+  const [caiusMood, setCaiusMood] = useState<CaiusMood>("idle");
+  const moodTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const triggerMoodSequence = (first: CaiusMood, second: CaiusMood, finalMood: CaiusMood = "idle") => {
+    if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
+    setCaiusMood(first);
+    moodTimerRef.current = setTimeout(() => {
+      setCaiusMood(second);
+      moodTimerRef.current = setTimeout(() => {
+        setCaiusMood(finalMood);
+      }, 2000);
+    }, 1500);
+  };
   const [videoMuted, setVideoMuted] = useState(true);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -284,7 +297,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           }}>
             {/* Caius Dent — mascot hero portrait */}
             <div style={{ marginBottom: "8px" }}>
-              <MascotSlot mood="idle" size={110} />
+              <MascotSlot mood={caiusMood} size={110} />
             </div>
 
             {/* Greeting line */}
@@ -331,6 +344,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
             ref={panicRef}
             onClick={() => {
               if (rescueMode !== "idle") return;
+              setCaiusMood("thinking");
               setRescueMode("amber");
               setTimeout(() => setRescueMode("green"), 600);
               setTimeout(() => setRescueMode("overlay"), 1200);
@@ -401,6 +415,7 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
           visible={rescueMode === "overlay"}
           onDone={() => {
             setRescueMode("idle");
+            triggerMoodSequence("happy", "thankyou");
             onChaosMode();
           }}
         />
@@ -478,7 +493,17 @@ export default function Home({ onChaosMode, onBrowse, onSignIn, isLoggedIn, onVo
 
       {/* ═══ VOICE EMERGENCY ═══ */}
       <div className="pm-anim" style={{ animationDelay: "360ms", width: "100%", maxWidth: "var(--pm-container-width)", marginBottom: "8px", zIndex: 1 }}>
-        <VoiceEmergency onVoiceMission={onVoiceMission} compact />
+        <VoiceEmergency
+          onVoiceMission={onVoiceMission}
+          compact
+          onMoodChange={(mood) => {
+            if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
+            setCaiusMood(mood);
+            if (mood === "happy") {
+              moodTimerRef.current = setTimeout(() => setCaiusMood("idle"), 3000);
+            }
+          }}
+        />
       </div>
 
       {/* ═══ CAIUS LINK ═══ */}

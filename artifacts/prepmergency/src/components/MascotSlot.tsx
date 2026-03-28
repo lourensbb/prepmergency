@@ -7,6 +7,7 @@ const IMAGES: Record<string, string> = {
   thinking:  `${BASE}caius-thinking.png`,
   happy:     `${BASE}caius-happy.png`,
   sorry:     `${BASE}caius-thinking.png`,
+  thankyou:  `${BASE}caius-pointing.png`,
 };
 
 const OBJECT_POSITION: Record<string, string> = {
@@ -14,6 +15,7 @@ const OBJECT_POSITION: Record<string, string> = {
   thinking: "center 15%",
   happy:    "center 10%",
   sorry:    "center 15%",
+  thankyou: "center 12%",
 };
 
 const BUBBLES: Record<string, string | null> = {
@@ -21,9 +23,10 @@ const BUBBLES: Record<string, string | null> = {
   thinking: "On it…",
   happy:    "Lesson ready!",
   sorry:    "Sorry…",
+  thankyou: "There you go!",
 };
 
-export type CaiusMood = "idle" | "thinking" | "happy" | "sorry";
+export type CaiusMood = "idle" | "thinking" | "happy" | "sorry" | "thankyou";
 
 interface MascotSlotProps {
   mood?: CaiusMood;
@@ -68,6 +71,8 @@ export default function MascotSlot({ mood = "idle", size = 120, className, bubbl
           cursor: "pointer",
           animation: mood === "happy"
             ? "mascot-bounce 0.6s ease 1"
+            : mood === "thankyou"
+            ? "mascot-bounce 0.5s ease 1"
             : mood === "thinking" || mood === "sorry"
             ? "mascot-tilt 2.2s ease-in-out infinite"
             : "mascot-float 3.2s ease-in-out infinite",
